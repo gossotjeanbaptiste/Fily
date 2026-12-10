@@ -42,7 +42,7 @@ function showDetection(it, t) {
     el.querySelector("select").disabled = true;
     return setState(it, "error", t.error);
   }
-  el.querySelector("select").innerHTML = t.targets.map((x) => `<option value="${x}">${x.toUpperCase()}</option>`).join("");
+  el.querySelector("select").innerHTML = t.targets.map((x) => `<option value="${x}">${x.toUpperCase()}${x === t.ext ? " (extension corrigée)" : ""}</option>`).join("");
   it.target = t.targets[0];
   if (t.family === "image" && APERCU.includes(t.ext) && it.file.size < 30e6) {
     const img = new Image();

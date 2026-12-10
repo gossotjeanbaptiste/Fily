@@ -21,4 +21,6 @@ def _binaire(debut, fin):
         return "bmp"
     if debut[:4] == b"\x00\x00\x01\x00" and debut[4:6] != b"\x00\x00" and len(debut) > 22:
         return "ico"
+    if debut[:2] in (b"\xff\xfe", b"\xfe\xff"):  # texte UTF-16 : son BOM ressemble à une synchro MP3
+        return None
     return detection._mpeg(debut, fin)

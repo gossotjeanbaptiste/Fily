@@ -10,6 +10,8 @@ def convertir(source, cible, dossier, progression=lambda fraction: None):
     progression(f) reçoit l'avancement entre 0 et 1 (audio/vidéo ; le reste est quasi instantané)."""
     source, cible = Path(source), cible.lower()
     ext = formats.extension(source.name)
+    if cible == formats.SYNONYMES.get(ext, ext):  # extension corrigée : le fichier porte déjà la bonne, rien à convertir
+        return source
     if cible not in formats.cibles(ext):
         raise conversion.ErreurConversion(f"Conversion {ext.upper() or '?'} vers {cible.upper()} non prise en charge.")
     sortie = Path(dossier) / f"{source.stem}.{cible}"

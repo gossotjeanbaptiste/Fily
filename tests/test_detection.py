@@ -97,3 +97,13 @@ def test_fichier_sur_disque_sans_extension(tmp_path):
     f = tmp_path / "IMG_2041"
     f.write_bytes(_image("PNG"))
     assert detection.detecter_fichier(f, f.name) == "png"
+
+
+def test_texte_utf16_et_csv_entre_guillemets():
+    utf16 = b"\xff\xfe" + "nom\tprix\nCafé\t3\nThé\t2\n".encode("utf-16-le")
+    assert detection.detecter(utf16, b"", "export.txt") == "txt"
+    assert detection.detecter(utf16, b"", "export") == "csv"
+    guillemets = b'nom,ville\n"Dupont, Jean",Paris\n"Martin, Paul",Lyon\n'
+    assert _detecter(guillemets, "clients.csv") == "csv"
+    assert _detecter(guillemets) == "csv"
+    assert _detecter(b"prix\n3\n2\n", "une-colonne.csv") == "csv"

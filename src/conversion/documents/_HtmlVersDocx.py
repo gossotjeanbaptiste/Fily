@@ -15,7 +15,8 @@ class _HtmlVersDocx(HTMLParser):
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self.para = self.doc.add_heading("", int(tag[1]))
         elif tag == "p" and self.cellule is None:
-            self.para = self.doc.add_paragraph(style="Quote" if self.citation else None)
+            if self.para is None or self.para.text.strip() or not self.listes:  # <li><p> : garder la puce
+                self.para = self.doc.add_paragraph(style="Quote" if self.citation else None)
         elif tag in ("ul", "ol"):
             self.listes.append(tag)
         elif tag == "li":
@@ -66,7 +67,7 @@ class _HtmlVersDocx(HTMLParser):
             return
         if not self.pre:
             data = re.sub(r"\s+", " ", data)
-            if not data.strip() and self.para is None:
+            if not data.strip() and (self.para is None or not self.para.text):
                 return
         if self.para is None:
             self.para = self.doc.add_paragraph(style="Quote" if self.citation else None)

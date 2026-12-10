@@ -19,6 +19,10 @@ Caractères à garder : œ € « guillemets » é à ç.
 1. étape un
 2. étape deux
 
+- point aéré
+
+- autre point aéré
+
 | Article | Prix |
 |---------|------|
 | Café    | 3 €  |
@@ -67,6 +71,7 @@ def test_markdown_vers_word(tmp_path):
     assert ("Heading 1", "Facture d’été") in styles
     assert any(s == "List Bullet" and t == "premier point" for s, t in styles)
     assert any(s == "List Number" and t == "étape un" for s, t in styles)
+    assert ("List Bullet", "point aéré") in styles and not any(s.startswith("List") and not t.strip() for s, t in styles)
     assert doc.tables[0].cell(1, 0).text == "Café"
     gras = [r for p in doc.paragraphs for r in p.runs if r.bold]
     assert any(r.text == "du gras" for r in gras)
@@ -110,4 +115,26 @@ def test_route_detect():
     client = creer_app().test_client()
     r = client.post("/api/detect", data={"debut": (io.BytesIO(b"# Titre\n\n- a\n- b\n"), "debut"), "name": "notes"},
                     base_url=LOCAL)
-    assert r.json["ext"] == "md" and r.json["targets"] == ["html", "pdf", "docx"] and r.json["declared"] == ""
+    assert r.json["ext"] == "md" and r.json["targets"] == ["md", "html", "pdf", "docx"] and r.json["declared"] == ""
+
+
+def test_csv_utf16_vers_json(tmp_path):
+    import json
+    src = tmp_path / "export.csv"
+    src.write_bytes(b"\xff\xfe" + "nom\tprix\nCafé\t3\n".encode("utf-16-le"))
+    assert json.loads(convertir(src, "json", tmp_path).read_text(encoding="utf-8")) == [{"nom": "Café", "prix": "3"}]
+
+
+def test_extension_corrigee():
+    client = creer_app().test_client()
+    png = io.BytesIO()
+    Image.new("RGB", (8, 8), "blue").save(png, "PNG")
+    r = client.post("/api/detect", data={"debut": (io.BytesIO(png.getvalue()), "debut"), "name": "IMG_2041"}, base_url=LOCAL)
+    assert r.json["targets"][0] == "png" and r.json["mismatch"]
+    r = _poster(client, png.getvalue(), "IMG_2041", "png")
+    t = _attendre(client, r.json["id"])
+    assert t["status"] == "done" and t["name"] == "IMG_2041.png"
+    assert client.get(f"/api/download/{r.json['id']}", base_url=LOCAL).data == png.getvalue()
+    zip_sans_ext = b"PK\x05\x06" + b"\x00" * 18
+    assert _poster(client, zip_sans_ext, "archive", "zip").status_code == 200            # ZIP sans extension : renommé
+    assert _poster(client, png.getvalue(), "photo.png", "png").status_code == 422        # déjà la bonne : rien à faire

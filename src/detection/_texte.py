@@ -16,6 +16,8 @@ def _texte(debut, nom, tronque=False):
     declare = formats.SYNONYMES.get(formats.extension(nom), formats.extension(nom))
     if declare == "md":
         return "md"
+    if declare == "csv" and texte.lstrip()[:1] not in "{[":  # CSV d'une seule colonne : rien ne le distingue du texte
+        return "csv"
     if texte.lstrip()[:1] in "{[":
         try:
             json.loads(texte)

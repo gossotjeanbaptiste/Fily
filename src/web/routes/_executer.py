@@ -11,4 +11,5 @@ def _executer(tache, source, cible, dossier):
     except Exception:  # bug inattendu : message lisible plutôt qu'une conversion figée
         tache.update(status="error", error="Erreur inattendue pendant la conversion.")
     finally:
-        source.unlink(missing_ok=True)
+        if tache.get("out") != source:  # extension corrigée : la source est le résultat
+            source.unlink(missing_ok=True)

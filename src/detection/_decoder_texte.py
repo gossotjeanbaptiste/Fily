@@ -1,5 +1,8 @@
 def _decoder_texte(debut, tronque):
     """Le début du fichier en texte, ou None s'il contient des octets de fichier binaire."""
+    if debut[:2] in (b"\xff\xfe", b"\xfe\xff"):  # UTF-16 (« Unicode » de Notepad, export texte d'Excel)
+        debut = debut[:len(debut) // 2 * 2]
+        return debut.decode("utf-16", errors="replace")
     if b"\x00" in debut:
         return None
     try:
