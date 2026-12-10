@@ -37,6 +37,11 @@ python fily.py
 
 Le serveur écoute sur `http://127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites.
 
+**Mises à jour automatiques** (version installée seulement, comme LMAgent et MyCMS) : au lancement, Fily demande à
+GitHub la dernière version publiée. Si elle est plus récente, il télécharge le `.msi`, vérifie son empreinte SHA-256,
+l'installe avec la barre de progression de Windows et se relance. C'est la seule connexion de Fily à Internet ;
+sans connexion, il démarre normalement.
+
 Organisation du code (une fonction par fichier, comme LMAgent) :
 
 ```

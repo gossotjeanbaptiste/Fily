@@ -13,6 +13,9 @@ def main():
         return 0
     if sys.stdout is None:  # exécutable sans console : Flask/werkzeug écrivent sur stdout
         sys.stdout = sys.stderr = open(os.devnull, "w")
+    import mise_a_jour
+    if mise_a_jour.au_demarrage():  # nouvelle version téléchargée et vérifiée : l'installeur relancera Fily
+        return 0
     import web
     threading.Timer(0.8, webbrowser.open, [fily.URL]).start()
     web.creer_app().run(host=fily.HOTE, port=fily.PORT, threaded=True)
