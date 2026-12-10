@@ -1,0 +1,37 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+Python + Flask (backend, conversions). Frontend: the user allowed React or Tailwind; chosen: plain HTML/CSS/JS served by Flask, no build step and no CDN, so the app stays 100 % offline and the installer stays simple. Packaged as a Windows `.msi` (PyInstaller + WiX v5), released from a `vX.Y.Z` tag by GitHub Actions — same recipe as the author's LMAgent project.
+
+## Users
+The author first (a student developer on Windows), then anyone who downloads the release. They have a file in the wrong format and want the right one now, without uploading it to an online converter.
+
+## Product Purpose
+Fily (pronounced "fy-lee") converts files locally: drop files, pick a target format, download the result. Success = a conversion in a few seconds, zero network traffic, zero setup after installing the `.msi`.
+
+## Positioning
+Online converters upload your files to someone else's server. Fily never does: the server runs on 127.0.0.1 and the files never leave the machine.
+
+## Capabilities and Constraints
+- Images: PNG, JPG, WEBP, BMP, GIF, TIFF, ICO, and image → PDF (Pillow).
+- Audio / video: MP3, WAV, FLAC, OGG, M4A, MP4, WEBM, MKV, MOV, AVI; video → audio and video → GIF (ffmpeg, bundled).
+- Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl).
+- Local only: listens on 127.0.0.1, opens the browser at launch.
+- Installer: per-user `.msi`, no admin rights, upgrades replace the previous version.
+
+## Brand Commitments
+Name: Fily. Interface language: French.
+
+## Evidence on Hand
+No testimonials, users or benchmarks exist; do not invent any.
+
+## Product Principles
+1. Nothing leaves the machine — say it, and make it true.
+2. One screen, one job: drop, choose, get the file.
+3. Show what is possible for the file the user dropped, not a catalogue of every format.

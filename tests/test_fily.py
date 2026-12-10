@@ -1,0 +1,75 @@
+"""Tests de Fily : une conversion réelle par famille, et la protection « local uniquement » du serveur."""
+import io
+import json
+import math
+import struct
+import time
+import wave
+
+import pytest
+from PIL import Image
+
+from fily.app import create_app
+from fily.convert import ConversionError, convert, ffmpeg_exe, targets
+
+
+def test_targets():
+    assert "png" not in targets("png") and "jpg" in targets("png")
+    assert "jpg" not in targets("jpeg")
+    assert "mp3" in targets("mov") and "gif" in targets("mp4")
+    assert targets("exe") == []
+
+
+def test_image_transparente_vers_jpg_et_ico(tmp_path):
+    src = tmp_path / "logo.png"
+    Image.new("RGBA", (300, 200), (255, 0, 0, 0)).save(src)
+    jpg = convert(src, "jpg", tmp_path)
+    assert Image.open(jpg).getpixel((10, 10)) == (255, 255, 255)  # transparence -> blanc
+    assert Image.open(convert(src, "ico", tmp_path)).format == "ICO"
+    assert convert(src, "pdf", tmp_path).read_bytes().startswith(b"%PDF")
+
+
+def test_donnees_csv_point_virgule_json_xlsx(tmp_path):
+    src = tmp_path / "facture.csv"
+    src.write_text("nom;montant\nCafé;3,50\nThé;2,80\n", encoding="cp1252")
+    rows = json.loads(convert(src, "json", tmp_path).read_text(encoding="utf-8"))
+    assert rows == [{"nom": "Café", "montant": "3,50"}, {"nom": "Thé", "montant": "2,80"}]
+    xlsx = convert(tmp_path / "facture.json", "xlsx", tmp_path)
+    back = convert(xlsx, "csv", tmp_path / "..")
+    assert "Café" in back.read_text(encoding="utf-8-sig")
+
+
+def test_json_invalide(tmp_path):
+    src = tmp_path / "x.json"
+    src.write_text("[1, 2]")
+    with pytest.raises(ConversionError):
+        convert(src, "csv", tmp_path)
+
+
+@pytest.mark.skipif(not ffmpeg_exe(), reason="ffmpeg absent")
+def test_audio_wav_vers_mp3(tmp_path):
+    src = tmp_path / "bip.wav"
+    with wave.open(str(src), "wb") as w:
+        w.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
+        w.writeframes(b"".join(struct.pack("<h", int(8000 * math.sin(i / 8))) for i in range(8000)))
+    steps = []
+    assert convert(src, "mp3", tmp_path, steps.append).stat().st_size > 1000
+    assert steps[-1] == 1.0 and all(0 <= s <= 1 for s in steps)  # progression réelle, de 0 à 100 %
+
+
+def test_serveur_convertit_et_refuse_les_autres_sites(tmp_path):
+    client = create_app().test_client()
+    local = "http://127.0.0.1:47815"
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8), "blue").save(buf, "PNG")
+    buf.seek(0)
+    jid = client.post("/api/convert", data={"file": (buf, "été.png"), "target": "webp"}, base_url=local).json["id"]
+    for _ in range(100):  # la conversion tourne en arrière-plan
+        job = client.get(f"/api/job/{jid}", base_url=local).json
+        if job["status"] != "working":
+            break
+        time.sleep(0.05)
+    assert job["status"] == "done" and job["name"] == "été.webp" and job["progress"] == 1.0
+    assert client.get(f"/api/download/{jid}", base_url=local).data[:4] == b"RIFF"
+    assert client.get("/", base_url="http://evil.example").status_code == 403
+    assert client.post("/api/quit", headers={"Origin": "http://evil.example"}, base_url="http://127.0.0.1:47815").status_code == 403

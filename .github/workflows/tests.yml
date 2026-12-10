@@ -1,0 +1,31 @@
+# Tests de Fily (python -m pytest, sous Windows comme l'application) :
+# - à chaque envoi sur main et sur chaque pull request ;
+# - appelés par « Publier une version » avant la fabrication de l'installeur (qui n'a lieu que s'ils passent).
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Dépendances
+        run: pip install -r requirements.txt pytest
+
+      - name: Tests
+        run: python -m pytest -q

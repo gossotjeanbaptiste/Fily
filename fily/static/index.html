@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Fily — convertisseur de fichiers local</title>
+<link rel="icon" href="/static/favicon.ico">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Fily, accueil">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fily-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B83FF"/><stop offset=".6" stop-color="#D946EF"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs><rect width="32" height="32" rx="8"/><path d="M11 23V9h10M11 16h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Fily</span><small id="version"></small>
+  </a>
+  <span class="badge" title="Le serveur de Fily n'écoute que sur cet ordinateur"><i class="dot"></i>100 % local · 127.0.0.1</span>
+  <button class="btn ghost icon-btn" id="quit" type="button" title="Fermer Fily (arrête le serveur local)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.4 6.4a8 8 0 1 0 11.2 0"/></svg><span>Quitter</span>
+  </button>
+</header>
+
+<main class="layout">
+  <section class="work" aria-labelledby="titre">
+    <h1 id="titre">Convertir des fichiers</h1>
+    <p class="lead">Tout se passe sur votre ordinateur. Aucun fichier n'est envoyé sur Internet.</p>
+
+    <label class="drop" id="drop">
+      <input type="file" id="picker" multiple hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span>
+      <span class="drop-text"><b>Glissez vos fichiers ici</b><span>ou cliquez pour parcourir — plusieurs fichiers à la fois, tous types mélangés</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+
+    <div class="panel list" id="list" aria-live="polite">
+      <div class="list-head">
+        <h2>Fichiers <span class="count" id="count">0</span></h2>
+        <div class="tools">
+          <button class="btn ghost" id="clear" type="button" disabled>Vider</button>
+          <button class="btn secondary" id="zip" type="button" disabled>Tout télécharger (.zip)</button>
+          <button class="btn primary" id="all" type="button" disabled>Tout convertir</button>
+        </div>
+      </div>
+      <ul class="rows" id="rows"></ul>
+      <div class="empty" id="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M12 11v6"/></svg>
+        <p><b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau ou un tableau : Fily propose les formats possibles pour chacun.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>Formats pris en charge</h2>
+      <dl class="families" id="families"></dl>
+    </div>
+    <div class="panel">
+      <h2>Cette session</h2>
+      <div class="stats">
+        <div><b id="stat-n">0</b><span>fichiers convertis</span></div>
+        <div><b id="stat-saved">—</b><span>gagnés sur le poids</span></div>
+      </div>
+    </div>
+    <div class="panel privacy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p><b>Vos fichiers restent ici.</b> Fily tourne sur 127.0.0.1 et fonctionne sans connexion. Les fichiers convertis sont effacés à la fermeture.</p>
+    </div>
+  </aside>
+</main>
+
+<template id="row">
+  <li class="row">
+    <span class="thumb"></span>
+    <div class="file"><span class="name"></span><span class="meta"></span></div>
+    <label class="to"><span class="sr">Convertir vers</span><select></select></label>
+    <div class="state"><span class="label"></span><span class="bar"><b></b></span></div>
+    <div class="act">
+      <a class="btn link dl" hidden>Télécharger</a>
+      <button class="btn link retry" type="button" hidden>Réessayer</button>
+      <button class="btn ghost icon-btn rm" type="button" title="Retirer de la liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer</span></button>
+    </div>
+  </li>
+</template>
+
+<div class="bye" id="bye" hidden><p><b>Fily est fermé.</b><br>Vous pouvez fermer cet onglet. Relancez Fily depuis le menu Démarrer.</p></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Dépendances de Fily (pip install -r requirements.txt)
+flask>=3.0
+pillow>=10.0
+pillow-heif>=0.16      # photos HEIC d'iPhone
+openpyxl>=3.1          # XLSX
+imageio-ffmpeg>=0.5    # ffmpeg embarqué (audio / vidéo)

@@ -1,0 +1,86 @@
+# Publication d'une version : pousser un tag vX.Y.Z (ex. git tag v1.0.0 && git push origin v1.0.0)
+# -> tests (tests.yml, l'installeur n'est fabriqué que s'ils passent), compilation de Fily.exe (PyInstaller),
+#    installeur Fily-X.Y.Z.msi (WiX), empreinte SHA-256, et création de la version GitHub avec ces fichiers.
+name: Publier une version
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:      # essai manuel : fabrique l'installeur (artefact) sans publier de version
+
+permissions:
+  contents: write
+
+jobs:
+  tests:                  # tous les tests d'abord : pas d'installeur si l'un échoue
+    uses: ./.github/workflows/tests.yml
+
+  installeur:
+    needs: tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Dépendances
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Numéro de version (depuis le tag)
+        shell: pwsh
+        run: |
+          $v = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.0.0" }
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Tag invalide : $v (attendu vX.Y.Z)" }
+          "`"`"`"Fily : convertisseur de fichiers 100 % local.`"`"`"`n__version__ = `"$v`"" |
+            Set-Content fily/__init__.py -Encoding utf8
+          "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Compilation (PyInstaller)
+        run: python -m PyInstaller installeur/Fily.spec --noconfirm
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Installeur (WiX)
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          $dist = (Resolve-Path dist/Fily).Path      # chemin ABSOLU (sinon WiX cherche depuis installeur/)
+          wix build installeur/Fily.wxs -arch x64 -d Version=$env:VERSION -d Dist=$dist -o dist/Fily-$env:VERSION.msi
+
+      - name: Vérification de l'installeur
+        shell: pwsh
+        run: |
+          $msi = Get-Item "dist/Fily-$env:VERSION.msi"
+          "Installeur : $([math]::Round($msi.Length / 1MB, 1)) Mo"
+          if ($msi.Length -lt 30MB) { throw "Installeur trop petit : ffmpeg ou les fichiers de l'application n'y sont pas." }
+
+      - name: Empreinte SHA-256
+        shell: pwsh
+        run: |
+          $msi = "dist/Fily-$env:VERSION.msi"
+          $h = (Get-FileHash $msi -Algorithm SHA256).Hash.ToLower()
+          "$h  Fily-$env:VERSION.msi" | Set-Content "$msi.sha256" -Encoding ascii -NoNewline
+
+      - name: Installeur d'essai (déclenchement manuel)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: installeur-essai
+          path: dist/Fily-*.msi*
+
+      - name: Version GitHub
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Fily ${{ github.ref_name }}
+          files: |
+            dist/Fily-*.msi
+            dist/Fily-*.msi.sha256
+          body: |
+            Installeur Windows : télécharge `Fily-*.msi` et lance-le (installation pour ton compte, sans droits
+            administrateur). Windows peut afficher « éditeur inconnu » : l'installeur n'est pas signé.
+            Fily s'ouvre dans ton navigateur ; tes fichiers ne quittent jamais ton ordinateur.

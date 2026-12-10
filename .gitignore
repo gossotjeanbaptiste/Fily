@@ -1,0 +1,15 @@
+# --- Fichiers générés
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+
+# --- Travail de design local (captures, fichiers de test) ; .impeccable/config.json reste versionné
+.impeccable/shots/
+.impeccable/testfiles/
+.impeccable/mocks/
+.impeccable/review/
+
+# --- Secrets
+.env
