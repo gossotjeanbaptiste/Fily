@@ -1,0 +1,19 @@
+import os
+import sys
+import threading
+import webbrowser
+
+import fily
+
+
+def main():
+    """Lance Fily, ou ouvre simplement l'onglet si Fily tourne déjà."""
+    if fily.deja_lancee():
+        webbrowser.open(fily.URL)
+        return 0
+    if sys.stdout is None:  # exécutable sans console : Flask/werkzeug écrivent sur stdout
+        sys.stdout = sys.stderr = open(os.devnull, "w")
+    import web
+    threading.Timer(0.8, webbrowser.open, [fily.URL]).start()
+    web.creer_app().run(host=fily.HOTE, port=fily.PORT, threaded=True)
+    return 0

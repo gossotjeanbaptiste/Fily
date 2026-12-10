@@ -1,0 +1,31 @@
+import atexit
+import shutil
+import tempfile
+from pathlib import Path
+
+from flask import Flask
+
+import web
+from web import routes
+
+
+def creer_app():
+    app = Flask(__name__, static_folder=None)
+    app.json.sort_keys = False  # familles dans l'ordre images, audio, vidéo, données
+    app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 ** 3  # 8 Go : grosses vidéos
+    web.TRAVAIL = Path(tempfile.mkdtemp(prefix="fily-"))
+    atexit.register(shutil.rmtree, web.TRAVAIL, ignore_errors=True)
+    app.before_request(web._local_seulement)
+    for regle, vue, methodes in (
+        ("/", routes.accueil, ["GET"]),
+        ("/static/<path:nom>", routes.fichier_statique, ["GET"]),
+        ("/api/info", routes.info, ["GET"]),
+        ("/api/targets", routes.cibles_possibles, ["GET"]),
+        ("/api/convert", routes.convertir, ["POST"]),
+        ("/api/job/<jid>", routes.tache, ["GET"]),
+        ("/api/download/<jid>", routes.telecharger, ["GET"]),
+        ("/api/zip", routes.archive, ["POST"]),
+        ("/api/quit", routes.quitter, ["POST"]),
+    ):
+        app.add_url_rule(regle, view_func=vue, methods=methodes)
+    return app

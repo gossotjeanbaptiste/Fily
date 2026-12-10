@@ -1,0 +1,22 @@
+"""Démarrage de Fily : serveur sur 127.0.0.1 puis ouverture du navigateur.
+
+Organisation du code (src/ : un dossier par sujet, une fonction par fichier) :
+    fily/          démarrage (ce paquet)
+    formats/       familles de formats, extensions, cibles possibles
+    conversion/    conversions : images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX)
+    web/           serveur Flask local : creer_app, routes/ (une route par fichier)
+Les fichiers de l'interface (HTML, CSS, JavaScript, polices) sont dans web/ à la racine du projet.
+"""
+import sys
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[2]       # racine du projet (fily.py, le lanceur) ; ici src/fily/
+ICI = Path(getattr(sys, "_MEIPASS", RACINE))       # version installée : dossier de PyInstaller
+WEB = ICI / "web"                                  # templates/ et static/ de l'interface
+
+HOTE, PORT = "127.0.0.1", 47815                    # 127.0.0.1 = joignable uniquement depuis ce PC
+URL = f"http://{HOTE}:{PORT}/"
+
+# une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par fily.nom
+from .deja_lancee import deja_lancee  # noqa: E402,F401
+from .main import main  # noqa: E402,F401

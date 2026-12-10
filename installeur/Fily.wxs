@@ -12,7 +12,7 @@
     <MajorUpgrade DowngradeErrorMessage="Une version plus récente de Fily est déjà installée." />
     <MediaTemplate EmbedCab="yes" />
 
-    <Icon Id="icone" SourceFile="$(var.Dist)\_internal\fily\static\favicon.ico" />
+    <Icon Id="icone" SourceFile="$(var.Dist)\_internal\web\static\favicon.ico" />
     <Property Id="ARPPRODUCTICON" Value="icone" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/gossotjeanbaptiste/fily" />
 

@@ -13,7 +13,7 @@
         "rule": "marquee",
         "value": "*",
         "files": [
-          "fily/static/index.html"
+          "web/templates/index.html"
         ],
         "createdAt": "2026-12-10T21:15:51.557Z",
         "reason": "agent: the only looping motion is the indeterminate conversion progress bar, which shows live state"

@@ -9,8 +9,10 @@ import wave
 import pytest
 from PIL import Image
 
-from fily.app import create_app
-from fily.convert import ConversionError, convert, ffmpeg_exe, targets
+from conversion import ErreurConversion, convertir as convert
+from conversion.media import ffmpeg_exe
+from formats import cibles as targets
+from web import creer_app as create_app
 
 
 def test_targets():
@@ -42,7 +44,7 @@ def test_donnees_csv_point_virgule_json_xlsx(tmp_path):
 def test_json_invalide(tmp_path):
     src = tmp_path / "x.json"
     src.write_text("[1, 2]")
-    with pytest.raises(ConversionError):
+    with pytest.raises(ErreurConversion):
         convert(src, "csv", tmp_path)
 
 

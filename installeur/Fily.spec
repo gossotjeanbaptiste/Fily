@@ -9,12 +9,13 @@ from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs
 RACINE = Path(SPECPATH).resolve().parent
 
 a = Analysis(
-    [str(RACINE / "fily" / "__main__.py")],
-    pathex=[str(RACINE)],
-    datas=[(str(RACINE / "fily" / "static"), "fily/static")]
+    [str(RACINE / "src" / "__main__.py")],      # python src (fily.py, à la racine, ne sert que depuis le code)
+    pathex=[str(RACINE / "src")],               # les paquets du code (fily, formats, conversion, web) sont dans src/
+    datas=[(str(RACINE / "web" / "templates"), "web/templates"),
+           (str(RACINE / "web" / "static"), "web/static")]
           + collect_data_files("imageio_ffmpeg"),          # ffmpeg.exe embarqué (audio / vidéo)
     binaries=collect_dynamic_libs("pillow_heif"),          # photos HEIC d'iPhone
-    hiddenimports=["fily.app", "fily.convert", "pillow_heif", "openpyxl"],
+    hiddenimports=["pillow_heif", "openpyxl"],
     excludes=["tkinter", "pytest", "IPython", "numpy"],
     noarchive=False,
 )
@@ -23,7 +24,7 @@ exe = EXE(
     pyz, a.scripts, [],
     exclude_binaries=True,
     name="Fily",
-    icon=str(RACINE / "fily" / "static" / "favicon.ico"),
+    icon=str(RACINE / "web" / "static" / "favicon.ico"),
     console=False,         # pas de fenêtre noire : Fily s'ouvre dans le navigateur, « Quitter » l'arrête
     upx=False,
 )

@@ -33,8 +33,8 @@ jobs:
         run: |
           $v = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.0.0" }
           if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Tag invalide : $v (attendu vX.Y.Z)" }
-          "`"`"`"Fily : convertisseur de fichiers 100 % local.`"`"`"`n__version__ = `"$v`"" |
-            Set-Content fily/__init__.py -Encoding utf8
+          "`"`"`"Version de Fily (remplacée automatiquement lors de la publication).`"`"`"`n__version__ = `"$v`"" |
+            Set-Content src/version.py -Encoding utf8
           "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Compilation (PyInstaller)

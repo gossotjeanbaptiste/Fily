@@ -1,0 +1,25 @@
+from pathlib import Path
+
+import conversion
+import formats
+from conversion import donnees, images, media
+
+
+def convertir(source, cible, dossier, progression=lambda fraction: None):
+    """Convertit source vers l'extension cible dans dossier ; renvoie le chemin produit.
+    progression(f) reçoit l'avancement entre 0 et 1 (audio/vidéo ; le reste est quasi instantané)."""
+    source, cible = Path(source), cible.lower()
+    ext = formats.extension(source.name)
+    if cible not in formats.cibles(ext):
+        raise conversion.ErreurConversion(f"Conversion {ext.upper() or '?'} vers {cible.upper()} non prise en charge.")
+    sortie = Path(dossier) / f"{source.stem}.{cible}"
+    fam = formats.famille(ext)
+    if fam in ("audio", "video"):
+        media.convertir_media(source, sortie, cible, progression)
+    elif fam == "image":
+        images.convertir_image(source, sortie, cible)
+    else:
+        donnees.convertir_donnees(source, sortie, cible)
+    if not sortie.exists() or sortie.stat().st_size == 0:
+        raise conversion.ErreurConversion("La conversion n'a produit aucun fichier.")
+    return sortie

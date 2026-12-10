@@ -20,7 +20,7 @@ Le bouton **Quitter** de l'interface arrête Fily.
 
 ```powershell
 pip install -r requirements.txt
-python -m fily
+python fily.py
 ```
 
 Le serveur écoute sur `http://127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites.

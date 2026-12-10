@@ -1,0 +1,28 @@
+"""Formats pris en charge : familles, extensions acceptées, formats de sortie possibles."""
+try:  # photos d'iPhone (HEIC/HEIF)
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+    HEIF = True
+except ImportError:
+    HEIF = False
+
+ENTREES = {
+    "image": {"png", "jpg", "jpeg", "webp", "bmp", "gif", "tif", "tiff", "ico"} | ({"heic", "heif"} if HEIF else set()),
+    "audio": {"mp3", "wav", "flac", "ogg", "m4a", "aac", "opus", "wma"},
+    "video": {"mp4", "webm", "mkv", "mov", "avi", "wmv", "flv", "m4v"},
+    "data": {"csv", "json", "xlsx"},
+}
+_AUDIO = ["mp3", "wav", "flac", "ogg", "m4a"]
+SORTIES = {
+    "image": ["png", "jpg", "webp", "bmp", "gif", "tiff", "ico", "pdf"],
+    "audio": _AUDIO,
+    "video": ["mp4", "webm", "mkv", "mov", "avi", "gif"] + _AUDIO,
+    "data": ["csv", "json", "xlsx"],
+}
+SYNONYMES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic"}   # même format, autre nom
+
+# une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par formats.nom
+from .extension import extension  # noqa: E402,F401
+from .famille import famille  # noqa: E402,F401
+from .cibles import cibles  # noqa: E402,F401
+from .catalogue import catalogue  # noqa: E402,F401
