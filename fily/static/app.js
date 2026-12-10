@@ -1,4 +1,4 @@
-// Interface de Fily : file de fichiers, envoi au serveur local, suivi de la conversion (0–100 %), téléchargements.
+// Interface de Fily : file de fichiers, envoi au serveur local, suivi de la conversion (0 à 100 %), téléchargements.
 const $ = (s) => document.querySelector(s);
 const rows = $("#rows"), list = $("#list"), tpl = $("#row");
 const LABELS = { image: "Images", audio: "Audio", video: "Vidéo", data: "Données" };
@@ -166,7 +166,7 @@ function done(it, job) {
   stats.saved += Math.max(diff, 0);
   $("#stat-n").textContent = stats.n;
   $("#stat-n").nextElementSibling.textContent = stats.n > 1 ? "fichiers convertis" : "fichier converti";
-  $("#stat-saved").textContent = stats.saved ? fmtSize(stats.saved) : "—";
+  $("#stat-saved").textContent = stats.saved ? fmtSize(stats.saved) : "0 o";
   setState(it, "done", "Terminé");
 }
 
