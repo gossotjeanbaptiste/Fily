@@ -1,0 +1,113 @@
+"""Markdown et texte vers HTML, PDF et Word ; garde-fous du serveur (une famille ne sort jamais de sa famille)."""
+import io
+import time
+
+from PIL import Image
+
+import formats
+from conversion import convertir
+from web import creer_app
+
+MD = """# Facture d’été
+
+Un paragraphe avec **du gras**, de l’*italique*, du `code` et un [lien](https://exemple.fr).
+Caractères à garder : œ € « guillemets » é à ç.
+
+- premier point
+- second point
+
+1. étape un
+2. étape deux
+
+| Article | Prix |
+|---------|------|
+| Café    | 3 €  |
+
+```
+print("bonjour")
+```
+
+> Une citation.
+
+![logo distant](https://exemple.fr/logo.png)
+"""
+LOCAL = "http://127.0.0.1:47815"
+
+
+def test_cibles_par_famille():
+    assert formats.cibles("md") == ["html", "pdf", "docx"]
+    assert formats.cibles("txt") == ["html", "pdf", "docx"]
+    assert set(formats.cibles("png")) <= set(formats.SORTIES["image"]) and "mp3" not in formats.cibles("png")
+    assert "jpg" not in formats.cibles("csv") and "pdf" in formats.cibles("jpg")
+
+
+def test_markdown_vers_html(tmp_path):
+    src = tmp_path / "facture.md"
+    src.write_text(MD, encoding="utf-8")
+    page = convertir(src, "html", tmp_path).read_text(encoding="utf-8")
+    assert "<style>" in page and "<title>Facture d’été</title>" in page
+    assert "<table>" in page and "<strong>du gras</strong>" in page
+
+
+def test_markdown_vers_pdf_garde_les_accents(tmp_path):
+    from pypdf import PdfReader
+    src = tmp_path / "facture.md"
+    src.write_text(MD, encoding="utf-8")
+    texte = "".join(p.extract_text() for p in PdfReader(convertir(src, "pdf", tmp_path)).pages)
+    for mot in ("Facture", "’", "œ", "€", "«", "é", "premier point", "Café", "[image : logo distant]"):
+        assert mot in texte, mot
+
+
+def test_markdown_vers_word(tmp_path):
+    from docx import Document
+    src = tmp_path / "facture.md"
+    src.write_text(MD, encoding="utf-8")
+    doc = Document(convertir(src, "docx", tmp_path))
+    styles = [(p.style.name, p.text) for p in doc.paragraphs]
+    assert ("Heading 1", "Facture d’été") in styles
+    assert any(s == "List Bullet" and t == "premier point" for s, t in styles)
+    assert any(s == "List Number" and t == "étape un" for s, t in styles)
+    assert doc.tables[0].cell(1, 0).text == "Café"
+    gras = [r for p in doc.paragraphs for r in p.runs if r.bold]
+    assert any(r.text == "du gras" for r in gras)
+
+
+def test_texte_brut_vers_word(tmp_path):
+    from docx import Document
+    src = tmp_path / "lettre.txt"
+    src.write_text("Bonjour,\n\nCeci est une lettre.\nDeuxième ligne.", encoding="utf-8")
+    assert "Ceci est une lettre." in "\n".join(p.text for p in Document(convertir(src, "docx", tmp_path)).paragraphs)
+
+
+def _poster(client, contenu, nom, cible):
+    return client.post("/api/convert", data={"file": (io.BytesIO(contenu), nom), "target": cible}, base_url=LOCAL)
+
+
+def _attendre(client, jid):
+    for _ in range(200):
+        t = client.get(f"/api/job/{jid}", base_url=LOCAL).json
+        if t["status"] != "working":
+            return t
+        time.sleep(0.05)
+
+
+def test_garde_fous_du_serveur():
+    client = creer_app().test_client()
+    png = io.BytesIO()
+    Image.new("RGB", (8, 8), "blue").save(png, "PNG")
+    r = _poster(client, png.getvalue(), "photo.png", "mp3")                      # image -> audio : refusé
+    assert r.status_code == 422 and "PNG" in r.json["error"]
+    r = _poster(client, b"nom;prix\nCafe;3\nThe;2\n", "faux.png", "xlsx")       # « .png » qui est un CSV
+    assert r.status_code == 200 and _attendre(client, r.json["id"])["status"] == "done"
+    r = _poster(client, b"PK\x05\x06" + b"\x00" * 18, "archive.zip", "pdf")     # format reconnu mais non pris en charge
+    assert r.status_code == 422 and "archive ZIP" in r.json["error"]
+    r = _poster(client, png.getvalue(), "IMG_2041", "jpg")                      # sans extension : détecté PNG
+    t = _attendre(client, r.json["id"])
+    assert t["status"] == "done" and t["name"] == "IMG_2041.jpg"
+
+
+def test_route_detect():
+    client = creer_app().test_client()
+    r = client.post("/api/detect", data={"debut": (io.BytesIO(b"# Titre\n\n- a\n- b\n"), "debut"), "name": "notes"},
+                    base_url=LOCAL)
+    assert r.json["ext"] == "md" and r.json["targets"] == ["html", "pdf", "docx"] and r.json["declared"] == ""

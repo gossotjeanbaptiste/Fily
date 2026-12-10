@@ -1,0 +1,73 @@
+// Conversion : file d'attente, envoi au serveur local, suivi de 0 à 100 %, résultat.
+function start(it) {
+  if (!it.target || it.state === "uploading" || it.state === "working") return;
+  setState(it, "queued", "Dans la file…");
+  pump();
+}
+
+function pump() {
+  while (running < MAX_PARALLEL) {
+    const it = items.find((i) => i.state === "queued");
+    if (!it) return;
+    running++;
+    run(it).finally(() => { running--; pump(); });
+  }
+}
+
+function upload(it) {
+  return new Promise((resolve, reject) => {
+    const fd = new FormData();
+    fd.append("file", it.file);
+    fd.append("target", it.target);
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/convert");
+    xhr.upload.onprogress = (e) => e.lengthComputable && setState(it, "uploading", "Envoi local…", e.loaded / e.total);
+    xhr.onload = () => {
+      let data = {};
+      try { data = JSON.parse(xhr.responseText); } catch { /* réponse vide */ }
+      xhr.status === 200 ? resolve(data) : reject(new Error(data.error || `Erreur ${xhr.status}`));
+    };
+    xhr.onerror = () => reject(new Error("Fily ne répond plus : relancez l'application."));
+    xhr.send(fd);
+  });
+}
+
+async function run(it) {
+  try {
+    const { id } = await upload(it);
+    it.jobId = id;
+    setState(it, "working", "Conversion…", 0);
+    for (;;) {
+      if (!items.includes(it) || it.jobId !== id) return;          // retiré ou format changé entre-temps
+      const job = await api(`/api/job/${id}`);
+      if (job.status === "done") return done(it, job);
+      if (job.status === "error") throw new Error(job.error);
+      setState(it, "working", "Conversion…", job.progress);
+      await new Promise((r) => setTimeout(r, 300));
+    }
+  } catch (e) {
+    if (items.includes(it)) setState(it, "error", e.message);
+  }
+}
+
+function done(it, job) {
+  const a = it.el.querySelector(".dl");
+  a.href = `/api/download/${job.id || it.jobId}`;
+  a.setAttribute("download", job.name);
+  const diff = it.file.size - job.size;
+  const meta = it.el.querySelector(".meta");
+  meta.textContent = `${fmtSize(it.file.size)} → ${fmtSize(job.size)} `;
+  if (diff > 0) {
+    const g = document.createElement("span");
+    g.className = "gain";
+    g.textContent = `−${Math.round((diff / it.file.size) * 100)} %`;
+    meta.append(g);
+  }
+  stats.n++;
+  stats.saved += Math.max(diff, 0);
+  $("#stat-n").textContent = stats.n;
+  $("#stat-n").nextElementSibling.textContent = stats.n > 1 ? "fichiers convertis" : "fichier converti";
+  $("#stat-saved").textContent = stats.saved ? fmtSize(stats.saved) : "0 o";
+  setState(it, "done", "Terminé");
+}
+

@@ -4,3 +4,6 @@ pillow>=10.0
 pillow-heif>=0.16      # photos HEIC d'iPhone
 openpyxl>=3.1          # XLSX
 imageio-ffmpeg>=0.5    # ffmpeg embarqué (audio / vidéo)
+markdown>=3.5          # Markdown vers HTML
+xhtml2pdf>=0.2.11      # HTML vers PDF (sans rien télécharger)
+python-docx>=1.1       # Word (.docx)

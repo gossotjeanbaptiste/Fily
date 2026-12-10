@@ -22,6 +22,8 @@ Online converters upload your files to someone else's server. Fily never does: t
 - Images: PNG, JPG, WEBP, BMP, GIF, TIFF, ICO, and image → PDF (Pillow).
 - Audio / video: MP3, WAV, FLAC, OGG, M4A, MP4, WEBM, MKV, MOV, AVI; video → audio and video → GIF (ffmpeg, bundled).
 - Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl).
+- Documents: Markdown and plain text → styled HTML page, PDF (xhtml2pdf, no network), Word (python-docx).
+- The real format is always detected from the file content (magic bytes), never trusted from the extension; each family only converts within itself (images also to PDF).
 - Local only: listens on 127.0.0.1, opens the browser at launch.
 - Installer: per-user `.msi`, no admin rights, upgrades replace the previous version.
 

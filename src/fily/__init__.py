@@ -3,7 +3,8 @@
 Organisation du code (src/ : un dossier par sujet, une fonction par fichier) :
     fily/          démarrage (ce paquet)
     formats/       familles de formats, extensions, cibles possibles
-    conversion/    conversions : images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX)
+    detection/     vrai format d'un fichier d'après son contenu (jamais d'après l'extension)
+    conversion/    conversions : images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX), documents/ (Markdown, texte)
     web/           serveur Flask local : creer_app, routes/ (une route par fichier)
 Les fichiers de l'interface (HTML, CSS, JavaScript, polices) sont dans web/ à la racine du projet.
 """

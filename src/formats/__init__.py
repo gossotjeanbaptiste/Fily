@@ -6,20 +6,25 @@ try:  # photos d'iPhone (HEIC/HEIF)
 except ImportError:
     HEIF = False
 
+from PIL import features
+
 ENTREES = {
-    "image": {"png", "jpg", "jpeg", "webp", "bmp", "gif", "tif", "tiff", "ico"} | ({"heic", "heif"} if HEIF else set()),
+    "image": {"png", "jpg", "jpeg", "webp", "bmp", "gif", "tif", "tiff", "ico"} | ({"heic", "heif"} if HEIF else set())
+             | ({"avif"} if features.check("avif") else set()),
     "audio": {"mp3", "wav", "flac", "ogg", "m4a", "aac", "opus", "wma"},
-    "video": {"mp4", "webm", "mkv", "mov", "avi", "wmv", "flv", "m4v"},
+    "video": {"mp4", "webm", "mkv", "mov", "avi", "wmv", "flv", "m4v", "ogv"},
     "data": {"csv", "json", "xlsx"},
+    "document": {"md", "markdown", "txt"},
 }
 _AUDIO = ["mp3", "wav", "flac", "ogg", "m4a"]
 SORTIES = {
-    "image": ["png", "jpg", "webp", "bmp", "gif", "tiff", "ico", "pdf"],
+    "image": ["png", "jpg", "webp", "bmp", "gif", "tiff", "ico", "pdf"] + (["avif"] if features.check("avif") else []),
     "audio": _AUDIO,
     "video": ["mp4", "webm", "mkv", "mov", "avi", "gif"] + _AUDIO,
     "data": ["csv", "json", "xlsx"],
+    "document": ["html", "pdf", "docx"],   # page HTML avec son style, PDF, Word
 }
-SYNONYMES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic"}   # même format, autre nom
+SYNONYMES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic", "markdown": "md"}   # même format, autre nom
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par formats.nom
 from .extension import extension  # noqa: E402,F401

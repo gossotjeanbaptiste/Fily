@@ -1,0 +1,88 @@
+// Liste des fichiers : ajout (avec détection du vrai format par le serveur), retrait, état de chaque ligne.
+
+async function add(files) {
+  for (const file of files) {
+    const el = tpl.content.firstElementChild.cloneNode(true);
+    const it = { file, el, state: "idle", note: "" };
+    items.push(it);
+    el.querySelector(".name").textContent = file.name;
+    el.querySelector(".name").title = file.name;
+    el.querySelector(".meta").textContent = fmtSize(file.size);
+    el.querySelector(".rm").onclick = () => remove(it);
+    el.querySelector(".retry").onclick = () => start(it);
+    el.querySelector("select").onchange = (e) => { it.target = e.target.value; if (it.state !== "idle") reset(it); };
+    rows.append(el);
+    setState(it, "idle", "Analyse…");
+    try {
+      showDetection(it, await detect(file));
+    } catch (e) { setState(it, "error", e.message); }
+  }
+  refresh();
+}
+
+// Le serveur lit le début et la fin du fichier pour trouver son vrai format, quelle que soit l'extension.
+function detect(file) {
+  const fd = new FormData();
+  fd.append("debut", file.slice(0, ECHANTILLON));
+  fd.append("fin", file.slice(Math.max(ECHANTILLON, file.size - ECHANTILLON)));
+  fd.append("name", file.name);
+  return api("/api/detect", { method: "POST", body: fd });
+}
+
+function showDetection(it, t) {
+  const el = it.el, thumb = el.querySelector(".thumb");
+  it.family = t.family;
+  el.dataset.family = t.family || "";
+  thumb.textContent = (t.ext || t.declared || "?").slice(0, 4).toUpperCase();
+  if (t.ext && t.mismatch) {
+    it.note = t.declared ? `${t.ext.toUpperCase()} détecté, nommé .${t.declared}` : `${t.ext.toUpperCase()} détecté, sans extension`;
+  }
+  el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note].filter(Boolean).join(", ");
+  if (t.error) {
+    el.querySelector("select").disabled = true;
+    return setState(it, "error", t.error);
+  }
+  el.querySelector("select").innerHTML = t.targets.map((x) => `<option value="${x}">${x.toUpperCase()}</option>`).join("");
+  it.target = t.targets[0];
+  if (t.family === "image" && APERCU.includes(t.ext) && it.file.size < 30e6) {
+    const img = new Image();
+    img.alt = "";
+    img.onload = () => { thumb.textContent = ""; thumb.append(img); };
+    img.src = URL.createObjectURL(it.file);
+  }
+  setState(it, "idle", "En attente");
+}
+
+function remove(it) {
+  items.splice(items.indexOf(it), 1);
+  it.el.remove();
+  it.el.querySelector("img") && URL.revokeObjectURL(it.el.querySelector("img").src);
+  refresh();
+}
+
+function reset(it) {
+  it.jobId = null;
+  it.el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note].filter(Boolean).join(", ");
+  setState(it, "idle", "En attente");
+}
+
+function setState(it, state, label, pct) {
+  it.state = state;
+  const el = it.el;
+  el.className = `row ${state}${state === "working" && pct == null ? " indeterminate" : ""}`;
+  const lab = el.querySelector(".label");
+  lab.textContent = label;
+  if (pct != null) {
+    const s = document.createElement("span");
+    s.className = "pct";
+    s.textContent = ` ${Math.round(pct * 100)} %`;
+    lab.append(s);
+  }
+  el.querySelector(".bar b").style.width = pct != null ? `${pct * 100}%` : "";
+  const busy = state === "uploading" || state === "working";
+  el.querySelector("select").disabled = busy || !it.target;
+  el.querySelector(".dl").hidden = state !== "done";
+  el.querySelector(".retry").hidden = state !== "error" || !it.target;
+  refresh();
+}
+

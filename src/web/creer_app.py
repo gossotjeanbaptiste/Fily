@@ -20,7 +20,7 @@ def creer_app():
         ("/", routes.accueil, ["GET"]),
         ("/static/<path:nom>", routes.fichier_statique, ["GET"]),
         ("/api/info", routes.info, ["GET"]),
-        ("/api/targets", routes.cibles_possibles, ["GET"]),
+        ("/api/detect", routes.detecter, ["POST"]),
         ("/api/convert", routes.convertir, ["POST"]),
         ("/api/job/<jid>", routes.tache, ["GET"]),
         ("/api/download/<jid>", routes.telecharger, ["GET"]),

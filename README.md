@@ -5,10 +5,22 @@ navigateur, et vos fichiers ne quittent jamais la machine : pas de serveur dista
 
 | Famille  | Entrées                                             | Sorties                                    |
 |----------|-----------------------------------------------------|--------------------------------------------|
-| Images   | PNG, JPG, WEBP, HEIC, GIF, BMP, TIFF, ICO           | PNG, JPG, WEBP, GIF, BMP, TIFF, ICO, PDF   |
-| Audio    | MP3, WAV, FLAC, OGG, M4A, AAC, OPUS, WMA            | MP3, WAV, FLAC, OGG, M4A                   |
-| Vidéo    | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V             | MP4, WEBM, MKV, MOV, AVI, GIF + audio      |
-| Données  | CSV, JSON, XLSX                                     | CSV, JSON, XLSX                            |
+| Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO    | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
+| Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA           | MP3, WAV, FLAC, OGG, M4A                   |
+| Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV       | MP4, WEBM, MKV, MOV, AVI, GIF + audio      |
+| Données   | CSV, JSON, XLSX                                    | CSV, JSON, XLSX                            |
+| Documents | Markdown, texte brut                               | page HTML (avec son style), PDF, Word      |
+
+Chaque famille ne sort jamais de sa famille : une image ne devient qu'une autre image ou un PDF, un tableau qu'un
+autre tableau, etc. Le serveur refuse toute autre demande.
+
+## Le vrai format, pas l'extension
+
+Fily ne fait jamais confiance à l'extension : il ouvre chaque fichier et lit ses premiers et derniers octets
+(signatures comme `‰PNG`, `%PDF`, `OggS`, `PK` pour les ZIP, `ftyp` pour MP4/HEIC). Une photo JPG nommée `.png` est
+traitée comme un JPG, un fichier sans extension reçoit la sienne, et une archive ZIP est refusée avec un message clair.
+Le texte (CSV, JSON, Markdown) n'a pas de signature : il est reconnu à sa forme, l'extension servant seulement à
+départager un CSV, un Markdown et un texte brut qui se ressemblent.
 
 ## Installer
 
@@ -24,6 +36,20 @@ python fily.py
 ```
 
 Le serveur écoute sur `http://127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites.
+
+Organisation du code (une fonction par fichier, comme LMAgent) :
+
+```
+fily.py              lanceur (comme « python src »)
+src/fily/            démarrage : serveur local, ouverture du navigateur
+src/formats/         familles, extensions acceptées, formats de sortie autorisés
+src/detection/       vrai format d'un fichier d'après son contenu
+src/conversion/      images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX), documents/ (Markdown, texte)
+src/web/             serveur Flask : creer_app, routes/ (une route par fichier)
+web/                 templates/ (HTML) et static/ (CSS, JavaScript, polices, icône)
+installeur/          Fily.spec (PyInstaller) et Fily.wxs (WiX)
+tests/
+```
 
 ```powershell
 pip install pytest; python -m pytest -q

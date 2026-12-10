@@ -1,0 +1,99 @@
+"""Détection du vrai format par le contenu : chaque piège de signature, le texte, et un fichier sans extension."""
+import io
+import zipfile
+
+import pytest
+from PIL import Image
+
+import detection
+
+
+def _image(fmt, **opts):
+    buf = io.BytesIO()
+    Image.new("RGB", (16, 16), "red").save(buf, fmt, **opts)
+    return buf.getvalue()
+
+
+def _zip(*noms):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for n in noms:
+            z.writestr(n, "x" * 200)
+    return buf.getvalue()
+
+
+def _ftyp(marque, compatibles=b""):
+    corps = marque + b"\x00\x00\x00\x00" + compatibles
+    return (8 + len(corps)).to_bytes(4, "big") + b"ftyp" + corps + b"\x00" * 64
+
+
+def _detecter(contenu, nom="sans_extension"):
+    return detection.detecter(contenu[:detection.TAILLE], contenu[-detection.TAILLE:], nom)
+
+
+@pytest.mark.parametrize("fmt,ext", [("PNG", "png"), ("JPEG", "jpg"), ("GIF", "gif"), ("BMP", "bmp"), ("TIFF", "tiff"),
+                                     ("WEBP", "webp"), ("ICO", "ico")])
+def test_images_reelles(fmt, ext):
+    assert _detecter(_image(fmt)) == ext
+
+
+def test_on_ne_croit_pas_l_extension():
+    assert _detecter(_image("JPEG"), "photo.png") == "jpg"
+    assert _detecter(b"nom;prix\nCafe;3\nThe;2\n", "image.png") == "csv"
+
+
+@pytest.mark.parametrize("marque,compatibles,ext", [
+    (b"heic", b"mif1heic", "heic"), (b"mif1", b"mif1heic", "heic"), (b"avif", b"avifmif1", "avif"),
+    (b"mif1", b"avifmif1", "avif"), (b"M4A ", b"M4A isom", "m4a"), (b"qt  ", b"qt  ", "mov"),
+    (b"isom", b"isomavc1", "mp4"), (b"mp42", b"mp42isom", "mp4"),
+])
+def test_conteneurs_iso_ftyp(marque, compatibles, ext):
+    assert _detecter(_ftyp(marque, compatibles)) == ext
+
+
+@pytest.mark.parametrize("contenu,ext", [
+    (b"RIFF\x00\x00\x00\x00WAVEfmt " + b"\x00" * 40, "wav"),
+    (b"RIFF\x00\x00\x00\x00AVI LIST" + b"\x00" * 40, "avi"),
+    (b"\x1aE\xdf\xa3\x9fB\x86\x81\x01B\x82\x84webm" + b"\x00" * 40, "webm"),
+    (b"\x1aE\xdf\xa3\xa3B\x86\x81\x01B\x82\x88matroska" + b"\x00" * 40, "mkv"),
+    (b"OggS\x00\x02" + b"\x00" * 22 + b"\x01vorbis" + b"\x00" * 30, "ogg"),
+    (b"OggS\x00\x02" + b"\x00" * 22 + b"OpusHead" + b"\x00" * 30, "opus"),
+    (b"OggS\x00\x02" + b"\x00" * 22 + b"\x80theora" + b"\x00" * 30, "ogv"),
+    (b"fLaC\x00\x00\x00\x22" + b"\x00" * 40, "flac"),
+    (b"ID3\x04\x00\x00" + b"\x00" * 40, "mp3"),
+    (b"\xff\xfb\x90\x64" + b"\x00" * 40, "mp3"),
+    (b"\xff\xf1\x50\x80" + b"\x00" * 40, "aac"),
+    (bytes.fromhex("3026B2758E66CF11A6D900AA0062CE6C") + b"\x00" * 30 + bytes.fromhex("C0EF19BC4D5BCF11A8FD00805F5C442B"), "wmv"),
+    (bytes.fromhex("3026B2758E66CF11A6D900AA0062CE6C") + b"\x00" * 60, "wma"),
+    (b"%PDF-1.7\n" + b"\x00" * 40, "pdf"),
+    (b"MZ\x90\x00" + b"\x00" * 60, "exe"),
+])
+def test_signatures(contenu, ext):
+    assert _detecter(contenu) == ext
+
+
+def test_zip_selon_son_contenu():
+    assert _detecter(_zip("[Content_Types].xml", "xl/workbook.xml")) == "xlsx"
+    assert _detecter(_zip("[Content_Types].xml", "word/document.xml")) == "docx"
+    assert _detecter(_zip("photo.jpg", "notes.txt")) == "zip"
+    # gros XLSX : la liste des fichiers n'est qu'à la fin (répertoire central)
+    gros = _zip(*[f"xl/media/image{i}.bin" for i in range(3)])
+    gros = gros.replace(b"xl/media", b"zz/media")  # rien de reconnaissable au début...
+    gros += b"xl/workbook.xml"                    # ...seulement dans la fin lue
+    assert detection.detecter(gros[:100], gros[-200:], "x") == "xlsx"
+
+
+def test_texte():
+    assert _detecter(b'[{"a": 1}, {"a": 2}]') == "json"
+    assert _detecter("nom;montant\nCafé;3,50\nThé;2,80\n".encode("cp1252")) == "csv"
+    assert _detecter(b"# Titre\n\nUn paragraphe avec **du gras**.\n\n- un\n- deux\n") == "md"
+    assert _detecter("Bonjour,\n\nCeci est une lettre toute simple.\n".encode()) == "txt"
+    assert _detecter(b"| a | b |\n|---|---|\n| 1 | 2 |\n", "tableau") == "md"   # tableau Markdown, pas un CSV
+    assert _detecter(b"juste du texte", "notes.md") == "md"                       # l'extension départage le texte
+    assert _detecter(b"\x00\x01\x02\x03binaire") is None
+
+
+def test_fichier_sur_disque_sans_extension(tmp_path):
+    f = tmp_path / "IMG_2041"
+    f.write_bytes(_image("PNG"))
+    assert detection.detecter_fichier(f, f.name) == "png"

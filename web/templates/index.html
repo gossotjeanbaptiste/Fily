@@ -28,7 +28,7 @@
     <label class="drop" id="drop">
       <input type="file" id="picker" multiple hidden>
       <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span>
-      <span class="drop-text"><b>Glissez vos fichiers ici</b><span>ou cliquez pour parcourir. Plusieurs fichiers à la fois, tous types mélangés.</span></span>
+      <span class="drop-text"><b>Glissez vos fichiers ici</b><span>ou cliquez pour parcourir. Plusieurs fichiers à la fois, tous types mélangés : Fily reconnaît chaque fichier à son contenu.</span></span>
       <span class="btn secondary" aria-hidden="true">Parcourir</span>
     </label>
 
@@ -44,7 +44,7 @@
       <ul class="rows" id="rows"></ul>
       <div class="empty" id="empty">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M12 11v6"/></svg>
-        <p><b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau ou un tableau : Fily propose les formats possibles pour chacun.</p>
+        <p><b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau, un tableau ou un document Markdown : Fily reconnaît son vrai format et propose les conversions possibles.</p>
       </div>
     </div>
   </section>
@@ -83,6 +83,10 @@
 </template>
 
 <div class="bye" id="bye" hidden><p><b>Fily est fermé.</b><br>Vous pouvez fermer cet onglet. Relancez Fily depuis le menu Démarrer.</p></div>
-<script src="/static/app.js"></script>
+<script src="/static/outils.js"></script>
+<script src="/static/formats.js"></script>
+<script src="/static/fichiers.js"></script>
+<script src="/static/conversion.js"></script>
+<script src="/static/actions.js"></script>
 </body>
 </html>

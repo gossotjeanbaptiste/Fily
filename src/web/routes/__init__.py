@@ -4,7 +4,7 @@
 from .accueil import accueil  # noqa: E402,F401
 from .fichier_statique import fichier_statique  # noqa: E402,F401
 from .info import info  # noqa: E402,F401
-from .cibles_possibles import cibles_possibles  # noqa: E402,F401
+from .detecter import detecter  # noqa: E402,F401
 from ._executer import _executer  # noqa: E402,F401
 from .convertir import convertir  # noqa: E402,F401
 from .tache import tache  # noqa: E402,F401

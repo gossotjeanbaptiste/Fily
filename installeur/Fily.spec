@@ -4,7 +4,7 @@
 # Le .msi est ensuite fabriqué à partir de ce dossier par WiX (installeur/Fily.wxs).
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs
+from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, collect_submodules
 
 RACINE = Path(SPECPATH).resolve().parent
 
@@ -13,9 +13,13 @@ a = Analysis(
     pathex=[str(RACINE / "src")],               # les paquets du code (fily, formats, conversion, web) sont dans src/
     datas=[(str(RACINE / "web" / "templates"), "web/templates"),
            (str(RACINE / "web" / "static"), "web/static")]
-          + collect_data_files("imageio_ffmpeg"),          # ffmpeg.exe embarqué (audio / vidéo)
+          + collect_data_files("imageio_ffmpeg")           # ffmpeg.exe embarqué (audio / vidéo)
+          + collect_data_files("docx")                     # modèle de document Word vide
+          + collect_data_files("xhtml2pdf") + collect_data_files("reportlab"),   # CSS par défaut et polices du PDF
     binaries=collect_dynamic_libs("pillow_heif"),          # photos HEIC d'iPhone
-    hiddenimports=["pillow_heif", "openpyxl"],
+    # modules chargés par leur nom (PyInstaller ne les voit pas) : extensions Markdown, codes-barres de reportlab (PDF)
+    hiddenimports=["pillow_heif", "openpyxl"] + collect_submodules("markdown.extensions")
+                  + collect_submodules("reportlab.graphics.barcode"),
     excludes=["tkinter", "pytest", "IPython", "numpy"],
     noarchive=False,
 )

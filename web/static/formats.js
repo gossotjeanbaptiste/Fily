@@ -1,0 +1,12 @@
+// Colonne latérale : version, formats pris en charge par famille.
+api("/api/info").then(({ version, formats }) => {
+  $("#version").textContent = `v${version}`;
+  $("#families").innerHTML = Object.entries(formats).map(([fam, f]) => {
+    const entrees = f.in.filter((e) => !SYNONYMES.includes(e));
+    let sorties = f.out.filter((o) => !entrees.includes(o)).map((o) => o.toUpperCase());
+    if (fam === "video") sorties = sorties.filter((o) => o === "GIF").concat("audio");   // MP3, WAV… regroupés
+    const chips = entrees.map((e) => `<span class="chip">${e.toUpperCase()}</span>`)
+      .concat(sorties.map((o) => `<span class="chip">vers ${o}</span>`));
+    return `<div style="--fam:var(--${fam})"><dt><i></i>${LABELS[fam] || fam}</dt><dd>${chips.join("")}</dd></div>`;
+  }).join("");
+}).catch(() => {});

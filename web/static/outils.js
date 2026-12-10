@@ -1,0 +1,21 @@
+// Outils communs de l'interface de Fily (chargé en premier).
+const $ = (s) => document.querySelector(s);
+const rows = $("#rows"), list = $("#list"), tpl = $("#row");
+const LABELS = { image: "Images", audio: "Audio", video: "Vidéo", data: "Données", document: "Documents" };
+const SYNONYMES = ["jpeg", "tif", "heif", "markdown"];   // même format qu'une autre extension : pas affichés
+const APERCU = ["png", "jpg", "gif", "webp", "bmp", "ico", "avif"];   // images que le navigateur sait afficher
+const items = [];          // { file, el, family, target, state, jobId, note }
+const stats = { n: 0, saved: 0 };
+let running = 0;          // conversions en cours
+const MAX_PARALLEL = 2;    // ffmpeg occupe déjà tous les cœurs : deux conversions à la fois suffisent
+const ECHANTILLON = 64 * 1024;   // octets envoyés pour reconnaître le format (début et fin du fichier)
+
+const fmtSize = (b) => b < 1024 ? `${b} o` : b < 1048576 ? `${(b / 1024).toFixed(0)} Ko`
+  : b < 1073741824 ? `${(b / 1048576).toFixed(1).replace(".", ",")} Mo` : `${(b / 1073741824).toFixed(2).replace(".", ",")} Go`;
+
+async function api(url, opts) {
+  const r = await fetch(url, opts);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || `Erreur ${r.status}`);
+  return data;
+}

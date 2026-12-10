@@ -3,7 +3,7 @@ from PIL import Image
 import conversion
 from conversion import images
 
-FORMATS_PIL = {"jpg": "JPEG", "tiff": "TIFF", "ico": "ICO"}
+FORMATS_PIL = {"jpg": "JPEG", "tiff": "TIFF", "ico": "ICO", "avif": "AVIF"}
 
 
 def convertir_image(source, sortie, cible):
@@ -17,7 +17,7 @@ def convertir_image(source, sortie, cible):
         im = images._aplatir(im)
     elif im.mode not in ("RGB", "RGBA", "L", "LA", "P", "1"):
         im = im.convert("RGBA")
-    options = {"jpg": {"quality": 92}, "webp": {"quality": 90},
+    options = {"jpg": {"quality": 92}, "webp": {"quality": 90}, "avif": {"quality": 80},
                "ico": {"sizes": [(s, s) for s in (16, 32, 48, 64, 128, 256) if s <= max(im.size)] or [im.size]}}.get(cible, {})
     if animee and cible in ("gif", "webp"):
         options["save_all"] = True

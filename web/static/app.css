@@ -11,7 +11,7 @@
   --acc: #8B83FF; --acc-ink: #0D0E12; --acc-soft: rgba(139, 131, 255, .14);
   --glow: linear-gradient(90deg, #8B83FF, #D946EF 45%, #FB923C 85%, #FACC15);
   --ok: #3DD68C; --err: #FF7272; --warn: #F5B547;
-  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C;
+  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C; --document: #F07AD8;
   --r: 10px; --r-lg: 14px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -95,7 +95,8 @@ h2 { font-size: 14px; font-weight: 650; }
   color: var(--fam); background: color-mix(in srgb, var(--fam) 14%, transparent); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .row[data-family="image"] { --fam: var(--image); } .row[data-family="audio"] { --fam: var(--audio); }
-.row[data-family="video"] { --fam: var(--video); } .row[data-family="data"] { --fam: var(--data); } .row { --fam: var(--faint); }
+.row[data-family="video"] { --fam: var(--video); } .row[data-family="data"] { --fam: var(--data); }
+.row[data-family="document"] { --fam: var(--document); } .row { --fam: var(--faint); }
 .file { display: grid; min-width: 0; }
 .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .meta { color: var(--mute); font-size: 13px; }

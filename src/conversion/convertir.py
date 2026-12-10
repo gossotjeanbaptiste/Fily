@@ -2,7 +2,7 @@ from pathlib import Path
 
 import conversion
 import formats
-from conversion import donnees, images, media
+from conversion import documents, donnees, images, media
 
 
 def convertir(source, cible, dossier, progression=lambda fraction: None):
@@ -18,6 +18,8 @@ def convertir(source, cible, dossier, progression=lambda fraction: None):
         media.convertir_media(source, sortie, cible, progression)
     elif fam == "image":
         images.convertir_image(source, sortie, cible)
+    elif fam == "document":
+        documents.convertir_document(source, sortie, cible)
     else:
         donnees.convertir_donnees(source, sortie, cible)
     if not sortie.exists() or sortie.stat().st_size == 0:
