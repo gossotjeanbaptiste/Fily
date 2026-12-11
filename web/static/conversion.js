@@ -16,6 +16,9 @@ function pump() {
 
 function upload(it) {
   return new Promise((resolve, reject) => {
+    if (limite && it.file && it.file.size > limite) {   // refusé avant d'envoyer des Go pour rien
+      return reject(new Error("Fichier de plus de 8 Go : la limite se désactive dans les Paramètres."));
+    }
     const fd = new FormData();
     it.job ? fd.append("job", it.job) : fd.append("file", it.file);   // job : fichier venu d'un lien, déjà sur le PC
     fd.append("target", it.target);
@@ -32,17 +35,28 @@ function upload(it) {
   });
 }
 
+// La file ne tient que l'envoi : une fois le fichier sur le serveur, c'est lui qui attend son tour et convertit,
+// même si l'onglet est fermé.
 async function run(it) {
+  const debut = Date.now();
   try {
     const { id } = await upload(it);
     it.jobId = id;
-    setState(it, "working", "Conversion…", 0);
+    suivre(it, id, debut);
+  } catch (e) {
+    if (items.includes(it)) setState(it, "error", e.message);
+  }
+}
+
+async function suivre(it, id, debut) {
+  setState(it, "working", "Conversion…", 0);
+  try {
     for (;;) {
       if (!items.includes(it) || it.jobId !== id) return;          // retiré ou format changé entre-temps
       const job = await api(`/api/job/${id}`);
-      if (job.status === "done") return done(it, job);
-      if (job.status === "error") throw new Error(job.error);
-      setState(it, "working", "Conversion…", job.progress);
+      if (job.status === "done") { prevenir("Fily : conversion terminée", job.name, debut); return done(it, job); }
+      if (job.status === "error") { prevenir("Fily : la conversion a échoué", it.file.name, debut); throw new Error(job.error); }
+      job.attente ? setState(it, "working", "Dans la file…") : setState(it, "working", "Conversion…", job.progress);
       await new Promise((r) => setTimeout(r, 300));
     }
   } catch (e) {

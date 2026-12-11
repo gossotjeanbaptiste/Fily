@@ -20,6 +20,12 @@
     <a href="#unreal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Unreal</span></a>
   </nav>
   <span class="badge" title="Le serveur de Fily n'écoute que sur cet ordinateur"><i class="dot"></i>Serveur local sur 127.0.0.1</span>
+  <a class="btn ghost icon-btn aide" href="#faq" title="Questions fréquentes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/></svg><span>FAQ</span>
+  </a>
+  <a class="btn ghost icon-btn reglages" href="#parametres" title="Paramètres de Fily">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Paramètres</span>
+  </a>
   <button class="btn ghost icon-btn" id="quit" type="button" title="Fermer Fily (arrête le serveur local)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.4 6.4a8 8 0 1 0 11.2 0"/></svg><span>Quitter</span>
   </button>
@@ -36,6 +42,7 @@
       <span class="drop-text"><b>Glissez vos fichiers ici</b><span>ou cliquez pour parcourir. Plusieurs fichiers à la fois, tous types mélangés : Fily reconnaît chaque fichier à son contenu.</span></span>
       <span class="btn secondary" aria-hidden="true">Parcourir</span>
     </label>
+    <p class="note-limite" id="note-limite">Jusqu'à 8 Go par fichier. Cette limite se désactive dans les <a href="#parametres">Paramètres</a>, avec ses contreparties.</p>
 
     <div class="panel list" id="list" aria-live="polite">
       <div class="list-head">
@@ -49,9 +56,10 @@
       <ul class="rows" id="rows"></ul>
       <div class="empty" id="empty">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M12 11v6"/></svg>
-        <p><b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau, un tableau ou un document Markdown : Fily reconnaît son vrai format et propose les conversions possibles.</p>
+        <p><b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau, un tableau ou un document (Word, page web, Markdown) : Fily reconnaît son vrai format et propose les conversions possibles.</p>
       </div>
     </div>
+    <p class="note-temp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v4M12 8h.01"/></svg><span>Les fichiers de cette liste, reçus et convertis, sont gardés dans un <b>dossier temporaire de Windows</b> tant qu'ils y sont, pour que vous puissiez les télécharger. Ils sont effacés dès que vous les retirez de la liste (croix ou Vider), ou à la fermeture de Fily. <span class="dossier-temp"></span></span></p>
   </section>
 
   <aside class="side">
@@ -101,6 +109,7 @@
         <p><b>Aucun lien pour l'instant.</b><br>Collez le lien d'une vidéo, d'un son ou d'une playlist : Fily affiche les qualités disponibles avant de télécharger.</p>
       </div>
     </div>
+    <p class="note-temp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v4M12 8h.01"/></svg><span>Les vidéos et sons récupérés sont gardés dans un <b>dossier temporaire de Windows</b>, pas encore dans vos Téléchargements : cliquez sur <b>Enregistrer</b> pour les garder. Ils sont effacés dès que vous les retirez de la liste (croix ou Vider), ou à la fermeture de Fily. <span class="dossier-temp"></span></span></p>
   </section>
 
   <aside class="side">
@@ -169,6 +178,7 @@
         <p><b>Aucun asset pour l'instant.</b><br>Déposez un .uasset avec ses .uexp et .ubulk : Fily reconnaît une texture, un modèle 3D ou un son et le sort dans un format courant.</p>
       </div>
     </div>
+    <p class="note-temp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v4M12 8h.01"/></svg><span>Les assets envoyés et leurs exports sont gardés dans un <b>dossier temporaire de Windows</b> tant qu'ils sont dans la liste. Ils sont effacés dès que vous les retirez de la liste, ou à la fermeture de Fily. <span class="dossier-temp"></span></span></p>
   </section>
 
   <aside class="side">
@@ -192,6 +202,153 @@
       <p><b>Vos assets restent ici.</b> La lecture se fait sur votre ordinateur avec CUE4Parse, la bibliothèque de FModel.</p>
     </div>
   </aside>
+</main>
+
+<main class="layout seule" data-page="parametres" hidden>
+  <section class="work" aria-labelledby="titre-param">
+    <h1 id="titre-param">Paramètres</h1>
+    <p class="lead">Les réglages de Fily, gardés sur cet ordinateur. Ils restent en place après une mise à jour.</p>
+
+    <div class="panel reglage">
+      <div class="reglage-texte">
+        <h2 id="titre-limite">Limite de 8 Go par fichier</h2>
+        <p>Fily refuse les fichiers de plus de 8 Go. C'est largement assez pour les photos, la musique, les tableaux et la plupart des vidéos. Désactivez la limite seulement pour un fichier vraiment plus gros, en connaissant les contreparties ci-dessous.</p>
+      </div>
+      <label class="interrupteur">
+        <input type="checkbox" id="limite-active" role="switch" aria-labelledby="titre-limite" checked>
+        <span class="piste" aria-hidden="true"><span class="bouton-rond"></span></span>
+        <span class="etat" id="limite-etat">Activée</span>
+      </label>
+    </div>
+    <p class="enregistre" id="param-statut" role="status"></p>
+
+    <div class="panel contreparties">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Sans limite, à savoir</h2>
+      <ul>
+        <li><b>Place sur le disque.</b> Comptez environ trois fois la taille du fichier : une copie dans le dossier temporaire de Windows (sur le disque C:), le fichier converti, puis sa copie dans vos Téléchargements. Les deux premières sont effacées à la fermeture de Fily.</li>
+        <li><b>Temps.</b> Une vidéo est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.</li>
+        <li><b>Pistes perdues.</b> Seules la meilleure piste vidéo et la meilleure piste audio sont gardées. Les autres langues et les sous-titres d'un film disparaissent.</li>
+        <li><b>Envoi à ne pas interrompre.</b> Le fichier est d'abord copié par le navigateur : fermer l'onglet pendant cet envoi l'annule. Une fois envoyé, la conversion continue même onglet fermé ; seul <b>Quitter</b> l'arrête.</li>
+      </ul>
+      <p class="conseil">Pour un film, un logiciel de montage ou d'encodage (Premiere Pro, Media Encoder, HandBrake…) garde toutes les pistes et laisse choisir la qualité.</p>
+    </div>
+
+
+    <div class="panel reglage jauge">
+      <div class="reglage-texte">
+        <h2 id="titre-menager">Ménager le PC</h2>
+        <p>Choisissez la part du processeur que Fily peut utiliser pendant une conversion. Windows l'empêche de dépasser cette part, et Fily passe après vos autres programmes : le PC reste fluide, une grosse vidéo prend un peu plus longtemps.</p>
+      </div>
+      <div class="jauge-tete">
+        <output id="jauge-valeur" for="jauge"></output>
+        <div class="unites" role="group" aria-label="Unité de la jauge">
+          <button type="button" data-unite="coeurs" aria-pressed="true">Cœurs</button>
+          <button type="button" data-unite="pourcent" aria-pressed="false">%</button>
+        </div>
+      </div>
+      <input type="range" id="jauge" min="1" max="2" step="1" value="1" aria-labelledby="titre-menager">
+      <div class="jauge-bornes"><span>PC plus fluide</span><span>Conversion plus rapide</span></div>
+      <p class="sans" id="jauge-detail"></p>
+    </div>
+    <p class="enregistre" id="menager-statut" role="status"></p>
+
+    <div class="panel reglage">
+      <div class="reglage-texte">
+        <h2 id="titre-notif">Prévenir à la fin d'une longue conversion</h2>
+        <p>Une conversion ou un téléchargement de plus de 30 secondes envoie une notification de Windows quand il se termine, si vous êtes passé à autre chose. Fily continue de travailler même si vous fermez son onglet, dès que les fichiers sont envoyés : rouvrez Fily pour retrouver la liste et les fichiers prêts. Seul <b>Quitter</b> arrête tout.</p>
+        <p class="sans">Onglet fermé, c'est Windows qui prévient, sans réglage : cliquez sur la notification pour rouvrir Fily. Onglet ouvert mais caché, la notification peut arriver avec une minute de retard.</p>
+      </div>
+      <label class="interrupteur">
+        <input type="checkbox" id="notifier" role="switch" aria-labelledby="titre-notif">
+        <span class="piste" aria-hidden="true"><span class="bouton-rond"></span></span>
+        <span class="etat" id="notifier-etat">Désactivé</span>
+      </label>
+    </div>
+    <p class="enregistre" id="notifier-statut" role="status"></p>
+
+  </section>
+</main>
+
+<main class="layout seule" data-page="faq" hidden>
+  <section class="work" aria-labelledby="titre-faq">
+    <h1 id="titre-faq">Questions fréquentes</h1>
+    <p class="lead">Ce que Fily fait de vos fichiers, et comment en tirer le meilleur.</p>
+    <div class="panel faq">
+      <details class="question">
+        <summary>Mes fichiers sont-ils envoyés sur Internet ?</summary>
+        <p>Non. Fily tourne entièrement sur votre PC : le navigateur ne parle qu'à Fily, à l'adresse 127.0.0.1, joignable seulement depuis cet ordinateur. Fily ne se connecte à Internet que pour deux choses : chercher une nouvelle version au lancement (sur GitHub), et, sur la page Télécharger une vidéo, contacter le site du lien que vous collez (yt-dlp se met aussi à jour une fois par jour).</p>
+      </details>
+      <details class="question">
+        <summary>Quels formats Fily sait-il convertir ?</summary>
+        <div class="reponse">
+        <p>Six familles. Un fichier ne change que dans la sienne : une image devient une autre image ou un PDF, une vidéo une autre vidéo, un GIF ou son seul son. Les assets Unreal se convertissent sur la page Unreal.</p>
+        <ul class="familles-faq">
+          <li style="--fam: var(--image)"><span class="nom"><i></i>Images</span><span class="formats"><span class="chip">PNG</span><span class="chip">JPG</span><span class="chip">WEBP</span><span class="chip">HEIC</span><span class="chip">AVIF</span><span class="chip">GIF</span><span class="chip">BMP</span><span class="chip">TIFF</span><span class="chip">ICO</span><span class="chip">DDS</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">PNG</span><span class="chip">JPG</span><span class="chip">WEBP</span><span class="chip">AVIF</span><span class="chip">GIF</span><span class="chip">BMP</span><span class="chip">TIFF</span><span class="chip">ICO</span><span class="chip">PDF</span></span></li>
+          <li style="--fam: var(--audio)"><span class="nom"><i></i>Audio</span><span class="formats"><span class="chip">MP3</span><span class="chip">WAV</span><span class="chip">FLAC</span><span class="chip">OGG</span><span class="chip">OPUS</span><span class="chip">M4A</span><span class="chip">AAC</span><span class="chip">WMA</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">MP3</span><span class="chip">WAV</span><span class="chip">FLAC</span><span class="chip">OGG</span><span class="chip">M4A</span></span></li>
+          <li style="--fam: var(--video)"><span class="nom"><i></i>Vidéo</span><span class="formats"><span class="chip">MP4</span><span class="chip">WEBM</span><span class="chip">MKV</span><span class="chip">MOV</span><span class="chip">AVI</span><span class="chip">WMV</span><span class="chip">FLV</span><span class="chip">M4V</span><span class="chip">OGV</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">MP4</span><span class="chip">WEBM</span><span class="chip">MKV</span><span class="chip">MOV</span><span class="chip">AVI</span><span class="chip">GIF</span><span class="note">+ le son seul</span></span></li>
+          <li style="--fam: var(--data)"><span class="nom"><i></i>Données</span><span class="formats"><span class="chip">CSV</span><span class="chip">JSON</span><span class="chip">XLSX</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">CSV</span><span class="chip">JSON</span><span class="chip">XLSX</span></span></li>
+          <li style="--fam: var(--document)"><span class="nom"><i></i>Documents</span><span class="formats"><span class="chip">Word</span><span class="chip">HTML</span><span class="chip">Markdown</span><span class="chip">texte brut</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">Word</span><span class="chip">PDF</span><span class="chip">HTML</span><span class="chip">Markdown</span><span class="chip">texte brut</span></span></li>
+          <li style="--fam: var(--unreal)"><span class="nom"><i></i>Unreal</span><span class="formats"><span class="chip">UASSET</span><span class="chip">UMAP</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">PNG</span><span class="chip">GLB</span><span class="chip">WAV</span><span class="chip">JSON</span><span class="note">selon le contenu</span></span></li>
+        </ul>
+      </div>
+      </details>
+      <details class="question">
+        <summary>Pourquoi certaines conversions ne vont que dans un sens ?</summary>
+        <div class="reponse">
+          <p>Trois raisons, selon le cas :</p>
+          <ul class="raisons">
+            <li><b>Ça n'aurait pas de sens.</b> Une image ne devient pas un son, ni un tableau une vidéo. Les seules passerelles entre familles sont celles qui servent : une image en PDF, une vidéo en GIF ou en son seul.</li>
+            <li><b>Le chemin inverse devinerait au lieu de convertir.</b> Un PDF fixe la place de chaque lettre sur la page, pas la structure du texte : en retrouver les titres, les paragraphes et les tableaux serait souvent faux. Fily lit donc Word, HTML, Markdown et texte brut, mais pas les PDF. Même chose pour Unreal : Fily extrait le contenu d'un asset, mais en refaire un demande l'éditeur du jeu.</li>
+            <li><b>Un choix, pas une limite.</b> Certains formats sont lus pour ouvrir ce que vous avez déjà (DDS des jeux, HEIC d'iPhone, OPUS, AAC, WMA, WMV, FLV, M4V, OGV), sans être proposés en sortie : Fily privilégie des fichiers qui s'ouvrent partout. Ils pourraient être ajoutés.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="question">
+        <summary>Pourquoi Fily dit « PNG détecté, nommé .jpg » ?</summary>
+        <p>Fily ne se fie jamais à l'extension : il lit le contenu du fichier pour trouver son vrai format. Un fichier mal nommé est donc converti correctement, et Fily le signale. Choisir le même format que le vrai corrige simplement l'extension.</p>
+      </details>
+      <details class="question">
+        <summary>Où vont les fichiers convertis ?</summary>
+        <p>Pendant qu'ils sont dans la liste, les fichiers reçus, convertis ou téléchargés sont gardés dans un dossier temporaire de Windows (le chemin est indiqué sous chaque liste). Le bouton Télécharger ou Enregistrer en fait une copie dans vos Téléchargements. Le dossier temporaire est vidé quand vous retirez un fichier de la liste, quand vous quittez Fily, et au lancement suivant si Fily a été fermé brutalement.</p>
+      </details>
+      <details class="question">
+        <summary>Que se passe-t-il si je ferme l'onglet ?</summary>
+        <p>Une fois les fichiers envoyés (la ligne affiche « Dans la file » ou « Conversion »), Fily continue sans l'onglet. Rouvrez Fily depuis le menu Démarrer ou le bureau : la liste revient avec les fichiers prêts. Seul un envoi en cours est perdu, et le navigateur demande confirmation avant de fermer. Le bouton <b>Quitter</b>, lui, arrête tout et efface les fichiers temporaires.</p>
+      </details>
+      <details class="question">
+        <summary>Comment savoir qu'une longue conversion est finie ?</summary>
+        <p>Si l'onglet est fermé, Windows affiche une notification « Fily » à la fin d'un travail de plus de 30 secondes ; un clic rouvre Fily. Si l'onglet est ouvert mais caché, activez « Prévenir à la fin d'une longue conversion » dans les Paramètres.</p>
+      </details>
+      <details class="question">
+        <summary>Fily ralentit-il mon PC ?</summary>
+        <p>Par défaut, non : la jauge « Ménager le PC » (Paramètres) limite les conversions à la moitié du processeur, Windows les fait passer après vos autres programmes, et un seul fichier est traité à la fois. Glissez la jauge, en cœurs ou en pourcentage, pour aller plus vite ou garder plus de marge. Au maximum, Fily utilise tout le processeur et traite deux fichiers à la fois.</p>
+      </details>
+      <details class="question">
+        <summary>Puis-je convertir un fichier de plus de 8 Go ?</summary>
+        <p>Oui, en désactivant la limite dans les Paramètres. Comptez alors environ trois fois la taille du fichier en place sur le disque, et pour un film plusieurs heures de recompression. Pour un film, un logiciel de montage ou d'encodage reste mieux adapté.</p>
+      </details>
+      <details class="question">
+        <summary>Pourquoi les sous-titres et les autres langues disparaissent ?</summary>
+        <p>Fily garde la meilleure piste vidéo et la meilleure piste audio, pour un fichier qui se lit partout. Les autres pistes audio et les sous-titres d'un film ne sont pas recopiés.</p>
+      </details>
+      <details class="question">
+        <summary>La vidéo convertie est-elle moins bonne ?</summary>
+        <p>Elle est recompressée avec une bonne qualité, proche de l'original à l'œil, mais une recompression n'est jamais parfaitement identique à l'original. Pour changer seulement de conteneur sans toucher à l'image, un logiciel spécialisé fera mieux.</p>
+      </details>
+      <details class="question">
+        <summary>Puis-je télécharger une vidéo depuis n'importe quel site ?</summary>
+        <p>Fily utilise yt-dlp, qui connaît des centaines de sites. Téléchargez seulement ce que vous avez le droit de garder : vos propres vidéos, du contenu libre, ou ce que le site autorise.</p>
+      </details>
+      <details class="question">
+        <summary>Je ne vois pas la page Unreal</summary>
+        <p>La partie Unreal est facultative à l'installation. Relancez l'installeur de Fily, choisissez Modifier et cochez-la.</p>
+      </details>
+      <details class="question">
+        <summary>Fily se met-il à jour tout seul ?</summary>
+        <p>Oui. Au lancement, Fily regarde s'il existe une nouvelle version sur GitHub, vérifie son empreinte, puis l'installe et redémarre. Vos réglages sont gardés.</p>
+      </details>
+    </div>
+  </section>
 </main>
 
 <template id="row-ue">
@@ -262,6 +419,8 @@
 <script src="/static/unreal.js"></script>
 <script src="/static/effets.js"></script>
 <script src="/static/pages.js"></script>
+<script src="/static/parametres.js"></script>
 <script src="/static/actions.js"></script>
+<script src="/static/reprise.js"></script>
 </body>
 </html>

@@ -14,6 +14,9 @@ def _texte(debut, nom, tronque=False):
     if texte is None or not texte.strip():
         return None
     declare = formats.SYNONYMES.get(formats.extension(nom), formats.extension(nom))
+    debut_texte = texte.lstrip().lstrip("\ufeff")[:200].lower()
+    if debut_texte.startswith(("<!doctype html", "<html")) or (declare == "html" and debut_texte.startswith("<")):
+        return "html"   # page HTML : elle s'annonce, ou commence par une balise et se dit .html
     if declare == "md":
         return "md"
     if declare == "csv" and texte.lstrip()[:1] not in "{[":  # CSV d'une seule colonne : rien ne le distingue du texte

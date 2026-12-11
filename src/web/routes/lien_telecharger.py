@@ -1,5 +1,6 @@
 import re
 import threading
+import time
 import uuid
 
 from flask import jsonify, request
@@ -27,7 +28,8 @@ def lien_telecharger():
     dossier = web.TRAVAIL / jid
     dossier.mkdir()
     titre = re.sub(r'[\\/:*?"<>|\s\x00-\x1f]+', " ", str(d.get("title") or "video")).strip()[:150] or "video"
-    tache = {"status": "working", "progress": None, "name": f"{titre}.{cible}"}
+    tache = {"status": "working", "progress": None, "name": f"{titre}.{cible}", "page": "lien",
+             "url": url, "titre": titre, "cible": cible, "debut": time.time()}
     web.TACHES[jid] = tache
     threading.Thread(target=routes._telecharger_lien, args=(tache, url, cible, hauteur, fps, dossier), daemon=True).start()
     return jsonify(id=jid)

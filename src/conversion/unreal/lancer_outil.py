@@ -2,6 +2,7 @@ import json
 import subprocess
 
 import conversion
+import parametres
 from conversion import media, unreal
 
 
@@ -12,7 +13,8 @@ def lancer_outil(arguments):
         raise conversion.ErreurConversion("La partie Unreal n'est pas installée : relancez l'installeur de Fily et cochez-la.")
     try:
         fini = subprocess.run([str(exe), *arguments], capture_output=True, text=True, encoding="utf-8",
-                              errors="replace", timeout=600, creationflags=media.SANS_FENETRE)
+                              errors="replace", timeout=600,
+                              creationflags=media.SANS_FENETRE | parametres.priorite())
     except subprocess.TimeoutExpired as e:
         raise conversion.ErreurConversion("L'asset Unreal a pris trop de temps à convertir.") from e
     lignes = [ligne for ligne in fini.stdout.splitlines() if ligne.startswith("{")]

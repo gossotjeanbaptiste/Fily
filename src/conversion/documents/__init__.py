@@ -1,4 +1,5 @@
-"""Conversions de documents texte (Markdown, texte brut) en page HTML avec son style, en PDF ou en Word."""
+"""Conversions de documents (Markdown, texte brut, page HTML, Word) en page HTML avec son style, PDF, Word,
+Markdown ou texte brut."""
 
 # style de la page HTML produite (une seule page autonome, rien à télécharger)
 STYLE_HTML = """
@@ -30,6 +31,11 @@ from ._titre import _titre  # noqa: E402,F401
 from ._images_en_texte import _images_en_texte  # noqa: E402,F401
 from ._lien_local_seulement import _lien_local_seulement  # noqa: E402,F401
 from ._HtmlVersDocx import _HtmlVersDocx  # noqa: E402,F401
+from ._HtmlVersMarkdown import _HtmlVersMarkdown  # noqa: E402,F401
+from ._lire_html import _lire_html  # noqa: E402,F401
+from ._lire_docx import _lire_docx  # noqa: E402,F401
+from .ecrire_markdown import ecrire_markdown  # noqa: E402,F401
+from .ecrire_texte import ecrire_texte  # noqa: E402,F401
 from .ecrire_html import ecrire_html  # noqa: E402,F401
 from .ecrire_pdf import ecrire_pdf  # noqa: E402,F401
 from .ecrire_docx import ecrire_docx  # noqa: E402,F401

@@ -13,6 +13,10 @@ from ._telecharger_lien import _telecharger_lien  # noqa: E402,F401
 from .lien_infos import lien_infos  # noqa: E402,F401
 from .lien_telecharger import lien_telecharger  # noqa: E402,F401
 from .tache import tache  # noqa: E402,F401
+from .taches import taches  # noqa: E402,F401
+from .supprimer_tache import supprimer_tache  # noqa: E402,F401
 from .telecharger import telecharger  # noqa: E402,F401
 from .archive import archive  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
+from .parametres_route import parametres_route  # noqa: E402,F401
+from .trop_gros import trop_gros  # noqa: E402,F401

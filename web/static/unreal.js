@@ -95,11 +95,12 @@ function pompeUe() {
     const a = assets.find((x) => x.state === "queued");
     if (!a) return;
     enCoursUe++;
-    convertirUe(a).finally(() => { enCoursUe--; pompeUe(); });
+    convertirUe(a).finally(() => { enCoursUe--; pompeUe(); });   // libéré une fois l'asset envoyé
   }
 }
 
 async function convertirUe(a) {
+  const debut = Date.now();
   try {
     const fd = new FormData();
     fd.append("file", a.file);
@@ -110,11 +111,20 @@ async function convertirUe(a) {
     etatUe(a, "working", "Lecture de l'asset…");
     const { id } = await api("/api/convert", { method: "POST", body: fd });
     a.jobId = id;
+    suivreUe(a, id, debut);   // le serveur convertit, même onglet fermé
+  } catch (e) {
+    if (assets.includes(a)) etatUe(a, "error", e.message);
+  }
+}
+
+async function suivreUe(a, id, debut) {
+  try {
     for (;;) {
       if (!assets.includes(a) || a.jobId !== id) return;
       const job = await api(`/api/job/${id}`);
-      if (job.status === "done") return recupereUe(a, job);
+      if (job.status === "done") { prevenir("Fily : asset exporté", job.name, debut); return recupereUe(a, job); }
       if (job.status === "error") throw new Error(job.error);
+      etatUe(a, "working", job.attente ? "Dans la file…" : "Lecture de l'asset…");
       await new Promise((r) => setTimeout(r, 300));
     }
   } catch (e) {
@@ -143,6 +153,7 @@ function recupereUe(a, job) {
 }
 
 function retirerUe(a) {
+  oublier(a.jobId);
   assets.splice(assets.indexOf(a), 1);
   a.el.remove();
   majUe();

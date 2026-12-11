@@ -32,6 +32,6 @@ addEventListener("drop", (e) => {
   if (!e.dataTransfer.files.length) return;
   if (location.hash === "#unreal") return ajouterUe([...e.dataTransfer.files]);
   add([...e.dataTransfer.files]);
-  if (location.hash === "#telecharger") location.hash = "#convertir";   // déposés sur la page Télécharger : vers la conversion
+  if (["#telecharger", "#parametres", "#faq"].includes(location.hash)) location.hash = "#convertir";   // déposés ailleurs : vers la conversion
 });
 refresh();

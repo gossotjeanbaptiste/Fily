@@ -60,8 +60,12 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA                     | MP3, WAV, FLAC, OGG, M4A                       |
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
 | Données   | CSV, JSON, XLSX                                              | CSV, JSON, XLSX                                |
-| Documents | Markdown, texte brut                                         | HTML (avec son style), PDF, Word               |
+| Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
+
+Jusqu'à **8 Go par fichier**. La limite se désactive dans les **Paramètres** (roue dentée en haut à droite), qui
+expliquent ce que ça implique : environ trois fois la taille du fichier en place sur le disque, plusieurs heures de
+recompression pour un film, et seules la meilleure piste vidéo et la meilleure piste audio gardées.
 
 ## Les trois pages
 
