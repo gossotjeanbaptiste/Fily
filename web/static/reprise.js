@@ -32,3 +32,9 @@ api("/api/jobs").then((liste) => {
 addEventListener("beforeunload", (e) => {
   if (items.some((i) => ["queued", "uploading"].includes(i.state)) || assets.some((a) => a.state === "queued")) e.preventDefault();
 });
+
+// Onglet fermé ou rechargé : les vidéos reçues pour lire leurs pistes ne seront pas reprises (la liste revient sans
+// elles), le serveur peut les effacer tout de suite au lieu de les garder jusqu'à la fermeture de Fily.
+addEventListener("pagehide", (e) => {
+  if (!e.persisted) items.forEach((i) => oublier(i.recu));
+});

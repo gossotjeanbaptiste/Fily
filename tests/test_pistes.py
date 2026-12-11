@@ -69,12 +69,9 @@ ENTETE_BLURAY = """Input #0, matroska,webm, from 'film.mkv':
 """
 
 
-def test_entete_bluray(monkeypatch):
+def test_entete_bluray():
     """Sous-titre dessiné (PGS), forcé ; débit lu dans le tag BPS ; pochette ignorée ; TrueHD 7.1 meilleure."""
-    class Fini:
-        stderr = ENTETE_BLURAY
-    monkeypatch.setattr(media.pistes.__globals__["subprocess"], "run", lambda *a, **k: Fini())
-    p = media.pistes("ffmpeg", "film.mkv")
+    p = media.pistes("ffmpeg", "film.mkv", ENTETE_BLURAY)
     assert [x["index"] for x in p] == [0, 1, 2, 3]
     assert (p[0]["largeur"], p[0]["ips"]) == (3840, 23.98) and p[1]["canaux"] == 8 and p[1]["titre"] == "TrueHD Atmos 7.1"
     assert (p[2]["canaux"], p[2]["debit"]) == (6, 640) and p[3]["image"] and p[3]["forcee"]

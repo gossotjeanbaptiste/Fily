@@ -16,6 +16,8 @@ VERROU = None    # fichier .verrou de TRAVAIL, gardé ouvert : un autre Fily ne 
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par web.nom
 from ._local_seulement import _local_seulement  # noqa: E402,F401
+from ._Requete import _Requete  # noqa: E402,F401
+from ._poser import _poser  # noqa: E402,F401
 from ._decrire import _decrire  # noqa: E402,F401
 from ._nettoyer_anciens import _nettoyer_anciens  # noqa: E402,F401
 from ._effacer_tache import _effacer_tache  # noqa: E402,F401

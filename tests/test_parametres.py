@@ -74,3 +74,12 @@ def test_bride_un_vrai_programme(monkeypatch):
         parametres.brider(proc)   # plafond posé sans erreur sur un vrai programme
     finally:
         proc.wait()
+
+
+@pytest.mark.parametrize("contenu", ['{"coeurs": null}', '{"sans_limite": "false"}', '[1, 2]'])
+def test_valeur_du_mauvais_type_valeur_par_defaut(contenu):
+    """Fichier modifié à la main : Fily démarre quand même, avec les valeurs par défaut."""
+    parametres.FICHIER.parent.mkdir(parents=True)
+    parametres.FICHIER.write_text(contenu, encoding="utf-8")
+    assert parametres.lire_parametres() == parametres.DEFAUT
+    assert creer_app().test_client().get("/api/info", base_url=LOCAL).status_code == 200

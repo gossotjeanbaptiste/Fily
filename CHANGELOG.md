@@ -5,6 +5,14 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Chaque fichier lancé était envoyé et converti deux fois (un seul résultat gardé) : jusqu'à deux fois moins de calcul, et une vidéo de 8 Go n'est plus envoyée en double.
+- « Tout télécharger (.zip) » ne passe plus par la mémoire, ni de Fily ni du navigateur : plusieurs vidéos de plusieurs Go se téléchargent sans ralentir le PC. Les fichiers sont rangés sans être recompressés (ils le sont déjà), ce qui est bien plus rapide.
+- Un gros fichier envoyé n'est plus écrit deux fois sur le disque : une vidéo de 8 Go n'occupe plus 16 Go pendant l'envoi, et la conversion démarre aussitôt.
+- Les vidéos reçues pour lire leurs pistes sont effacées dès que l'onglet est fermé, au lieu de rester jusqu'à la fermeture de Fily.
+- Un tableau avec deux colonnes du même nom ne perd plus la première (« Nom » et « Nom (2) »), et une cellule CSV sur plusieurs lignes garde ses retours à la ligne.
+- Un fichier de paramètres modifié à la main avec une valeur invalide n'empêche plus Fily de démarrer.
+
 ## [0.7.1] - 2026-12-11
 
 ### Ajouté

@@ -37,7 +37,7 @@ def convertir():
         except OSError:
             shutil.copyfile(deja_la, entree)
     else:
-        f.save(entree)
+        web._poser(f, entree)
     info = web._decrire(detection.detecter_fichier(entree, nom), nom)
     if info["error"] or cible not in info["targets"]:
         shutil.rmtree(dossier, ignore_errors=True)
