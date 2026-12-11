@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Installeur Fily (WiX Toolset v5), à partir du dossier compilé par PyInstaller :
-      wix build installeur/Fily.wxs -arch x64 -d Version=1.2.3 -d Dist=C:\chemin\absolu\dist\Fily -o dist/Fily-1.2.3.msi
+      wix build installeur/Fily.wxs -arch x64 -ext WixToolset.UI.wixext -culture fr-FR -d Version=1.2.3 -d Dist=C:\chemin\absolu\dist\Fily -o dist/Fily-1.2.3.msi
+  (extension d'interface : wix extension add -g WixToolset.UI.wixext/5.0.2)
   (Dist doit être un chemin ABSOLU : un chemin relatif est cherché depuis installeur/ et rien n'est inclus.)
   - installation par utilisateur dans %LOCALAPPDATA%\Programs\Fily : aucune demande de droits administrateur ;
-  - une nouvelle version remplace l'ancienne (MajorUpgrade, même UpgradeCode pour toujours).
+  - une nouvelle version remplace l'ancienne (MajorUpgrade, même UpgradeCode pour toujours) et garde les parties choisies ;
+  - deux parties : Fily (obligatoire) et Assets Unreal (fily-unreal.exe, facultative, cochée par défaut).
 -->
-<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <Package Name="Fily" Manufacturer="Fily" Version="$(var.Version)" Language="1036" Codepage="1252"
            UpgradeCode="5b0f3d6e-2c41-4a8e-9d77-b1e6c3a9f412" Scope="perUser" Compressed="yes">
     <MajorUpgrade DowngradeErrorMessage="Une version plus récente de Fily est déjà installée." />
@@ -16,16 +18,31 @@
     <Property Id="ARPPRODUCTICON" Value="icone" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/gossotjeanbaptiste/fily" />
 
+    <!-- écran de choix des parties ; pas de licence à accepter : Bienvenue, puis Parties à installer -->
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="CustomizeDlg" Order="99" Condition="NOT Installed" />
+      <Publish Dialog="CustomizeDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="99" Condition="NOT Installed" />
+    </UI>
+
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="DossierPrograms" Name="Programs">
-        <Directory Id="INSTALLFOLDER" Name="Fily" />
+        <Directory Id="INSTALLFOLDER" Name="Fily">
+          <Directory Id="DossierInterne" Name="_internal" />
+        </Directory>
       </Directory>
     </StandardDirectory>
 
-    <!-- tout le dossier produit par PyInstaller -->
+    <!-- tout le dossier produit par PyInstaller, sauf la partie Unreal -->
     <ComponentGroup Id="Fichiers" Directory="INSTALLFOLDER">
-      <Files Include="$(var.Dist)\**" />
+      <Files Include="$(var.Dist)\**">
+        <Exclude Files="$(var.Dist)\_internal\fily-unreal.exe" />
+      </Files>
     </ComponentGroup>
+
+    <Component Id="FilyUnreal" Directory="DossierInterne">
+      <File Id="FilyUnrealExe" Source="$(var.Dist)\_internal\fily-unreal.exe" KeyPath="yes" />
+    </Component>
 
     <!-- nettoyage des dossiers à la désinstallation (installation par utilisateur) -->
     <Component Id="Dossiers" Directory="INSTALLFOLDER">
@@ -50,11 +67,15 @@
       </Component>
     </StandardDirectory>
 
-    <Feature Id="Principal" Title="Fily">
+    <Feature Id="Principal" Title="Fily" Description="Conversion de fichiers et téléchargement de vidéos." AllowAbsent="no" Display="expand">
       <ComponentGroupRef Id="Fichiers" />
       <ComponentRef Id="Dossiers" />
       <ComponentRef Id="RaccourciMenu" />
       <ComponentRef Id="RaccourciBureau" />
+    </Feature>
+    <Feature Id="Unreal" Title="Assets Unreal" Level="1" AllowAbsent="yes"
+             Description="Page Unreal : textures, modèles 3D et sons des jeux Unreal Engine (environ 50 Mo). Sans elle, la page est masquée.">
+      <ComponentRef Id="FilyUnreal" />
     </Feature>
   </Package>
 </Wix>

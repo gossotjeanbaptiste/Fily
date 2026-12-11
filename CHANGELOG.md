@@ -5,6 +5,14 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.4.1] - 2026-12-11
+
+### Ajouté
+- L'installeur propose de ne pas installer la partie Unreal (environ 50 Mo) ; sans elle, la page Unreal est masquée. Le choix est gardé aux mises à jour.
+
+### Modifié
+- README refait : logo, badges, capture d'écran, points forts, les trois pages, installation, confidentialité, crédits et licences.
+
 ## [0.4.0] - 2026-12-11
 
 ### Ajouté
@@ -52,6 +60,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.4.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.4.1
 [0.4.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.4.0
 [0.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.3.0
 [0.2.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.2.0
