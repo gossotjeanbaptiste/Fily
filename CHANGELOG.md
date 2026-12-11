@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.7.2] - 2026-12-11
+
 ### Corrigé
 - Chaque fichier lancé était envoyé et converti deux fois (un seul résultat gardé) : jusqu'à deux fois moins de calcul, et une vidéo de 8 Go n'est plus envoyée en double.
 - « Tout télécharger (.zip) » ne passe plus par la mémoire, ni de Fily ni du navigateur : plusieurs vidéos de plusieurs Go se téléchargent sans ralentir le PC. Les fichiers sont rangés sans être recompressés (ils le sont déjà), ce qui est bien plus rapide.
@@ -118,6 +120,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.7.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.2
 [0.7.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.1
 [0.7.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.0
 [0.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.6.0
