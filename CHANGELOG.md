@@ -12,6 +12,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Modifié
 - Le badge « Serveur local sur 127.0.0.1 » quitte l'en-tête. Sur les pages FAQ, Formats et Paramètres, aucun onglet de la barre n'est plus mis en avant.
 - « Vos fichiers restent ici » passe dans un pied de page, sur toutes les pages, avec le lien vers les licences. Il précise que le téléchargement de vidéos depuis le web demande une connexion.
+- Nouveau logo : une page de fichier au coin plié, traversée de deux flèches opposées, à la place du F. Il remplace aussi l'icône de Fily dans Windows (programme, installeur, notifications) et l'onglet du navigateur.
 
 ## [0.6.0] - 2026-12-11
 
