@@ -13,6 +13,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 - `outils/lancer_interface.bat` lance Fily depuis le code.
 - Textures DDS de jeux vidéo (DXT1, DXT3, DXT5, BC4 à BC7, non compressées) reconnues à leur contenu et converties en PNG, JPG, WEBP et les autres formats d'image.
 - Assets de jeux Unreal Engine (.uasset, .umap) convertis selon leur contenu, comme FModel : texture en PNG, modèle 3D en GLB, son en WAV, le reste en JSON. Programme `fily-unreal` (C#, CUE4Parse) embarqué ; le .uasset est rangé avec ses .uexp et .ubulk, version d'Unreal et .usmap au choix.
+- Dossier `licences/` (installé avec Fily) : licences de ffmpeg, yt-dlp, CUE4Parse, des bibliothèques Python et .NET et de la police Geist, régénéré par `installeur/generer_licences.py`.
 - Page **Unreal** : glisser les assets avec leurs .uexp et .ubulk (regroupés tout seuls), version d'Unreal et .usmap du jeu pour toute la page, aperçu des textures, téléchargement ou archive ZIP. Un asset Unreal déposé sur la page Convertir y renvoie.
 
 ### Modifié
