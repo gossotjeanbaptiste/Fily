@@ -1,5 +1,6 @@
 import shutil
 import threading
+import time
 import uuid
 from pathlib import Path
 
@@ -36,7 +37,8 @@ def convertir():
     base = Path(nom).stem
     # le fichier prend sa vraie extension ; secure_filename retire les accents, le nom d'origine sert au téléchargement
     source = entree.rename(dossier / f"{secure_filename(base) or 'fichier'}.{info['ext']}")
-    tache = {"status": "working", "progress": None, "name": f"{base}.{cible}"}
+    tache = {"status": "working", "progress": None, "name": f"{base}.{cible}", "page": "convertir",
+             "source": nom, "taille": source.stat().st_size, "cible": cible, "debut": time.time()}
     if info["family"] == "unreal":
         erreur = routes._preparer_unreal(source, tache)
         if erreur:

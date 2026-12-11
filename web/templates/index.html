@@ -225,7 +225,7 @@
         <li><b>Place sur le disque.</b> Comptez environ trois fois la taille du fichier : une copie dans le dossier temporaire de Windows (sur le disque C:), le fichier converti, puis sa copie dans vos Téléchargements. Les deux premières sont effacées à la fermeture de Fily.</li>
         <li><b>Temps.</b> Une vidéo est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.</li>
         <li><b>Pistes perdues.</b> Seules la meilleure piste vidéo et la meilleure piste audio sont gardées. Les autres langues et les sous-titres d'un film disparaissent.</li>
-        <li><b>À ne pas interrompre.</b> Le fichier passe par le navigateur : fermer l'onglet ou Fily pendant l'envoi ou la conversion arrête tout, et il faut recommencer.</li>
+        <li><b>Envoi à ne pas interrompre.</b> Le fichier est d'abord copié par le navigateur : fermer l'onglet pendant cet envoi l'annule. Une fois envoyé, la conversion continue même onglet fermé ; seul <b>Quitter</b> l'arrête.</li>
       </ul>
       <p class="conseil">Pour un film, un logiciel de montage ou d'encodage (Premiere Pro, Media Encoder, HandBrake…) garde toutes les pistes et laisse choisir la qualité.</p>
     </div>
@@ -252,8 +252,8 @@
     <div class="panel reglage">
       <div class="reglage-texte">
         <h2 id="titre-notif">Prévenir à la fin d'une longue conversion</h2>
-        <p>Une conversion ou un téléchargement de plus de 30 secondes envoie une notification de Windows quand il se termine, si vous êtes passé à autre chose. Fily continue de travailler quand son onglet est réduit ou caché par une autre fenêtre : <b>ne fermez simplement pas l'onglet</b>, la liste et les fichiers prêts y sont.</p>
-        <p class="sans">L'onglet en arrière-plan vérifie l'avancement environ une fois par minute : la notification peut arriver avec ce retard.</p>
+        <p>Une conversion ou un téléchargement de plus de 30 secondes envoie une notification de Windows quand il se termine, si vous êtes passé à autre chose. Fily continue de travailler même si vous fermez son onglet, dès que les fichiers sont envoyés : rouvrez Fily pour retrouver la liste et les fichiers prêts. Seul <b>Quitter</b> arrête tout.</p>
+        <p class="sans">Onglet fermé, c'est Windows qui prévient, sans réglage : cliquez sur la notification pour rouvrir Fily. Onglet ouvert mais caché, la notification peut arriver avec une minute de retard.</p>
       </div>
       <label class="interrupteur">
         <input type="checkbox" id="notifier" role="switch" aria-labelledby="titre-notif">
@@ -336,5 +336,6 @@
 <script src="/static/pages.js"></script>
 <script src="/static/parametres.js"></script>
 <script src="/static/actions.js"></script>
+<script src="/static/reprise.js"></script>
 </body>
 </html>

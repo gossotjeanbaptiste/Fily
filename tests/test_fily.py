@@ -1,5 +1,6 @@
 """Tests de Fily : une conversion réelle par famille, et la protection « local uniquement » du serveur."""
 import io
+import sys
 import json
 import math
 import struct
@@ -131,3 +132,53 @@ def test_restes_d_un_fily_ferme_brutalement(tmp_path):
     finally:
         verrou.close()
     assert not ferme.exists() and not ancien.exists() and ouvert.exists() and recent.exists()
+
+
+def test_travaux_retrouves_apres_fermeture_de_l_onglet(tmp_path):
+    import web
+    app = create_app()
+    client = app.test_client()
+    src = tmp_path / "photo.png"
+    Image.new("RGB", (20, 10), "red").save(src)
+    jid = client.post("/api/convert", data={"file": (io.BytesIO(src.read_bytes()), "photo.png"), "target": "jpg"},
+                      base_url="http://127.0.0.1:47815").json["id"]
+    for _ in range(100):
+        if web.TACHES[jid]["status"] != "working":
+            break
+        time.sleep(0.05)
+    t = next(t for t in client.get("/api/jobs", base_url="http://127.0.0.1:47815").json if t["id"] == jid)
+    assert t["page"] == "convertir" and t["source"] == "photo.png" and t["cible"] == "jpg" and t["status"] == "done"
+    assert "out" not in t   # chemin interne jamais envoyé
+
+
+def test_file_d_attente_du_serveur(monkeypatch):
+    import threading
+    import parametres
+    import web
+    monkeypatch.setattr(parametres, "coeurs", lambda: 1)   # jauge bridée : un travail à la fois
+    en_cours, maxi, verrou = [0], [0], threading.Lock()
+
+    def travail():
+        with web._tour({}):
+            with verrou:
+                en_cours[0] += 1
+                maxi[0] = max(maxi[0], en_cours[0])
+            time.sleep(0.05)
+            with verrou:
+                en_cours[0] -= 1
+    fils = [threading.Thread(target=travail) for _ in range(4)]
+    [f.start() for f in fils]
+    [f.join() for f in fils]
+    assert maxi[0] == 1 and web.ACTIFS == 0
+
+
+def test_notification_seulement_sans_onglet(monkeypatch):
+    import web
+    lances = []
+    monkeypatch.setattr(web._prevenir_fin.__globals__["subprocess"], "Popen", lambda *a, **k: lances.append(k["env"]))
+    monkeypatch.setattr(web, "VU", time.time())
+    web._prevenir_fin({"status": "done", "name": "film.mp4", "debut": 0})        # un onglet suit : il prévient lui-même
+    monkeypatch.setattr(web, "VU", 0.0)
+    web._prevenir_fin({"status": "done", "name": "court.mp4", "debut": time.time()})   # travail court : rien
+    web._prevenir_fin({"status": "done", "name": "film.mp4", "debut": 0, "page": "lien"})
+    assert (len(lances) == 1 and lances[0]["FILY_NOM"] == "film.mp4") if sys.platform == "win32" else not lances

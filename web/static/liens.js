@@ -162,12 +162,14 @@ function ajouterPlaylist(info) {
 }
 
 // File d'attente commune : les téléchargements demandés d'abord, puis les analyses de playlist (qualités).
+// Les téléchargements partent tout de suite : le serveur les fait attendre leur tour (jauge Ménager le PC).
 function pompe() {
+  liens.filter((i) => i.state === "queued").forEach(telechargerLien);
   while (enCours < MAX_PARALLEL) {
-    const it = liens.find((i) => i.state === "queued") || liens.find((i) => i.state === "a-analyser");
+    const it = liens.find((i) => i.state === "a-analyser");
     if (!it) return;
     enCours++;
-    (it.state === "a-analyser" ? analyser(it) : telechargerLien(it)).finally(() => { enCours--; pompe(); });
+    analyser(it).finally(() => { enCours--; pompe(); });
   }
 }
 
@@ -191,13 +193,20 @@ function lancer(it) {
 }
 
 async function telechargerLien(it) {
-  const debut = Date.now();
+  etat(it, "working", "Connexion au site…");   // tout de suite : pompe() ne le relance pas
   try {
     const { id } = await api("/api/lien/telecharger",
       JSON_POST({ url: it.url, target: it.target, height: it.height, fps: it.fps, title: it.info.title }));
     it.jobId = id;
+    await suivreLien(it, id, Date.now());
+  } catch (e) {
+    if (liens.includes(it)) erreurLien(it, e.message);
+  }
+}
+
+async function suivreLien(it, id, debut) {
+  try {
     let commence = false;
-    etat(it, "working", "Connexion au site…");
     for (;;) {
       if (!liens.includes(it)) return;
       const job = await api(`/api/job/${id}`);
@@ -205,7 +214,8 @@ async function telechargerLien(it) {
       if (job.status === "error") { prevenir("Fily : le téléchargement a échoué", it.info.title, debut); throw new Error(job.error); }
       commence ||= job.progress != null;
       // pourcentage inconnu : avant le premier octet, ou pendant l'assemblage de l'image et du son
-      etat(it, "working", job.progress != null ? "Récupération…" : commence ? "Assemblage…" : "Connexion au site…", job.progress);
+      if (job.attente) etat(it, "working", "Dans la file…");
+      else etat(it, "working", job.progress != null ? "Récupération…" : commence ? "Assemblage…" : "Connexion au site…", job.progress);
       await new Promise((r) => setTimeout(r, 500));
     }
   } catch (e) {

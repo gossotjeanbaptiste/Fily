@@ -30,6 +30,7 @@ def creer_app():
         ("/api/convert", routes.convertir, ["POST"]),
         ("/api/lien/infos", routes.lien_infos, ["POST"]),
         ("/api/lien/telecharger", routes.lien_telecharger, ["POST"]),
+        ("/api/jobs", routes.taches, ["GET"]),
         ("/api/job/<jid>", routes.tache, ["GET"]),
         ("/api/job/<jid>", routes.supprimer_tache, ["DELETE"]),
         ("/api/download/<jid>", routes.telecharger, ["GET"]),

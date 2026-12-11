@@ -29,7 +29,6 @@ function majJauge() {
   $("#jauge-detail").textContent = n >= total
     ? "Pleine puissance : priorité normale et deux fichiers à la fois. Le PC peut ralentir pendant une conversion vidéo."
     : `Soit ${enPourcent ? `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}` : `${pc} % du processeur`}. Un fichier à la fois, en priorité basse.`;
-  MAX_PARALLEL = n >= total ? 2 : 1;
 }
 
 // Enregistre un réglage ; en cas d'échec, l'interrupteur revient où il était.

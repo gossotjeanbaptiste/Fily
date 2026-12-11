@@ -35,18 +35,28 @@ function upload(it) {
   });
 }
 
+// La file ne tient que l'envoi : une fois le fichier sur le serveur, c'est lui qui attend son tour et convertit,
+// même si l'onglet est fermé.
 async function run(it) {
   const debut = Date.now();
   try {
     const { id } = await upload(it);
     it.jobId = id;
-    setState(it, "working", "Conversion…", 0);
+    suivre(it, id, debut);
+  } catch (e) {
+    if (items.includes(it)) setState(it, "error", e.message);
+  }
+}
+
+async function suivre(it, id, debut) {
+  setState(it, "working", "Conversion…", 0);
+  try {
     for (;;) {
       if (!items.includes(it) || it.jobId !== id) return;          // retiré ou format changé entre-temps
       const job = await api(`/api/job/${id}`);
       if (job.status === "done") { prevenir("Fily : conversion terminée", job.name, debut); return done(it, job); }
       if (job.status === "error") { prevenir("Fily : la conversion a échoué", it.file.name, debut); throw new Error(job.error); }
-      setState(it, "working", "Conversion…", job.progress);
+      job.attente ? setState(it, "working", "Dans la file…") : setState(it, "working", "Conversion…", job.progress);
       await new Promise((r) => setTimeout(r, 300));
     }
   } catch (e) {
