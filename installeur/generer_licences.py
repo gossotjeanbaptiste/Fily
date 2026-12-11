@@ -13,7 +13,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "licences"
-PYTHON = ["flask", "pillow", "pillow-heif", "openpyxl", "imageio-ffmpeg", "markdown", "xhtml2pdf", "python-docx"]
+PYTHON = ["flask", "pillow", "pillow-heif", "openpyxl", "imageio-ffmpeg", "markdown", "xhtml2pdf", "python-docx", "pystray"]
 NUGET = Path.home() / ".nuget" / "packages"
 DOTNET = Path(r"C:\Program Files\dotnet")
 TEXTES = {   # textes qui ne sont pas sur le PC

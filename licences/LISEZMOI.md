@@ -28,6 +28,7 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | pillow | 13.0.0 | MIT-CMU | `python/pillow-13.0.0.txt` |
 | Bibliothèques Python | pillow_heif | 1.9.0 | BSD-3-Clause | `python/pillow_heif-1.9.0.txt` |
 | Bibliothèques Python | pypdf | 6.21.1 | BSD-3-Clause | `python/pypdf-6.21.1.txt` |
+| Bibliothèques Python | pystray | 0.19.5 | LGPLv3 | `python/pystray-0.19.5.txt` |
 | Bibliothèques Python | python-docx | 1.2.0 | MIT | `python/python-docx-1.2.0.txt` |
 | Bibliothèques Python | reportlab | 5.1.3 | BSD | `python/reportlab-5.1.3.txt` |
 | Bibliothèques Python | six | 1.17.0 | MIT | `python/six-1.17.0.txt` |

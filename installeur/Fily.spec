@@ -21,7 +21,7 @@ a = Analysis(
              + [(str(RACINE / "outils" / "yt-dlp.exe"), "."),    # liens vidéo (python installeur/recuperer_yt_dlp.py)
                 (str(RACINE / "build" / "fily-unreal" / "fily-unreal.exe"), ".")],   # assets Unreal (dotnet publish outils-unreal)
     # modules chargés par leur nom (PyInstaller ne les voit pas) : extensions Markdown, codes-barres de reportlab (PDF)
-    hiddenimports=["pillow_heif", "openpyxl"] + collect_submodules("markdown.extensions")
+    hiddenimports=["pillow_heif", "openpyxl", "pystray._win32"] + collect_submodules("markdown.extensions")
                   + collect_submodules("reportlab.graphics.barcode"),
     excludes=["tkinter", "pytest", "IPython", "numpy"],
     noarchive=False,

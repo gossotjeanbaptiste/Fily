@@ -27,6 +27,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `conversion/` : images, media (ffmpeg), donnees, documents.
   - `web/` : app Flask et routes.
   - `mise_a_jour/` : mise à jour automatique depuis les versions GitHub.
+  - `icone_tache/` : icône de Fily près de l'horloge (pystray) : Ouvrir et Quitter.
   - `parametres/` : réglages gardés dans `%LOCALAPPDATA%\Fily\parametres.json` (limite de 8 Go par fichier).
   - `conversion/unreal/` : assets Unreal (.uasset) avec `fily-unreal.exe`, programme C# à part (CUE4Parse).
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`).

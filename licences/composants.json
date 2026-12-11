@@ -239,6 +239,16 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "pystray",
+  "version": "0.19.5",
+  "licence": "LGPLv3",
+  "projet": "https://github.com/moses-palmer/pystray",
+  "fichiers": [
+   "python/pystray-0.19.5.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "python-docx",
   "version": "1.2.0",
   "licence": "MIT",
