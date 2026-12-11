@@ -2,12 +2,13 @@ from pathlib import Path
 
 import conversion
 import formats
-from conversion import documents, donnees, images, media
+from conversion import documents, donnees, images, media, unreal
 
 
-def convertir(source, cible, dossier, progression=lambda fraction: None):
+def convertir(source, cible, dossier, progression=lambda fraction: None, **reglages):
     """Convertit source vers l'extension cible dans dossier ; renvoie le chemin produit.
-    progression(f) reçoit l'avancement entre 0 et 1 (audio/vidéo ; le reste est quasi instantané)."""
+    progression(f) reçoit l'avancement entre 0 et 1 (audio/vidéo ; le reste est quasi instantané).
+    reglages : jeu et usmap pour un asset Unreal, dont la sortie (cible « auto ») dépend du contenu."""
     source, cible = Path(source), cible.lower()
     ext = formats.extension(source.name)
     if cible == formats.SYNONYMES.get(ext, ext):  # extension corrigée : le fichier porte déjà la bonne, rien à convertir
@@ -16,7 +17,9 @@ def convertir(source, cible, dossier, progression=lambda fraction: None):
         raise conversion.ErreurConversion(f"Conversion {ext.upper() or '?'} vers {cible.upper()} non prise en charge.")
     sortie = Path(dossier) / f"{source.stem}.{cible}"
     fam = formats.famille(ext)
-    if fam in ("audio", "video"):
+    if fam == "unreal":
+        sortie = unreal.convertir_unreal(source, dossier, **reglages)
+    elif fam in ("audio", "video"):
         media.convertir_media(source, sortie, cible, progression)
     elif fam == "image":
         images.convertir_image(source, sortie, cible)

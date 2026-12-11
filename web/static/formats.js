@@ -1,7 +1,7 @@
 // Colonne latérale : version, formats pris en charge par famille.
 api("/api/info").then(({ version, formats }) => {
   $("#version").textContent = `v${version}`;
-  $("#families").innerHTML = Object.entries(formats).map(([fam, f]) => {
+  $("#families").innerHTML = Object.entries(formats).filter(([fam]) => fam !== "unreal").map(([fam, f]) => {   // Unreal : sa page
     const entrees = f.in.filter((e) => !SYNONYMES.includes(e));
     let sorties = f.out.filter((o) => !entrees.includes(o)).map((o) => o.toUpperCase());
     if (fam === "video") sorties = sorties.filter((o) => o === "GIF").concat("audio");   // MP3, WAV… regroupés
