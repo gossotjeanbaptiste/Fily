@@ -15,6 +15,7 @@ def convertir_media(source, sortie, cible, progression):
     # stderr jeté : un tuyau non lu bloquerait ffmpeg une fois plein
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, errors="replace",
                           creationflags=media.SANS_FENETRE | parametres.priorite()) as proc:
+        parametres.brider(proc)   # plafond de la jauge Ménager le PC
         for ligne in proc.stdout:  # lignes « out_time_us=12345678 » envoyées par -progress
             if total and ligne.startswith("out_time_us=") and ligne[12:].strip().isdigit():
                 progression(min(int(ligne[12:]) / 1e6 / total, 1.0))

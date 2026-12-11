@@ -6,11 +6,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 ## Non publié
 
 ### Corrigé
+- Après une mise à jour, le navigateur ne garde plus l'ancienne version de l'interface en cache.
 - Un fichier retiré de la liste est effacé tout de suite du dossier temporaire, au lieu d'attendre la fermeture de Fily. Les restes d'un Fily fermé brutalement sont effacés au lancement suivant.
 
 ### Ajouté
 - Notification de Windows à la fin d'une conversion ou d'un téléchargement de plus de 30 secondes, quand Fily tourne en arrière-plan (réglage dans les Paramètres).
-- Réglage **Ménager le PC** (Paramètres, activé par défaut) : pendant une conversion, Fily passe après les autres programmes, utilise au plus la moitié des cœurs du processeur et traite un fichier à la fois, pour que le PC reste fluide.
+- Jauge **Ménager le PC** (Paramètres) : choisissez, en cœurs ou en pourcentage, la part du processeur que les conversions peuvent utiliser (la moitié par défaut). Windows applique un vrai plafond, et Fily passe après les autres programmes et traite un fichier à la fois.
 - Sous chaque liste, Fily dit clairement que les fichiers (y compris les vidéos récupérées par lien) sont gardés dans un dossier temporaire de Windows, et montre ce dossier.
 - Page **Paramètres** (roue dentée en haut à droite) : la limite de 8 Go par fichier peut être désactivée, avec ses contreparties expliquées (place sur le disque, temps de recompression, pistes perdues). Le choix est gardé sur le PC, même après une mise à jour. La page Convertir rappelle la limite, et un fichier trop gros est refusé avant d'être envoyé.
 

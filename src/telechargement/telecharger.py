@@ -29,6 +29,7 @@ def telecharger(url, cible, hauteur, fps, dossier, progression):
     flux, n, dernieres = 1, -1, collections.deque(maxlen=30)
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace",
                           creationflags=media.SANS_FENETRE | parametres.priorite()) as proc:
+        parametres.brider(proc)   # plafond de la jauge Ménager le PC
         for ligne in proc.stdout:
             if ligne.startswith("fily "):  # « fily <octets reçus> <total> <total estimé> »
                 _, fait, total, estime = (ligne.split() + ["NA"] * 4)[:4]

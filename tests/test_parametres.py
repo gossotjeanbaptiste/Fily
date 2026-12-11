@@ -48,12 +48,29 @@ def test_fichier_trop_gros_message_clair(monkeypatch):
     assert r.status_code == 413 and "Paramètres" in r.json["error"]
 
 
-def test_menager_le_pc(monkeypatch):
+def test_jauge_menager_le_pc(monkeypatch):
     import os
     import sys
-    import parametres
-    monkeypatch.setattr(parametres, "lire_parametres", lambda: {"sans_limite": False, "menager": True})
-    assert parametres.coeurs() == max(1, (os.cpu_count() or 2) // 2)
-    assert parametres.priorite() == (0x4000 if sys.platform == "win32" else 0)
-    monkeypatch.setattr(parametres, "lire_parametres", lambda: {"sans_limite": False, "menager": False})
-    assert parametres.coeurs() == 0 and parametres.priorite() == 0
+    total = os.cpu_count() or 2
+    for enregistre, attendu in ((0, max(1, total // 2)), (1, 1), (-5, 1), (total, total), (total * 4, total)):
+        monkeypatch.setattr(parametres, "lire_parametres", lambda e=enregistre: {"sans_limite": False, "coeurs": e})
+        assert parametres.coeurs() == (attendu if attendu < total else 0)   # 0 : pleine puissance
+        assert parametres.priorite() == (0x4000 if sys.platform == "win32" and parametres.coeurs() else 0)
+
+
+def test_jauge_refuse_un_booleen(tmp_path, monkeypatch):
+    monkeypatch.setattr(parametres, "FICHIER", tmp_path / "p.json")
+    with pytest.raises(ValueError):
+        parametres.ecrire_parametres({"coeurs": True})
+    assert parametres.ecrire_parametres({"coeurs": 3})["coeurs"] == 3
+
+
+def test_bride_un_vrai_programme(monkeypatch):
+    import subprocess
+    import sys
+    monkeypatch.setattr(parametres, "lire_parametres", lambda: {"sans_limite": False, "coeurs": 1})
+    proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.5)"])
+    try:
+        parametres.brider(proc)   # plafond posé sans erreur sur un vrai programme
+    finally:
+        proc.wait()

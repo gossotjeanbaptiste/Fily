@@ -8,7 +8,7 @@ def ecrire_parametres(changements):
     valeurs = parametres.lire_parametres()
     for cle, defaut in parametres.DEFAUT.items():
         if cle in changements:
-            if not isinstance(changements[cle], type(defaut)):
+            if type(changements[cle]) is not type(defaut):   # strict : True n'est pas un nombre de cœurs
                 raise ValueError(f"Paramètre {cle} invalide.")
             valeurs[cle] = changements[cle]
     parametres.FICHIER.parent.mkdir(parents=True, exist_ok=True)

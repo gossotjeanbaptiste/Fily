@@ -1,5 +1,5 @@
 // Page Paramètres : limite de 8 Go par fichier et « Ménager le PC », enregistrés sur le PC par /api/parametres.
-const caseLimite = $("#limite-active"), caseMenager = $("#menager");
+const caseLimite = $("#limite-active"), jauge = $("#jauge");
 
 function montrerLimite(max) {
   limite = max;
@@ -10,11 +10,26 @@ function montrerLimite(max) {
     : 'Aucune limite de taille par fichier. Voir les contreparties dans les <a href="#parametres">Paramètres</a>.';
 }
 
-function montrerMenager(actif, coeurs) {
-  caseMenager.checked = actif;
-  MAX_PARALLEL = actif ? 1 : 2;
-  $("#menager-etat").textContent = actif ? "Activé" : "Désactivé";
-  if (coeurs) $("#coeurs-menager").textContent = `${Math.max(1, Math.floor(coeurs / 2))} sur ${coeurs} ici`;
+// Jauge « Ménager le PC » : en cœurs (ce que Windows applique) ou en pourcentage du processeur.
+// coeurs : cœurs permis (0 : pleine puissance) ; total : cœurs du PC.
+function montrerMenager(coeurs, total) {
+  if (!total) return;
+  jauge.max = total;
+  jauge.value = coeurs || total;
+  majJauge();
+}
+
+function majJauge() {
+  const n = +jauge.value, total = +jauge.max, pc = Math.round((n / total) * 100);
+  const enPourcent = localStorage.getItem("fily-unite") === "pourcent";
+  $("#jauge-valeur").textContent = enPourcent ? `${pc} % du processeur` : `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}`;
+  jauge.setAttribute("aria-valuetext", `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}, ${pc} %`);
+  jauge.style.setProperty("--rempli", `${((n - 1) / Math.max(total - 1, 1)) * 100}%`);
+  document.querySelectorAll(".unites button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.unite === (enPourcent ? "pourcent" : "coeurs"))));
+  $("#jauge-detail").textContent = n >= total
+    ? "Pleine puissance : priorité normale et deux fichiers à la fois. Le PC peut ralentir pendant une conversion vidéo."
+    : `Soit ${enPourcent ? `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}` : `${pc} % du processeur`}. Un fichier à la fois, en priorité basse.`;
+  MAX_PARALLEL = n >= total ? 2 : 1;
 }
 
 // Enregistre un réglage ; en cas d'échec, l'interrupteur revient où il était.
@@ -24,11 +39,12 @@ async function enregistrer(caseACocher, statut, changement, message) {
     const r = await api("/api/parametres", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(changement) });
     montrerLimite(r.limite);
-    montrerMenager(r.menager, r.coeurs);
+    montrerMenager(r.coeurs, r.total);
     statut.textContent = message(r);
     statut.className = "enregistre ok";
   } catch (e) {
-    caseACocher.checked = !caseACocher.checked;
+    if (caseACocher.type === "checkbox") caseACocher.checked = !caseACocher.checked;
+    else api("/api/parametres").then((r) => montrerMenager(r.coeurs, r.total)).catch(() => {});
     statut.textContent = e.message;
     statut.className = "enregistre erreur";
   } finally {
@@ -38,9 +54,12 @@ async function enregistrer(caseACocher, statut, changement, message) {
 
 caseLimite.onchange = () => enregistrer(caseLimite, $("#param-statut"), { sans_limite: !caseLimite.checked },
   (r) => (r.limite ? "Limite de 8 Go réactivée." : "Limite désactivée : les fichiers de toute taille sont acceptés."));
-caseMenager.onchange = () => enregistrer(caseMenager, $("#menager-statut"), { menager: caseMenager.checked },
-  (r) => (r.menager ? "Fily ménage le PC dès la prochaine conversion." : "Pleine puissance dès la prochaine conversion."));
-api("/api/parametres").then((r) => montrerMenager(r.menager, r.coeurs)).catch(() => {});
+jauge.oninput = majJauge;
+jauge.onchange = () => enregistrer(jauge, $("#menager-statut"), { coeurs: +jauge.value },
+  (r) => (r.coeurs ? "Enregistré : appliqué dès la prochaine conversion." : "Pleine puissance dès la prochaine conversion."));
+document.querySelectorAll(".unites button").forEach((b) => {
+  b.onclick = () => { localStorage.setItem("fily-unite", b.dataset.unite); majJauge(); };
+});
 
 // Notifications : réglage de ce navigateur (la permission est donnée au navigateur, pas à Fily).
 const caseNotifier = $("#notifier");
@@ -69,3 +88,6 @@ caseNotifier.onchange = async () => {
   montrerNotifier();
 };
 montrerNotifier();
+
+// chargé ici et non par formats.js : la réponse peut arriver avant que ce fichier soit lu
+api("/api/parametres").then((r) => { montrerLimite(r.limite); montrerMenager(r.coeurs, r.total); }).catch(() => {});
