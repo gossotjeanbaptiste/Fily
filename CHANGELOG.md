@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.5.0] - 2026-12-11
+
 ### Ajouté
 - Petites animations, comme LMAgent : lumières de fond qui dérivent lentement, blocs qui entrent en cascade à chaque page, onglet actif qui glisse, chiffres de la session qui défilent, boutons qui se soulèvent au survol, « Terminé » qui ressort et secousse en cas d'erreur. Rien avec le réglage « mouvement réduit » de Windows.
 - Vraie page **Licences** (lien « Licences des composants ») : la licence de Fily en tête, les 75 composants par groupe avec version, licence et site du projet, recherche, et texte complet de chaque licence dans une fenêtre.
@@ -67,6 +69,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.5.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.5.0
 [0.4.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.4.1
 [0.4.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.4.0
 [0.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.3.0
