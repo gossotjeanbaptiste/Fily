@@ -6,6 +6,7 @@ const SYNONYMES = ["jpeg", "tif", "heif", "markdown"];   // même format qu'une 
 const APERCU = ["png", "jpg", "gif", "webp", "bmp", "ico", "avif"];   // images que le navigateur sait afficher
 const items = [];          // { file, el, family, target, state, jobId, note }
 const stats = { n: 0, saved: 0 };
+let limite = 8 * 1024 ** 3;   // taille maximale d'un fichier envoyé (null : désactivée dans les Paramètres)
 let unrealInstalle = true;   // faux si la partie Unreal n'a pas été installée (/api/info)
 let running = 0;          // conversions en cours
 const MAX_PARALLEL = 2;    // ffmpeg occupe déjà tous les cœurs : deux conversions à la fois suffisent

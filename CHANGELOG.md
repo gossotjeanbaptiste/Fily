@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Page **Paramètres** (roue dentée en haut à droite) : la limite de 8 Go par fichier peut être désactivée, avec ses contreparties expliquées (place sur le disque, temps de recompression, pistes perdues). Le choix est gardé sur le PC, même après une mise à jour. La page Convertir rappelle la limite, et un fichier trop gros est refusé avant d'être envoyé.
+
 ## [0.5.1] - 2026-12-11
 
 ### Corrigé

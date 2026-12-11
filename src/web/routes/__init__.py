@@ -16,3 +16,5 @@ from .tache import tache  # noqa: E402,F401
 from .telecharger import telecharger  # noqa: E402,F401
 from .archive import archive  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
+from .parametres_route import parametres_route  # noqa: E402,F401
+from .trop_gros import trop_gros  # noqa: E402,F401

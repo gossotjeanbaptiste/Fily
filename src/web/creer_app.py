@@ -5,6 +5,8 @@ from pathlib import Path
 
 from flask import Flask
 
+import parametres
+
 import web
 from web import routes
 
@@ -12,7 +14,8 @@ from web import routes
 def creer_app():
     app = Flask(__name__, static_folder=None)
     app.json.sort_keys = False  # familles dans l'ordre images, audio, vidéo, données
-    app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 ** 3  # 8 Go : grosses vidéos
+    app.config["MAX_CONTENT_LENGTH"] = parametres.limite()   # 8 Go par fichier, ou rien si désactivée (Paramètres)
+    app.register_error_handler(413, routes.trop_gros)
     web.TRAVAIL = Path(tempfile.mkdtemp(prefix="fily-"))
     atexit.register(shutil.rmtree, web.TRAVAIL, ignore_errors=True)
     app.before_request(web._local_seulement)
@@ -28,6 +31,7 @@ def creer_app():
         ("/api/download/<jid>", routes.telecharger, ["GET"]),
         ("/api/zip", routes.archive, ["POST"]),
         ("/api/quit", routes.quitter, ["POST"]),
+        ("/api/parametres", routes.parametres_route, ["GET", "POST"]),
         ("/licences/", routes.licences, ["GET"]),
         ("/licences/<path:nom>", routes.licences, ["GET"]),
     ):

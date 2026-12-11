@@ -1,5 +1,6 @@
 // Colonne latérale : version, formats pris en charge par famille.
-api("/api/info").then(({ version, formats, unreal }) => {
+api("/api/info").then(({ version, formats, unreal, limite: max }) => {
+  montrerLimite(max);
   if (unreal === false) {   // partie Unreal non installée : sa page disparaît
     unrealInstalle = false;
     $('.pages a[href="#unreal"]').hidden = true;

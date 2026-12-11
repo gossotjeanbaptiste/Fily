@@ -20,6 +20,9 @@
     <a href="#unreal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Unreal</span></a>
   </nav>
   <span class="badge" title="Le serveur de Fily n'écoute que sur cet ordinateur"><i class="dot"></i>Serveur local sur 127.0.0.1</span>
+  <a class="btn ghost icon-btn reglages" href="#parametres" title="Paramètres de Fily">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Paramètres</span>
+  </a>
   <button class="btn ghost icon-btn" id="quit" type="button" title="Fermer Fily (arrête le serveur local)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.4 6.4a8 8 0 1 0 11.2 0"/></svg><span>Quitter</span>
   </button>
@@ -36,6 +39,7 @@
       <span class="drop-text"><b>Glissez vos fichiers ici</b><span>ou cliquez pour parcourir. Plusieurs fichiers à la fois, tous types mélangés : Fily reconnaît chaque fichier à son contenu.</span></span>
       <span class="btn secondary" aria-hidden="true">Parcourir</span>
     </label>
+    <p class="note-limite" id="note-limite">Jusqu'à 8 Go par fichier. Cette limite se désactive dans les <a href="#parametres">Paramètres</a>, avec ses contreparties.</p>
 
     <div class="panel list" id="list" aria-live="polite">
       <div class="list-head">
@@ -194,6 +198,37 @@
   </aside>
 </main>
 
+<main class="layout seule" data-page="parametres" hidden>
+  <section class="work" aria-labelledby="titre-param">
+    <h1 id="titre-param">Paramètres</h1>
+    <p class="lead">Les réglages de Fily, gardés sur cet ordinateur. Ils restent en place après une mise à jour.</p>
+
+    <div class="panel reglage">
+      <div class="reglage-texte">
+        <h2 id="titre-limite">Limite de 8 Go par fichier</h2>
+        <p>Fily refuse les fichiers de plus de 8 Go. C'est largement assez pour les photos, la musique, les tableaux et la plupart des vidéos. Désactivez la limite seulement pour un fichier vraiment plus gros, en connaissant les contreparties ci-dessous.</p>
+      </div>
+      <label class="interrupteur">
+        <input type="checkbox" id="limite-active" role="switch" aria-labelledby="titre-limite" checked>
+        <span class="piste" aria-hidden="true"><span class="bouton-rond"></span></span>
+        <span class="etat" id="limite-etat">Activée</span>
+      </label>
+    </div>
+    <p class="enregistre" id="param-statut" role="status"></p>
+
+    <div class="panel contreparties">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Sans limite, à savoir</h2>
+      <ul>
+        <li><b>Place sur le disque.</b> Comptez environ trois fois la taille du fichier : une copie dans le dossier temporaire de Windows (sur le disque C:), le fichier converti, puis sa copie dans vos Téléchargements. Les deux premières sont effacées à la fermeture de Fily.</li>
+        <li><b>Temps.</b> Une vidéo est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.</li>
+        <li><b>Pistes perdues.</b> Seules la meilleure piste vidéo et la meilleure piste audio sont gardées. Les autres langues et les sous-titres d'un film disparaissent.</li>
+        <li><b>À ne pas interrompre.</b> Le fichier passe par le navigateur : fermer l'onglet ou Fily pendant l'envoi ou la conversion arrête tout, et il faut recommencer.</li>
+      </ul>
+      <p class="conseil">Pour un film, un logiciel de montage ou d'encodage (Premiere Pro, Media Encoder, HandBrake…) garde toutes les pistes et laisse choisir la qualité.</p>
+    </div>
+  </section>
+</main>
+
 <template id="row-ue">
   <li class="row from-ue" data-family="unreal">
     <span class="thumb">UE</span>
@@ -262,6 +297,7 @@
 <script src="/static/unreal.js"></script>
 <script src="/static/effets.js"></script>
 <script src="/static/pages.js"></script>
+<script src="/static/parametres.js"></script>
 <script src="/static/actions.js"></script>
 </body>
 </html>

@@ -16,6 +16,9 @@ function pump() {
 
 function upload(it) {
   return new Promise((resolve, reject) => {
+    if (limite && it.file && it.file.size > limite) {   // refusé avant d'envoyer des Go pour rien
+      return reject(new Error("Fichier de plus de 8 Go : la limite se désactive dans les Paramètres."));
+    }
     const fd = new FormData();
     it.job ? fd.append("job", it.job) : fd.append("file", it.file);   // job : fichier venu d'un lien, déjà sur le PC
     fd.append("target", it.target);
