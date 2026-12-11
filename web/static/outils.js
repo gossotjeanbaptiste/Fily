@@ -13,6 +13,17 @@ const ECHANTILLON = 64 * 1024;   // octets envoyés pour reconnaître le format 
 const fmtSize = (b) => b < 1024 ? `${b} o` : b < 1048576 ? `${(b / 1024).toFixed(0)} Ko`
   : b < 1073741824 ? `${(b / 1048576).toFixed(1).replace(".", ",")} Mo` : `${(b / 1073741824).toFixed(2).replace(".", ",")} Go`;
 
+// Fichiers terminés (ids des tâches) réunis dans un .zip, enregistré par le navigateur.
+async function zipper(ids) {
+  try {
+    const r = await fetch("/api/zip", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
+    if (!r.ok) throw new Error((await r.json()).error);
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(await r.blob()), download: "fily.zip" });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  } catch (e) { alert(e.message || "Impossible de créer l'archive."); }
+}
+
 async function api(url, opts) {
   const r = await fetch(url, opts);
   const data = await r.json().catch(() => ({}));

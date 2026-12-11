@@ -5,7 +5,16 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
 - Ajout de `CLAUDE.md`, `AGENTS.md` et de ce journal des versions.
+- Page « Télécharger une vidéo » (onglet à côté de Convertir) : coller un lien YouTube, TikTok, Instagram, SoundCloud… (yt-dlp), choisir le format (MP4, WebM, MKV, MP3, M4A, WAV, FLAC, OGG), la qualité et les fps réellement disponibles (maximum présélectionné), suivre la récupération de 0 à 100 %, puis enregistrer le fichier ou l'envoyer à la page Convertir.
+- Playlists : une ligne par élément (200 au plus), avec un format commun au choix.
+- yt-dlp est embarqué à part, vérifié par son empreinte au build, et se met à jour une fois par jour.
+- `outils/lancer_interface.bat` lance Fily depuis le code.
+- Textures DDS de jeux vidéo (DXT1, DXT3, DXT5, BC4 à BC7, non compressées) reconnues à leur contenu et converties en PNG, JPG, WEBP et les autres formats d'image.
+
+### Modifié
+- Le badge devient « Serveur local sur 127.0.0.1 » et la note de confidentialité précise ce qui contacte Internet.
 
 ## [0.3.0] - 2026-12-10
 

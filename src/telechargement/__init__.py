@@ -1,0 +1,19 @@
+"""Téléchargement d'une vidéo ou d'un son depuis un lien (YouTube, TikTok, Instagram…) avec yt-dlp,
+programme à part embarqué dans Fily et copié dans %LOCALAPPDATA%\\Fily pour pouvoir se mettre à jour seul."""
+import os
+from pathlib import Path
+
+DOSSIER = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "Fily"
+VIDEO = ["mp4", "webm", "mkv"]                 # formats que yt-dlp produit lui-même
+AUDIO = ["mp3", "m4a", "wav", "flac", "ogg"]
+MAX_PLAYLIST = 200
+TRI = {"mp4": "res,ext:mp4:m4a", "webm": "res,ext:webm:webm"}  # à qualité égale, flux du bon conteneur
+PROGRESSION = "download:fily %(progress.downloaded_bytes)s %(progress.total_bytes)s %(progress.total_bytes_estimate)s"
+
+# une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par telechargement.nom
+from .yt_dlp_exe import yt_dlp_exe  # noqa: E402,F401
+from .mettre_a_jour_outil import mettre_a_jour_outil  # noqa: E402,F401
+from .valider_lien import valider_lien  # noqa: E402,F401
+from ._message_erreur import _message_erreur  # noqa: E402,F401
+from .infos import infos  # noqa: E402,F401
+from .telecharger import telecharger  # noqa: E402,F401
