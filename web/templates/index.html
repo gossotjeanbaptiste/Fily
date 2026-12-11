@@ -11,7 +11,7 @@
 <body>
 <header class="top">
   <a class="brand" href="#convertir" aria-label="Fily, accueil">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fily-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B83FF"/><stop offset=".6" stop-color="#D946EF"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs><rect width="32" height="32" rx="8"/><path d="M11 23V9h10M11 16h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fily-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B83FF"/><stop offset=".6" stop-color="#D946EF"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs><path d="M8 2h11l9 9v15a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="url(#fily-grad)" stroke="none"/><path d="M19 2v6a3 3 0 0 0 3 3h6" fill="#fff" fill-opacity=".35" stroke="none"/><path d="M12.75 14.5h10M19.25 11l3.5 3.5-3.5 3.5M19.25 22.5h-10M12.75 19l-3.5 3.5 3.5 3.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>Fily</span><small id="version"></small>
   </a>
   <nav class="pages" aria-label="Pages">
@@ -19,9 +19,11 @@
     <a href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Télécharger<span class="long"> une vidéo</span></span></a>
     <a href="#unreal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Unreal</span></a>
   </nav>
-  <span class="badge" title="Le serveur de Fily n'écoute que sur cet ordinateur"><i class="dot"></i>Serveur local sur 127.0.0.1</span>
   <a class="btn ghost icon-btn aide" href="#faq" title="Questions fréquentes">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/></svg><span>FAQ</span>
+  </a>
+  <a class="btn ghost icon-btn guide" href="#compression" title="Quel format choisir ?">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l4-4 4 4M8 10v10M20 10l-4 4-4-4M16 14V4"/></svg><span>Formats</span>
   </a>
   <a class="btn ghost icon-btn reglages" href="#parametres" title="Paramètres de Fily">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Paramètres</span>
@@ -65,6 +67,7 @@
   <aside class="side">
     <div class="panel">
       <h2>Formats pris en charge</h2>
+      <a class="vers-guide" href="#compression">Quel format choisir ?</a>
       <dl class="families" id="families"></dl>
     </div>
     <div class="panel">
@@ -73,10 +76,6 @@
         <div><b id="stat-n">0</b><span>fichiers convertis</span></div>
         <div><b id="stat-saved">0 o</b><span>gagnés sur le poids</span></div>
       </div>
-    </div>
-    <div class="panel privacy">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      <p><b>Vos fichiers restent ici.</b> Fily tourne sur 127.0.0.1 et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seule la recherche de mises à jour, au lancement, contacte GitHub. <a class="licences" href="/licences/" target="_blank" rel="noopener">Licences des composants</a></p>
     </div>
   </aside>
 </main>
@@ -227,10 +226,10 @@
       <ul>
         <li><b>Place sur le disque.</b> Comptez environ trois fois la taille du fichier : une copie dans le dossier temporaire de Windows (sur le disque C:), le fichier converti, puis sa copie dans vos Téléchargements. Les deux premières sont effacées à la fermeture de Fily.</li>
         <li><b>Temps.</b> Une vidéo est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.</li>
-        <li><b>Pistes perdues.</b> Seules la meilleure piste vidéo et la meilleure piste audio sont gardées. Les autres langues et les sous-titres d'un film disparaissent.</li>
+        <li><b>Lecture des pistes.</b> Une vidéo est envoyée dès son dépôt, pour que Fily lise ses pistes (langues, sous-titres). Pour un gros film, cet envoi prend quelques minutes avant que le bouton <b>Pistes</b> apparaisse.</li>
         <li><b>Envoi à ne pas interrompre.</b> Le fichier est d'abord copié par le navigateur : fermer l'onglet pendant cet envoi l'annule. Une fois envoyé, la conversion continue même onglet fermé ; seul <b>Quitter</b> l'arrête.</li>
       </ul>
-      <p class="conseil">Pour un film, un logiciel de montage ou d'encodage (Premiere Pro, Media Encoder, HandBrake…) garde toutes les pistes et laisse choisir la qualité.</p>
+      <p class="conseil">Pour régler finement la qualité d'un film, un logiciel d'encodage (Media Encoder, HandBrake…) va plus loin que Fily.</p>
     </div>
 
 
@@ -266,6 +265,116 @@
     </div>
     <p class="enregistre" id="notifier-statut" role="status"></p>
 
+  </section>
+</main>
+
+<main class="layout seule" data-page="compression" hidden>
+  <section class="work" aria-labelledby="titre-compression">
+    <h1 id="titre-compression">Quel format choisir ?</h1>
+    <p class="lead">Le format qui rend un fichier le plus léger, et ce qu'on y perd en échange. Dans chaque famille, les formats vont du plus léger au plus lourd : plus la barre est remplie, plus le fichier est compressé.</p>
+
+    <div class="panel compr-bases">
+      <div class="compr-carte">
+        <h2>Sans perte</h2>
+        <p>Le fichier est rangé plus serré, sans rien jeter : on retrouve exactement l'original. Plus lourd, mais sûr. <span class="compr-ex">PNG, FLAC, et les tableaux en XLSX.</span></p>
+      </div>
+      <div class="compr-carte">
+        <h2>Avec perte</h2>
+        <p>Fily jette des détails que l'œil ou l'oreille remarquent peu. Beaucoup plus léger, mais la perte est définitive. <span class="compr-ex">JPG, WEBP, AVIF, MP3, M4A, OGG, et toutes les vidéos.</span></p>
+      </div>
+      <p class="compr-note">Repasser un fichier compressé avec perte en format sans perte (un JPG en PNG, un MP3 en WAV) ne lui rend pas sa qualité : il devient seulement plus lourd. Chaque nouvelle compression avec perte en retire encore un peu.</p>
+    </div>
+
+    <div class="panel compr-bref">
+      <h2>En bref</h2>
+      <ul>
+        <li><b>Une photo</b> : AVIF pour le plus léger, JPG pour l'envoyer à tout le monde.</li>
+        <li><b>Une capture d'écran, un logo</b> : PNG, net et avec la transparence.</li>
+        <li><b>De la musique</b> : M4A ou MP3 pour l'écouter partout, FLAC pour la garder intacte.</li>
+        <li><b>Une vidéo</b> : MP4, lu partout ; MKV pour garder toutes les langues et les sous-titres.</li>
+        <li><b>Un tableau</b> : XLSX pour le plus léger, CSV pour l'ouvrir avec n'importe quoi.</li>
+      </ul>
+    </div>
+
+    <section class="panel compr-famille" style="--fam: var(--image)" aria-labelledby="compr-images">
+      <h2 id="compr-images"><i></i>Images</h2>
+      <ul class="compr-liste">
+        <li><span class="fmts"><span class="chip">AVIF</span></span><span class="jauge" role="img" style="--n: 5" aria-label="Compression : 5 sur 5"></span><span class="perte">avec perte</span>
+          <p>Le plus léger, transparence comprise. <span class="cout">En échange : la conversion est plus lente, et les anciens logiciels ne l'ouvrent pas.</span></p></li>
+        <li><span class="fmts"><span class="chip">WEBP</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte">avec perte</span>
+          <p>Très léger, garde la transparence et les animations. <span class="cout">En échange : bien lu par les navigateurs, moins par certains logiciels d'image.</span></p></li>
+        <li><span class="fmts"><span class="chip">JPG</span></span><span class="jauge" role="img" style="--n: 3" aria-label="Compression : 3 sur 5"></span><span class="perte">avec perte</span>
+          <p>Le format des photos, lu absolument partout. <span class="cout">En échange : pas de transparence, et du flou autour des textes et des traits fins.</span></p></li>
+        <li><span class="fmts"><span class="chip">PNG</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : 2 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Net au pixel près, idéal pour les captures, logos et schémas. <span class="cout">En échange : une photo en PNG pèse souvent plusieurs fois son JPG.</span></p></li>
+        <li><span class="fmts"><span class="chip">GIF</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : 2 sur 5"></span><span class="perte">256 couleurs</span>
+          <p>Pour les petites animations. <span class="cout">En échange : 256 couleurs seulement ; WEBP fait mieux et plus léger.</span></p></li>
+        <li><span class="fmts"><span class="chip">TIFF</span><span class="chip">BMP</span></span><span class="jauge" role="img" style="--n: 0" aria-label="Compression : aucune"></span><span class="perte sans">non compressé</span>
+          <p>Pour l'impression (TIFF) ou les très vieux logiciels (BMP). <span class="cout">En échange : les fichiers les plus lourds de la famille.</span></p></li>
+      </ul>
+    </section>
+
+    <section class="panel compr-famille" style="--fam: var(--audio)" aria-labelledby="compr-audio">
+      <h2 id="compr-audio"><i></i>Audio</h2>
+      <ul class="compr-liste">
+        <li><span class="fmts"><span class="chip">OGG</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte">avec perte</span>
+          <p>Léger et de bonne qualité. <span class="cout">En échange : mal lu par les appareils Apple et certains autoradios.</span></p></li>
+        <li><span class="fmts"><span class="chip">M4A</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte">avec perte</span>
+          <p>Le meilleur son pour son poids, lu partout, iPhone compris. <span class="cout">En échange : quelques vieux lecteurs MP3 ne le connaissent pas.</span></p></li>
+        <li><span class="fmts"><span class="chip">MP3</span></span><span class="jauge" role="img" style="--n: 3" aria-label="Compression : 3 sur 5"></span><span class="perte">avec perte</span>
+          <p>Le plus universel : tout appareil le lit. <span class="cout">En échange : un peu plus lourd que M4A pour le même son.</span></p></li>
+        <li><span class="fmts"><span class="chip">FLAC</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : 2 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Le son intact, environ deux fois plus léger qu'un WAV. <span class="cout">En échange : trois à cinq fois plus lourd qu'un MP3.</span></p></li>
+        <li><span class="fmts"><span class="chip">WAV</span></span><span class="jauge" role="img" style="--n: 0" aria-label="Compression : aucune"></span><span class="perte sans">non compressé</span>
+          <p>Pour le montage et l'enregistrement. <span class="cout">En échange : environ 10 Mo par minute.</span></p></li>
+      </ul>
+    </section>
+
+    <section class="panel compr-famille" style="--fam: var(--video)" aria-labelledby="compr-video">
+      <h2 id="compr-video"><i></i>Vidéo</h2>
+      <ul class="compr-liste">
+        <li><span class="fmts"><span class="chip">WEBM</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte">avec perte</span>
+          <p>Fait pour le web, souvent le plus léger. <span class="cout">En échange : mal lu par les téléviseurs et les iPhone.</span></p></li>
+        <li><span class="fmts"><span class="chip">MP4</span><span class="chip">MOV</span></span><span class="jauge" role="img" style="--n: 3" aria-label="Compression : 3 sur 5"></span><span class="perte">avec perte</span>
+          <p>L'équilibre : bonne image, poids raisonnable, lu partout. MOV est le même contenu, côté Apple. <span class="cout">En échange : rien de notable, c'est le choix par défaut.</span></p></li>
+        <li><span class="fmts"><span class="chip">MKV</span></span><span class="jauge" role="img" style="--n: 3" aria-label="Compression : 3 sur 5"></span><span class="perte">avec perte</span>
+          <p>La même image que MP4, et garde toutes les langues et tous les sous-titres. <span class="cout">En échange : moins bien lu par les appareils Apple.</span></p></li>
+        <li><span class="fmts"><span class="chip">AVI</span></span><span class="jauge" role="img" style="--n: 1" aria-label="Compression : 1 sur 5"></span><span class="perte">avec perte</span>
+          <p>Pour les vieux lecteurs DVD et logiciels. <span class="cout">En échange : plus lourd à image égale, une seule piste audio.</span></p></li>
+        <li><span class="fmts"><span class="chip">GIF</span></span><span class="jauge" role="img" style="--n: 0" aria-label="Compression : très faible"></span><span class="perte">sans son</span>
+          <p>Pour un extrait de quelques secondes à partager. <span class="cout">En échange : très lourd, sans son, 256 couleurs.</span></p></li>
+      </ul>
+      <p class="compr-note">Une vidéo est toujours recompressée : la conversion prend du temps et retire un peu de qualité, même vers un format plus lourd. La vidéo sans perte existe (FFV1, utilisé pour l'archivage), mais Fily ne la propose pas : elle pèse plusieurs dizaines de Go par heure, se lit mal sur les téléviseurs et les téléphones, et ne rend rien à une vidéo déjà compressée, ce qui est le cas de presque toutes. Elle ne sert qu'au montage ou à l'archivage d'une source de qualité.</p>
+    </section>
+
+    <section class="panel compr-famille" style="--fam: var(--data)" aria-labelledby="compr-donnees">
+      <h2 id="compr-donnees"><i></i>Tableaux et documents</h2>
+      <ul class="compr-liste">
+        <li><span class="fmts"><span class="chip">XLSX</span><span class="chip">DOCX</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Compressés à l'intérieur (ce sont des archives ZIP) : légers pour un gros tableau ou un long texte. <span class="cout">En échange : il faut Excel, Word ou équivalent pour les ouvrir.</span></p></li>
+        <li><span class="fmts"><span class="chip">CSV</span><span class="chip">TXT</span><span class="chip">MD</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : 2 sur 5"></span><span class="perte sans">texte brut</span>
+          <p>Du texte simple, lisible par n'importe quel logiciel. <span class="cout">En échange : pas compressé, et sans mise en forme (ni couleurs, ni formules).</span></p></li>
+        <li><span class="fmts"><span class="chip">JSON</span><span class="chip">HTML</span></span><span class="jauge" role="img" style="--n: 1" aria-label="Compression : 1 sur 5"></span><span class="perte sans">texte brut</span>
+          <p>Faits pour les programmes et le web. <span class="cout">En échange : plus bavards, donc plus lourds que CSV ou TXT.</span></p></li>
+        <li><span class="fmts"><span class="chip">PDF</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : variable"></span><span class="perte sans">mise en page figée</span>
+          <p>S'affiche pareil partout, prêt à imprimer. <span class="cout">En échange : son poids dépend surtout des images, et il se modifie mal.</span></p></li>
+      </ul>
+    </section>
+
+    <section class="panel compr-famille" style="--fam: var(--unreal)" aria-labelledby="compr-unreal">
+      <h2 id="compr-unreal"><i></i>Assets Unreal (.uasset, .umap)</h2>
+      <p class="compr-intro">Ici, pas de choix : Fily lit ce que contient l'asset et le sort dans le format qui lui va.</p>
+      <ul class="compr-liste">
+        <li><span class="fmts"><span class="chip">GLB</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Un modèle 3D et ses textures, réunis dans un seul fichier binaire compact. <span class="cout">En échange : il faut un logiciel 3D, comme Blender, pour l'ouvrir.</span></p></li>
+        <li><span class="fmts"><span class="chip">PNG</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : 2 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Une texture, pixel pour pixel. <span class="cout">En échange : souvent plus lourde que dans le jeu, qui la range dans un format compressé pour la carte graphique. Convertissez-la ensuite en WEBP ou AVIF pour l'alléger.</span></p></li>
+        <li><span class="fmts"><span class="chip">WAV</span></span><span class="jauge" role="img" style="--n: 0" aria-label="Compression : aucune"></span><span class="perte sans">non compressé</span>
+          <p>Un son, décodé pour se lire partout (le plus souvent en WAV). <span class="cout">En échange : bien plus lourd que dans le jeu ; passez-le en M4A ou MP3 pour l'alléger.</span></p></li>
+        <li><span class="fmts"><span class="chip">JSON</span></span><span class="jauge" role="img" style="--n: 1" aria-label="Compression : 1 sur 5"></span><span class="perte sans">texte brut</span>
+          <p>Tout le reste (données, réglages, tableaux du jeu), décrit en texte. <span class="cout">En échange : lisible mais bavard, donc plus lourd que l'asset d'origine.</span></p></li>
+      </ul>
+    </section>
   </section>
 </main>
 
@@ -328,8 +437,17 @@
         <p>Oui, en désactivant la limite dans les Paramètres. Comptez alors environ trois fois la taille du fichier en place sur le disque, et pour un film plusieurs heures de recompression. Pour un film, un logiciel de montage ou d'encodage reste mieux adapté.</p>
       </details>
       <details class="question">
-        <summary>Pourquoi les sous-titres et les autres langues disparaissent ?</summary>
-        <p>Fily garde la meilleure piste vidéo et la meilleure piste audio, pour un fichier qui se lit partout. Les autres pistes audio et les sous-titres d'un film ne sont pas recopiés.</p>
+        <summary>Comment garder les sous-titres et les autres langues d'un film ?</summary>
+        <p>Après le dépôt d'une vidéo qui a plusieurs pistes ou des sous-titres, un bouton <b>Pistes</b> apparaît sur sa ligne. Il déplie un panneau juste en dessous, pour choisir la piste vidéo, une ou plusieurs pistes audio (la première cochée est lue par défaut), les sous-titres à garder, et un sous-titre à incruster dans l'image. Le panneau suit le format de sortie choisi : ce qu'il ne peut pas garder est grisé, avec la raison.</p>
+        <p>Sans y toucher, Fily garde la meilleure vidéo, la langue prévue par défaut dans le fichier et tous les sous-titres que le format accepte. Le MKV garde tout ; le MP4, le MOV et le WEBM gardent les sous-titres en texte ; l'AVI et le GIF ne les gardent qu'incrustés dans l'image. Un sous-titre incrusté se voit partout, mais ne se désactive plus.</p>
+      </details>
+      <details class="question">
+        <summary>Comment Fily choisit-il la « meilleure qualité » d'une piste ?</summary>
+        <p>Pour la vidéo : la plus grande définition, puis le plus d'images par seconde, puis le plus gros débit. Pour l'audio : un son sans perte (FLAC, TrueHD, PCM) d'abord, puis le plus de canaux (7.1 avant 5.1, 5.1 avant stéréo), puis le débit. C'est un repère, pas une obligation : vous pouvez préférer une autre langue ou une piste plus légère.</p>
+      </details>
+      <details class="question">
+        <summary>Pourquoi le bouton Pistes met-il un moment à apparaître ?</summary>
+        <p>Pour lire les pistes d'une vidéo, Fily a besoin du fichier entier : il est copié dans son dossier temporaire dès le dépôt (« Lecture des pistes… »). C'est une copie sur le PC, rien ne part sur Internet. La conversion reprend ensuite cette copie, sans la renvoyer.</p>
       </details>
       <details class="question">
         <summary>La vidéo convertie est-elle moins bonne ?</summary>
@@ -350,6 +468,14 @@
     </div>
   </section>
 </main>
+
+<footer class="pied">
+  <div class="privacy">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <p><b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), qui demande une connexion, et la recherche de mises à jour au lancement passent par Internet.</p>
+  </div>
+  <a class="lien-licences" href="/licences/" target="_blank" rel="noopener">Licences des composants</a>
+</footer>
 
 <template id="row-ue">
   <li class="row from-ue" data-family="unreal">
@@ -372,10 +498,12 @@
     <label class="to"><span class="sr">Convertir vers</span><select></select></label>
     <div class="state"><span class="label"></span><span class="bar"><b></b></span></div>
     <div class="act">
+      <button class="btn link pistes-btn" type="button" aria-expanded="false" hidden>Pistes</button>
       <a class="btn link dl" hidden>Télécharger</a>
       <button class="btn link retry" type="button" hidden>Réessayer</button>
       <button class="btn ghost icon-btn rm" type="button" title="Retirer de la liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer</span></button>
     </div>
+    <div class="panneau-pistes" hidden></div>
   </li>
 </template>
 
@@ -415,6 +543,7 @@
 <script src="/static/formats.js"></script>
 <script src="/static/fichiers.js"></script>
 <script src="/static/conversion.js"></script>
+<script src="/static/pistes.js"></script>
 <script src="/static/liens.js"></script>
 <script src="/static/unreal.js"></script>
 <script src="/static/effets.js"></script>

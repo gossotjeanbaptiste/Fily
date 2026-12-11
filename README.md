@@ -65,7 +65,10 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 
 Jusqu'à **8 Go par fichier**. La limite se désactive dans les **Paramètres** (roue dentée en haut à droite), qui
 expliquent ce que ça implique : environ trois fois la taille du fichier en place sur le disque, plusieurs heures de
-recompression pour un film, et seules la meilleure piste vidéo et la meilleure piste audio gardées.
+recompression pour un film.
+
+Pour une vidéo qui a plusieurs pistes, le bouton **Pistes** de sa ligne permet de choisir la piste vidéo, les pistes
+audio et les sous-titres à garder (ou à incruster dans l'image). La meilleure qualité vidéo et audio y est signalée.
 
 ## Les trois pages
 

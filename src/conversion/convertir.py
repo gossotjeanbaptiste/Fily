@@ -8,7 +8,8 @@ from conversion import documents, donnees, images, media, unreal
 def convertir(source, cible, dossier, progression=lambda fraction: None, **reglages):
     """Convertit source vers l'extension cible dans dossier ; renvoie le chemin produit.
     progression(f) reçoit l'avancement entre 0 et 1 (audio/vidéo ; le reste est quasi instantané).
-    reglages : jeu et usmap pour un asset Unreal, dont la sortie (cible « auto ») dépend du contenu."""
+    reglages : jeu et usmap pour un asset Unreal, dont la sortie (cible « auto ») dépend du contenu ;
+    pistes pour une vidéo (pistes vidéo, audio et sous-titres choisies, voir media._carte)."""
     source, cible = Path(source), cible.lower()
     ext = formats.extension(source.name)
     if cible == formats.SYNONYMES.get(ext, ext):  # extension corrigée : le fichier porte déjà la bonne, rien à convertir
@@ -20,7 +21,7 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
     if fam == "unreal":
         sortie = unreal.convertir_unreal(source, dossier, **reglages)
     elif fam in ("audio", "video"):
-        media.convertir_media(source, sortie, cible, progression)
+        media.convertir_media(source, sortie, cible, progression, reglages.get("pistes"))
     elif fam == "image":
         images.convertir_image(source, sortie, cible)
     elif fam == "document":

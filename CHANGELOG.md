@@ -5,6 +5,15 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Bouton **Pistes** sur une vidéo : choix de la piste vidéo, d'une ou plusieurs pistes audio et des sous-titres, gardés en pistes ou incrustés dans l'image. La meilleure qualité vidéo et audio est signalée. Sans choix, Fily garde désormais la langue par défaut du fichier et les sous-titres que le format accepte.
+- Page **Quel format choisir ?** (bouton Formats en haut) : pour chaque famille, le format qui compresse le mieux et ce qu'on y perd en échange (qualité, lecture sur les appareils, vitesse, transparence), avec ou sans perte, et les assets Unreal.
+
+### Modifié
+- Le badge « Serveur local sur 127.0.0.1 » quitte l'en-tête. Sur les pages FAQ, Formats et Paramètres, aucun onglet de la barre n'est plus mis en avant.
+- « Vos fichiers restent ici » passe dans un pied de page, sur toutes les pages, avec le lien vers les licences. Il précise que le téléchargement de vidéos depuis le web demande une connexion.
+- Nouveau logo : une page de fichier au coin plié, traversée de deux flèches opposées, à la place du F. Il remplace aussi l'icône de Fily dans Windows (programme, installeur, notifications) et l'onglet du navigateur.
+
 ## [0.6.0] - 2026-12-11
 
 ### Ajouté

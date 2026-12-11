@@ -46,11 +46,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .top { height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 28px; border-bottom: 1px solid var(--line);
   background: rgba(13, 14, 18, .45); backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 5; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
-.mark { width: 28px; height: 28px; } .mark rect { fill: url(#fily-grad); stroke: none; }
+.mark { width: 28px; height: 28px; }
 .brand small { font-weight: 500; font-size: 12px; color: var(--faint); }
-.badge { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mute);
-  padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(61, 214, 140, .15); }
 
 /* boutons */
 .btn { font: inherit; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px;
@@ -153,9 +150,10 @@ select option { background: #1B1E26; }
 .pages a { position: relative; z-index: 1; }
 .pages a[aria-current="page"] { color: var(--ink); }
 .pastille { position: absolute; top: 3px; left: 3px; height: 32px; border-radius: 7px; background: var(--raise); }
-.pages.pret .pastille { transition: transform .35s var(--ease), width .35s var(--ease); }
-.pages a, .badge { white-space: nowrap; }
-@media (max-width: 1000px) { .top .badge { display: none; } #quit { margin-left: auto; } }
+.pages.pret .pastille { transition: transform .35s var(--ease), width .35s var(--ease), opacity .2s; }
+.pages.sans-onglet .pastille { opacity: 0; }
+.pages a { white-space: nowrap; }
+.top .aide { margin-left: auto; }   /* boutons de droite groupés au bord */
 
 /* page Télécharger une vidéo : champ du lien */
 .paste { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border: 1px solid var(--line-2); border-radius: var(--r-lg);
@@ -192,8 +190,16 @@ select option { background: #1B1E26; }
 .bye { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--bg); text-align: center; color: var(--mute); font-size: 15px; }
 .bye b { color: var(--ink); font-size: 20px; }
 
-.privacy a.licences { color: var(--faint); text-decoration: underline; text-underline-offset: 2px; }
-.privacy a.licences:hover { color: var(--mute); }
+/* pied de page, commun à toutes les pages : ce que Fily fait (ou pas) de vos fichiers */
+.pied { max-width: 1240px; margin: -32px auto 0; padding: 20px 28px 32px; display: flex; align-items: center; gap: 24px;
+  border-top: 1px solid var(--line); }
+.pied .privacy { flex: 1; align-items: center; }
+.pied .privacy p { margin: 0; }
+.pied svg { width: 20px; height: 20px; flex: none; }
+/* lien plus clair que le texte : il tombe sur la lueur jaune orangé du coin bas à droite */
+.pied .lien-licences { flex: none; color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); text-underline-offset: 3px; transition: text-decoration-color .15s; }
+.pied .lien-licences:hover { text-decoration-color: var(--ink); }
 
 /* Page Unreal */
 .row[data-family="unreal"] { --fam: var(--unreal); }
@@ -219,8 +225,8 @@ select option { background: #1B1E26; }
   .side { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 }
 @media (max-width: 760px) {
-  .top { padding: 0 16px; } .badge { display: none; } .layout { padding: 24px 16px 48px; }
-  .icon-btn span:not(.sr) { display: none; } #quit { margin-left: auto; }
+  .top { padding: 0 16px; } .layout { padding: 24px 16px 48px; }
+  .icon-btn span:not(.sr) { display: none; }
   .drop { flex-wrap: wrap; } .drop .btn { margin-left: 0; }
   .list-head { flex-wrap: wrap; } .tools { margin-left: 0; width: 100%; } .tools .btn { flex: 1; }
   .row { grid-template-columns: 44px minmax(0, 1fr) auto; row-gap: 10px; }
@@ -284,7 +290,7 @@ select option { background: #1B1E26; }
 @media (max-width: 720px) { .reglage { flex-direction: column; align-items: flex-start; } .reglages span { display: none; } }
 
 /* Page FAQ : questions dépliables (details natifs) */
-.aide[aria-current] { background: var(--surface-2); color: var(--ink); }
+.aide[aria-current], .guide[aria-current] { background: var(--surface-2); color: var(--ink); }
 .faq { padding: 6px 22px; }
 .question { border-bottom: 1px solid var(--line); }
 .question:last-child { border-bottom: 0; }
@@ -326,7 +332,6 @@ select option { background: #1B1E26; }
 .question[open] > :not(summary) { opacity: 1; translate: 0 0; transition-delay: .06s; }
 @starting-style { .question[open] > :not(summary) { opacity: 0; translate: 0 -6px; } }   /* la réponse n'était pas rendue : point de départ */
 .question summary { transition: color .15s; }
-@media (max-width: 1000px) { .top .aide { margin-left: auto; } .top #quit { margin-left: 0; } }   /* boutons de droite groupés */
 @media (max-width: 760px) { .top { gap: 8px; } }
 @media (max-width: 640px) {   /* onglets en icônes seules ; le nom reste lu (clip, pas display: none) */
   .pages a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -388,6 +393,7 @@ select option { background: #1B1E26; }
 .texte-licence pre { margin: 0; padding: 16px 22px 22px; overflow: auto; flex: 1; white-space: pre-wrap; overflow-wrap: anywhere;
   font: 12.5px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #C9CCD6; }
 @media (max-width: 720px) {
+  .pied { flex-wrap: wrap; gap: 10px; padding: 16px 16px 28px; }
   .licences { padding: 28px 16px 56px; } .licences h1 { font-size: 27px; }
   .fily-licence { flex-wrap: wrap; } .fily-actions { margin-left: 0; width: 100%; } .fily-actions .btn { flex: 1; }
   .outils-licences { flex-direction: column; align-items: stretch; } .recherche { max-width: none; }
@@ -416,3 +422,64 @@ select option { background: #1B1E26; }
 @starting-style { .texte-licence[open]::backdrop { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Pistes d'une vidéo : panneau sous la ligne, sur toute sa largeur */
+.panneau-pistes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start;
+  gap: 16px 28px; padding: 14px 16px; border-radius: var(--r);   /* vidéo et audio côte à côte quand la place le permet */
+  background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }   /* hauteur animée par deplier() */
+.panneau-pistes fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.panneau-pistes legend { padding: 0; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.choix-piste { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 4px 10px; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+.panneau-pistes .large { grid-column: 1 / -1; flex-flow: row wrap; column-gap: 8px; }   /* sous-titres : en ligne, sur toute la largeur */
+.large > .note-pistes { flex-basis: 100%; }
+.large .choix-piste { width: auto; }
+.large .incruster { margin-left: auto; }
+.choix-piste:hover { background: var(--raise); }
+.choix-piste input { accent-color: var(--acc); margin: 0; }
+.choix-piste i { color: var(--mute); }
+.choix-piste.off { cursor: not-allowed; color: var(--faint); }
+.choix-piste .tag { font-size: 12px; color: var(--mute); }
+.meilleure { display: inline-block; margin-left: 2px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.note-pistes { margin: 0; font-size: 12px; color: var(--faint); }
+.choix-piste .note-pistes { grid-column: 2; }   /* sous le texte, aligné sur lui */
+.incruster { display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
+.incruster select { width: auto; min-width: 160px; }
+@media (max-width: 760px) { .panneau-pistes { margin-left: 0; } }
+
+/* Page « Quel format choisir ? » : avec ou sans perte, l'essentiel, puis chaque famille rangée du plus léger au plus lourd */
+.vers-guide { display: inline-block; margin: -6px 0 14px; font-size: 13px; color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+.layout[data-page="compression"] .work { display: grid; gap: 16px; }
+.layout[data-page="compression"] .lead { margin-bottom: 8px; }
+.compr-bases { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; padding: 20px 22px; }
+.compr-carte h2, .compr-bref h2 { font-size: 15px; margin-bottom: 6px; }
+.compr-carte p { color: var(--mute); }
+.compr-ex { display: block; margin-top: 6px; color: var(--ink); font-size: 13px; }
+.compr-note { grid-column: 1 / -1; padding: 12px 14px; border-radius: var(--r); background: color-mix(in srgb, var(--warn) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warn) 24%, transparent); color: var(--mute); font-size: 13px; }
+.compr-bref { padding: 20px 22px; }
+.compr-bref ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--mute); }
+.compr-bref b { color: var(--ink); }
+.compr-famille { padding: 18px 22px 20px; }
+.compr-famille h2 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin-bottom: 8px; }
+.compr-famille h2 i { width: 9px; height: 9px; border-radius: 2px; background: var(--fam); }
+.compr-famille .compr-note { margin-top: 12px; }
+.compr-intro { color: var(--mute); font-size: 13px; margin: -2px 0 6px; }
+.compr-liste { list-style: none; margin: 0; padding: 0; }
+.compr-liste li { display: grid; grid-template-columns: 112px 92px minmax(0, 1fr); grid-template-areas: "fmt jauge texte" "perte perte texte";
+  align-items: start; gap: 6px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.compr-liste li:first-child { border-top: 0; }
+.compr-liste .fmts { grid-area: fmt; display: flex; flex-wrap: wrap; gap: 4px; }
+.compr-liste .chip { color: var(--fam); background: color-mix(in srgb, var(--fam) 12%, transparent); border-color: color-mix(in srgb, var(--fam) 30%, transparent); }
+.compr-liste p { grid-area: texte; color: var(--ink); }
+.compr-liste .cout { display: block; color: var(--mute); font-size: 13px; margin-top: 2px; }
+.compr-liste .perte { grid-area: perte; font-size: 12px; color: var(--faint); }
+.compr-liste .perte.sans { color: var(--ok); }
+/* jauge de compression : n traits allumés sur 5 (plus il y en a, plus le fichier est léger) */
+.jauge { grid-area: jauge; display: flex; gap: 3px; margin-top: 7px; }
+.jauge::before { content: ""; width: 100%; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--fam) calc(var(--n) * 20%), var(--raise) 0); }
+@media (max-width: 640px) {
+  .compr-bases { grid-template-columns: 1fr; }
+  .compr-liste li { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "fmt jauge" "perte perte" "texte texte"; }
+  .guide span { display: none; }
+}

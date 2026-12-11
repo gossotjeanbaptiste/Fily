@@ -5,6 +5,7 @@ async function add(files) {
     const it = newRow(file);
     try {
       showDetection(it, await detect(file));
+      if (it.family === "video" && it.target) recevoirPistes(it);   // pistes lues sur le fichier entier
     } catch (e) { setState(it, "error", e.message); }
   }
   refresh();
@@ -28,7 +29,12 @@ function newRow(file) {
   el.querySelector(".meta").textContent = fmtSize(file.size);
   el.querySelector(".rm").onclick = () => remove(it);
   el.querySelector(".retry").onclick = () => start(it);
-  el.querySelector("select").onchange = (e) => { it.target = e.target.value; if (it.state !== "idle") reset(it); };
+  el.querySelector("select").onchange = (e) => {
+    it.target = e.target.value;
+    it.choix = null;   // autre sortie : ses propres possibilités, on repart de ses choix par défaut
+    if (it.state !== "idle") reset(it);
+    if (it.pistes && !it.el.querySelector(".panneau-pistes").hidden) dessinerPistes(it);
+  };
   rows.append(el);
   setState(it, "idle", "Analyse…");
   return it;
@@ -73,6 +79,7 @@ function showDetection(it, t) {
 
 function remove(it) {
   oublier(it.jobId);
+  oublier(it.recu);   // vidéo reçue pour lire ses pistes
   items.splice(items.indexOf(it), 1);
   it.el.remove();
   it.el.querySelector("img") && URL.revokeObjectURL(it.el.querySelector("img").src);
@@ -82,7 +89,7 @@ function remove(it) {
 function reset(it) {
   oublier(it.jobId);   // autre format choisi : l'ancien résultat ne sert plus
   it.jobId = null;
-  it.el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note].filter(Boolean).join(", ");
+  it.el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note, it.resume].filter(Boolean).join(", ");
   setState(it, "idle", "En attente");
 }
 
@@ -100,7 +107,7 @@ function setState(it, state, label, pct) {
   }
   el.querySelector(".bar b").style.width = pct != null ? `${pct * 100}%` : "";
   const busy = state === "uploading" || state === "working";
-  el.querySelector("select").disabled = busy || !it.target;
+  el.querySelector(".to select").disabled = busy || !it.target;
   el.querySelector(".dl").hidden = state !== "done";
   el.querySelector(".retry").hidden = state !== "error" || !it.target;
   refresh();

@@ -17,6 +17,7 @@ function cascade(racine, selecteur) {
 // Fond de l'onglet actif : une pastille glisse de l'ancien onglet vers le nouveau.
 function placerOnglet() {
   const nav = document.querySelector(".pages"), actif = nav && nav.querySelector('a[aria-current="page"]');
+  nav?.classList.toggle("sans-onglet", !actif);   // FAQ, Formats, Paramètres : aucun onglet de la barre n'est actif
   if (!actif) return;
   let pastille = nav.querySelector(".pastille");
   if (!pastille) {
