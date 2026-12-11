@@ -69,7 +69,7 @@ def test_plusieurs_fichiers_dans_un_zip_et_erreur(tmp_path, outil):
 
 def test_outil_absent(monkeypatch):
     monkeypatch.setattr(unreal, "fily_unreal_exe", lambda: None)
-    with pytest.raises(conversion.ErreurConversion, match="introuvable"):
+    with pytest.raises(conversion.ErreurConversion, match="pas installée"):
         unreal.lancer_outil(["x"])
 
 
@@ -127,3 +127,11 @@ def test_page_unreal_dans_l_interface():
     assert 'data-page="unreal"' in html and 'href="#unreal"' in html and 'value="GAME_UE5_4" selected' in html
     assert 'src="/static/unreal.js"' in html and client.get("/static/unreal.js", base_url=LOCAL).status_code == 200
     assert "—" not in html and "·" not in html
+
+
+def test_info_dit_si_la_partie_unreal_est_installee(monkeypatch):
+    client = creer_app().test_client()
+    monkeypatch.setattr(unreal, "fily_unreal_exe", lambda: None)
+    assert client.get("/api/info", base_url=LOCAL).json["unreal"] is False
+    monkeypatch.setattr(unreal, "fily_unreal_exe", lambda: Path("fily-unreal.exe"))
+    assert client.get("/api/info", base_url=LOCAL).json["unreal"] is True

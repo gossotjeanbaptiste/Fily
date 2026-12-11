@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- L'installeur propose de ne pas installer la partie Unreal (environ 50 Mo) ; sans elle, la page Unreal est masquée. Le choix est gardé aux mises à jour.
+
 ## [0.4.0] - 2026-12-11
 
 ### Ajouté

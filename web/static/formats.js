@@ -1,5 +1,10 @@
 // Colonne latérale : version, formats pris en charge par famille.
-api("/api/info").then(({ version, formats }) => {
+api("/api/info").then(({ version, formats, unreal }) => {
+  if (unreal === false) {   // partie Unreal non installée : sa page disparaît
+    unrealInstalle = false;
+    $('.pages a[href="#unreal"]').hidden = true;
+    if (location.hash === "#unreal") location.hash = "#convertir";
+  }
   $("#version").textContent = `v${version}`;
   $("#families").innerHTML = Object.entries(formats).filter(([fam]) => fam !== "unreal").map(([fam, f]) => {   // Unreal : sa page
     const entrees = f.in.filter((e) => !SYNONYMES.includes(e));

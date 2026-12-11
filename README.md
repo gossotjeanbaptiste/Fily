@@ -50,6 +50,8 @@ Le bouton **Quitter** de l'interface arrête Fily.
 La page **Unreal** lit les assets d'un jeu Unreal (`.uasset`, `.umap`), comme
 [FModel](https://github.com/4sval/FModel), avec la même bibliothèque,
 [CUE4Parse](https://github.com/FabianFG/CUE4Parse) (programme à part, `fily-unreal.exe`).
+Cette partie (environ 50 Mo) est facultative : l'installeur propose de la décocher, et la page Unreal est alors masquée.
+Pour l'ajouter plus tard : relancer l'installeur, ou Paramètres > Applications > Fily > Modifier.
 
 | L'asset contient | Fily sort |
 |------------------|-----------|
