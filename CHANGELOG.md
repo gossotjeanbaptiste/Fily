@@ -5,6 +5,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Une image non carrée convertie en ICO gardait seulement son petit côté (48x32 donnait une icône 32x21) : elle est maintenant centrée sur un carré transparent, sans perte de définition.
+
+### Tests
+- Toutes les conversions du catalogue sont testées (224 paires, images, audio, vidéo, tableaux, documents) : chaque format d'entrée est fabriqué puis converti vers chaque sortie autorisée, et le résultat est vérifié à son contenu.
+
 ## [0.5.0] - 2026-12-11
 
 ### Ajouté
