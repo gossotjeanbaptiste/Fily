@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.4.0] - 2026-12-11
+
 ### Ajouté
 - Ajout de `CLAUDE.md`, `AGENTS.md` et de ce journal des versions.
 - Page « Télécharger une vidéo » (onglet à côté de Convertir) : coller un lien YouTube, TikTok, Instagram, SoundCloud… (yt-dlp), choisir le format (MP4, WebM, MKV, MP3, M4A, WAV, FLAC, OGG), la qualité et les fps réellement disponibles (maximum présélectionné), suivre la récupération de 0 à 100 %, puis enregistrer le fichier ou l'envoyer à la page Convertir.
@@ -15,6 +17,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 - Assets de jeux Unreal Engine (.uasset, .umap) convertis selon leur contenu, comme FModel : texture en PNG, modèle 3D en GLB, son en WAV, le reste en JSON. Programme `fily-unreal` (C#, CUE4Parse) embarqué ; le .uasset est rangé avec ses .uexp et .ubulk, version d'Unreal et .usmap au choix.
 - Dossier `licences/` (installé avec Fily) : licences de ffmpeg, yt-dlp, CUE4Parse, des bibliothèques Python et .NET et de la police Geist, régénéré par `installeur/generer_licences.py`.
 - Page **Unreal** : glisser les assets avec leurs .uexp et .ubulk (regroupés tout seuls), version d'Unreal et .usmap du jeu pour toute la page, aperçu des textures, téléchargement ou archive ZIP. Un asset Unreal déposé sur la page Convertir y renvoie.
+- Lien discret « Licences des composants » sur la page Convertir.
 
 ### Modifié
 - Le badge devient « Serveur local sur 127.0.0.1 » et la note de confidentialité précise ce qui contacte Internet.
@@ -49,6 +52,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.4.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.4.0
 [0.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.3.0
 [0.2.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.2.0
 [0.1.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.1.1
