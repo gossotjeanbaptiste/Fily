@@ -1,0 +1,43 @@
+# Journal des versions
+
+Toutes les évolutions notables de Fily. Une section par version publiée (tag `vX.Y.Z`), la plus récente en haut.
+Les changements pas encore publiés vont dans « Non publié ».
+
+## Non publié
+
+- Ajout de `CLAUDE.md`, `AGENTS.md` et de ce journal des versions.
+
+## [0.3.0] - 2026-12-10
+
+### Ajouté
+- Mise à jour automatique au lancement, comme LMAgent : Fily interroge la dernière version GitHub, télécharge le `.msi`, vérifie son SHA-256 puis l'installe en silence et se relance. Hors exe installé, ou en cas d'erreur, Fily démarre normalement.
+- Note de confidentialité : seule la recherche de mise à jour contacte GitHub.
+
+## [0.2.0] - 2026-12-10
+
+### Ajouté
+- Détection du vrai format par le contenu (signatures binaires, conteneurs RIFF, ISO BMFF, EBML, Ogg, ASF, ZIP, et texte) : l'extension n'est jamais crue.
+- Fichiers sans extension : le format est deviné en ouvrant le fichier.
+- Garde-fous par famille : le serveur refuse une conversion hors famille (par exemple PNG vers MP3).
+- Option « extension corrigée » quand le contenu ne correspond pas à l'extension.
+- Famille Documents : Markdown et texte vers HTML+CSS, PDF ou Word.
+- Sortie AVIF pour les images.
+- Lecture des textes UTF-16 et des CSV avec champs entre guillemets.
+
+### Modifié
+- Arborescence comme LMAgent : `src/`, `web/`, une fonction par fichier.
+
+## [0.1.1] - 2026-12-10
+
+### Modifié
+- Interface : plus de tirets longs ni de points médians.
+
+## [0.1.0] - 2026-12-10
+
+### Ajouté
+- Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
+
+[0.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.3.0
+[0.2.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.2.0
+[0.1.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.1.1
+[0.1.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.1.0
