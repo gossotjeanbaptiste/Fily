@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Icône de Fily près de l'horloge, comme pour LMAgent : on voit que Fily tourne en tâche de fond, et un clic droit propose **Ouvrir Fily** (aussi au double clic) ou **Quitter Fily**. Le bouton Quitter de la page la retire aussi.
+
 ## [0.7.0] - 2026-12-11
 
 ### Ajouté

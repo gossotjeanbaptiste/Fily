@@ -19,6 +19,8 @@ def main():
     import telechargement
     telechargement.mettre_a_jour_outil()  # yt-dlp suit les changements des sites (au plus une fois par jour)
     import web
+    import icone_tache
+    icone_tache.demarrer(fily.URL, fily.WEB / "static" / "favicon.ico")  # près de l'horloge : Fily tourne
     threading.Timer(0.8, webbrowser.open, [fily.URL]).start()
     web.creer_app().run(host=fily.HOTE, port=fily.PORT, threaded=True)
     return 0
