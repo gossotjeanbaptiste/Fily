@@ -165,3 +165,39 @@ def test_son_seul_sans_piste_video(tmp_path):
     assert all(media._possible([], c)["video"] is False for c in formats.SORTIES["audio"])
     _ffmpeg("-f", "lavfi", "-i", "sine=duration=0.5", "son.mp3", cwd=tmp_path)
     assert [p["genre"] for p in media.pistes(EXE, convertir(tmp_path / "son.mp3", "wav", tmp_path))] == ["audio"]
+def test_recevoir_puis_convertir_avec_choix(film):
+    """La vidéo est reçue au dépôt (pistes lues), puis convertie sans être renvoyée, avec les pistes choisies."""
+    import io
+    import json
+    import time
+
+    import web
+    client = web.creer_app().test_client()
+    local = "http://127.0.0.1:47815"
+    r = client.post("/api/recevoir", data={"file": (io.BytesIO(film.read_bytes()), "Mon film.mkv")}, base_url=local)
+    assert r.status_code == 200, r.json
+    d = r.json
+    assert d["meilleure"] == {"video": 0, "audio": 3} and len(d["pistes"]) == 6
+    assert d["cibles"]["mp4"]["defaut"] == {"video": 0, "audio": [3], "sous_titres": [4, 5], "incruster": None}
+    assert d["cibles"]["avi"]["possible"]["audio_max"] == 1 and d["cibles"]["mp3"]["possible"]["video"] is False   # son seul : on choisit la piste audio
+    assert all(t["id"] != d["id"] for t in client.get("/api/jobs", base_url=local).json)   # rien à reprendre
+    jid = client.post("/api/convert", data={"job": d["id"], "target": "mp4",
+                                            "pistes": json.dumps({"video": 1, "audio": [2], "sous_titres": [4]})},
+                      base_url=local).json["id"]
+    for _ in range(400):
+        if web.TACHES[jid]["status"] != "working":
+            break
+        time.sleep(0.05)
+    t = web.TACHES[jid]
+    assert t["status"] == "done", t.get("error")
+    assert [(p["genre"], p.get("langue")) for p in media.pistes(EXE, t["out"])] == [("video", None), ("audio", "fre"), ("sous_titre", "fre")]
+    assert (web.TRAVAIL / d["id"]).is_dir()   # le fichier reçu reste pour une autre conversion
+
+
+def test_recevoir_refuse_ce_qui_n_est_pas_une_video():
+    import io
+
+    import web
+    r = web.creer_app().test_client().post("/api/recevoir", data={"file": (io.BytesIO(b"a,b\n1,2\n"), "t.csv")},
+                                           base_url="http://127.0.0.1:47815")
+    assert r.status_code == 422
