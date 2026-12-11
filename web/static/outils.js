@@ -15,15 +15,15 @@ const ECHANTILLON = 64 * 1024;   // octets envoyés pour reconnaître le format 
 const fmtSize = (b) => b < 1024 ? `${b} o` : b < 1048576 ? `${(b / 1024).toFixed(0)} Ko`
   : b < 1073741824 ? `${(b / 1048576).toFixed(1).replace(".", ",")} Mo` : `${(b / 1073741824).toFixed(2).replace(".", ",")} Go`;
 
-// Fichiers terminés (ids des tâches) réunis dans un .zip, enregistré par le navigateur.
-async function zipper(ids) {
-  try {
-    const r = await fetch("/api/zip", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
-    if (!r.ok) throw new Error((await r.json()).error);
-    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(await r.blob()), download: "fily.zip" });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  } catch (e) { alert(e.message || "Impossible de créer l'archive."); }
+// Fichiers terminés (ids des tâches) réunis dans un .zip. Envoyé par un formulaire dans un cadre caché : le
+// navigateur l'enregistre directement sur le disque (avec fetch, plusieurs Go de vidéos resteraient en mémoire).
+function zipper(ids) {
+  const cadre = $("#cadre-zip") || Object.assign(document.createElement("iframe"), { name: "cadre-zip", id: "cadre-zip", hidden: true });
+  const form = Object.assign(document.createElement("form"), { method: "post", action: "/api/zip", target: "cadre-zip", hidden: true });
+  for (const id of ids) form.append(Object.assign(document.createElement("input"), { name: "ids", value: id }));
+  document.body.append(cadre, form);
+  form.submit();
+  form.remove();
 }
 
 // Fin d'un travail long (plus de 30 s) pendant que Fily n'est pas sous les yeux : notification de Windows.
@@ -37,7 +37,8 @@ function prevenir(titre, nom, debut) {
 
 // Fichier retiré de la liste : le serveur efface sa copie dans le dossier temporaire.
 function oublier(id) {
-  if (id) fetch(`/api/job/${id}`, { method: "DELETE" }).catch(() => {});
+  // keepalive : part même quand l'onglet se ferme (voir reprise.js)
+  if (id) fetch(`/api/job/${id}`, { method: "DELETE", keepalive: true }).catch(() => {});
 }
 
 async function api(url, opts) {

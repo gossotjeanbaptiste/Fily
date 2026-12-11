@@ -115,7 +115,8 @@ class _HtmlVersMarkdown(HTMLParser):
             return
         if not self.pre:
             data = re.sub(r"\s+", " ", data)
-            dernier = "".join(self.piles[-1])[-1:] if self.piles[-1] else "\n"
+            # dernier caractère écrit, sans tout recoller à chaque morceau (sinon lent sur un long document)
+            dernier = next((m[-1] for m in reversed(self.piles[-1]) if m), "\n" if not self.piles[-1] else "")
             if dernier in ("\n", " ", ""):
                 data = data.lstrip()
         self._ecrire(data)

@@ -1,5 +1,4 @@
 import re
-import subprocess
 
 from conversion import media
 
@@ -10,14 +9,14 @@ CANAUX = {"mono": 1, "stereo": 2, "2.1": 3, "3.0": 3, "quad": 4, "4.0": 4, "4.1"
 SOUS_TITRES_IMAGES = {"hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle", "xsub", "dvb_teletext"}
 
 
-def pistes(exe, source):
+def pistes(exe, source, entete=None):
     """Pistes vidéo, audio et sous-titres d'un fichier, lues dans l'en-tête affiché par « ffmpeg -i ».
     Chaque piste : index (numéro du flux pour -map), genre, codec, langue, titre, defaut, forcee, et selon le genre
-    largeur, hauteur, ips (vidéo), canaux, frequence (audio), image (sous-titre dessiné, pas du texte), debit (kb/s)."""
-    r = subprocess.run([exe, "-hide_banner", "-i", str(source)], capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", creationflags=media.SANS_FENETRE)
+    largeur, hauteur, ips (vidéo), canaux, frequence (audio), image (sous-titre dessiné, pas du texte), debit (kb/s).
+    entete : déjà lu (media._entete)."""
+    entete = entete if entete is not None else media._entete(exe, source)
     liste = []
-    for ligne in r.stderr.splitlines():
+    for ligne in entete.splitlines():
         m = FLUX.match(ligne)
         if m:
             index, langue, genre, reste = int(m[1]), m[2], m[3], m[4]

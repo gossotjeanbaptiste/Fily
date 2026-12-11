@@ -11,6 +11,7 @@ function pump() {
     const it = items.find((i) => i.state === "queued");
     if (!it) return;
     running++;
+    setState(it, "uploading", "Envoi local…", 0);   // tout de suite : sinon la boucle reprendrait ce même fichier
     run(it).finally(() => { running--; pump(); });
   }
 }

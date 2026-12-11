@@ -11,8 +11,9 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
     exe = media.ffmpeg_exe()
     if not exe:
         raise conversion.ErreurConversion("ffmpeg est introuvable : impossible de convertir l'audio ou la vidéo.")
-    total = media.duree(exe, source)
-    liste = media.pistes(exe, source)
+    entete = media._entete(exe, source)   # une seule lecture pour la durée et les pistes
+    total = media.duree(exe, source, entete)
+    liste = media.pistes(exe, source, entete)
     carte, incrustation = media._carte(liste, pistes or media._defaut(liste, cible), cible, source.name)
     options = list(media.ARGUMENTS[cible])
     if incrustation:   # sous-titre dessiné dans l'image, avant le reste des filtres (GIF)

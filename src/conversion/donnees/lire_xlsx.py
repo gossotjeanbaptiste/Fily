@@ -1,4 +1,5 @@
 import conversion
+from conversion import donnees
 
 
 def lire_xlsx(source):
@@ -9,5 +10,5 @@ def lire_xlsx(source):
     except Exception as e:
         raise conversion.ErreurConversion("Classeur Excel illisible.") from e
     lignes = feuille.iter_rows(values_only=True)
-    entete = [str(h) if h is not None else f"colonne_{i + 1}" for i, h in enumerate(next(lignes, []))]
+    entete = donnees._noms_uniques([str(h) if h is not None else f"colonne_{i + 1}" for i, h in enumerate(next(lignes, []))])
     return [dict(zip(entete, r)) for r in lignes if any(v is not None for v in r)]
