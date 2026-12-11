@@ -1,7 +1,6 @@
-from flask import send_from_directory
-
-import fily
+from flask import render_template
 
 
 def accueil():
-    return send_from_directory(fily.WEB / "templates", "index.html")
+    """La page de Fily : index.html assemble les pages de templates/pages/ (une par onglet)."""
+    return render_template("index.html")

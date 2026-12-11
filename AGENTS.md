@@ -33,7 +33,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`).
   - `fily/` : point d'entrée.
   - `version.py` : numéro de version, remplacé par le tag à la publication.
-- `web/` : `templates/` et `static/` (JS découpé : outils, formats, fichiers, conversion, liens, unreal, effets, pages, parametres, actions, reprise).
+- `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (JS découpé : outils, formats, fichiers, conversion, liens, unreal, effets, pages, parametres, actions, reprise).
 - `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
