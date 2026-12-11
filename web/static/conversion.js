@@ -36,6 +36,7 @@ function upload(it) {
 }
 
 async function run(it) {
+  const debut = Date.now();
   try {
     const { id } = await upload(it);
     it.jobId = id;
@@ -43,8 +44,8 @@ async function run(it) {
     for (;;) {
       if (!items.includes(it) || it.jobId !== id) return;          // retiré ou format changé entre-temps
       const job = await api(`/api/job/${id}`);
-      if (job.status === "done") return done(it, job);
-      if (job.status === "error") throw new Error(job.error);
+      if (job.status === "done") { prevenir("Fily : conversion terminée", job.name, debut); return done(it, job); }
+      if (job.status === "error") { prevenir("Fily : la conversion a échoué", it.file.name, debut); throw new Error(job.error); }
       setState(it, "working", "Conversion…", job.progress);
       await new Promise((r) => setTimeout(r, 300));
     }

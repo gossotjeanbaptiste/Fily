@@ -259,7 +259,7 @@ select option { background: #1B1E26; }
 .interrupteur .etat { min-width: 78px; font-weight: 600; color: var(--ink); }
 .enregistre { min-height: 20px; margin: 8px 2px 14px; font-size: 13px; }
 .enregistre.ok { color: var(--ok); } .enregistre.erreur { color: var(--err); }
-.contreparties { padding: 20px 22px; border-color: rgba(245, 181, 71, .35); }
+.contreparties { margin-bottom: 28px; padding: 20px 22px; border-color: rgba(245, 181, 71, .35); }
 .contreparties h2 { display: flex; align-items: center; gap: 10px; font-size: 15px; margin-bottom: 12px; }
 .contreparties h2 svg { color: var(--warn); }
 .contreparties ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; color: var(--mute); }

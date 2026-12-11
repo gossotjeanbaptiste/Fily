@@ -100,6 +100,7 @@ function pompeUe() {
 }
 
 async function convertirUe(a) {
+  const debut = Date.now();
   try {
     const fd = new FormData();
     fd.append("file", a.file);
@@ -113,7 +114,7 @@ async function convertirUe(a) {
     for (;;) {
       if (!assets.includes(a) || a.jobId !== id) return;
       const job = await api(`/api/job/${id}`);
-      if (job.status === "done") return recupereUe(a, job);
+      if (job.status === "done") { prevenir("Fily : asset exporté", job.name, debut); return recupereUe(a, job); }
       if (job.status === "error") throw new Error(job.error);
       await new Promise((r) => setTimeout(r, 300));
     }

@@ -26,6 +26,15 @@ async function zipper(ids) {
   } catch (e) { alert(e.message || "Impossible de créer l'archive."); }
 }
 
+// Fin d'un travail long (plus de 30 s) pendant que Fily n'est pas sous les yeux : notification de Windows.
+// L'onglet en arrière-plan ne vérifie qu'environ une fois par minute : la notification peut arriver avec ce retard.
+function prevenir(titre, nom, debut) {
+  if (Date.now() - debut < 30000 || !document.hidden && document.hasFocus()) return;
+  if (localStorage.getItem("fily-notifier") === "non" || !("Notification" in window) || Notification.permission !== "granted") return;
+  const n = new Notification(titre, { body: nom, icon: "/static/favicon.ico", tag: nom });
+  n.onclick = () => { window.focus(); n.close(); };
+}
+
 // Fichier retiré de la liste : le serveur efface sa copie dans le dossier temporaire.
 function oublier(id) {
   if (id) fetch(`/api/job/${id}`, { method: "DELETE" }).catch(() => {});

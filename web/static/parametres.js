@@ -41,3 +41,31 @@ caseLimite.onchange = () => enregistrer(caseLimite, $("#param-statut"), { sans_l
 caseMenager.onchange = () => enregistrer(caseMenager, $("#menager-statut"), { menager: caseMenager.checked },
   (r) => (r.menager ? "Fily ménage le PC dès la prochaine conversion." : "Pleine puissance dès la prochaine conversion."));
 api("/api/parametres").then((r) => montrerMenager(r.menager, r.coeurs)).catch(() => {});
+
+// Notifications : réglage de ce navigateur (la permission est donnée au navigateur, pas à Fily).
+const caseNotifier = $("#notifier");
+function montrerNotifier() {
+  const actif = "Notification" in window && Notification.permission === "granted" && localStorage.getItem("fily-notifier") !== "non";
+  caseNotifier.checked = actif;
+  $("#notifier-etat").textContent = actif ? "Activé" : "Désactivé";
+}
+caseNotifier.onchange = async () => {
+  const statut = $("#notifier-statut");
+  if (!caseNotifier.checked) {
+    localStorage.setItem("fily-notifier", "non");
+    statut.textContent = "Plus de notification à la fin des conversions.";
+    statut.className = "enregistre ok";
+  } else if (!("Notification" in window)) {
+    statut.textContent = "Ce navigateur ne sait pas afficher de notification.";
+    statut.className = "enregistre erreur";
+  } else if (await Notification.requestPermission() === "granted") {
+    localStorage.removeItem("fily-notifier");
+    statut.textContent = "Activé : Windows préviendra à la fin d'une longue conversion.";
+    statut.className = "enregistre ok";
+  } else {
+    statut.textContent = "Le navigateur bloque les notifications de Fily : autorisez-les dans les paramètres du site (le cadenas à gauche de l'adresse), puis réessayez.";
+    statut.className = "enregistre erreur";
+  }
+  montrerNotifier();
+};
+montrerNotifier();

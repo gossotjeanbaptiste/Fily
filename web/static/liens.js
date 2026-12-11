@@ -191,6 +191,7 @@ function lancer(it) {
 }
 
 async function telechargerLien(it) {
+  const debut = Date.now();
   try {
     const { id } = await api("/api/lien/telecharger",
       JSON_POST({ url: it.url, target: it.target, height: it.height, fps: it.fps, title: it.info.title }));
@@ -200,8 +201,8 @@ async function telechargerLien(it) {
     for (;;) {
       if (!liens.includes(it)) return;
       const job = await api(`/api/job/${id}`);
-      if (job.status === "done") return recupere(it, job);
-      if (job.status === "error") throw new Error(job.error);
+      if (job.status === "done") { prevenir("Fily : vidéo récupérée", job.name, debut); return recupere(it, job); }
+      if (job.status === "error") { prevenir("Fily : le téléchargement a échoué", it.info.title, debut); throw new Error(job.error); }
       commence ||= job.progress != null;
       // pourcentage inconnu : avant le premier octet, ou pendant l'assemblage de l'image et du son
       etat(it, "working", job.progress != null ? "Récupération…" : commence ? "Assemblage…" : "Connexion au site…", job.progress);
