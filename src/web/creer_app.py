@@ -28,6 +28,8 @@ def creer_app():
         ("/api/download/<jid>", routes.telecharger, ["GET"]),
         ("/api/zip", routes.archive, ["POST"]),
         ("/api/quit", routes.quitter, ["POST"]),
+        ("/licences/", routes.licences, ["GET"]),
+        ("/licences/<path:nom>", routes.licences, ["GET"]),
     ):
         app.add_url_rule(regle, view_func=vue, methods=methodes)
     return app

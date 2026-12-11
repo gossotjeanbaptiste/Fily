@@ -12,6 +12,7 @@ a = Analysis(
     [str(RACINE / "src" / "__main__.py")],      # python src (fily.py, à la racine, ne sert que depuis le code)
     pathex=[str(RACINE / "src")],               # les paquets du code (fily, formats, conversion, web) sont dans src/
     datas=[(str(RACINE / "web" / "templates"), "web/templates"),
+           (str(RACINE / "licences"), "licences"),          # licences des composants embarqués
            (str(RACINE / "web" / "static"), "web/static")]
           + collect_data_files("imageio_ffmpeg")           # ffmpeg.exe embarqué (audio / vidéo)
           + collect_data_files("docx")                     # modèle de document Word vide
