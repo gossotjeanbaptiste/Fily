@@ -6,7 +6,7 @@ Une seconde page, **Télécharger une vidéo**, récupère une vidéo ou un son 
 
 | Famille  | Entrées                                             | Sorties                                    |
 |----------|-----------------------------------------------------|--------------------------------------------|
-| Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO    | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
+| Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS (textures de jeux) | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
 | Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA           | MP3, WAV, FLAC, OGG, M4A                   |
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV       | MP4, WEBM, MKV, MOV, AVI, GIF + audio      |
 | Données   | CSV, JSON, XLSX                                    | CSV, JSON, XLSX                            |

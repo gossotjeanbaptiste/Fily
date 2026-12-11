@@ -19,7 +19,7 @@ Fily (pronounced "fy-lee") converts files locally: drop files, pick a target for
 Online converters upload your files to someone else's server. Fily never does: the server runs on 127.0.0.1 and the files never leave the machine.
 
 ## Capabilities and Constraints
-- Images: PNG, JPG, WEBP, BMP, GIF, TIFF, ICO, and image → PDF (Pillow).
+- Images: PNG, JPG, WEBP, BMP, GIF, TIFF, ICO, DDS game textures as input (DXT1/3/5, BC4 to BC7, uncompressed), and image → PDF (Pillow).
 - Audio / video: MP3, WAV, FLAC, OGG, M4A, MP4, WEBM, MKV, MOV, AVI; video → audio and video → GIF (ffmpeg, bundled).
 - Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl).
 - Documents: Markdown and plain text → styled HTML page, PDF (xhtml2pdf, no network), Word (python-docx).

@@ -31,6 +31,16 @@ def test_image_transparente_vers_jpg_et_ico(tmp_path):
     assert convert(src, "pdf", tmp_path).read_bytes().startswith(b"%PDF")
 
 
+@pytest.mark.parametrize("compression", ["DXT1", "DXT3", "DXT5", None])   # None : texture non compressée
+def test_texture_dds_vers_images(tmp_path, compression):
+    src = tmp_path / "mur_diffuse.dds"
+    Image.new("RGBA", (64, 32), (200, 40, 90, 255)).save(src, **({"pixel_format": compression} if compression else {}))
+    assert "dds" not in targets("dds") and {"png", "jpg", "webp"} <= set(targets("dds"))
+    png = Image.open(convert(src, "png", tmp_path))
+    assert png.size == (64, 32) and all(abs(a - b) <= 8 for a, b in zip(png.convert("RGB").getpixel((5, 5)), (200, 40, 90)))
+    assert Image.open(convert(src, "jpg", tmp_path)).mode == "RGB"
+
+
 def test_donnees_csv_point_virgule_json_xlsx(tmp_path):
     src = tmp_path / "facture.csv"
     src.write_text("nom;montant\nCafé;3,50\nThé;2,80\n", encoding="cp1252")
@@ -75,3 +85,4 @@ def test_serveur_convertit_et_refuse_les_autres_sites(tmp_path):
     assert client.get(f"/api/download/{jid}", base_url=local).data[:4] == b"RIFF"
     assert client.get("/", base_url="http://evil.example").status_code == 403
     assert client.post("/api/quit", headers={"Origin": "http://evil.example"}, base_url="http://127.0.0.1:47815").status_code == 403
+
