@@ -16,6 +16,8 @@ def main():
     import mise_a_jour
     if mise_a_jour.au_demarrage():  # nouvelle version téléchargée et vérifiée : l'installeur relancera Fily
         return 0
+    import telechargement
+    telechargement.mettre_a_jour_outil()  # yt-dlp suit les changements des sites (au plus une fois par jour)
     import web
     threading.Timer(0.8, webbrowser.open, [fily.URL]).start()
     web.creer_app().run(host=fily.HOTE, port=fily.PORT, threaded=True)

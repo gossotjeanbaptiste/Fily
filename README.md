@@ -2,6 +2,7 @@
 
 Convertisseur de fichiers **100 % local** (prononcé « faï-li »). Fily tourne sur votre ordinateur, s'ouvre dans le
 navigateur, et vos fichiers ne quittent jamais la machine : pas de serveur distant, pas de connexion requise.
+Une seconde page, **Télécharger une vidéo**, récupère une vidéo ou un son à partir d'un lien (voir plus bas).
 
 | Famille  | Entrées                                             | Sorties                                    |
 |----------|-----------------------------------------------------|--------------------------------------------|
@@ -22,6 +23,21 @@ traitée comme un JPG, un fichier sans extension reçoit la sienne, et une archi
 Le texte (CSV, JSON, Markdown) n'a pas de signature : il est reconnu à sa forme, l'extension servant seulement à
 départager un CSV, un Markdown et un texte brut qui se ressemblent.
 
+## Télécharger une vidéo ou un son
+
+La page **Télécharger une vidéo** accepte un lien YouTube, TikTok, Instagram, X, SoundCloud, Vimeo… (plus de mille
+sites, grâce à [yt-dlp](https://github.com/yt-dlp/yt-dlp), embarqué comme programme à part).
+
+- Fily affiche les qualités **réellement disponibles** et, pour chacune, les **fps** possibles (une 4K peut exister
+  en 60 et en 30 fps) ; le maximum est présélectionné.
+- Formats : MP4, WEBM, MKV pour la vidéo ; MP3, M4A, WAV, FLAC, OGG pour le son.
+- Une playlist ajoute une ligne par élément (200 au plus), avec un format commun au choix.
+- Un fichier récupéré peut être envoyé à la page Convertir (vers GIF, AVI, MOV…), avec les mêmes garde-fous.
+- Les contenus qui demandent une connexion au site ne sont pas récupérables : Fily n'utilise ni compte ni cookies.
+
+Cette page est la seule qui contacte Internet (le site du lien) ; yt-dlp se met à jour depuis GitHub une fois par
+jour. À réserver à vos propres vidéos ou à du contenu libre de droits.
+
 ## Installer
 
 Téléchargez `Fily-X.Y.Z.msi` dans les [versions](https://github.com/gossotjeanbaptiste/fily/releases) et lancez-le :
@@ -39,8 +55,8 @@ Le serveur écoute sur `http://127.0.0.1:47815` uniquement et refuse les requêt
 
 **Mises à jour automatiques** (version installée seulement, comme LMAgent et MyCMS) : au lancement, Fily demande à
 GitHub la dernière version publiée. Si elle est plus récente, il télécharge le `.msi`, vérifie son empreinte SHA-256,
-l'installe avec la barre de progression de Windows et se relance. C'est la seule connexion de Fily à Internet ;
-sans connexion, il démarre normalement.
+l'installe avec la barre de progression de Windows et se relance. Avec la page Télécharger une vidéo, c'est la
+seule connexion de Fily à Internet ; sans connexion, il démarre normalement.
 
 Organisation du code (une fonction par fichier, comme LMAgent) :
 
@@ -50,9 +66,12 @@ src/fily/            démarrage : serveur local, ouverture du navigateur
 src/formats/         familles, extensions acceptées, formats de sortie autorisés
 src/detection/       vrai format d'un fichier d'après son contenu
 src/conversion/      images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX), documents/ (Markdown, texte)
+src/telechargement/  vidéo ou son depuis un lien (yt-dlp, copié dans %LOCALAPPDATA%\Fily pour se mettre à jour)
+src/mise_a_jour/     mise à jour automatique de Fily depuis les versions GitHub
 src/web/             serveur Flask : creer_app, routes/ (une route par fichier)
 web/                 templates/ (HTML) et static/ (CSS, JavaScript, polices, icône)
-installeur/          Fily.spec (PyInstaller) et Fily.wxs (WiX)
+installeur/          Fily.spec (PyInstaller), Fily.wxs (WiX), recuperer_yt_dlp.py (yt-dlp.exe vérifié, avant le build)
+outils/              lancer_interface.bat (lance Fily depuis le code)
 tests/
 ```
 

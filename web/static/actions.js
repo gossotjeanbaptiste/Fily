@@ -9,18 +9,10 @@ function refresh() {
 
 $("#all").onclick = () => items.filter((i) => ["idle", "error"].includes(i.state)).forEach(start);
 $("#clear").onclick = () => [...items].forEach(remove);
-$("#zip").onclick = async () => {
-  const ids = items.filter((i) => i.state === "done").map((i) => i.jobId);
-  try {
-    const r = await fetch("/api/zip", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
-    if (!r.ok) throw new Error((await r.json()).error);
-    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(await r.blob()), download: "fily.zip" });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  } catch (e) { alert(e.message || "Impossible de créer l'archive."); }
-};
+$("#zip").onclick = () => zipper(items.filter((i) => i.state === "done").map((i) => i.jobId));
 $("#quit").onclick = async () => {
-  if (items.some((i) => ["uploading", "working"].includes(i.state)) && !confirm("Des conversions sont en cours. Fermer Fily quand même ?")) return;
+  const occupe = items.some((i) => ["uploading", "working"].includes(i.state)) || liens.some((i) => i.state === "working");
+  if (occupe && !confirm("Des conversions ou des téléchargements sont en cours. Fermer Fily quand même ?")) return;
   await fetch("/api/quit", { method: "POST" }).catch(() => {});
   $("#bye").hidden = false;
 };
@@ -36,6 +28,8 @@ addEventListener("drop", (e) => {
   e.preventDefault();
   depth = 0;
   drop.classList.remove("over");
-  if (e.dataTransfer.files.length) add([...e.dataTransfer.files]);
+  if (!e.dataTransfer.files.length) return;
+  add([...e.dataTransfer.files]);
+  if (location.hash === "#telecharger") location.hash = "#convertir";   // déposés sur la page Télécharger : vers la conversion
 });
 refresh();

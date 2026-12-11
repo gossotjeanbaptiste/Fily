@@ -10,17 +10,21 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/" aria-label="Fily, accueil">
+  <a class="brand" href="#convertir" aria-label="Fily, accueil">
     <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fily-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B83FF"/><stop offset=".6" stop-color="#D946EF"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs><rect width="32" height="32" rx="8"/><path d="M11 23V9h10M11 16h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>Fily</span><small id="version"></small>
   </a>
-  <span class="badge" title="Le serveur de Fily n'écoute que sur cet ordinateur"><i class="dot"></i>100 % local sur 127.0.0.1</span>
+  <nav class="pages" aria-label="Pages">
+    <a href="#convertir" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span>Convertir</span></a>
+    <a href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Télécharger<span class="long"> une vidéo</span></span></a>
+  </nav>
+  <span class="badge" title="Le serveur de Fily n'écoute que sur cet ordinateur"><i class="dot"></i>Serveur local sur 127.0.0.1</span>
   <button class="btn ghost icon-btn" id="quit" type="button" title="Fermer Fily (arrête le serveur local)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.4 6.4a8 8 0 1 0 11.2 0"/></svg><span>Quitter</span>
   </button>
 </header>
 
-<main class="layout">
+<main class="layout" data-page="convertir">
   <section class="work" aria-labelledby="titre">
     <h1 id="titre">Convertir des fichiers</h1>
     <p class="lead">Tout se passe sur votre ordinateur. Aucun fichier n'est envoyé sur Internet.</p>
@@ -63,7 +67,57 @@
     </div>
     <div class="panel privacy">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      <p><b>Vos fichiers restent ici.</b> Fily tourne sur 127.0.0.1 et fonctionne sans connexion. Les fichiers convertis sont effacés à la fermeture. Seule la recherche de mise à jour, au lancement, contacte GitHub.</p>
+      <p><b>Vos fichiers restent ici.</b> Fily tourne sur 127.0.0.1 et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seule la recherche de mises à jour, au lancement, contacte GitHub.</p>
+    </div>
+  </aside>
+</main>
+
+<main class="layout" data-page="telecharger" hidden>
+  <section class="work" aria-labelledby="titre-tel">
+    <h1 id="titre-tel">Télécharger une vidéo ou un son</h1>
+    <p class="lead">Collez le lien d'une vidéo, d'un son ou d'une playlist : Fily le récupère dans le format, la qualité et le nombre de fps de votre choix.</p>
+
+    <form class="paste" id="paste">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+      <label class="sr" for="url">Lien d'une vidéo, d'un son ou d'une playlist</label>
+      <input id="url" type="url" required autocomplete="off" spellcheck="false" placeholder="Collez un lien YouTube, TikTok, Instagram, SoundCloud…">
+      <button class="btn primary" type="submit">Ajouter</button>
+    </form>
+    <p class="paste-note" id="paste-note">Pour vos propres vidéos ou du contenu libre de droits.</p>
+
+    <div class="panel list" id="list-lien" aria-live="polite">
+      <div class="list-head">
+        <h2>Téléchargements <span class="count" id="count-lien">0</span></h2>
+        <div class="tools">
+          <button class="btn ghost" id="clear-lien" type="button" disabled>Vider</button>
+          <button class="btn secondary" id="zip-lien" type="button" disabled>Tout enregistrer (.zip)</button>
+          <button class="btn primary" id="all-lien" type="button" disabled>Tout lancer</button>
+        </div>
+      </div>
+      <ul class="rows" id="rows-lien"></ul>
+      <div class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+        <p><b>Aucun lien pour l'instant.</b><br>Collez le lien d'une vidéo, d'un son ou d'une playlist : Fily affiche les qualités disponibles avant de télécharger.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>Sites pris en charge</h2>
+      <div class="sites"><span class="chip">YouTube</span><span class="chip">TikTok</span><span class="chip">Instagram</span><span class="chip">X</span><span class="chip">Facebook</span><span class="chip">SoundCloud</span><span class="chip">Vimeo</span><span class="chip">Twitch</span><span class="chip">Dailymotion</span><span class="chip">Reddit</span></div>
+      <p class="more">Et plus de mille autres, grâce à yt-dlp. Les contenus qui demandent une connexion au site ne sont pas récupérables.</p>
+    </div>
+    <div class="panel">
+      <h2>Cette session</h2>
+      <div class="stats">
+        <div><b id="stat-liens">0</b><span>liens récupérés</span></div>
+        <div><b id="stat-poids">0 o</b><span>récupérés au total</span></div>
+      </div>
+    </div>
+    <div class="panel privacy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p><b>Ce que fait cette page.</b> Fily contacte le site du lien et récupère le fichier sur votre ordinateur, où il est effacé à la fermeture. Rien d'autre n'est envoyé. yt-dlp se met à jour depuis GitHub une fois par jour.</p>
     </div>
   </aside>
 </main>
@@ -82,11 +136,44 @@
   </li>
 </template>
 
+<template id="row-lien">
+  <li class="row from-link" data-family="video">
+    <span class="thumb"></span>
+    <div class="file"><span class="name"></span><span class="meta"></span></div>
+    <div class="to pair">
+      <label><span class="sr">Format</span><select class="fmt"></select></label>
+      <label><span class="sr">Qualité</span><select class="qual"></select></label>
+      <label class="fps-l"><span class="sr">Images par seconde</span><select class="fps"></select></label>
+    </div>
+    <div class="state"><span class="label"></span><span class="bar"><b></b></span></div>
+    <div class="act">
+      <button class="btn link go" type="button" hidden>Lancer</button>
+      <a class="btn link dl" hidden>Enregistrer</a>
+      <button class="btn link conv" type="button" hidden>Convertir</button>
+      <button class="btn link retry" type="button" hidden>Réessayer</button>
+      <button class="btn ghost icon-btn rm" type="button" title="Retirer de la liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer</span></button>
+    </div>
+  </li>
+</template>
+
+<template id="groupe-lien">
+  <li class="group">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M18 15v6l4-3z"/></svg>
+    <span class="gname"></span>
+    <div class="tools">
+      <label><span class="sr">Format pour toute la playlist</span><select class="gfmt"></select></label>
+      <button class="btn ghost grm" type="button">Retirer la playlist</button>
+    </div>
+  </li>
+</template>
+
 <div class="bye" id="bye" hidden><p><b>Fily est fermé.</b><br>Vous pouvez fermer cet onglet. Relancez Fily depuis le menu Démarrer.</p></div>
 <script src="/static/outils.js"></script>
 <script src="/static/formats.js"></script>
 <script src="/static/fichiers.js"></script>
 <script src="/static/conversion.js"></script>
+<script src="/static/liens.js"></script>
+<script src="/static/pages.js"></script>
 <script src="/static/actions.js"></script>
 </body>
 </html>

@@ -25,6 +25,7 @@ Online converters upload your files to someone else's server. Fily never does: t
 - Documents: Markdown and plain text → styled HTML page, PDF (xhtml2pdf, no network), Word (python-docx).
 - The real format is always detected from the file content (magic bytes), never trusted from the extension; each family only converts within itself (images also to PDF).
 - Local only: listens on 127.0.0.1, opens the browser at launch.
+- Second page, "Télécharger une vidéo": paste a link (YouTube, TikTok, Instagram, SoundCloud…), pick format, quality and fps among what is really available, then save the file or send it to the Convertir page. Uses the bundled yt-dlp; this page (and the update checks) are the only network traffic. No accounts or cookies.
 - Installer: per-user `.msi`, no admin rights, upgrades replace the previous version.
 
 ## Brand Commitments

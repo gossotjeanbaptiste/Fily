@@ -11,9 +11,10 @@ Il est livré en `.msi` (PyInstaller + WiX v5). Voir `README.md` pour les format
 
 ```powershell
 pip install -r requirements.txt pytest
-python fily.py                                         # lance Fily
+python fily.py                                         # lance Fily (ou outils/lancer_interface.bat)
 python -m pytest                                       # toute la suite
 python -m pytest -k donnees                            # un sous-ensemble
+python installeur/recuperer_yt_dlp.py                   # yt-dlp.exe dans outils/ (requis par le build)
 python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 ```
 
@@ -25,10 +26,12 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `conversion/` : images, media (ffmpeg), donnees, documents.
   - `web/` : app Flask et routes.
   - `mise_a_jour/` : mise à jour automatique depuis les versions GitHub.
+  - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`).
   - `fily/` : point d'entrée.
   - `version.py` : numéro de version, remplacé par le tag à la publication.
-- `web/` : `templates/` et `static/` (JS découpé : outils, formats, fichiers, conversion, actions).
-- `installeur/` : `Fily.spec` et `Fily.wxs`.
+- `web/` : `templates/` et `static/` (JS découpé : outils, formats, fichiers, conversion, liens, pages, actions).
+- `installeur/` : `Fily.spec`, `Fily.wxs` et `recuperer_yt_dlp.py`.
+- `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` y est téléchargé, non versionné.
 - `tests/` : pytest, sans réseau.
 - `.github/workflows/` : `tests.yml` à chaque push, `publier.yml` sur un tag `vX.Y.Z`.
 
