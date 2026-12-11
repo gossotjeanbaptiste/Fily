@@ -109,7 +109,7 @@ function dessinerPistes(it) {
     const ordre = (anciens, nouveaux) => [...anciens.filter((i) => nouveaux.includes(i)), ...nouveaux.filter((i) => !anciens.includes(i))];
     const v = coches(`${nom}-v`), choisi = panneau.querySelector(".incruster select")?.value;
     it.choix = { video: v.length ? v[0] : choix.video, audio: ordre(choix.audio, coches(`${nom}-a`)),
-      sous_titres: coches(`${nom}-s`), incruster: choisi ? +choisi : null };
+      sous_titres: coches(`${nom}-s`).filter((i) => i !== +choisi), incruster: choisi ? +choisi : null };   // incrusté : pas aussi en piste
     if (it.state !== "idle") reset(it);
     dessinerPistes(it);
   };
