@@ -79,3 +79,71 @@ def test_entete_bluray(monkeypatch):
     assert (p[0]["largeur"], p[0]["ips"]) == (3840, 23.98) and p[1]["canaux"] == 8 and p[1]["titre"] == "TrueHD Atmos 7.1"
     assert (p[2]["canaux"], p[2]["debit"]) == (6, 640) and p[3]["image"] and p[3]["forcee"]
     assert media._meilleure(p, "audio") == 1
+
+
+def _genres(chemin):
+    return [(p["genre"], p.get("langue")) for p in media.pistes(EXE, chemin)]
+
+
+def test_par_defaut_garde_les_sous_titres(film, tmp_path):
+    """Sans choix : meilleure vidéo, l'audio « par défaut » (EN 5.1), et les sous-titres texte en pistes (MP4)."""
+    from conversion import convertir
+    sortie = convertir(film, "mp4", tmp_path)
+    assert _genres(sortie) == [("video", None), ("audio", "eng"), ("sous_titre", "fre"), ("sous_titre", "eng")]
+    assert media.pistes(EXE, sortie)[0]["largeur"] == 1280
+
+
+def test_pistes_choisies(film, tmp_path):
+    """Vidéo 360p, deux audios dans l'ordre choisi (le FR devient la piste par défaut), un seul sous-titre."""
+    from conversion import convertir
+    choix = {"video": 1, "audio": [2, 3], "sous_titres": [5], "incruster": None}
+    sortie = convertir(film, "mov", tmp_path, pistes=choix)   # MKV vers MKV : rien à convertir, donc MOV
+    p = media.pistes(EXE, sortie)
+    assert _genres(sortie) == [("video", None), ("audio", "fra"), ("audio", "eng"), ("sous_titre", "eng")]   # fre -> fra (MOV)
+    assert p[0]["largeur"] == 640 and p[1]["defaut"] and not p[2]["defaut"]
+
+
+def test_incrustation(film, tmp_path):
+    """Sous-titre FR dessiné dans l'image : l'image change en bas, là où passe le texte."""
+    from PIL import Image
+
+    from conversion import convertir
+    avec = convertir(film, "mp4", tmp_path, pistes={"audio": [3], "sous_titres": [], "incruster": 4})
+    sans = convertir(film, "mp4", tmp_path / "sans" if (tmp_path / "sans").mkdir() is None else None,
+                     pistes={"audio": [3], "sous_titres": []})
+    images = []
+    for f in (avec, sans):
+        _ffmpeg("-ss", "0.5", "-i", str(f), "-frames:v", "1", str(f.with_suffix(".png")))
+        images.append(Image.open(f.with_suffix(".png")).convert("L").crop((0, 600, 1280, 720)))
+    assert images[0].getextrema() != images[1].getextrema()   # du texte clair sur le fond uni
+    assert [g for g, _ in _genres(avec)] == ["video", "audio"]
+
+
+@pytest.mark.parametrize("cible,choix,message", [
+    ("avi", {"audio": [2, 3]}, "Une seule piste audio"),
+    ("avi", {"sous_titres": [4]}, "ne garde pas de sous-titres"),
+    ("gif", {"audio": [2]}, "pas de son"),
+    ("mp4", {"audio": [99]}, "introuvable"),
+    ("mp4", {"video": 2}, "introuvable"),
+])
+def test_choix_impossibles(film, tmp_path, cible, choix, message):
+    from conversion import ErreurConversion, convertir
+    with pytest.raises(ErreurConversion, match=message):
+        convertir(film, cible, tmp_path, pistes=choix)
+
+
+def test_son_seul_de_la_piste_choisie(film, tmp_path):
+    from conversion import convertir
+    sortie = convertir(film, "mp3", tmp_path, pistes={"audio": [2]})
+    assert [p["canaux"] for p in media.pistes(EXE, sortie)] == [2]   # la piste FR stéréo, pas la 5.1
+
+
+def test_sous_titre_dessine_garde_seulement_en_mkv():
+    p = [{"index": 0, "genre": "video", "largeur": 1, "hauteur": 1, "ips": 1, "debit": None},
+         {"index": 1, "genre": "sous_titre", "image": True, "forcee": False, "codec": "hdmv_pgs_subtitle"}]
+    from conversion import ErreurConversion
+    assert media._possible(p, "mkv")["sous_titres"] == [1] and media._possible(p, "mp4")["sous_titres"] == []
+    with pytest.raises(ErreurConversion, match="qu'en MKV"):
+        media._carte(p, {"sous_titres": [1]}, "mp4", "film.mkv")
+    with pytest.raises(ErreurConversion, match="pas encore être incrusté"):
+        media._carte(p, {"incruster": 1}, "mp4", "film.mkv")

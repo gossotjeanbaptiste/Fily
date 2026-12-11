@@ -1,20 +1,31 @@
 import subprocess
+from pathlib import Path
 
 import conversion
 import parametres
 from conversion import media
 
 
-def convertir_media(source, sortie, cible, progression):
+def convertir_media(source, sortie, cible, progression, pistes=None):
+    """pistes : {video, audio: [...], sous_titres: [...], incruster} (index des flux) ; None : choix par défaut."""
     exe = media.ffmpeg_exe()
     if not exe:
         raise conversion.ErreurConversion("ffmpeg est introuvable : impossible de convertir l'audio ou la vidéo.")
     total = media.duree(exe, source)
-    cmd = [exe, "-hide_banner", "-loglevel", "error", "-nostats", "-progress", "pipe:1", "-y", "-i", str(source),
-           *media.ARGUMENTS[cible], *(["-threads", str(n)] if (n := parametres.coeurs()) else []), str(sortie)]
+    liste = media.pistes(exe, source)
+    carte, incrustation = media._carte(liste, pistes or media._defaut(liste, cible), cible, source.name)
+    options = list(media.ARGUMENTS[cible])
+    if incrustation:   # sous-titre dessiné dans l'image, avant le reste des filtres (GIF)
+        if "-vf" in options:
+            options[options.index("-vf") + 1] = f"{incrustation},{options[options.index('-vf') + 1]}"
+        else:
+            options += ["-vf", incrustation]
+    # lancé dans le dossier du fichier : le filtre d'incrustation le désigne par son seul nom
+    cmd = [exe, "-hide_banner", "-loglevel", "error", "-nostats", "-progress", "pipe:1", "-y", "-i", source.name,
+           *carte, *options, *(["-threads", str(n)] if (n := parametres.coeurs()) else []), str(Path(sortie).resolve())]
     # stderr jeté : un tuyau non lu bloquerait ffmpeg une fois plein
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, errors="replace",
-                          creationflags=media.SANS_FENETRE | parametres.priorite()) as proc:
+                          creationflags=media.SANS_FENETRE | parametres.priorite(), cwd=source.parent) as proc:
         parametres.brider(proc)   # plafond de la jauge Ménager le PC
         for ligne in proc.stdout:  # lignes « out_time_us=12345678 » envoyées par -progress
             if total and ligne.startswith("out_time_us=") and ligne[12:].strip().isdigit():
