@@ -298,6 +298,16 @@ select option { background: #1B1E26; }
 .question summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
 .question p { margin: -4px 0 16px; color: var(--mute); max-width: 68ch; }
 .question p b { color: var(--ink); }
+/* ouverture douce : la réponse se déplie (hauteur jusqu'à auto) puis apparaît en glissant ; refermée de même.
+   Navigateur sans ::details-content : ouverture instantanée, comme avant. */
+.faq { interpolate-size: allow-keywords; }
+.question::details-content { block-size: 0; overflow: clip;
+  transition: block-size .34s var(--ease), content-visibility .34s allow-discrete; }
+.question[open]::details-content { block-size: auto; }
+.question p { opacity: 0; translate: 0 -6px; transition: opacity .2s, translate .34s var(--ease); }
+.question[open] p { opacity: 1; translate: 0 0; transition-delay: .06s; }
+@starting-style { .question[open] p { opacity: 0; translate: 0 -6px; } }   /* la réponse n'était pas rendue : point de départ */
+.question summary { transition: color .15s; }
 @media (max-width: 1000px) { .top .aide { margin-left: auto; } .top #quit { margin-left: 0; } }   /* boutons de droite groupés */
 @media (max-width: 760px) { .top { gap: 8px; } }
 @media (max-width: 640px) {   /* onglets en icônes seules ; le nom reste lu (clip, pas display: none) */
