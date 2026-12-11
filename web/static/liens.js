@@ -219,9 +219,9 @@ function recupere(it, job) {
   a.setAttribute("download", job.name);
   statsLien.n++;
   statsLien.poids += job.size;
-  $("#stat-liens").textContent = statsLien.n;
+  chiffre($("#stat-liens"), String(statsLien.n));
   $("#stat-liens").nextElementSibling.textContent = statsLien.n > 1 ? "liens récupérés" : "lien récupéré";
-  $("#stat-poids").textContent = fmtSize(statsLien.poids);
+  chiffre($("#stat-poids"), fmtSize(statsLien.poids));
   metaLien(it);
   etat(it, "done", "Récupéré");
 }

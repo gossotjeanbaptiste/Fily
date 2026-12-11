@@ -19,13 +19,22 @@
 [hidden] { display: none !important; }
 html { background: var(--bg); }
 body { margin: 0; font: 14px/1.5 Geist, "Segoe UI", system-ui, sans-serif; color: var(--ink); min-height: 100vh;
-  background: /* lueurs d'ambiance : violet/magenta en haut à gauche, jaune/orangé en bas à droite */
-    radial-gradient(60vw 55vh at 0% 0%, rgba(217, 70, 239, .34), transparent 70%),
-    radial-gradient(55vw 45vh at 45% -10%, rgba(124, 92, 255, .30), transparent 70%),
-    radial-gradient(55vw 60vh at 100% 100%, rgba(251, 146, 60, .30), transparent 70%),
-    radial-gradient(40vw 40vh at 70% 105%, rgba(250, 204, 21, .20), transparent 70%),
-    var(--bg) fixed;
   -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+/* lueurs d'ambiance (violet/magenta en haut à gauche, jaune/orangé en bas à droite) : deux couches fixes qui dérivent
+   lentement, à des rythmes différents, derrière tout (comme LMAgent) */
+body::before, body::after { content: ""; position: fixed; inset: -12vmax; z-index: -1; pointer-events: none; }
+body::before { background: radial-gradient(60vw 55vh at 12% 10%, rgba(217, 70, 239, .34), transparent 70%),
+                           radial-gradient(55vw 45vh at 50% 2%, rgba(124, 92, 255, .30), transparent 70%);
+  animation: derive-1 40s ease-in-out infinite alternate; }
+body::after { background: radial-gradient(55vw 60vh at 88% 90%, rgba(251, 146, 60, .30), transparent 70%),
+                          radial-gradient(40vw 40vh at 64% 96%, rgba(250, 204, 21, .20), transparent 70%);
+  animation: derive-2 55s ease-in-out infinite alternate; }
+@keyframes derive-1 { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.1); } }
+@keyframes derive-2 { to { transform: translate3d(-5vmax, -4vmax, 0) scale(1.08) rotate(6deg); } }
+
+/* entrée des blocs en cascade (classe et --i posées par cascade(), effets.js) ; « backwards » : rien ne reste après */
+@keyframes entree { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+.entre { animation: entree .45s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
 ::selection { background: var(--acc); color: var(--acc-ink); }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 * { scrollbar-color: var(--line-2) transparent; }
@@ -137,11 +146,14 @@ select option { background: #1B1E26; }
 .privacy b { color: var(--ink); }
 
 /* onglets des deux pages, dans la barre du haut */
-.pages { display: flex; gap: 4px; margin-left: 18px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.pages { position: relative; display: flex; gap: 4px; margin-left: 18px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .pages a { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 7px; color: var(--mute); font-weight: 600; text-decoration: none; transition: background-color .15s, color .15s; }
 .pages a svg { width: 16px; height: 16px; }
 .pages a:hover { color: var(--ink); }
-.pages a[aria-current="page"] { background: var(--raise); color: var(--ink); }
+.pages a { position: relative; z-index: 1; }
+.pages a[aria-current="page"] { color: var(--ink); }
+.pastille { position: absolute; top: 3px; left: 3px; height: 32px; border-radius: 7px; background: var(--raise); }
+.pages.pret .pastille { transition: transform .35s var(--ease), width .35s var(--ease); }
 .pages a, .badge { white-space: nowrap; }
 @media (max-width: 1000px) { .top .badge { display: none; } #quit { margin-left: auto; } }
 
@@ -277,5 +289,27 @@ select option { background: #1B1E26; }
   .fily-licence { flex-wrap: wrap; } .fily-actions { margin-left: 0; width: 100%; } .fily-actions .btn { flex: 1; }
   .outils-licences { flex-direction: column; align-items: stretch; } .recherche { max-width: none; }
 }
+
+/* survols et petites réactions (souris seulement : un écran tactile déclenche de faux survols) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):not(.link):hover { transform: translateY(-1px); }
+  .btn.primary:not(:disabled):hover { box-shadow: 0 8px 22px -10px rgba(199, 107, 245, .8); }
+  .composants li:hover { border-color: rgba(139, 131, 255, .45); transform: translateY(-2px); }
+  .drop:hover .drop-icon { transform: translateY(-3px); }
+}
+.row.error .label { display: inline-block; animation: refuse .32s var(--ease); }   /* conversion refusée : brève secousse */
+@keyframes refuse { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.row.done .label { display: inline-block; animation: termine .35s var(--ease); }   /* conversion finie : le mot « Terminé » ressort */
+@keyframes termine { from { opacity: 0; transform: scale(.85); } }
+.row.done .thumb { animation: lueur-ok .9s ease-out; }
+@keyframes lueur-ok { from { box-shadow: 0 0 0 0 rgba(61, 214, 140, .55); } to { box-shadow: 0 0 0 10px rgba(61, 214, 140, 0); } }
+/* fenêtre du texte d'une licence : grandit légèrement en apparaissant, le fond s'assombrit ; repart plus vite */
+.texte-licence { opacity: 0; transform: scale(.96);
+  transition: opacity .15s ease-in-out, transform .15s ease-in-out, overlay .15s allow-discrete, display .15s allow-discrete; }
+.texte-licence[open] { opacity: 1; transform: none; transition-duration: .22s; transition-timing-function: var(--ease); }
+@starting-style { .texte-licence[open] { opacity: 0; transform: scale(.96); } }
+.texte-licence::backdrop { transition: opacity .15s ease, overlay .15s allow-discrete, display .15s allow-discrete; opacity: 0; }
+.texte-licence[open]::backdrop { opacity: 1; transition-duration: .22s; }
+@starting-style { .texte-licence[open]::backdrop { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

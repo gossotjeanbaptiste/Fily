@@ -3,6 +3,8 @@ const recherche = document.querySelector("#recherche"), compte = document.queryS
 const fenetre = document.querySelector("#texte"), contenu = document.querySelector("#texte-contenu");
 const onglets = document.querySelector("#texte-fichiers"), textes = new Map();
 
+cascade(document, ".licences > :not(.groupe-licences), .groupe-licences > h2, .composants li");
+
 recherche.addEventListener("input", () => {
   const mots = recherche.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   let n = 0;

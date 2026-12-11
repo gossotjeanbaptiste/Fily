@@ -65,9 +65,9 @@ function done(it, job) {
   }
   stats.n++;
   stats.saved += Math.max(diff, 0);
-  $("#stat-n").textContent = stats.n;
+  chiffre($("#stat-n"), String(stats.n));
   $("#stat-n").nextElementSibling.textContent = stats.n > 1 ? "fichiers convertis" : "fichier converti";
-  $("#stat-saved").textContent = stats.saved ? fmtSize(stats.saved) : "0 o";
+  chiffre($("#stat-saved"), stats.saved ? fmtSize(stats.saved) : "0 o");
   setState(it, "done", "Terminé");
 }
 
