@@ -192,8 +192,16 @@ select option { background: #1B1E26; }
 .bye { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--bg); text-align: center; color: var(--mute); font-size: 15px; }
 .bye b { color: var(--ink); font-size: 20px; }
 
-.privacy a.licences { color: var(--faint); text-decoration: underline; text-underline-offset: 2px; }
-.privacy a.licences:hover { color: var(--mute); }
+/* pied de page, commun à toutes les pages : ce que Fily fait (ou pas) de vos fichiers */
+.pied { max-width: 1240px; margin: -32px auto 0; padding: 20px 28px 32px; display: flex; align-items: center; gap: 24px;
+  border-top: 1px solid var(--line); }
+.pied .privacy { flex: 1; align-items: center; }
+.pied .privacy p { margin: 0; }
+.pied svg { width: 20px; height: 20px; flex: none; }
+/* lien plus clair que le texte : il tombe sur la lueur jaune orangé du coin bas à droite */
+.pied .lien-licences { flex: none; color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); text-underline-offset: 3px; transition: text-decoration-color .15s; }
+.pied .lien-licences:hover { text-decoration-color: var(--ink); }
 
 /* Page Unreal */
 .row[data-family="unreal"] { --fam: var(--unreal); }
@@ -388,6 +396,7 @@ select option { background: #1B1E26; }
 .texte-licence pre { margin: 0; padding: 16px 22px 22px; overflow: auto; flex: 1; white-space: pre-wrap; overflow-wrap: anywhere;
   font: 12.5px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #C9CCD6; }
 @media (max-width: 720px) {
+  .pied { flex-wrap: wrap; gap: 10px; padding: 16px 16px 28px; }
   .licences { padding: 28px 16px 56px; } .licences h1 { font-size: 27px; }
   .fily-licence { flex-wrap: wrap; } .fily-actions { margin-left: 0; width: 100%; } .fily-actions .btn { flex: 1; }
   .outils-licences { flex-direction: column; align-items: stretch; } .recherche { max-width: none; }
