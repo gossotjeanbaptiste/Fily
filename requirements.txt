@@ -7,3 +7,4 @@ imageio-ffmpeg>=0.5    # ffmpeg embarqué (audio / vidéo)
 markdown>=3.5          # Markdown vers HTML
 xhtml2pdf>=0.2.11      # HTML vers PDF (sans rien télécharger)
 python-docx>=1.1       # Word (.docx)
+pystray>=0.19          # icône près de l'horloge (Ouvrir, Quitter)

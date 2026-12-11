@@ -6,6 +6,7 @@ Organisation du code (src/ : un dossier par sujet, une fonction par fichier) :
     detection/     vrai format d'un fichier d'après son contenu (jamais d'après l'extension)
     conversion/    conversions : images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX), documents/ (Markdown, texte)
     mise_a_jour/   mise à jour automatique depuis les versions publiées sur GitHub
+    icone_tache/   icône près de l'horloge (Ouvrir, Quitter)
     web/           serveur Flask local : creer_app, routes/ (une route par fichier)
 Les fichiers de l'interface (HTML, CSS, JavaScript, polices) sont dans web/ à la racine du projet.
 """
