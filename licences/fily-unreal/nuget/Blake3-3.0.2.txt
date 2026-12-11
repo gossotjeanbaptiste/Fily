@@ -1,0 +1,4 @@
+Licence : BSD-2-Clause
+Copyright : Alexandre Mutel
+Projet : https://github.com/xoofx/Blake3.NET
+

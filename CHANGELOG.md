@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Vraie page **Licences** (lien « Licences des composants ») : la licence de Fily en tête, les 75 composants par groupe avec version, licence et site du projet, recherche, et texte complet de chaque licence dans une fenêtre.
+
 ### Modifié
 - Fily est publié sous licence PolyForm Noncommercial 1.0.0 (`LICENSE.md`) : usage, modification et partage libres sans but commercial.
 

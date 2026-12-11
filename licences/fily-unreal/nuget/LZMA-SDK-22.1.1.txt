@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : (c) 2023 Mihir Mone
+Projet : https://github.com/monemihir/LZMA-SDK
+

@@ -88,9 +88,11 @@ def test_serveur_convertit_et_refuse_les_autres_sites(tmp_path):
 
 
 
-def test_licences_servies_en_texte():
+def test_page_et_textes_des_licences():
     client = create_app().test_client()
     r = client.get("/licences/", base_url="http://127.0.0.1:47815")
-    assert r.status_code == 200 and r.mimetype == "text/plain" and "ffmpeg" in r.get_data(as_text=True)
+    page = r.get_data(as_text=True)
+    assert r.status_code == 200 and r.mimetype == "text/html"
+    assert "ffmpeg" in page and "PolyForm Noncommercial" in page and 'data-fichiers="programmes/ffmpeg-GPL-3.0.txt|' in page
     assert client.get("/licences/programmes/ffmpeg-GPL-3.0.txt", base_url="http://127.0.0.1:47815").status_code == 200
     assert client.get("/licences/../src/version.py", base_url="http://127.0.0.1:47815").status_code == 404

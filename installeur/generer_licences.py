@@ -2,6 +2,7 @@
 À relancer quand une dépendance change (python installeur/generer_licences.py), puis commiter licences/.
 Lit les paquets Python installés et les paquets NuGet de outils-unreal ; télécharge les textes absents du PC."""
 import importlib.metadata as meta
+import json
 import re
 import shutil
 import subprocess
@@ -46,25 +47,44 @@ def _paquets_python():
     return sorted(vus.values(), key=lambda d: d.metadata["Name"].lower())
 
 
-def _python(lignes):
+def _projet(dist):
+    """Adresse du projet d'un paquet Python (Home-page, sinon la première Project-URL utile)."""
+    urls = dict(reversed([[x.strip() for x in u.split(",", 1)] for u in dist.metadata.get_all("Project-URL") or []]))
+    for cle in ("Homepage", "homepage", "Home", "Source", "Source Code", "Repository", "Code", "Documentation"):
+        if urls.get(cle):
+            return urls[cle]
+    return dist.metadata.get("Home-page") or next(iter(urls.values()), "")
+
+
+def _licence_python(dist):
+    """Licence courte d'un paquet Python : License-Expression, sinon License, sinon le classifieur « License :: »."""
+    licence = dist.metadata.get("License-Expression") or (dist.metadata.get("License") or "").split("\n")[0]
+    if not licence or len(licence) > 40:
+        classes = [c.split("::")[-1].strip() for c in dist.metadata.get_all("Classifier") or [] if c.startswith("License ::")]
+        licence = classes[0] if classes else licence
+    return licence[:40]
+
+
+def _python(composants):
     for dist in _paquets_python():
         nom, version = dist.metadata["Name"], dist.version
-        licence = dist.metadata.get("License-Expression") or (dist.metadata.get("License") or "").split("\n")[0][:60]
+        licence = _licence_python(dist)
         fichiers = [f for f in dist.files or [] if NOMS_LICENCE.search(f.name) and f.suffix not in (".py", ".pyc")]
         textes = [f"===== {f} =====\n{Path(f.locate()).read_text(encoding='utf-8', errors='replace')}" for f in fichiers
-              if Path(f.locate()).is_file()]
+                  if Path(f.locate()).is_file()]
         if not textes:
-            textes = [f"Licence : {licence or 'voir le projet'}\nProjet : {dist.metadata.get('Home-page') or ''}"]
+            textes = [f"Licence : {licence or 'voir le projet'}\nProjet : {_projet(dist)}"]
         (SORTIE / "python" / f"{nom}-{version}.txt").write_text("\n\n".join(textes), encoding="utf-8")
-        lignes.append(f"| {nom} | {version} | {licence or 'voir le fichier'} | `python/{nom}-{version}.txt` |")
+        composants.append(dict(groupe="Bibliothèques Python", nom=nom, version=version, licence=licence or "voir le texte",
+                               projet=_projet(dist), fichiers=[f"python/{nom}-{version}.txt"]))
     shutil.copyfile(Path(sys.base_prefix) / "LICENSE.txt", SORTIE / "python" / "Python.txt")
-    lignes.append(f"| Python | {sys.version.split()[0]} | PSF-2.0 | `python/Python.txt` |")
+    composants.append(dict(groupe="Bibliothèques Python", nom="Python", version=sys.version.split()[0], licence="PSF-2.0",
+                           projet="https://www.python.org", fichiers=["python/Python.txt"]))
 
 
-def _nuget(lignes):
+def _nuget(composants):
     sortie = subprocess.run(["dotnet", "list", str(RACINE / "outils-unreal"), "package", "--include-transitive"],
                             capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
-    blocs = []
     for nom, version in re.findall(r">\s+(\S+)\s+(?:\S+\s+)?(\d[\w.\-]*)\s*$", sortie, re.M):
         dossier = NUGET / nom.lower() / version
         nuspec = next(dossier.glob("*.nuspec"), None)
@@ -75,22 +95,27 @@ def _nuget(lignes):
         licence = champ("}license") or champ("licenseUrl")
         textes = [f.read_text(encoding="utf-8", errors="replace") for f in dossier.rglob("*")
                   if f.is_file() and NOMS_LICENCE.search(f.stem) and f.suffix.lower() in (".txt", ".md", "")]
-        blocs.append(f"===== {nom} {version} =====\nLicence : {licence}\nCopyright : {champ('}copyright')}\n"
-                     f"Projet : {champ('}projectUrl')}\n" + "\n".join(textes))
-        lignes.append(f"| {nom} | {version} | {licence or 'voir le fichier'} | `fily-unreal/paquets-nuget.txt` |")
-    (SORTIE / "fily-unreal" / "paquets-nuget.txt").write_text("\n\n".join(blocs), encoding="utf-8")
+        (SORTIE / "fily-unreal" / "nuget" / f"{nom}-{version}.txt").write_text(
+            f"Licence : {licence}\nCopyright : {champ('}copyright')}\nProjet : {champ('}projectUrl')}\n\n" + "\n".join(textes),
+            encoding="utf-8")
+        composants.append(dict(groupe="Bibliothèques .NET (fily-unreal)", nom=nom, version=version,
+                               licence=licence or "voir le texte", projet=champ("}projectUrl"),
+                               fichiers=[f"fily-unreal/nuget/{nom}-{version}.txt"]))
     for nom in ("LICENSE.txt", "ThirdPartyNotices.txt"):
         shutil.copyfile(DOTNET / nom, SORTIE / "fily-unreal" / f"dotnet-{nom}")
-    lignes.append("| Runtime .NET | 10 | MIT | `fily-unreal/dotnet-LICENSE.txt`, `dotnet-ThirdPartyNotices.txt` |")
+    composants.append(dict(groupe="Bibliothèques .NET (fily-unreal)", nom="Runtime .NET", version="10", licence="MIT",
+                           projet="https://dotnet.microsoft.com",
+                           fichiers=["fily-unreal/dotnet-LICENSE.txt", "fily-unreal/dotnet-ThirdPartyNotices.txt"]))
 
 
 def main():
     shutil.rmtree(SORTIE, ignore_errors=True)
-    for sous in ("python", "programmes", "fily-unreal", "polices"):
+    for sous in ("python", "programmes", "fily-unreal/nuget", "polices"):
         (SORTIE / sous).mkdir(parents=True)
     for chemin, url in TEXTES.items():
         with urllib.request.urlopen(url, timeout=30) as r:
             (SORTIE / chemin).write_bytes(r.read())
+    shutil.copyfile(RACINE / "LICENSE.md", SORTIE / "Fily-LICENSE.md")
     import imageio_ffmpeg
     version_ffmpeg = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-version"], capture_output=True, text=True).stdout
     (SORTIE / "programmes" / "ffmpeg-LISEZMOI.txt").write_text(
@@ -98,35 +123,38 @@ def main():
         "Cette version est compilée avec --enable-gpl --enable-version3 : elle est sous licence GPL 3 (ffmpeg-GPL-3.0.txt).\n"
         "Code source : https://ffmpeg.org/download.html ; compilation utilisée : https://www.gyan.dev/ffmpeg/builds/ ;\n"
         "paquet : https://github.com/imageio/imageio-ffmpeg\n\n" + version_ffmpeg, encoding="utf-8")
-    lignes = []
-    _python(lignes)
-    _nuget(lignes)
-    (SORTIE / "LISEZMOI.md").write_text(f"""# Licences des composants de Fily
-
-Fily embarque les programmes et bibliothèques ci-dessous. Chacun garde sa licence ; le texte complet est dans ce dossier.
-Fichier généré par `python installeur/generer_licences.py`.
-
-## Programmes à part
-
-| Composant | Licence | Fichiers |
-|-----------|---------|----------|
-| ffmpeg (audio et vidéo) | GPL 3 | `programmes/ffmpeg-GPL-3.0.txt`, `programmes/ffmpeg-LISEZMOI.txt` (code source) |
-| yt-dlp (page Télécharger une vidéo) | Unlicense, et les licences de ce qu'il embarque | `programmes/yt-dlp-LICENSE.txt`, `programmes/yt-dlp-THIRD_PARTY_LICENSES.txt` |
-| fily-unreal (page Unreal), avec CUE4Parse | Apache 2.0 | `fily-unreal/CUE4Parse-LICENSE.txt`, `fily-unreal/CUE4Parse-NOTICE.txt` |
-
-## Police
-
-| Composant | Licence | Fichier |
-|-----------|---------|---------|
-| Geist | SIL Open Font License 1.1 | `polices/Geist-OFL.txt` |
-
-## Bibliothèques
-
-| Composant | Version | Licence | Fichier |
-|-----------|---------|---------|---------|
-{chr(10).join(lignes)}
-""", encoding="utf-8")
-    print(f"{len(lignes)} composants dans {SORTIE}")
+    composants = [
+        dict(groupe="Fily", nom="Fily", version="", licence="PolyForm Noncommercial 1.0.0",
+             role="Usage, modification et partage libres sans but commercial. Usage commercial réservé à son auteur.",
+             projet="https://github.com/gossotjeanbaptiste/Fily", fichiers=["Fily-LICENSE.md"]),
+        dict(groupe="Programmes à part", nom="ffmpeg", version=version_ffmpeg.split()[2].split("-")[0] if version_ffmpeg else "",
+             licence="GPL-3.0", role="Audio et vidéo (conversion, page Télécharger une vidéo)", projet="https://ffmpeg.org",
+             fichiers=["programmes/ffmpeg-GPL-3.0.txt", "programmes/ffmpeg-LISEZMOI.txt"]),
+        dict(groupe="Programmes à part", nom="yt-dlp", version="", licence="Unlicense",
+             role="Page Télécharger une vidéo", projet="https://github.com/yt-dlp/yt-dlp",
+             fichiers=["programmes/yt-dlp-LICENSE.txt", "programmes/yt-dlp-THIRD_PARTY_LICENSES.txt"]),
+        dict(groupe="Programmes à part", nom="CUE4Parse", version="", licence="Apache-2.0",
+             role="Page Unreal (programme fily-unreal)", projet="https://github.com/FabianFG/CUE4Parse",
+             fichiers=["fily-unreal/CUE4Parse-LICENSE.txt", "fily-unreal/CUE4Parse-NOTICE.txt"]),
+        dict(groupe="Police", nom="Geist", version="", licence="OFL-1.1", role="Police de l'interface",
+             projet="https://vercel.com/font", fichiers=["polices/Geist-OFL.txt"]),
+    ]
+    _python(composants)
+    _nuget(composants)
+    for c in composants:   # noms de licence homogènes ; une adresse ou « LICENSE » renvoie au texte joint
+        c["licence"] = re.sub(r" License$", "", c["licence"])
+        if c["licence"].startswith("http") or c["licence"] == "LICENSE":
+            c["licence"] = "voir le texte"
+    (SORTIE / "composants.json").write_text(json.dumps(composants, ensure_ascii=False, indent=1), encoding="utf-8")
+    lignes = [f"| {c['groupe']} | {c['nom']} | {c['version']} | {c['licence']} | "
+              + ", ".join(f"`{f}`" for f in c["fichiers"]) + " |" for c in composants]
+    (SORTIE / "LISEZMOI.md").write_text(
+        "# Licences des composants de Fily\n\nFily embarque les programmes et bibliothèques ci-dessous. Chacun garde sa "
+        "licence ; le texte complet est dans ce dossier. Dans Fily, le lien « Licences » de la page Convertir les "
+        "présente sur une page.\nFichier généré par `python installeur/generer_licences.py` (avec `composants.json`).\n\n"
+        "| Groupe | Composant | Version | Licence | Fichiers |\n|--------|-----------|---------|---------|----------|\n"
+        + "\n".join(lignes) + "\n", encoding="utf-8")
+    print(f"{len(composants)} composants dans {SORTIE}")
 
 
 if __name__ == "__main__":

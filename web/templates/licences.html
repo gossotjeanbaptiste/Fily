@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Fily, licences</title>
+<link rel="icon" href="/static/favicon.ico">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="page-licences">
+<header class="top">
+  <a class="brand" href="/" aria-label="Fily, accueil">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fily-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B83FF"/><stop offset=".6" stop-color="#D946EF"/><stop offset="1" stop-color="#FB923C"/></linearGradient></defs><rect width="32" height="32" rx="8"/><path d="M11 23V9h10M11 16h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Fily</span>
+  </a>
+  <a class="btn ghost retour" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Retour à Fily</a>
+</header>
+
+<main class="licences">
+  <section class="hero">
+    <p class="eyebrow">Licences</p>
+    <h1>Fily et ses composants</h1>
+    <p class="sub">Fily embarque {{ total }} programmes et bibliothèques. Chacun garde sa propre licence, dont le texte complet est installé avec Fily.</p>
+  </section>
+
+  <article class="fily-licence">
+    <svg class="mark grand" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M11 23V9h10M11 16h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="fily-texte">
+      <h2>Fily <span class="chip licence">{{ fily.licence }}</span></h2>
+      <p>{{ fily.role }}</p>
+      <p class="copyright">Copyright (c) 2026 Jean-Baptiste GOSSOT</p>
+    </div>
+    <div class="fily-actions">
+      <button class="btn primary" type="button" data-nom="Fily" data-licence="{{ fily.licence }}" data-fichiers="{{ fily.fichiers | join('|') }}">Lire la licence</button>
+      <a class="btn secondary" href="{{ fily.projet }}" target="_blank" rel="noopener">Voir le projet</a>
+    </div>
+  </article>
+
+  <div class="outils-licences">
+    <label class="recherche">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <span class="sr">Rechercher</span>
+      <input id="recherche" type="search" placeholder="Rechercher un composant ou une licence" autocomplete="off">
+    </label>
+    <p class="compte" id="compte" aria-live="polite">{{ total }} composants</p>
+  </div>
+
+  {% for groupe, composants in groupes %}
+  <section class="groupe-licences">
+    <h2>{{ groupe }} <span class="nb">{{ composants | length }}</span></h2>
+    <ul class="composants">
+      {% for c in composants %}
+      <li data-cherche="{{ (c.nom ~ ' ' ~ c.licence ~ ' ' ~ (c.role or '')) | lower }}">
+        <div class="tete">
+          <strong>{{ c.nom }}</strong>
+          {% if c.version %}<span class="version">{{ c.version }}</span>{% endif %}
+        </div>
+        {% if c.role %}<p class="role">{{ c.role }}</p>{% endif %}
+        <div class="pied">
+          <span class="chip licence">{{ c.licence }}</span>
+          <span class="actions">
+            <button class="btn link" type="button" aria-label="Lire la licence de {{ c.nom }}" data-nom="{{ c.nom }}" data-licence="{{ c.licence }}" data-fichiers="{{ c.fichiers | join('|') }}">Lire</button>
+            {% if c.projet %}<a class="projet" href="{{ c.projet }}" target="_blank" rel="noopener" title="Site du projet" aria-label="Site du projet {{ c.nom }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>{% endif %}
+          </span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p class="vide-recherche" id="vide" hidden>Aucun composant ne correspond à cette recherche.</p>
+</main>
+
+<dialog id="texte" class="texte-licence" aria-labelledby="texte-titre">
+  <header>
+    <div>
+      <h2 id="texte-titre"></h2>
+      <span class="chip licence" id="texte-licence"></span>
+    </div>
+    <button class="btn ghost fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <nav class="fichiers-licence" id="texte-fichiers" aria-label="Fichiers de licence"></nav>
+  <pre id="texte-contenu" tabindex="0"></pre>
+</dialog>
+
+<script src="/static/licences.js"></script>
+</body>
+</html>

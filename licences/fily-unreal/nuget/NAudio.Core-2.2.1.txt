@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : © Mark Heath 2023
+Projet : https://github.com/naudio/NAudio
+

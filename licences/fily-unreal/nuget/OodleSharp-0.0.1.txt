@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : Copyright (c) 2026 NotOfficer
+Projet : 
+

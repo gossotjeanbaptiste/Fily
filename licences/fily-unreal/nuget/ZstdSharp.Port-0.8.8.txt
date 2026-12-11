@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : Copyright Oleg Stepanischev 2026
+Projet : https://github.com/oleg-st/ZstdSharp
+

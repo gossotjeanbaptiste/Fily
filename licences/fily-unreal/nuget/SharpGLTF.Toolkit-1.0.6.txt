@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : Copyright (c) 2025 Vicente Penades
+Projet : https://github.com/vpenades/SharpGLTF
+
