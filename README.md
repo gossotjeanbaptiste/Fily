@@ -2,7 +2,8 @@
 
 Convertisseur de fichiers **100 % local** (prononcé « faï-li »). Fily tourne sur votre ordinateur, s'ouvre dans le
 navigateur, et vos fichiers ne quittent jamais la machine : pas de serveur distant, pas de connexion requise.
-Une seconde page, **Télécharger une vidéo**, récupère une vidéo ou un son à partir d'un lien (voir plus bas).
+Une deuxième page, **Télécharger une vidéo**, récupère une vidéo ou un son à partir d'un lien, et une troisième,
+**Unreal**, sort les textures, modèles 3D et sons des assets de jeux Unreal Engine (voir plus bas).
 
 | Famille  | Entrées                                             | Sorties                                    |
 |----------|-----------------------------------------------------|--------------------------------------------|
@@ -44,10 +45,30 @@ Téléchargez `Fily-X.Y.Z.msi` dans les [versions](https://github.com/gossotjean
 installation pour votre compte, sans droits administrateur, raccourcis dans le menu Démarrer et sur le Bureau.
 Le bouton **Quitter** de l'interface arrête Fily.
 
+## Assets Unreal Engine
+
+La page **Unreal** lit les assets d'un jeu Unreal (`.uasset`, `.umap`), comme
+[FModel](https://github.com/4sval/FModel), avec la même bibliothèque,
+[CUE4Parse](https://github.com/FabianFG/CUE4Parse) (programme à part, `fily-unreal.exe`).
+
+| L'asset contient | Fily sort |
+|------------------|-----------|
+| une texture      | PNG       |
+| un modèle 3D     | GLB (Blender, Visionneuse 3D) |
+| un son           | WAV       |
+| autre chose      | JSON lisible |
+
+- Déposez chaque `.uasset` avec ses `.uexp` et `.ubulk` : les morceaux d'un même asset se regroupent tout seuls.
+- La version d'Unreal du jeu (UE 5.4 par défaut) et son fichier `.usmap` valent pour toute la page. Les jeux en
+  Unreal 5 ont souvent besoin du `.usmap` pour que leurs assets cuits soient lisibles.
+- Jeu cuit (`Saved/Cooked/…`) : textures, modèles et sons. Fichiers de l'éditeur (`Content/`) : textures et sons ;
+  les modèles s'exportent depuis Unreal. Les `.pak` chiffrés ne sont pas lisibles.
+
 ## Depuis le code
 
 ```powershell
 pip install -r requirements.txt
+dotnet publish outils-unreal -c Release -o build/fily-unreal   # page Unreal (.NET 10)
 python fily.py
 ```
 
@@ -65,12 +86,14 @@ fily.py              lanceur (comme « python src »)
 src/fily/            démarrage : serveur local, ouverture du navigateur
 src/formats/         familles, extensions acceptées, formats de sortie autorisés
 src/detection/       vrai format d'un fichier d'après son contenu
-src/conversion/      images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX), documents/ (Markdown, texte)
+src/conversion/      images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX), documents/ (Markdown, texte),
+                     unreal/ (assets Unreal avec fily-unreal.exe)
 src/telechargement/  vidéo ou son depuis un lien (yt-dlp, copié dans %LOCALAPPDATA%\Fily pour se mettre à jour)
 src/mise_a_jour/     mise à jour automatique de Fily depuis les versions GitHub
 src/web/             serveur Flask : creer_app, routes/ (une route par fichier)
 web/                 templates/ (HTML) et static/ (CSS, JavaScript, polices, icône)
 installeur/          Fily.spec (PyInstaller), Fily.wxs (WiX), recuperer_yt_dlp.py (yt-dlp.exe vérifié, avant le build)
+outils-unreal/       programme C# fily-unreal (CUE4Parse), publié dans build/fily-unreal
 outils/              lancer_interface.bat (lance Fily depuis le code)
 tests/
 ```

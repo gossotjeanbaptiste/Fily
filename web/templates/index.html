@@ -17,6 +17,7 @@
   <nav class="pages" aria-label="Pages">
     <a href="#convertir" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span>Convertir</span></a>
     <a href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Télécharger<span class="long"> une vidéo</span></span></a>
+    <a href="#unreal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Unreal</span></a>
   </nav>
   <span class="badge" title="Le serveur de Fily n'écoute que sur cet ordinateur"><i class="dot"></i>Serveur local sur 127.0.0.1</span>
   <button class="btn ghost icon-btn" id="quit" type="button" title="Fermer Fily (arrête le serveur local)">
@@ -122,6 +123,91 @@
   </aside>
 </main>
 
+<main class="layout" data-page="unreal" hidden>
+  <section class="work" aria-labelledby="titre-ue">
+    <h1 id="titre-ue">Assets Unreal Engine</h1>
+    <p class="lead">Déposez les fichiers d'un jeu Unreal : Fily sort les textures en PNG, les modèles 3D en GLB et les sons en WAV, comme FModel.</p>
+
+    <div class="panel jeu">
+      <label class="champ"><span>Version d'Unreal du jeu</span>
+        <select id="jeu-ue">
+          <option value="GAME_UE4_26">UE 4.26</option><option value="GAME_UE4_27">UE 4.27</option>
+          <option value="GAME_UE5_0">UE 5.0</option><option value="GAME_UE5_1">UE 5.1</option><option value="GAME_UE5_2">UE 5.2</option>
+          <option value="GAME_UE5_3">UE 5.3</option><option value="GAME_UE5_4" selected>UE 5.4</option><option value="GAME_UE5_5">UE 5.5</option>
+          <option value="GAME_UE5_6">UE 5.6</option><option value="GAME_UE5_7">UE 5.7</option><option value="GAME_UE5_8">UE 5.8</option>
+        </select></label>
+      <div class="champ"><span>Fichier .usmap du jeu</span>
+        <div class="usmap">
+          <input type="file" id="usmap-ue" accept=".usmap" hidden>
+          <span class="fichier" id="usmap-nom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Aucun</span></span>
+          <button class="btn ghost" id="usmap-choisir" type="button">Joindre</button>
+          <button class="btn ghost icon-btn" id="usmap-retirer" type="button" title="Retirer le .usmap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer le .usmap</span></button>
+        </div></div>
+      <p class="aide">Souvent nécessaire en Unreal 5 : sans lui, les propriétés des assets cuits sont illisibles. Gardé pour toute la session.</p>
+    </div>
+
+    <label class="drop" id="drop-ue">
+      <input type="file" id="picker-ue" multiple accept=".uasset,.umap,.uexp,.ubulk,.uptnl,.usmap" hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+      <span class="drop-text"><b>Glissez les .uasset et leurs .uexp, .ubulk</b><span>Les morceaux d'un même asset se regroupent tout seuls. Un .usmap déposé ici devient celui du jeu.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+    <p class="paste-note" id="note-ue" hidden></p>
+
+    <div class="panel list" id="list-ue" aria-live="polite">
+      <div class="list-head">
+        <h2>Assets <span class="count" id="count-ue">0</span></h2>
+        <div class="tools">
+          <button class="btn ghost" id="clear-ue" type="button" disabled>Vider</button>
+          <button class="btn secondary" id="zip-ue" type="button" disabled>Tout télécharger (.zip)</button>
+          <button class="btn primary" id="all-ue" type="button" disabled>Tout convertir</button>
+        </div>
+      </div>
+      <ul class="rows" id="rows-ue"></ul>
+      <div class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+        <p><b>Aucun asset pour l'instant.</b><br>Déposez un .uasset avec ses .uexp et .ubulk : Fily reconnaît une texture, un modèle 3D ou un son et le sort dans un format courant.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>Ce que Fily en sort</h2>
+      <dl class="sorties">
+        <div><dt>Texture</dt><dd>PNG</dd></div>
+        <div><dt>Modèle 3D</dt><dd>GLB, pour Blender</dd></div>
+        <div><dt>Son</dt><dd>WAV</dd></div>
+        <div><dt>Le reste</dt><dd>JSON lisible</dd></div>
+      </dl>
+    </div>
+    <div class="panel">
+      <h2>Quels fichiers déposer</h2>
+      <p class="more"><b>Jeu cuit</b> : le dossier <code>Saved/Cooked/Windows/…/Content</code> du projet. Chaque asset va avec son .uexp, parfois un .ubulk.</p>
+      <p class="more"><b>Éditeur</b> : le dossier <code>Content/</code>. Textures et sons seulement ; les modèles s'exportent depuis Unreal.</p>
+      <p class="more">Les .pak chiffrés ne sont pas lisibles.</p>
+    </div>
+    <div class="panel privacy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p><b>Vos assets restent ici.</b> La lecture se fait sur votre ordinateur avec CUE4Parse, la bibliothèque de FModel.</p>
+    </div>
+  </aside>
+</main>
+
+<template id="row-ue">
+  <li class="row from-ue" data-family="unreal">
+    <span class="thumb">UE</span>
+    <div class="file"><span class="name"></span><span class="meta"></span></div>
+    <div class="to sortie">Selon le contenu</div>
+    <div class="state"><span class="label"></span><span class="bar"><b></b></span></div>
+    <div class="act">
+      <a class="btn link dl" hidden>Télécharger</a>
+      <button class="btn link retry" type="button" hidden>Réessayer</button>
+      <button class="btn ghost icon-btn rm" type="button" title="Retirer de la liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer</span></button>
+    </div>
+  </li>
+</template>
+
 <template id="row">
   <li class="row">
     <span class="thumb"></span>
@@ -173,6 +259,7 @@
 <script src="/static/fichiers.js"></script>
 <script src="/static/conversion.js"></script>
 <script src="/static/liens.js"></script>
+<script src="/static/unreal.js"></script>
 <script src="/static/pages.js"></script>
 <script src="/static/actions.js"></script>
 </body>
