@@ -57,10 +57,28 @@ function pistesRecues(it, data) {
   bouton.hidden = !(n("video") > 1 || n("audio") > 1 || n("sous_titre"));   // rien à choisir sinon
   bouton.onclick = () => {
     const panneau = it.el.querySelector(".panneau-pistes");
-    panneau.hidden = !panneau.hidden;
-    bouton.setAttribute("aria-expanded", String(!panneau.hidden));
-    if (!panneau.hidden) dessinerPistes(it);
+    const ouvrir = !panneau.ouvert;
+    if (ouvrir) dessinerPistes(it);
+    deplier(panneau, ouvrir);
+    bouton.setAttribute("aria-expanded", String(ouvrir));
   };
+}
+
+// Le panneau descend en ralentissant (ease-out) et remonte en accélérant (ease-in) ; un clic en plein mouvement
+// le renvoie dans l'autre sens depuis là où il en est.
+function deplier(panneau, ouvrir) {
+  panneau.ouvert = ouvrir;
+  if (panneau.anim?.playState === "running") { panneau.anim.reverse(); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { panneau.hidden = !ouvrir; return; }
+  panneau.hidden = false;
+  const style = getComputedStyle(panneau);
+  const plein = { height: `${panneau.offsetHeight}px`, paddingTop: style.paddingTop, paddingBottom: style.paddingBottom,
+    marginTop: "0px", opacity: 1 };
+  const replie = { height: "0px", paddingTop: "0px", paddingBottom: "0px", marginTop: "-16px", opacity: 0 };   // -16px : l'écart de la grille de la ligne
+  panneau.anim = panneau.animate(ouvrir ? [replie, plein] : [plein, replie], ouvrir
+    ? { duration: 320, easing: "cubic-bezier(.22, 1, .36, 1)" }
+    : { duration: 220, easing: "cubic-bezier(.55, 0, 1, .45)" });
+  panneau.anim.onfinish = () => { panneau.hidden = !panneau.ouvert; };
 }
 
 // Choix courant pour la sortie choisie (le défaut du serveur tant qu'on n'a rien touché).
@@ -77,9 +95,9 @@ function dessinerPistes(it) {
   const badge = (p) => (p.index === it.pistes.meilleure[p.genre] ? '<span class="meilleure">Meilleure qualité</span>' : "");
   const ligne = (p, type, nom, coche, desactive, note) => `
     <label class="choix-piste${desactive ? " off" : ""}"><input type="${type}" name="${nom}" value="${p.index}"${coche ? " checked" : ""}${desactive ? " disabled" : ""}>
-      <span class="piste-texte">${decrirePiste(p).filter(Boolean).map(echapper).join(", ")}${p.titre ? ` <i>${echapper(p.titre)}</i>` : ""}${p.defaut && p.genre === "audio" ? ' <span class="tag">par défaut</span>' : ""}</span>
-      ${badge(p)}${note ? `<span class="note-pistes">${note}</span>` : ""}</label>`;
-  const groupe = (titre, contenu, note) => `<fieldset><legend>${titre}</legend>${note ? `<p class="note-pistes">${note}</p>` : ""}${contenu}</fieldset>`;
+      <span class="piste-texte">${decrirePiste(p).filter(Boolean).map(echapper).join(", ")}${p.titre ? ` <i>${echapper(p.titre)}</i>` : ""}${p.defaut && p.genre === "audio" ? ' <span class="tag">par défaut</span>' : ""} ${badge(p)}</span>
+      ${note ? `<span class="note-pistes">${note}</span>` : ""}</label>`;
+  const groupe = (titre, contenu, note, classe = "") => `<fieldset class="${classe}"><legend>${titre}</legend>${note ? `<p class="note-pistes">${note}</p>` : ""}${contenu}</fieldset>`;
   const parGenre = (g) => liste.filter((p) => p.genre === g);
   const nom = `pistes-${items.indexOf(it)}`;
   let html = "";
@@ -101,7 +119,7 @@ function dessinerPistes(it) {
       choix.sous_titres.includes(p.index), !possible.sous_titres.includes(p.index),
       possible.sous_titres.includes(p.index) ? "" : p.image ? "dessiné : gardé seulement en MKV" : `pas de piste de sous-titres en ${ext}`)).join("") +
       `<label class="incruster">Incruster dans l'image <select>${options}</select></label>`,
-      "Gardés en pistes, ils s'activent dans le lecteur. Incrusté, un sous-titre fait partie de l'image et se voit partout.");
+      "Gardés en pistes, ils s'activent dans le lecteur. Incrusté, un sous-titre fait partie de l'image et se voit partout.", "large");
   }
   panneau.innerHTML = html;
   panneau.onchange = () => {
