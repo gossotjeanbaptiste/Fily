@@ -138,3 +138,14 @@ def test_extension_corrigee():
     zip_sans_ext = b"PK\x05\x06" + b"\x00" * 18
     assert _poster(client, zip_sans_ext, "archive", "zip").status_code == 200            # ZIP sans extension : renommé
     assert _poster(client, png.getvalue(), "photo.png", "png").status_code == 422        # déjà la bonne : rien à faire
+
+
+def test_serveur_texture_dds_sans_extension():
+    client = creer_app().test_client()
+    dds = io.BytesIO()
+    Image.new("RGBA", (16, 16), (0, 200, 0, 255)).save(dds, "DDS", pixel_format="DXT5")
+    r = client.post("/api/detect", data={"debut": (io.BytesIO(dds.getvalue()), "debut"), "name": "T_Herbe"}, base_url=LOCAL)
+    assert r.json["ext"] == "dds" and r.json["family"] == "image" and r.json["mismatch"]
+    r = _poster(client, dds.getvalue(), "T_Herbe", "png")
+    assert r.status_code == 200 and _attendre(client, r.json["id"])["status"] == "done"
+    assert _poster(client, dds.getvalue(), "T_Herbe.dds", "mp3").status_code == 422   # une texture reste une image

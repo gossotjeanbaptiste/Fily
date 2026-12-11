@@ -32,7 +32,7 @@ def _detecter(contenu, nom="sans_extension"):
 
 
 @pytest.mark.parametrize("fmt,ext", [("PNG", "png"), ("JPEG", "jpg"), ("GIF", "gif"), ("BMP", "bmp"), ("TIFF", "tiff"),
-                                     ("WEBP", "webp"), ("ICO", "ico")])
+                                     ("WEBP", "webp"), ("ICO", "ico"), ("DDS", "dds")])
 def test_images_reelles(fmt, ext):
     assert _detecter(_image(fmt)) == ext
 

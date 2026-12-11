@@ -13,3 +13,6 @@ dist/
 
 # --- Secrets
 .env
+
+# --- Outils téléchargés au build (installeur/recuperer_yt_dlp.py)
+outils/yt-dlp.exe

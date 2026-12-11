@@ -1,0 +1,291 @@
+"""Téléchargement par lien (yt-dlp) : sans réseau, yt-dlp est remplacé par de fausses sorties."""
+import io
+import json
+import sys
+import time
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+import conversion
+import telechargement
+import web
+from web import creer_app
+
+LOCAL = "http://127.0.0.1:47815"
+
+# sortie réelle de yt-dlp (raccourcie) pour une vidéo YouTube en image + son séparés
+SORTIE_VIDEO = """[youtube] Extracting URL: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+[info] aqz-KE-bpKQ: Downloading 1 format(s): 396+251
+[download] Destination: x\\media.f396.mp4
+fily 0 100 NA
+fily 50 100 NA
+fily 100 100 NA
+[download] Destination: x\\media.f251.webm
+fily 0 NA 200.0
+fily 200 NA 200.0
+[Merger] Merging formats into "x\\media.mp4"
+"""
+
+
+@pytest.mark.parametrize("url, ok", [
+    ("https://www.youtube.com/watch?v=aqz-KE-bpKQ", True),
+    ("http://vimeo.com/1", True),
+    ("file:///C:/Windows/win.ini", False),
+    ("ftp://exemple.fr/a", False),
+    ("youtube.com/watch?v=1", False),
+    ("http://localhost:47815/api/quit", False),
+    ("http://127.0.0.1/", False),
+    ("http://192.168.1.10/video", False),
+    ("http://[::1]/", False),
+    ("http://imprimante.local/", False),
+])
+def test_valider_lien(url, ok):
+    assert (telechargement.valider_lien(url) is None) is ok
+
+
+def test_message_erreur():
+    m = telechargement._message_erreur
+    assert m("ERROR: [youtube] abc: Private video. Sign in if you've been granted access") == "Cette vidéo est privée."
+    assert "connexion au site" in m("ERROR: [instagram] x: Requested content is not available, rate-limit reached or login required")
+    assert m("ERROR: Unsupported URL: https://exemple.fr") == "Ce site n'est pas pris en charge."
+    assert m("ERROR: [youtube] xxxxxxxxxxx: This video is unavailable") == "Contenu introuvable ou supprimé."
+    assert "Internet" in m("ERROR: [generic] Unable to download webpage: <urlopen error [Errno 11001] getaddrinfo failed>")
+    assert "réessayez" in m("ERROR: unable to download video data: HTTP Error 403: Forbidden")
+    assert m("n'importe quoi") == "Téléchargement impossible depuis ce lien."
+    assert all("—" not in t and "·" not in t for _, t in sys.modules["telechargement._message_erreur"].MESSAGES)
+
+
+def _faux_exe(monkeypatch, tmp_path):
+    exe = tmp_path / "yt-dlp.exe"
+    exe.write_bytes(b"")
+    monkeypatch.setattr(telechargement, "yt_dlp_exe", lambda: exe)
+
+
+def test_infos_video_et_playlist(monkeypatch, tmp_path):
+    _faux_exe(monkeypatch, tmp_path)
+    vues = []
+
+    def run(cmd, **kw):
+        vues.append(cmd)
+        corps = {"_type": "playlist", "title": "Ma liste", "entries": [
+            {"url": f"https://www.youtube.com/watch?v={i}", "title": f"V{i}", "duration": 10} for i in range(250)]
+            + [{"url": "pas-un-lien"}]} if "playlist" in cmd[-1] else {
+            "title": "Été", "duration": 635, "extractor_key": "Youtube", "thumbnail": "https://i/x.jpg",
+            "formats": [{"height": 1080, "vcodec": "vp9", "fps": 60}, {"height": 720, "vcodec": "avc1", "fps": 29.97},
+                        {"height": 1080, "vcodec": "av01", "fps": 30}, {"height": 1080, "vcodec": "avc1", "fps": 60.0},
+                        {"height": 480, "vcodec": "h264"}, {"vcodec": "none"}, {"height": 2160, "vcodec": "none"}]}
+        return type("R", (), {"returncode": 0, "stdout": json.dumps(corps), "stderr": ""})
+
+    monkeypatch.setattr(telechargement.infos.__globals__["subprocess"], "run", run)
+    v = telechargement.infos("https://www.youtube.com/watch?v=1&list=PL1")
+    assert v["title"] == "Été" and v["qualities"] == [
+        {"height": 1080, "fps": [60, 30]}, {"height": 720, "fps": [30]}, {"height": 480, "fps": []}]
+    assert v["title"] == "Été" and v["targets"][:1] == ["mp4"] and "mp3" in v["targets"]
+    assert vues[0][-2:] == ["--", "https://www.youtube.com/watch?v=1&list=PL1"]
+    assert {"--ignore-config", "--no-playlist", "--flat-playlist", "-J"} <= set(vues[0])
+    p = telechargement.infos("https://www.youtube.com/playlist?list=PL1")
+    assert p["playlist"] == "Ma liste" and len(p["entries"]) == telechargement.MAX_PLAYLIST and p["total"] == 250
+
+
+def test_infos_son_seul_et_erreur(monkeypatch, tmp_path):
+    _faux_exe(monkeypatch, tmp_path)
+    module = telechargement.infos.__globals__["subprocess"]
+    monkeypatch.setattr(module, "run", lambda cmd, **kw: type("R", (), {
+        "returncode": 0, "stdout": json.dumps({"title": "Son", "formats": [{"vcodec": "none"}]}), "stderr": ""}))
+    assert telechargement.infos("https://soundcloud.com/a/b")["targets"] == telechargement.AUDIO
+    monkeypatch.setattr(module, "run", lambda cmd, **kw: type("R", (), {
+        "returncode": 1, "stdout": "", "stderr": "ERROR: Unsupported URL: https://exemple.fr"}))
+    with pytest.raises(conversion.ErreurConversion, match="pas pris en charge"):
+        telechargement.infos("https://exemple.fr")
+
+
+class _FauxPopen:
+    """Remplace subprocess.Popen : rejoue une sortie de yt-dlp et crée le fichier final."""
+    def __init__(self, sortie, code=0, cree=True):
+        self.sortie, self.code, self.cree, self.cmd = sortie, code, cree, None
+
+    def __call__(self, cmd, **kw):
+        self.cmd = cmd
+        if self.cree:
+            Path(cmd[cmd.index("-o") + 1].replace("%(ext)s", "mp4" if "--merge-output-format" in cmd else cmd[cmd.index("--audio-format") + 1])).write_bytes(b"x")
+        self.stdout, self.returncode = io.StringIO(self.sortie), self.code
+        return self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def test_telecharger_video_progression_et_commande(monkeypatch, tmp_path):
+    _faux_exe(monkeypatch, tmp_path)
+    faux = _FauxPopen(SORTIE_VIDEO)
+    monkeypatch.setattr(telechargement.telecharger.__globals__["subprocess"], "Popen", faux)
+    vals = []
+    out = telechargement.telecharger("https://www.youtube.com/watch?v=1", "mp4", 720, 30, tmp_path, vals.append)
+    assert out == tmp_path / "media.mp4"
+    # deux flux : chacun remplit sa moitié de la barre, puis l'assemblage n'a pas de pourcentage
+    assert vals == [0.0, 0.25, 0.5, 0.5, 1.0, None]
+    c = faux.cmd
+    assert c[-2:] == ["--", "https://www.youtube.com/watch?v=1"]
+    assert {"--ignore-config", "--no-playlist", "--ffmpeg-location"} <= set(c)
+    assert c[c.index("-f") + 1] == "bv*[height<=?720][fps<=?30]+ba/b[height<=?720][fps<=?30]" and c[c.index("--merge-output-format") + 1] == "mp4"
+
+
+def test_telecharger_audio_meilleure_qualite_et_erreur(monkeypatch, tmp_path):
+    _faux_exe(monkeypatch, tmp_path)
+    module = telechargement.telecharger.__globals__["subprocess"]
+    faux = _FauxPopen("[download] Destination: a.webm\nfily 5 10 NA\n[ExtractAudio] Destination: a.mp3\n")
+    monkeypatch.setattr(module, "Popen", faux)
+    assert telechargement.telecharger("https://x.fr/v", "mp3", None, None, tmp_path, lambda p: None).name == "media.mp3"
+    assert faux.cmd[faux.cmd.index("-f") + 1] == "ba/b" and "-x" in faux.cmd
+    faux = _FauxPopen("ERROR: [youtube] abc: Private video\n", code=1, cree=False)
+    monkeypatch.setattr(module, "Popen", faux)
+    with pytest.raises(conversion.ErreurConversion, match="privée"):
+        telechargement.telecharger("https://x.fr/v", "webm", None, None, tmp_path / "vide", lambda p: None)
+    assert faux.cmd[faux.cmd.index("-f") + 1] == "bv*+ba/b"
+
+
+def _attendre(client, jid):
+    for _ in range(200):
+        t = client.get(f"/api/job/{jid}", base_url=LOCAL).json
+        if t["status"] != "working":
+            return t
+        time.sleep(0.05)
+    raise AssertionError("tâche bloquée")
+
+
+def test_routes_lien_puis_reconversion(monkeypatch):
+    client = creer_app().test_client()
+    r = client.post("/api/lien/infos", json={"url": "file:///C:/x"}, base_url=LOCAL)
+    assert r.status_code == 400
+    r = client.post("/api/lien/telecharger", json={"url": "https://x.fr/v", "target": "gif"}, base_url=LOCAL)
+    assert r.status_code == 400 and r.json["error"] == "Format non proposé pour un lien."
+    r = client.post("/api/lien/telecharger", json={"url": "https://x.fr/v", "target": "mp4", "height": "1080; rm"}, base_url=LOCAL)
+    assert r.status_code == 400
+    r = client.post("/api/lien/telecharger", json={"url": "https://x.fr/v", "target": "mp4", "fps": 60.5}, base_url=LOCAL)
+    assert r.status_code == 400 and "images par seconde" in r.json["error"]
+
+    def faux_telecharger(url, cible, hauteur, fps, dossier, progression):  # un PNG : la reconversion se teste sans ffmpeg
+        progression(0.5)
+        progression(None)
+        Image.new("RGB", (4, 4)).save(dossier / "media.png")
+        return dossier / "media.png"
+
+    monkeypatch.setattr(telechargement, "telecharger", faux_telecharger)
+    r = client.post("/api/lien/telecharger", json={"url": "https://x.fr/v", "target": "mp4", "height": 720, "fps": 60,
+                                                     "title": 'Ma vidéo: "test"/1'}, base_url=LOCAL)
+    jid = r.json["id"]
+    t = _attendre(client, jid)
+    assert t["status"] == "done" and t["name"] == "Ma vidéo test 1.mp4" and t["detected"]["ext"] == "png"
+    assert client.get(f"/api/download/{jid}", base_url=LOCAL).status_code == 200
+    # le fichier téléchargé se reconvertit comme un fichier déposé, avec les mêmes garde-fous
+    r = client.post("/api/convert", data={"job": jid, "target": "jpg"}, base_url=LOCAL)
+    t2 = _attendre(client, r.json["id"])
+    assert t2["status"] == "done" and t2["name"] == "Ma vidéo test 1.jpg"
+    assert client.post("/api/convert", data={"job": jid, "target": "mp3"}, base_url=LOCAL).status_code == 422
+    assert web.TACHES[jid]["out"].exists()  # la source du lien reste téléchargeable
+    assert client.post("/api/convert", data={"job": "inconnu", "target": "jpg"}, base_url=LOCAL).status_code == 400
+
+
+def test_yt_dlp_exe_copie_une_fois_dans_un_dossier_inscriptible(monkeypatch, tmp_path):
+    embarque, local = tmp_path / "embarque", tmp_path / "local"
+    embarque.mkdir()
+    (embarque / "yt-dlp.exe").write_bytes(b"v1")
+    monkeypatch.setattr(telechargement, "DOSSIER", local)
+    monkeypatch.setattr(sys, "_MEIPASS", str(embarque), raising=False)  # comme dans l'exe compilé
+    exe = telechargement.yt_dlp_exe()
+    assert exe == local / "yt-dlp.exe" and exe.read_bytes() == b"v1" and not (local / "yt-dlp.tmp").exists()
+    exe.write_bytes(b"v2 mis a jour par -U")
+    assert telechargement.yt_dlp_exe().read_bytes() == b"v2 mis a jour par -U"  # la copie à jour n'est pas écrasée
+    monkeypatch.setattr(telechargement, "DOSSIER", tmp_path / "autre")
+    monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path / "vide"), raising=False)
+    assert telechargement.yt_dlp_exe() is None
+
+
+def test_mettre_a_jour_outil_une_fois_par_jour(monkeypatch, tmp_path):
+    module = sys.modules["telechargement.mettre_a_jour_outil"]
+    lancees = []
+
+    class FauxThread:  # exécute tout de suite, sans vrai fil
+        def __init__(self, target, args, kwargs, daemon):
+            self.appel = lambda: target(*args, **kwargs)
+
+        def start(self):
+            self.appel()
+
+    monkeypatch.setattr(module.threading, "Thread", FauxThread)
+    monkeypatch.setattr(module.subprocess, "run", lambda cmd, **kw: lancees.append(cmd))
+    monkeypatch.setattr(telechargement, "DOSSIER", tmp_path)
+    monkeypatch.setattr(telechargement, "yt_dlp_exe", lambda: tmp_path / "yt-dlp.exe")
+    telechargement.mettre_a_jour_outil()
+    telechargement.mettre_a_jour_outil()  # même jour : rien
+    assert lancees == [[str(tmp_path / "yt-dlp.exe"), "-U"]]
+    (tmp_path / "yt-dlp-maj.txt").write_text("2000-01-01")
+    telechargement.mettre_a_jour_outil()  # autre jour : relancé
+    assert len(lancees) == 2
+
+    (tmp_path / "yt-dlp-maj.txt").unlink()
+    monkeypatch.setattr(telechargement, "yt_dlp_exe", lambda: None)
+    telechargement.mettre_a_jour_outil()  # pas d'exe : rien, et pas de marque (on réessaiera)
+    assert len(lancees) == 2 and not (tmp_path / "yt-dlp-maj.txt").exists()
+
+    def casse():
+        raise PermissionError("dossier en lecture seule")
+    monkeypatch.setattr(telechargement, "yt_dlp_exe", casse)
+    telechargement.mettre_a_jour_outil()  # une erreur n'empêche jamais Fily de démarrer
+
+
+def test_infos_site_qui_ne_repond_pas_et_sans_yt_dlp(monkeypatch, tmp_path):
+    _faux_exe(monkeypatch, tmp_path)
+    module = telechargement.infos.__globals__["subprocess"]
+
+    def lent(cmd, **kw):
+        raise module.TimeoutExpired(cmd, kw["timeout"])
+    monkeypatch.setattr(module, "run", lent)
+    with pytest.raises(conversion.ErreurConversion, match="ne répond pas"):
+        telechargement.infos("https://x.fr/v")
+    monkeypatch.setattr(telechargement, "yt_dlp_exe", lambda: None)
+    for appel in (lambda: telechargement.infos("https://x.fr/v"),
+                  lambda: telechargement.telecharger("https://x.fr/v", "mp3", None, None, tmp_path, lambda p: None)):
+        with pytest.raises(conversion.ErreurConversion, match="introuvable"):
+            appel()
+
+
+def test_route_infos(monkeypatch):
+    client = creer_app().test_client()
+    monkeypatch.setattr(telechargement, "infos", lambda url: {"title": url})
+    assert client.post("/api/lien/infos", json={"url": " https://x.fr/v "}, base_url=LOCAL).json == {"title": "https://x.fr/v"}
+
+    def refuse(url):
+        raise conversion.ErreurConversion("Cette vidéo est privée.")
+    monkeypatch.setattr(telechargement, "infos", refuse)
+    r = client.post("/api/lien/infos", json={"url": "https://x.fr/v"}, base_url=LOCAL)
+    assert r.status_code == 422 and r.json["error"] == "Cette vidéo est privée."
+    assert client.post("/api/lien/infos", data="pas du json", base_url=LOCAL).status_code == 400
+    assert client.post("/api/lien/infos", json={"url": "https://x.fr/v"}, base_url="http://evil.com").status_code == 403
+
+
+def test_route_telecharger_erreurs_dans_la_tache(monkeypatch):
+    client = creer_app().test_client()
+    for erreur, message in ((conversion.ErreurConversion("Cette vidéo est privée."), "Cette vidéo est privée."),
+                            (RuntimeError("bug"), "Erreur inattendue pendant le téléchargement.")):
+        def echoue(*a, e=erreur):
+            raise e
+        monkeypatch.setattr(telechargement, "telecharger", echoue)
+        r = client.post("/api/lien/telecharger", json={"url": "https://x.fr/v", "target": "mp3"}, base_url=LOCAL)
+        t = _attendre(client, r.json["id"])
+        assert t["status"] == "error" and t["error"] == message and "out" not in t
+        assert client.get(f"/api/download/{r.json['id']}", base_url=LOCAL).status_code == 404
+
+
+def test_page_d_accueil_a_les_deux_pages():
+    client = creer_app().test_client()
+    html = client.get("/", base_url=LOCAL).get_data(as_text=True)
+    assert 'data-page="convertir"' in html and 'data-page="telecharger"' in html and 'href="#telecharger"' in html
+    for js in ("liens.js", "pages.js"):
+        assert f'src="/static/{js}"' in html and client.get(f"/static/{js}", base_url=LOCAL).status_code == 200
+    assert "—" not in html and "·" not in html

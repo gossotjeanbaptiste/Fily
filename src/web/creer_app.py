@@ -22,6 +22,8 @@ def creer_app():
         ("/api/info", routes.info, ["GET"]),
         ("/api/detect", routes.detecter, ["POST"]),
         ("/api/convert", routes.convertir, ["POST"]),
+        ("/api/lien/infos", routes.lien_infos, ["POST"]),
+        ("/api/lien/telecharger", routes.lien_telecharger, ["POST"]),
         ("/api/job/<jid>", routes.tache, ["GET"]),
         ("/api/download/<jid>", routes.telecharger, ["GET"]),
         ("/api/zip", routes.archive, ["POST"]),

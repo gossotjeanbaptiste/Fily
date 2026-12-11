@@ -2,22 +2,36 @@
 
 async function add(files) {
   for (const file of files) {
-    const el = tpl.content.firstElementChild.cloneNode(true);
-    const it = { file, el, state: "idle", note: "" };
-    items.push(it);
-    el.querySelector(".name").textContent = file.name;
-    el.querySelector(".name").title = file.name;
-    el.querySelector(".meta").textContent = fmtSize(file.size);
-    el.querySelector(".rm").onclick = () => remove(it);
-    el.querySelector(".retry").onclick = () => start(it);
-    el.querySelector("select").onchange = (e) => { it.target = e.target.value; if (it.state !== "idle") reset(it); };
-    rows.append(el);
-    setState(it, "idle", "Analyse…");
+    const it = newRow(file);
     try {
       showDetection(it, await detect(file));
     } catch (e) { setState(it, "error", e.message); }
   }
   refresh();
+}
+
+// Fichier récupéré par la page « Télécharger une vidéo » : il est déjà sur le PC (tâche job), rien à envoyer.
+function addFromLink(job, name, size, site) {
+  const it = newRow({ name, size });
+  it.job = job.id;
+  it.note = site ? `depuis ${site}` : "";
+  showDetection(it, job.detected);
+  refresh();
+}
+
+function newRow(file) {
+  const el = tpl.content.firstElementChild.cloneNode(true);
+  const it = { file, el, state: "idle", note: "" };
+  items.push(it);
+  el.querySelector(".name").textContent = file.name;
+  el.querySelector(".name").title = file.name;
+  el.querySelector(".meta").textContent = fmtSize(file.size);
+  el.querySelector(".rm").onclick = () => remove(it);
+  el.querySelector(".retry").onclick = () => start(it);
+  el.querySelector("select").onchange = (e) => { it.target = e.target.value; if (it.state !== "idle") reset(it); };
+  rows.append(el);
+  setState(it, "idle", "Analyse…");
+  return it;
 }
 
 // Le serveur lit le début et la fin du fichier pour trouver son vrai format, quelle que soit l'extension.
@@ -44,7 +58,7 @@ function showDetection(it, t) {
   }
   el.querySelector("select").innerHTML = t.targets.map((x) => `<option value="${x}">${x.toUpperCase()}${x === t.ext ? " (extension corrigée)" : ""}</option>`).join("");
   it.target = t.targets[0];
-  if (t.family === "image" && APERCU.includes(t.ext) && it.file.size < 30e6) {
+  if (t.family === "image" && APERCU.includes(t.ext) && it.file instanceof Blob && it.file.size < 30e6) {
     const img = new Image();
     img.alt = "";
     img.onload = () => { thumb.textContent = ""; thumb.append(img); };

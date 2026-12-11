@@ -17,7 +17,7 @@ function pump() {
 function upload(it) {
   return new Promise((resolve, reject) => {
     const fd = new FormData();
-    fd.append("file", it.file);
+    it.job ? fd.append("job", it.job) : fd.append("file", it.file);   // job : fichier venu d'un lien, déjà sur le PC
     fd.append("target", it.target);
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/convert");

@@ -37,6 +37,9 @@ jobs:
             Set-Content src/version.py -Encoding utf8
           "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
+      - name: yt-dlp (dernière version officielle, empreinte vérifiée)
+        run: python installeur/recuperer_yt_dlp.py
+
       - name: Compilation (PyInstaller)
         run: python -m PyInstaller installeur/Fily.spec --noconfirm
 
@@ -57,6 +60,7 @@ jobs:
           $msi = Get-Item "dist/Fily-$env:VERSION.msi"
           "Installeur : $([math]::Round($msi.Length / 1MB, 1)) Mo"
           if ($msi.Length -lt 30MB) { throw "Installeur trop petit : ffmpeg ou les fichiers de l'application n'y sont pas." }
+          if (-not (Test-Path dist/Fily/_internal/yt-dlp.exe)) { throw "yt-dlp.exe absent de dist/Fily." }
 
       - name: Empreinte SHA-256
         shell: pwsh
