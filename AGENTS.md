@@ -60,6 +60,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   créées, puis `gh stack submit` ; `gh stack rebase` après une modification en bas de pile ;
   `gh stack merge` fusionne la pile de bas en haut.
 - Fusion dans `dev` en commit de fusion (pas de squash, qui casse les piles), quand le propriétaire le demande.
+  Les branches restent en place après la fusion, en local comme sur GitHub : ne jamais les supprimer.
 - Quand `dev` est prêt : une PR `dev` vers `main` qui liste les `Closes #N` (les issues ne se ferment
   qu'en arrivant sur `main`, la branche par défaut), fusionnée elle aussi sur demande.
 - Le travail en cours qui n'est pas prêt reste dans son issue (plan, avancement) ; les plans de `docs/` ne sont
