@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.7.1] - 2026-12-11
+
 ### Ajouté
 - Icône de Fily près de l'horloge, comme pour LMAgent : on voit que Fily tourne en tâche de fond, et un clic droit propose **Ouvrir Fily** (aussi au double clic) ou **Quitter Fily**. Le bouton Quitter de la page la retire aussi.
 
@@ -107,6 +109,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.7.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.1
 [0.7.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.0
 [0.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.6.0
 [0.5.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.5.1
