@@ -57,6 +57,18 @@ def _fabriquer(ext, dossier):
         for l in LIGNES:
             classeur.active.append([l["ville"], l["habitants"]])
         classeur.save(chemin)
+    elif ext == "html":
+        chemin.write_text("<!DOCTYPE html><html><head><title>Compte rendu</title><script>alert(1)</script></head><body>"
+                          "<h1>Compte rendu</h1><p>Réunion du <strong>11 décembre</strong>.</p>"
+                          "<ul><li>budget validé</li><li>nouvelle version</li></ul></body></html>", encoding="utf-8")
+    elif ext == "docx":
+        import docx
+        doc = docx.Document()
+        doc.add_heading("Compte rendu", 1)
+        doc.add_paragraph("Réunion du ").add_run("11 décembre").bold = True
+        for point in ("budget validé", "nouvelle version"):
+            doc.add_paragraph(point, style="List Bullet")
+        doc.save(chemin)
     elif ext == "md":
         chemin.write_text("# Compte rendu\n\nRéunion du **11 décembre**.\n\n- budget validé\n- nouvelle version\n", encoding="utf-8")
     else:
@@ -87,8 +99,8 @@ def _lignes(chemin):
 def test_conversion(echantillons, tmp_path, fam, entree, cible):
     sortie = convertir(echantillons[entree], cible, tmp_path)
     assert sortie.suffix == f".{cible}" and sortie.stat().st_size > 0
-    if fam != "document" or cible != "html":   # une page HTML n'a pas de signature : reconnue comme texte
-        assert detecter_fichier(sortie, "sans_extension") == cible
+    # texte brut vers Markdown : le même texte, sans rien qui trahisse du Markdown
+    assert detecter_fichier(sortie, "sans_extension") == cible or (entree, cible) == ("txt", "md")
     if fam == "image" and cible != "pdf":   # une icône est carrée : l'image y est centrée, sans perte de définition
         assert Image.open(sortie).size == ((48, 48) if "ico" in (entree, cible) else (48, 32))
     elif fam in ("audio", "video"):
@@ -98,3 +110,8 @@ def test_conversion(echantillons, tmp_path, fam, entree, cible):
         assert _lignes(sortie) == LIGNES
     elif cible == "html":
         assert "<h1" in sortie.read_text(encoding="utf-8") or "Compte rendu" in sortie.read_text(encoding="utf-8")
+    elif cible in ("md", "txt"):
+        texte = sortie.read_text(encoding="utf-8")
+        assert "Compte rendu" in texte and "alert" not in texte   # contenu gardé, script jamais recopié
+        if entree in ("html", "docx", "md"):   # titre et gras reconnus
+            assert texte.startswith("# Compte rendu") and "**11 décembre**" in texte if cible == "md" else "**" not in texte

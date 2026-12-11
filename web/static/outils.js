@@ -6,9 +6,10 @@ const SYNONYMES = ["jpeg", "tif", "heif", "markdown"];   // même format qu'une 
 const APERCU = ["png", "jpg", "gif", "webp", "bmp", "ico", "avif"];   // images que le navigateur sait afficher
 const items = [];          // { file, el, family, target, state, jobId, note }
 const stats = { n: 0, saved: 0 };
+let limite = 8 * 1024 ** 3;   // taille maximale d'un fichier envoyé (null : désactivée dans les Paramètres)
 let unrealInstalle = true;   // faux si la partie Unreal n'a pas été installée (/api/info)
 let running = 0;          // conversions en cours
-const MAX_PARALLEL = 2;    // ffmpeg occupe déjà tous les cœurs : deux conversions à la fois suffisent
+const MAX_PARALLEL = 2;    // envois simultanés vers le serveur (c'est lui qui règle combien de conversions tournent)
 const ECHANTILLON = 64 * 1024;   // octets envoyés pour reconnaître le format (début et fin du fichier)
 
 const fmtSize = (b) => b < 1024 ? `${b} o` : b < 1048576 ? `${(b / 1024).toFixed(0)} Ko`
@@ -23,6 +24,20 @@ async function zipper(ids) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   } catch (e) { alert(e.message || "Impossible de créer l'archive."); }
+}
+
+// Fin d'un travail long (plus de 30 s) pendant que Fily n'est pas sous les yeux : notification de Windows.
+// L'onglet en arrière-plan ne vérifie qu'environ une fois par minute : la notification peut arriver avec ce retard.
+function prevenir(titre, nom, debut) {
+  if (Date.now() - debut < 30000 || !document.hidden && document.hasFocus()) return;
+  if (localStorage.getItem("fily-notifier") === "non" || !("Notification" in window) || Notification.permission !== "granted") return;
+  const n = new Notification(titre, { body: nom, icon: "/static/favicon.ico", tag: nom });
+  n.onclick = () => { window.focus(); n.close(); };
+}
+
+// Fichier retiré de la liste : le serveur efface sa copie dans le dossier temporaire.
+function oublier(id) {
+  if (id) fetch(`/api/job/${id}`, { method: "DELETE" }).catch(() => {});
 }
 
 async function api(url, opts) {

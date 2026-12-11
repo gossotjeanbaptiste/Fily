@@ -5,6 +5,22 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.6.0] - 2026-12-11
+
+### Ajouté
+- Documents Word et pages HTML acceptés en entrée, et Markdown et texte brut en sortie : un Word ou une page web devient du Markdown ou du texte (titres, listes, gras, liens et tableaux gardés), et inversement. La FAQ explique pourquoi certaines conversions ne vont que dans un sens.
+- Page **FAQ** (point d'interrogation en haut à droite) : les questions qu'on se pose sur Fily, de la confidentialité aux longues conversions. Les réponses se déplient en douceur.
+- Fily continue de convertir et de télécharger même si l'onglet est fermé, dès que les fichiers sont envoyés. En rouvrant Fily, la liste revient avec les fichiers prêts, et Windows prévient à la fin d'un long travail. Fermer l'onglet pendant un envoi demande confirmation.
+- Notification de Windows à la fin d'une conversion ou d'un téléchargement de plus de 30 secondes, quand Fily tourne en arrière-plan (réglage dans les Paramètres).
+- Jauge **Ménager le PC** (Paramètres) : choisissez, en cœurs ou en pourcentage, la part du processeur que les conversions peuvent utiliser (la moitié par défaut). Windows applique un vrai plafond, et Fily passe après les autres programmes et traite un fichier à la fois.
+- Sous chaque liste, Fily dit clairement que les fichiers (y compris les vidéos récupérées par lien) sont gardés dans un dossier temporaire de Windows, et montre ce dossier.
+- Page **Paramètres** (roue dentée en haut à droite) : la limite de 8 Go par fichier peut être désactivée, avec ses contreparties expliquées (place sur le disque, temps de recompression, pistes perdues). Le choix est gardé sur le PC, même après une mise à jour. La page Convertir rappelle la limite, et un fichier trop gros est refusé avant d'être envoyé.
+
+### Corrigé
+- Sur une fenêtre étroite, la barre du haut ne déborde plus : les onglets passent en icônes.
+- Après une mise à jour, le navigateur ne garde plus l'ancienne version de l'interface en cache.
+- Un fichier retiré de la liste est effacé tout de suite du dossier temporaire, au lieu d'attendre la fermeture de Fily. Les restes d'un Fily fermé brutalement sont effacés au lancement suivant.
+
 ## [0.5.1] - 2026-12-11
 
 ### Corrigé
@@ -77,6 +93,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.6.0
 [0.5.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.5.1
 [0.5.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.5.0
 [0.4.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.4.1
