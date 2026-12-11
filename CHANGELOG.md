@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.7.0] - 2026-12-11
+
 ### Ajouté
 - Bouton **Pistes** sur une vidéo : choix de la piste vidéo, d'une ou plusieurs pistes audio et des sous-titres, gardés en pistes ou incrustés dans l'image. La meilleure qualité vidéo et audio est signalée. Sans choix, Fily garde désormais la langue par défaut du fichier et les sous-titres que le format accepte.
 - Page **Quel format choisir ?** (bouton Formats en haut) : pour chaque famille, le format qui compresse le mieux et ce qu'on y perd en échange (qualité, lecture sur les appareils, vitesse, transparence), avec ou sans perte, et les assets Unreal.
@@ -102,6 +104,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.7.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.0
 [0.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.6.0
 [0.5.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.5.1
 [0.5.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.5.0
