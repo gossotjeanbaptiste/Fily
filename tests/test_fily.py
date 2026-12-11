@@ -86,3 +86,11 @@ def test_serveur_convertit_et_refuse_les_autres_sites(tmp_path):
     assert client.get("/", base_url="http://evil.example").status_code == 403
     assert client.post("/api/quit", headers={"Origin": "http://evil.example"}, base_url="http://127.0.0.1:47815").status_code == 403
 
+
+
+def test_licences_servies_en_texte():
+    client = create_app().test_client()
+    r = client.get("/licences/", base_url="http://127.0.0.1:47815")
+    assert r.status_code == 200 and r.mimetype == "text/plain" and "ffmpeg" in r.get_data(as_text=True)
+    assert client.get("/licences/programmes/ffmpeg-GPL-3.0.txt", base_url="http://127.0.0.1:47815").status_code == 200
+    assert client.get("/licences/../src/version.py", base_url="http://127.0.0.1:47815").status_code == 404

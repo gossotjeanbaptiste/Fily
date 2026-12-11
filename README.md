@@ -64,6 +64,13 @@ La page **Unreal** lit les assets d'un jeu Unreal (`.uasset`, `.umap`), comme
 - Jeu cuit (`Saved/Cooked/…`) : textures, modèles et sons. Fichiers de l'éditeur (`Content/`) : textures et sons ;
   les modèles s'exportent depuis Unreal. Les `.pak` chiffrés ne sont pas lisibles.
 
+## Licences
+
+Fily embarque ffmpeg (GPL 3), yt-dlp (Unlicense), CUE4Parse (Apache 2.0) et des bibliothèques Python et .NET, chacun
+sous sa licence. Leurs textes sont dans [`licences/`](licences/LISEZMOI.md), installé avec Fily et ouvert par le lien
+« Licences des composants » de la page Convertir. Après un changement de dépendance :
+`python installeur/generer_licences.py`.
+
 ## Depuis le code
 
 ```powershell

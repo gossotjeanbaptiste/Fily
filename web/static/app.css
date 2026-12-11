@@ -180,6 +180,9 @@ select option { background: #1B1E26; }
 .bye { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--bg); text-align: center; color: var(--mute); font-size: 15px; }
 .bye b { color: var(--ink); font-size: 20px; }
 
+.privacy a.licences { color: var(--faint); text-decoration: underline; text-underline-offset: 2px; }
+.privacy a.licences:hover { color: var(--mute); }
+
 /* Page Unreal */
 .row[data-family="unreal"] { --fam: var(--unreal); }
 .row .to.sortie { font-size: 13px; color: var(--mute); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }

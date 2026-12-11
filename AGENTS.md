@@ -32,7 +32,8 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `fily/` : point d'entrée.
   - `version.py` : numéro de version, remplacé par le tag à la publication.
 - `web/` : `templates/` et `static/` (JS découpé : outils, formats, fichiers, conversion, liens, unreal, pages, actions).
-- `installeur/` : `Fily.spec`, `Fily.wxs` et `recuperer_yt_dlp.py`.
+- `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py` et `generer_licences.py`.
+- `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
 - `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` y est téléchargé, non versionné.
 - `tests/` : pytest, sans réseau.
@@ -44,7 +45,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 - Ne jamais faire confiance à l'extension d'un fichier : on détecte le format par son contenu, et le serveur revérifie avant de convertir.
 - Textes de l'interface et messages d'erreur en français, sans tiret long (—) ni point médian (·).
 - Tout reste local : aucun appel réseau, sauf la recherche de mise à jour au lancement.
-- Une nouvelle bibliothèque embarquée doit être ajoutée à `requirements.txt` et à `installeur/Fily.spec` (données et imports cachés). Vérifier ensuite l'exe, pas seulement les tests.
+- Une nouvelle bibliothèque embarquée doit être ajoutée à `requirements.txt` et à `installeur/Fily.spec` (données et imports cachés). Vérifier ensuite l'exe, pas seulement les tests. Puis régénérer `licences/` (`python installeur/generer_licences.py`).
 - Toute logique nouvelle et non triviale s'accompagne d'un test dans `tests/`.
 
 ## Flux de travail Git et GitHub
