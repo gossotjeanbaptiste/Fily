@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Modifié
+- Fily est publié sous licence PolyForm Noncommercial 1.0.0 (`LICENSE.md`) : usage, modification et partage libres sans but commercial.
+
 ## [0.4.1] - 2026-12-11
 
 ### Ajouté
