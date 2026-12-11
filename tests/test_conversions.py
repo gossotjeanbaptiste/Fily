@@ -115,3 +115,18 @@ def test_conversion(echantillons, tmp_path, fam, entree, cible):
         assert "Compte rendu" in texte and "alert" not in texte   # contenu gardé, script jamais recopié
         if entree in ("html", "docx", "md"):   # titre et gras reconnus
             assert texte.startswith("# Compte rendu") and "**11 décembre**" in texte if cible == "md" else "**" not in texte
+
+
+def test_tableau_colonnes_en_double_et_cellule_sur_deux_lignes(tmp_path):
+    """Deux colonnes « Nom » : aucune n'écrase l'autre. Une adresse sur deux lignes garde son retour à la ligne."""
+    from openpyxl import Workbook
+    from conversion import donnees
+    csv_ = tmp_path / "t.csv"
+    csv_.write_bytes('Nom;Ville;Nom\r\nAda;"12 rue A\r\n75001 Paris";Lovelace\r\n'.encode())
+    attendu = [{"Nom": "Ada", "Ville": "12 rue A\r\n75001 Paris", "Nom (2)": "Lovelace"}]
+    assert donnees.lire_csv(csv_) == attendu
+    classeur = Workbook()
+    classeur.active.append(["Nom", "Ville", "Nom"])
+    classeur.active.append(["Ada", "Paris", "Lovelace"])
+    classeur.save(tmp_path / "t.xlsx")
+    assert donnees.lire_xlsx(tmp_path / "t.xlsx") == [{"Nom": "Ada", "Ville": "Paris", "Nom (2)": "Lovelace"}]

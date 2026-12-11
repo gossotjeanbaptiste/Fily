@@ -182,3 +182,82 @@ def test_notification_seulement_sans_onglet(monkeypatch):
     web._prevenir_fin({"status": "done", "name": "court.mp4", "debut": time.time()})   # travail court : rien
     web._prevenir_fin({"status": "done", "name": "film.mp4", "debut": 0, "page": "lien"})
     assert (len(lances) == 1 and lances[0]["FILY_NOM"] == "film.mp4") if sys.platform == "win32" else not lances
+
+
+def _convertir_png(client, nom, cible="jpg"):
+    import web
+    buf = io.BytesIO()
+    Image.new("RGB", (20, 10), "red").save(buf, "PNG")
+    buf.seek(0)
+    r = client.post("/api/convert", data={"file": (buf, nom), "target": cible}, base_url="http://127.0.0.1:47815")
+    if r.status_code != 200:
+        return r
+    jid = r.json["id"]
+    for _ in range(100):
+        if web.TACHES[jid]["status"] != "working":
+            break
+        time.sleep(0.05)
+    return jid
+
+
+def test_zip_sur_le_disque_sans_recompresser_puis_efface():
+    import web
+    import zipfile
+    client = create_app().test_client()
+    ids = [_convertir_png(client, "photo.png"), _convertir_png(client, "photo.png")]
+    r = client.post("/api/zip", data={"ids": ids + ["inconnu"]}, base_url="http://127.0.0.1:47815")   # formulaire de la page
+    z = zipfile.ZipFile(io.BytesIO(r.data))
+    assert z.namelist() == ["photo.jpg", "photo (2).jpg"]   # même nom : le second est renommé
+    assert {i.compress_type for i in z.infolist()} == {zipfile.ZIP_STORED}   # rangé tel quel, pas recompressé
+    r.close()
+    assert not list(web.TRAVAIL.glob("*.zip"))   # effacé une fois envoyé
+    assert client.post("/api/zip", json={"ids": ["inconnu"]}, base_url="http://127.0.0.1:47815").status_code == 400
+
+
+def test_ligne_retiree_pendant_la_conversion(tmp_path):
+    import web
+    from web import routes
+    client = create_app().test_client()
+    jid, dossier = "encours", web.TRAVAIL / "encours"
+    dossier.mkdir()
+    source = dossier / "photo.png"
+    Image.new("RGB", (20, 10), "red").save(source)
+    tache = web.TACHES[jid] = {"status": "working", "name": "photo.jpg"}
+    assert client.delete(f"/api/job/{jid}", base_url="http://127.0.0.1:47815").status_code == 204
+    assert dossier.is_dir() and tache["abandon"]   # encore utilisé : effacé à la fin du travail
+    routes._executer(tache, source, "jpg", dossier)
+    assert not dossier.exists() and jid not in web.TACHES
+
+
+def test_gros_envoi_deplace_et_jamais_laisse(monkeypatch):
+    import web
+    monkeypatch.setitem(web._Requete._get_file_stream.__globals__, "SEUIL", 0)   # tout envoi passe par le disque
+    client = create_app().test_client()
+    jid = _convertir_png(client, "photo.png")
+    assert web.TACHES[jid]["status"] == "done"
+    assert _convertir_png(client, "photo.png", cible="mp3").status_code == 422   # refusé : rien ne doit rester
+    assert not list(web.TRAVAIL.glob("envoi-*"))
+
+
+def test_envoi_coupe_en_route_efface():
+    """Onglet fermé pendant l'envoi : le fichier à moitié reçu (encore ouvert) ne reste pas dans le dossier."""
+    import web
+    from flask import request
+    app = create_app()
+    with app.test_request_context(base_url="http://127.0.0.1:47815"):
+        flux = request._get_file_stream(None, None, "film.mkv")   # taille inconnue : écrit sur le disque
+        flux.write(b"debut de video")
+        request.close()
+    assert not list(web.TRAVAIL.glob("envoi-*"))
+
+
+def test_zip_rate_ne_laisse_rien():
+    """Fichier converti effacé entre-temps : erreur, mais aucun .zip à moitié écrit ne reste dans le dossier."""
+    import web
+    app = create_app()
+    app.testing = False   # erreur 500 au lieu de l'exception remontée au test
+    client = app.test_client()
+    ids = [_convertir_png(client, "photo.png"), _convertir_png(client, "autre.png")]
+    web.TACHES[ids[1]]["out"].unlink()
+    assert client.post("/api/zip", data={"ids": ids}, base_url="http://127.0.0.1:47815").status_code == 500
+    assert not list(web.TRAVAIL.glob("*.zip"))

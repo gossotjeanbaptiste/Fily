@@ -23,7 +23,7 @@ def recevoir():
     dossier = web.TRAVAIL / jid
     dossier.mkdir()
     entree = dossier / "entree"
-    f.save(entree)
+    web._poser(f, entree)
     info = web._decrire(detection.detecter_fichier(entree, f.filename), f.filename)
     if info["error"] or info["family"] != "video":
         web._effacer_tache(dossier)

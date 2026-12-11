@@ -13,6 +13,7 @@ from web import routes
 
 def creer_app():
     app = Flask(__name__, static_folder=None)
+    app.request_class = web._Requete   # gros envois écrits une seule fois
     app.json.sort_keys = False  # familles dans l'ordre images, audio, vidéo, données
     app.config["MAX_CONTENT_LENGTH"] = parametres.limite()   # 8 Go par fichier, ou rien si désactivée (Paramètres)
     app.register_error_handler(413, routes.trop_gros)
