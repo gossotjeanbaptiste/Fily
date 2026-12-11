@@ -1,0 +1,46 @@
+<main class="layout" data-page="convertir">
+  <section class="work" aria-labelledby="titre">
+    <h1 id="titre">Convertir des fichiers</h1>
+    <p class="lead">Tout se passe sur votre ordinateur. Aucun fichier n'est envoyé sur Internet.</p>
+
+    <label class="drop" id="drop">
+      <input type="file" id="picker" multiple hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span>
+      <span class="drop-text"><b>Glissez vos fichiers ici</b><span>ou cliquez pour parcourir. Plusieurs fichiers à la fois, tous types mélangés : Fily reconnaît chaque fichier à son contenu.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+    <p class="note-limite" id="note-limite">Jusqu'à 8 Go par fichier. Cette limite se désactive dans les <a href="#parametres">Paramètres</a>, avec ses contreparties.</p>
+
+    <div class="panel list" id="list" aria-live="polite">
+      <div class="list-head">
+        <h2>Fichiers <span class="count" id="count">0</span></h2>
+        <div class="tools">
+          <button class="btn ghost" id="clear" type="button" disabled>Vider</button>
+          <button class="btn secondary" id="zip" type="button" disabled>Tout télécharger (.zip)</button>
+          <button class="btn primary" id="all" type="button" disabled>Tout convertir</button>
+        </div>
+      </div>
+      <ul class="rows" id="rows"></ul>
+      <div class="empty" id="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M12 11v6"/></svg>
+        <p><b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau, un tableau ou un document (Word, page web, Markdown) : Fily reconnaît son vrai format et propose les conversions possibles.</p>
+      </div>
+    </div>
+    <p class="note-temp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v4M12 8h.01"/></svg><span>Les fichiers de cette liste, reçus et convertis, sont gardés dans un <b>dossier temporaire de Windows</b> tant qu'ils y sont, pour que vous puissiez les télécharger. Ils sont effacés dès que vous les retirez de la liste (croix ou Vider), ou à la fermeture de Fily. <span class="dossier-temp"></span></span></p>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>Formats pris en charge</h2>
+      <a class="vers-guide" href="#compression">Quel format choisir ?</a>
+      <dl class="families" id="families"></dl>
+    </div>
+    <div class="panel">
+      <h2>Cette session</h2>
+      <div class="stats">
+        <div><b id="stat-n">0</b><span>fichiers convertis</span></div>
+        <div><b id="stat-saved">0 o</b><span>gagnés sur le poids</span></div>
+      </div>
+    </div>
+  </aside>
+</main>

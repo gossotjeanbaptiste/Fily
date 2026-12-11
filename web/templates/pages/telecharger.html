@@ -1,0 +1,50 @@
+<main class="layout" data-page="telecharger" hidden>
+  <section class="work" aria-labelledby="titre-tel">
+    <h1 id="titre-tel">Télécharger une vidéo ou un son</h1>
+    <p class="lead">Collez le lien d'une vidéo, d'un son ou d'une playlist : Fily le récupère dans le format, la qualité et le nombre de fps de votre choix.</p>
+
+    <form class="paste" id="paste">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+      <label class="sr" for="url">Lien d'une vidéo, d'un son ou d'une playlist</label>
+      <input id="url" type="url" required autocomplete="off" spellcheck="false" placeholder="Collez un lien YouTube, TikTok, Instagram, SoundCloud…">
+      <button class="btn primary" type="submit">Ajouter</button>
+    </form>
+    <p class="paste-note" id="paste-note">Pour vos propres vidéos ou du contenu libre de droits.</p>
+
+    <div class="panel list" id="list-lien" aria-live="polite">
+      <div class="list-head">
+        <h2>Téléchargements <span class="count" id="count-lien">0</span></h2>
+        <div class="tools">
+          <button class="btn ghost" id="clear-lien" type="button" disabled>Vider</button>
+          <button class="btn secondary" id="zip-lien" type="button" disabled>Tout enregistrer (.zip)</button>
+          <button class="btn primary" id="all-lien" type="button" disabled>Tout lancer</button>
+        </div>
+      </div>
+      <ul class="rows" id="rows-lien"></ul>
+      <div class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+        <p><b>Aucun lien pour l'instant.</b><br>Collez le lien d'une vidéo, d'un son ou d'une playlist : Fily affiche les qualités disponibles avant de télécharger.</p>
+      </div>
+    </div>
+    <p class="note-temp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v4M12 8h.01"/></svg><span>Les vidéos et sons récupérés sont gardés dans un <b>dossier temporaire de Windows</b>, pas encore dans vos Téléchargements : cliquez sur <b>Enregistrer</b> pour les garder. Ils sont effacés dès que vous les retirez de la liste (croix ou Vider), ou à la fermeture de Fily. <span class="dossier-temp"></span></span></p>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>Sites pris en charge</h2>
+      <div class="sites"><span class="chip">YouTube</span><span class="chip">TikTok</span><span class="chip">Instagram</span><span class="chip">X</span><span class="chip">Facebook</span><span class="chip">SoundCloud</span><span class="chip">Vimeo</span><span class="chip">Twitch</span><span class="chip">Dailymotion</span><span class="chip">Reddit</span></div>
+      <p class="more">Et plus de mille autres, grâce à yt-dlp. Les contenus qui demandent une connexion au site ne sont pas récupérables.</p>
+    </div>
+    <div class="panel">
+      <h2>Cette session</h2>
+      <div class="stats">
+        <div><b id="stat-liens">0</b><span>liens récupérés</span></div>
+        <div><b id="stat-poids">0 o</b><span>récupérés au total</span></div>
+      </div>
+    </div>
+    <div class="panel privacy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p><b>Ce que fait cette page.</b> Fily contacte le site du lien et récupère le fichier sur votre ordinateur, où il est effacé à la fermeture. Rien d'autre n'est envoyé. yt-dlp se met à jour depuis GitHub une fois par jour.</p>
+    </div>
+  </aside>
+</main>

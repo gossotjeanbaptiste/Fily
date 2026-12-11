@@ -1,0 +1,64 @@
+<main class="layout seule" data-page="parametres" hidden>
+  <section class="work" aria-labelledby="titre-param">
+    <h1 id="titre-param">Paramètres</h1>
+    <p class="lead">Les réglages de Fily, gardés sur cet ordinateur. Ils restent en place après une mise à jour.</p>
+
+    <div class="panel reglage">
+      <div class="reglage-texte">
+        <h2 id="titre-limite">Limite de 8 Go par fichier</h2>
+        <p>Fily refuse les fichiers de plus de 8 Go. C'est largement assez pour les photos, la musique, les tableaux et la plupart des vidéos. Désactivez la limite seulement pour un fichier vraiment plus gros, en connaissant les contreparties ci-dessous.</p>
+      </div>
+      <label class="interrupteur">
+        <input type="checkbox" id="limite-active" role="switch" aria-labelledby="titre-limite" checked>
+        <span class="piste" aria-hidden="true"><span class="bouton-rond"></span></span>
+        <span class="etat" id="limite-etat">Activée</span>
+      </label>
+    </div>
+    <p class="enregistre" id="param-statut" role="status"></p>
+
+    <div class="panel contreparties">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Sans limite, à savoir</h2>
+      <ul>
+        <li><b>Place sur le disque.</b> Comptez environ trois fois la taille du fichier : une copie dans le dossier temporaire de Windows (sur le disque C:), le fichier converti, puis sa copie dans vos Téléchargements. Les deux premières sont effacées à la fermeture de Fily.</li>
+        <li><b>Temps.</b> Une vidéo est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.</li>
+        <li><b>Lecture des pistes.</b> Une vidéo est envoyée dès son dépôt, pour que Fily lise ses pistes (langues, sous-titres). Pour un gros film, cet envoi prend quelques minutes avant que le bouton <b>Pistes</b> apparaisse.</li>
+        <li><b>Envoi à ne pas interrompre.</b> Le fichier est d'abord copié par le navigateur : fermer l'onglet pendant cet envoi l'annule. Une fois envoyé, la conversion continue même onglet fermé ; seul <b>Quitter</b> l'arrête.</li>
+      </ul>
+      <p class="conseil">Pour régler finement la qualité d'un film, un logiciel d'encodage (Media Encoder, HandBrake…) va plus loin que Fily.</p>
+    </div>
+
+
+    <div class="panel reglage jauge">
+      <div class="reglage-texte">
+        <h2 id="titre-menager">Ménager le PC</h2>
+        <p>Choisissez la part du processeur que Fily peut utiliser pendant une conversion. Windows l'empêche de dépasser cette part, et Fily passe après vos autres programmes : le PC reste fluide, une grosse vidéo prend un peu plus longtemps.</p>
+      </div>
+      <div class="jauge-tete">
+        <output id="jauge-valeur" for="jauge"></output>
+        <div class="unites" role="group" aria-label="Unité de la jauge">
+          <button type="button" data-unite="coeurs" aria-pressed="true">Cœurs</button>
+          <button type="button" data-unite="pourcent" aria-pressed="false">%</button>
+        </div>
+      </div>
+      <input type="range" id="jauge" min="1" max="2" step="1" value="1" aria-labelledby="titre-menager">
+      <div class="jauge-bornes"><span>PC plus fluide</span><span>Conversion plus rapide</span></div>
+      <p class="sans" id="jauge-detail"></p>
+    </div>
+    <p class="enregistre" id="menager-statut" role="status"></p>
+
+    <div class="panel reglage">
+      <div class="reglage-texte">
+        <h2 id="titre-notif">Prévenir à la fin d'une longue conversion</h2>
+        <p>Une conversion ou un téléchargement de plus de 30 secondes envoie une notification de Windows quand il se termine, si vous êtes passé à autre chose. Fily continue de travailler même si vous fermez son onglet, dès que les fichiers sont envoyés : rouvrez Fily pour retrouver la liste et les fichiers prêts. Seul <b>Quitter</b> arrête tout.</p>
+        <p class="sans">Onglet fermé, c'est Windows qui prévient, sans réglage : cliquez sur la notification pour rouvrir Fily. Onglet ouvert mais caché, la notification peut arriver avec une minute de retard.</p>
+      </div>
+      <label class="interrupteur">
+        <input type="checkbox" id="notifier" role="switch" aria-labelledby="titre-notif">
+        <span class="piste" aria-hidden="true"><span class="bouton-rond"></span></span>
+        <span class="etat" id="notifier-etat">Désactivé</span>
+      </label>
+    </div>
+    <p class="enregistre" id="notifier-statut" role="status"></p>
+
+  </section>
+</main>
