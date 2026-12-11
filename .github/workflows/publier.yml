@@ -56,8 +56,9 @@ jobs:
         shell: pwsh
         run: |
           dotnet tool install --global wix --version 5.0.2
+          wix extension add -g WixToolset.UI.wixext/5.0.2
           $dist = (Resolve-Path dist/Fily).Path      # chemin ABSOLU (sinon WiX cherche depuis installeur/)
-          wix build installeur/Fily.wxs -arch x64 -d Version=$env:VERSION -d Dist=$dist -o dist/Fily-$env:VERSION.msi
+          wix build installeur/Fily.wxs -arch x64 -ext WixToolset.UI.wixext -culture fr-FR -d Version=$env:VERSION -d Dist=$dist -o dist/Fily-$env:VERSION.msi
 
       - name: Vérification de l'installeur
         shell: pwsh

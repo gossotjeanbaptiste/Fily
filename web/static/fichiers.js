@@ -52,7 +52,10 @@ function showDetection(it, t) {
     it.note = t.declared ? `${t.ext.toUpperCase()} détecté, nommé .${t.declared}` : `${t.ext.toUpperCase()} détecté, sans extension`;
   }
   el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note].filter(Boolean).join(", ");
-  if (t.family === "unreal") t.error = "Asset Unreal : ouvrez la page Unreal.";
+  if (t.family === "unreal") {
+    t.error = unrealInstalle ? "Asset Unreal : ouvrez la page Unreal."
+      : "Asset Unreal : la partie Unreal n'est pas installée (relancez l'installeur de Fily et cochez-la).";
+  }
   if (t.error) {
     el.querySelector("select").disabled = true;
     return setState(it, "error", t.error);

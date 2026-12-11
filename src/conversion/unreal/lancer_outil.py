@@ -9,7 +9,7 @@ def lancer_outil(arguments):
     """Lance fily-unreal.exe et renvoie sa dernière ligne JSON : {"type", "fichiers"} ou {"erreur"}."""
     exe = unreal.fily_unreal_exe()
     if exe is None:
-        raise conversion.ErreurConversion("fily-unreal est introuvable : réinstallez Fily.")
+        raise conversion.ErreurConversion("La partie Unreal n'est pas installée : relancez l'installeur de Fily et cochez-la.")
     try:
         fini = subprocess.run([str(exe), *arguments], capture_output=True, text=True, encoding="utf-8",
                               errors="replace", timeout=600, creationflags=media.SANS_FENETRE)
