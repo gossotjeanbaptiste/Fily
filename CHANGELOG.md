@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.7.3] - 2026-12-12
+
+### Modifié
+- Interface rangée en un fichier par page (Convertir, Télécharger, Unreal, Paramètres, Compression, FAQ) : rien ne change à l'écran.
+
 ## [0.7.2] - 2026-12-11
 
 ### Corrigé
@@ -120,6 +125,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.7.3]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.3
 [0.7.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.2
 [0.7.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.1
 [0.7.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.0
