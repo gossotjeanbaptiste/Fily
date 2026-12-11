@@ -1,0 +1,100 @@
+"""Toutes les conversions du catalogue : un petit fichier de chaque format d'entrée, converti vers chaque sortie autorisée.
+Le résultat doit être reconnu à son contenu comme le format demandé, et garder l'essentiel (taille d'image, durée,
+lignes d'un tableau). Comme chaque format de sortie est aussi testé en entrée, chaque paire l'est dans les deux sens.
+Les fichiers audio et vidéo sont fabriqués par ffmpeg : cette suite prend une à deux minutes."""
+import json
+import subprocess
+
+import pytest
+from PIL import Image
+
+import formats
+from conversion import convertir, media
+from detection import detecter_fichier
+
+FAMILLES = ("image", "audio", "video", "data", "document")
+ENTREES = {fam: sorted(e for e in formats.catalogue()[fam]["in"] if e not in formats.SYNONYMES) for fam in FAMILLES}
+PAIRES = [(fam, e, c) for fam in FAMILLES for e in ENTREES[fam] for c in formats.cibles(e)]
+LIGNES = [{"ville": "Nancy", "habitants": "104000"}, {"ville": "Metz", "habitants": "118000"}, {"ville": "Épinal", "habitants": "32000"}]
+
+# Fichiers audio et vidéo d'une seconde, écrits par ffmpeg (codec habituel de chaque format)
+AUDIO = {"wav": [], "mp3": ["-c:a", "libmp3lame"], "flac": [], "ogg": ["-c:a", "libvorbis"], "opus": ["-c:a", "libopus"],
+         "m4a": ["-c:a", "aac"], "aac": ["-c:a", "aac", "-f", "adts"], "wma": ["-c:a", "wmav2", "-f", "asf"]}
+VIDEO = {"mp4": [], "m4v": ["-f", "mp4", "-brand", "M4V "], "mov": [], "mkv": [], "webm": [], "avi": [], "flv": ["-c:a", "libmp3lame", "-ar", "44100"],
+         "wmv": ["-c:v", "wmv2", "-c:a", "wmav2"], "ogv": ["-c:v", "libtheora", "-c:a", "libvorbis"]}
+
+
+def _ffmpeg(*args):
+    subprocess.run([media.ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y", *map(str, args)], check=True)
+
+
+def _fabriquer(ext, dossier):
+    """Petit fichier réel au format ext."""
+    chemin = dossier / f"essai.{ext}"
+    fam = formats.famille(ext)
+    if fam == "image":
+        img = Image.linear_gradient("L").resize((48, 32)).convert("RGB")
+        if ext == "ico":   # une vraie icône est carrée
+            img = img.resize((48, 48))
+        if ext == "heic":
+            import pillow_heif
+            pillow_heif.from_pillow(img).save(chemin, quality=90)
+        else:
+            img.save(chemin, {"jpg": "JPEG", "tiff": "TIFF", "dds": "DDS"}.get(ext, ext.upper()))
+    elif fam == "audio":
+        _ffmpeg("-f", "lavfi", "-i", "sine=frequency=440:duration=1", *AUDIO[ext], chemin)
+    elif fam == "video":
+        _ffmpeg("-f", "lavfi", "-i", "testsrc=size=64x48:rate=10:duration=1", "-f", "lavfi", "-i", "sine=duration=1",
+                "-pix_fmt", "yuv420p", "-shortest", *VIDEO[ext], chemin)
+    elif ext == "csv":
+        chemin.write_text("ville;habitants\n" + "\n".join(f"{l['ville']};{l['habitants']}" for l in LIGNES), encoding="utf-8")
+    elif ext == "json":
+        chemin.write_text(json.dumps(LIGNES, ensure_ascii=False), encoding="utf-8")
+    elif ext == "xlsx":
+        from openpyxl import Workbook
+        classeur = Workbook()
+        classeur.active.append(["ville", "habitants"])
+        for l in LIGNES:
+            classeur.active.append([l["ville"], l["habitants"]])
+        classeur.save(chemin)
+    elif ext == "md":
+        chemin.write_text("# Compte rendu\n\nRéunion du **11 décembre**.\n\n- budget validé\n- nouvelle version\n", encoding="utf-8")
+    else:
+        chemin.write_text("Compte rendu\n\nRéunion du 11 décembre : budget validé.\n", encoding="utf-8")
+    return chemin
+
+
+@pytest.fixture(scope="module")
+def echantillons(tmp_path_factory):
+    dossier = tmp_path_factory.mktemp("echantillons")
+    return {e: _fabriquer(e, dossier) for fam in FAMILLES for e in ENTREES[fam]}
+
+
+def test_echantillons_reconnus(echantillons):
+    """Les fichiers d'essai sont bien ceux qu'on croit (sinon le reste ne prouve rien)."""
+    for ext, chemin in echantillons.items():
+        assert detecter_fichier(chemin, chemin.name) == ext, ext
+
+
+def _lignes(chemin):
+    """Lignes d'un tableau converti, relues en repassant par JSON."""
+    if chemin.suffix != ".json":
+        chemin = convertir(chemin, "json", chemin.parent / "relu")
+    return [{k: str(v) for k, v in l.items()} for l in json.loads(chemin.read_text(encoding="utf-8"))]
+
+
+@pytest.mark.parametrize("fam,entree,cible", PAIRES, ids=[f"{e}-vers-{c}" for _, e, c in PAIRES])
+def test_conversion(echantillons, tmp_path, fam, entree, cible):
+    sortie = convertir(echantillons[entree], cible, tmp_path)
+    assert sortie.suffix == f".{cible}" and sortie.stat().st_size > 0
+    if fam != "document" or cible != "html":   # une page HTML n'a pas de signature : reconnue comme texte
+        assert detecter_fichier(sortie, "sans_extension") == cible
+    if fam == "image" and cible != "pdf":   # une icône est carrée : l'image y est centrée, sans perte de définition
+        assert Image.open(sortie).size == ((48, 48) if "ico" in (entree, cible) else (48, 32))
+    elif fam in ("audio", "video"):
+        assert 0.7 <= media.duree(media.ffmpeg_exe(), sortie) <= 1.5
+    elif fam == "data":
+        (tmp_path / "relu").mkdir()
+        assert _lignes(sortie) == LIGNES
+    elif cible == "html":
+        assert "<h1" in sortie.read_text(encoding="utf-8") or "Compte rendu" in sortie.read_text(encoding="utf-8")
