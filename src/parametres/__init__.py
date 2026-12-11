@@ -4,10 +4,13 @@ import os
 from pathlib import Path
 
 FICHIER = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "Fily" / "parametres.json"
-DEFAUT = {"sans_limite": False}   # sans_limite : pas de limite de taille par fichier envoyé
+DEFAUT = {"sans_limite": False,   # pas de limite de taille par fichier envoyé
+          "menager": True}        # Ménager le PC : priorité basse, moitié des cœurs, une conversion à la fois
 LIMITE = 8 * 1024 ** 3            # 8 Go par fichier, tant que sans_limite est faux
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par parametres.nom
 from .lire_parametres import lire_parametres  # noqa: E402,F401
 from .ecrire_parametres import ecrire_parametres  # noqa: E402,F401
 from .limite import limite  # noqa: E402,F401
+from .priorite import priorite  # noqa: E402,F401
+from .coeurs import coeurs  # noqa: E402,F401

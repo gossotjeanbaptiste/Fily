@@ -15,7 +15,7 @@ def fichier(tmp_path, monkeypatch):
 
 
 def test_par_defaut_limite_de_8_go():
-    assert parametres.lire_parametres() == {"sans_limite": False}
+    assert parametres.lire_parametres() == parametres.DEFAUT
     assert parametres.limite() == 8 * 1024 ** 3
     assert creer_app().test_client().get("/api/info", base_url=LOCAL).json["limite"] == 8 * 1024 ** 3
 
@@ -23,14 +23,14 @@ def test_par_defaut_limite_de_8_go():
 def test_fichier_abime_valeurs_par_defaut():
     parametres.FICHIER.parent.mkdir(parents=True)
     parametres.FICHIER.write_text("{pas du json", encoding="utf-8")
-    assert parametres.lire_parametres() == {"sans_limite": False}
+    assert parametres.lire_parametres() == parametres.DEFAUT
 
 
 def test_desactiver_la_limite_est_garde_et_applique():
     app = creer_app()
     client = app.test_client()
     r = client.post("/api/parametres", json={"sans_limite": True, "autre": 1}, base_url=LOCAL)
-    assert r.json == {"sans_limite": True, "limite": None}
+    assert r.json["sans_limite"] is True and r.json["limite"] is None
     assert app.config["MAX_CONTENT_LENGTH"] is None
     assert creer_app().config["MAX_CONTENT_LENGTH"] is None   # relancé : le choix est gardé
     assert client.get("/api/info", base_url=LOCAL).json["limite"] is None
@@ -46,3 +46,14 @@ def test_fichier_trop_gros_message_clair(monkeypatch):
     client = creer_app().test_client()
     r = client.post("/api/convert", data={"file": (io.BytesIO(b"x" * 5000), "film.mkv"), "target": "mp4"}, base_url=LOCAL)
     assert r.status_code == 413 and "Paramètres" in r.json["error"]
+
+
+def test_menager_le_pc(monkeypatch):
+    import os
+    import sys
+    import parametres
+    monkeypatch.setattr(parametres, "lire_parametres", lambda: {"sans_limite": False, "menager": True})
+    assert parametres.coeurs() == max(1, (os.cpu_count() or 2) // 2)
+    assert parametres.priorite() == (0x4000 if sys.platform == "win32" else 0)
+    monkeypatch.setattr(parametres, "lire_parametres", lambda: {"sans_limite": False, "menager": False})
+    assert parametres.coeurs() == 0 and parametres.priorite() == 0

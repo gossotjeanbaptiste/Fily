@@ -2,6 +2,7 @@ import collections
 import subprocess
 
 import conversion
+import parametres
 import telechargement
 from conversion import media
 
@@ -27,7 +28,7 @@ def telecharger(url, cible, hauteur, fps, dossier, progression):
            "--", url]  # « -- » : le lien ne peut pas être lu comme une option
     flux, n, dernieres = 1, -1, collections.deque(maxlen=30)
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace",
-                          creationflags=media.SANS_FENETRE) as proc:
+                          creationflags=media.SANS_FENETRE | parametres.priorite()) as proc:
         for ligne in proc.stdout:
             if ligne.startswith("fily "):  # « fily <octets reçus> <total> <total estimé> »
                 _, fait, total, estime = (ligne.split() + ["NA"] * 4)[:4]

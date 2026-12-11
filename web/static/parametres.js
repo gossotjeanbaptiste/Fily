@@ -1,5 +1,5 @@
-// Page Paramètres : limite de 8 Go par fichier, désactivable (enregistrée sur le PC par /api/parametres).
-const caseLimite = $("#limite-active");
+// Page Paramètres : limite de 8 Go par fichier et « Ménager le PC », enregistrés sur le PC par /api/parametres.
+const caseLimite = $("#limite-active"), caseMenager = $("#menager");
 
 function montrerLimite(max) {
   limite = max;
@@ -10,20 +10,34 @@ function montrerLimite(max) {
     : 'Aucune limite de taille par fichier. Voir les contreparties dans les <a href="#parametres">Paramètres</a>.';
 }
 
-caseLimite.onchange = async () => {
-  const statut = $("#param-statut");
-  caseLimite.disabled = true;
+function montrerMenager(actif, coeurs) {
+  caseMenager.checked = actif;
+  MAX_PARALLEL = actif ? 1 : 2;
+  $("#menager-etat").textContent = actif ? "Activé" : "Désactivé";
+  if (coeurs) $("#coeurs-menager").textContent = `${Math.max(1, Math.floor(coeurs / 2))} sur ${coeurs} ici`;
+}
+
+// Enregistre un réglage ; en cas d'échec, l'interrupteur revient où il était.
+async function enregistrer(caseACocher, statut, changement, message) {
+  caseACocher.disabled = true;
   try {
     const r = await api("/api/parametres", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sans_limite: !caseLimite.checked }) });
+      body: JSON.stringify(changement) });
     montrerLimite(r.limite);
-    statut.textContent = r.limite ? "Limite de 8 Go réactivée." : "Limite désactivée : les fichiers de toute taille sont acceptés.";
+    montrerMenager(r.menager, r.coeurs);
+    statut.textContent = message(r);
     statut.className = "enregistre ok";
   } catch (e) {
-    caseLimite.checked = !caseLimite.checked;   // rien n'a changé
+    caseACocher.checked = !caseACocher.checked;
     statut.textContent = e.message;
     statut.className = "enregistre erreur";
   } finally {
-    caseLimite.disabled = false;
+    caseACocher.disabled = false;
   }
-};
+}
+
+caseLimite.onchange = () => enregistrer(caseLimite, $("#param-statut"), { sans_limite: !caseLimite.checked },
+  (r) => (r.limite ? "Limite de 8 Go réactivée." : "Limite désactivée : les fichiers de toute taille sont acceptés."));
+caseMenager.onchange = () => enregistrer(caseMenager, $("#menager-statut"), { menager: caseMenager.checked },
+  (r) => (r.menager ? "Fily ménage le PC dès la prochaine conversion." : "Pleine puissance dès la prochaine conversion."));
+api("/api/parametres").then((r) => montrerMenager(r.menager, r.coeurs)).catch(() => {});

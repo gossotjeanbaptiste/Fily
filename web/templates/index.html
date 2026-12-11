@@ -219,6 +219,20 @@
     </div>
     <p class="enregistre" id="param-statut" role="status"></p>
 
+    <div class="panel reglage">
+      <div class="reglage-texte">
+        <h2 id="titre-menager">Ménager le PC</h2>
+        <p>Pendant une conversion, Fily passe après vos autres programmes (priorité basse), utilise au plus la moitié des cœurs du processeur (<span id="coeurs-menager">la moitié</span>) et convertit un fichier à la fois. Le PC reste fluide ; une grosse vidéo prend un peu plus longtemps.</p>
+        <p class="sans">Désactivé : pleine puissance, deux fichiers à la fois. C'est plus rapide, mais le PC peut ralentir pendant une conversion vidéo.</p>
+      </div>
+      <label class="interrupteur">
+        <input type="checkbox" id="menager" role="switch" aria-labelledby="titre-menager" checked>
+        <span class="piste" aria-hidden="true"><span class="bouton-rond"></span></span>
+        <span class="etat" id="menager-etat">Activé</span>
+      </label>
+    </div>
+    <p class="enregistre" id="menager-statut" role="status"></p>
+
     <div class="panel contreparties">
       <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Sans limite, à savoir</h2>
       <ul>

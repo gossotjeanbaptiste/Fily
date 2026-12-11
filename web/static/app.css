@@ -245,6 +245,7 @@ select option { background: #1B1E26; }
 .reglage-texte { display: grid; gap: 6px; }
 .reglage-texte h2 { font-size: 16px; }
 .reglage-texte p { color: var(--mute); }
+.reglage-texte .sans { font-size: 13px; color: var(--faint); }
 .interrupteur { display: flex; align-items: center; gap: 10px; flex: none; cursor: pointer; }
 .interrupteur input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .piste { position: relative; width: 44px; height: 24px; border-radius: 999px; background: var(--raise); border: 1px solid var(--line-2);
