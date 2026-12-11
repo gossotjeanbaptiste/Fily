@@ -5,7 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Un fichier retiré de la liste est effacé tout de suite du dossier temporaire, au lieu d'attendre la fermeture de Fily. Les restes d'un Fily fermé brutalement sont effacés au lancement suivant.
+
 ### Ajouté
+- Sous chaque liste, Fily dit clairement que les fichiers (y compris les vidéos récupérées par lien) sont gardés dans un dossier temporaire de Windows, et montre ce dossier.
 - Page **Paramètres** (roue dentée en haut à droite) : la limite de 8 Go par fichier peut être désactivée, avec ses contreparties expliquées (place sur le disque, temps de recompression, pistes perdues). Le choix est gardé sur le PC, même après une mise à jour. La page Convertir rappelle la limite, et un fichier trop gros est refusé avant d'être envoyé.
 
 ## [0.5.1] - 2026-12-11

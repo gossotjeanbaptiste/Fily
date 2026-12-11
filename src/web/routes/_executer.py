@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import conversion
+import web
 
 
 def _executer(tache, source, cible, dossier):
@@ -18,3 +19,5 @@ def _executer(tache, source, cible, dossier):
     finally:
         if tache.get("out") != source:  # extension corrigée : la source est le résultat
             source.unlink(missing_ok=True)
+        if tache.get("abandon"):   # retiré de la liste pendant le travail
+            web._effacer_tache(dossier)

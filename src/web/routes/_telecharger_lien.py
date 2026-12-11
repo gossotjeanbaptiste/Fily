@@ -17,3 +17,5 @@ def _telecharger_lien(tache, url, cible, hauteur, fps, dossier):
         tache.update(status="error", error=str(e))
     except Exception:  # bug inattendu : message lisible plutôt qu'un téléchargement figé
         tache.update(status="error", error="Erreur inattendue pendant le téléchargement.")
+    if tache.get("abandon"):   # retiré de la liste pendant le téléchargement
+        web._effacer_tache(dossier)

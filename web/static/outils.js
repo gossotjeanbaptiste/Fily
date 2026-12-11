@@ -26,6 +26,11 @@ async function zipper(ids) {
   } catch (e) { alert(e.message || "Impossible de créer l'archive."); }
 }
 
+// Fichier retiré de la liste : le serveur efface sa copie dans le dossier temporaire.
+function oublier(id) {
+  if (id) fetch(`/api/job/${id}`, { method: "DELETE" }).catch(() => {});
+}
+
 async function api(url, opts) {
   const r = await fetch(url, opts);
   const data = await r.json().catch(() => ({}));

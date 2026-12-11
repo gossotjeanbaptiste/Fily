@@ -230,6 +230,12 @@ select option { background: #1B1E26; }
   .group { flex-wrap: wrap; } .row.in-group { padding-left: 20px; }
   .panel.jeu { grid-template-columns: 1fr; }
 }
+/* sous chaque liste : où sont gardés les fichiers, et quand ils sont effacés */
+.note-temp { display: flex; gap: 10px; margin: 12px 2px 0; font-size: 13px; color: var(--mute); }
+.note-temp svg { width: 18px; height: 18px; color: var(--warn); margin-top: 1px; }
+.note-temp b { color: var(--ink); font-weight: 600; }
+.dossier-temp { display: block; margin-top: 2px; font: 12px ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--faint); overflow-wrap: anywhere; }
+
 /* Page Paramètres : une colonne ; interrupteur de la limite de taille, contreparties en dessous */
 .layout.seule { grid-template-columns: minmax(0, 760px); }
 .note-limite { margin: 10px 2px 0; font-size: 13px; color: var(--mute); }

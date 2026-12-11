@@ -227,6 +227,8 @@ function recupere(it, job) {
 }
 
 function retirer(it) {
+  // gardé tant qu'une ligne de Convertir doit encore le copier (envoyée, pas encore convertie)
+  if (!items.some((i) => i.job === it.jobId && !i.jobId)) oublier(it.jobId);
   liens.splice(liens.indexOf(it), 1);
   it.el.remove();
   if (it.groupe && !liens.some((i) => i.groupe === it.groupe)) it.groupe.el.remove();

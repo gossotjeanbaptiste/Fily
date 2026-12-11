@@ -72,6 +72,7 @@ function showDetection(it, t) {
 }
 
 function remove(it) {
+  oublier(it.jobId);
   items.splice(items.indexOf(it), 1);
   it.el.remove();
   it.el.querySelector("img") && URL.revokeObjectURL(it.el.querySelector("img").src);
@@ -79,6 +80,7 @@ function remove(it) {
 }
 
 function reset(it) {
+  oublier(it.jobId);   // autre format choisi : l'ancien résultat ne sert plus
   it.jobId = null;
   it.el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note].filter(Boolean).join(", ");
   setState(it, "idle", "En attente");

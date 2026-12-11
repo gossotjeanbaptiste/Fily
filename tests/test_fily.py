@@ -96,3 +96,38 @@ def test_page_et_textes_des_licences():
     assert "ffmpeg" in page and "PolyForm Noncommercial" in page and 'data-fichiers="programmes/ffmpeg-GPL-3.0.txt|' in page
     assert client.get("/licences/programmes/ffmpeg-GPL-3.0.txt", base_url="http://127.0.0.1:47815").status_code == 200
     assert client.get("/licences/../src/version.py", base_url="http://127.0.0.1:47815").status_code == 404
+
+
+def test_fichier_retire_de_la_liste_efface(tmp_path):
+    import web
+    app = create_app()
+    client = app.test_client()
+    src = tmp_path / "photo.png"
+    Image.new("RGB", (20, 10), "red").save(src)
+    jid = client.post("/api/convert", data={"file": (io.BytesIO(src.read_bytes()), "photo.png"), "target": "jpg"},
+                      base_url="http://127.0.0.1:47815").json["id"]
+    for _ in range(100):
+        if web.TACHES[jid]["status"] != "working":
+            break
+        time.sleep(0.05)
+    assert (web.TRAVAIL / jid).is_dir()
+    assert client.delete(f"/api/job/{jid}", base_url="http://127.0.0.1:47815").status_code == 204
+    assert not (web.TRAVAIL / jid).exists() and jid not in web.TACHES
+    assert client.delete("/api/job/inconnu", base_url="http://127.0.0.1:47815").status_code == 404
+
+
+def test_restes_d_un_fily_ferme_brutalement(tmp_path):
+    import os
+    import sys
+    import web
+    if sys.platform != "win32":
+        pytest.skip("le verrou repose sur Windows, qui refuse d'effacer un fichier ouvert")
+    ferme = tmp_path / "fily-ferme"; (ferme / "abc").mkdir(parents=True); (ferme / ".verrou").write_text("")
+    ouvert = tmp_path / "fily-ouvert"; ouvert.mkdir(); verrou = open(ouvert / ".verrou", "w")
+    ancien = tmp_path / "fily-ancien"; ancien.mkdir(); os.utime(ancien, (0, 0))   # version d'avant, sans verrou
+    recent = tmp_path / "fily-recent"; recent.mkdir()
+    try:
+        web._nettoyer_anciens(tmp_path)
+    finally:
+        verrou.close()
+    assert not ferme.exists() and not ancien.exists() and ouvert.exists() and recent.exists()

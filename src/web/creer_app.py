@@ -16,8 +16,11 @@ def creer_app():
     app.json.sort_keys = False  # familles dans l'ordre images, audio, vidéo, données
     app.config["MAX_CONTENT_LENGTH"] = parametres.limite()   # 8 Go par fichier, ou rien si désactivée (Paramètres)
     app.register_error_handler(413, routes.trop_gros)
+    web._nettoyer_anciens(tempfile.gettempdir())   # restes d'un Fily fermé brutalement
     web.TRAVAIL = Path(tempfile.mkdtemp(prefix="fily-"))
+    web.VERROU = open(web.TRAVAIL / ".verrou", "w")
     atexit.register(shutil.rmtree, web.TRAVAIL, ignore_errors=True)
+    atexit.register(web.VERROU.close)   # atexit dans l'ordre inverse : fermé avant l'effacement
     app.before_request(web._local_seulement)
     for regle, vue, methodes in (
         ("/", routes.accueil, ["GET"]),
@@ -28,6 +31,7 @@ def creer_app():
         ("/api/lien/infos", routes.lien_infos, ["POST"]),
         ("/api/lien/telecharger", routes.lien_telecharger, ["POST"]),
         ("/api/job/<jid>", routes.tache, ["GET"]),
+        ("/api/job/<jid>", routes.supprimer_tache, ["DELETE"]),
         ("/api/download/<jid>", routes.telecharger, ["GET"]),
         ("/api/zip", routes.archive, ["POST"]),
         ("/api/quit", routes.quitter, ["POST"]),

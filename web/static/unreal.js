@@ -143,6 +143,7 @@ function recupereUe(a, job) {
 }
 
 function retirerUe(a) {
+  oublier(a.jobId);
   assets.splice(assets.indexOf(a), 1);
   a.el.remove();
   majUe();
