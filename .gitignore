@@ -17,6 +17,17 @@ dist/
 # --- Outils téléchargés au build (installeur/recuperer_yt_dlp.py)
 outils/yt-dlp.exe
 
-# --- Programme C# fily-unreal (publié dans build/fily-unreal)
+# --- Programme C# fily-unreal (publié dans build/fily-unreal) : sorties de compilation et fichiers locaux des éditeurs
 outils-unreal/bin/
 outils-unreal/obj/
+outils-unreal/out/
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.DotSettings.user
+launchSettings.json
+
+# --- Plans de travail (docs/) : restent en local, le suivi se fait dans les issues (AGENTS.md)
+docs/
