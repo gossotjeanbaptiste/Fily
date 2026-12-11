@@ -245,7 +245,7 @@ select option { background: #1B1E26; }
 .fily-texte { display: grid; gap: 4px; min-width: 0; }
 .fily-texte h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
 .fily-texte p { color: var(--mute); }
-.fily-texte .copyright { font-size: 12px; color: var(--faint); }
+.fily-texte .copyright { font-size: 12px; color: var(--mute); }
 .fily-actions { margin-left: auto; display: flex; gap: 8px; }
 .chip.licence { color: #D9CCFF; background: var(--acc-soft); border-color: rgba(139, 131, 255, .3); font-size: 11.5px; }
 .outils-licences { display: flex; align-items: center; gap: 16px; margin: 36px 0 8px; }
@@ -293,7 +293,7 @@ select option { background: #1B1E26; }
 /* survols et petites réactions (souris seulement : un écran tactile déclenche de faux survols) */
 @media (hover: hover) and (pointer: fine) {
   .btn:not(:disabled):not(.link):hover { transform: translateY(-1px); }
-  .btn.primary:not(:disabled):hover { box-shadow: 0 8px 22px -10px rgba(199, 107, 245, .8); }
+  .btn.primary:not(:disabled):hover { box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .6); }
   .composants li:hover { border-color: rgba(139, 131, 255, .45); transform: translateY(-2px); }
   .drop:hover .drop-icon { transform: translateY(-3px); }
 }
