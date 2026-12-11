@@ -329,8 +329,16 @@
       </details>
       <details class="question">
         <summary>Comment garder les sous-titres et les autres langues d'un film ?</summary>
-        <p>Après le dépôt d'une vidéo qui a plusieurs pistes, un bouton <b>Pistes</b> apparaît sur sa ligne. Il permet de choisir la piste vidéo, une ou plusieurs pistes audio (la première cochée est lue par défaut) et les sous-titres à garder. La meilleure qualité vidéo et audio y est signalée.</p>
+        <p>Après le dépôt d'une vidéo qui a plusieurs pistes ou des sous-titres, un bouton <b>Pistes</b> apparaît sur sa ligne. Il déplie un panneau juste en dessous, pour choisir la piste vidéo, une ou plusieurs pistes audio (la première cochée est lue par défaut), les sous-titres à garder, et un sous-titre à incruster dans l'image. Le panneau suit le format de sortie choisi : ce qu'il ne peut pas garder est grisé, avec la raison.</p>
         <p>Sans y toucher, Fily garde la meilleure vidéo, la langue prévue par défaut dans le fichier et tous les sous-titres que le format accepte. Le MKV garde tout ; le MP4, le MOV et le WEBM gardent les sous-titres en texte ; l'AVI et le GIF ne les gardent qu'incrustés dans l'image. Un sous-titre incrusté se voit partout, mais ne se désactive plus.</p>
+      </details>
+      <details class="question">
+        <summary>Comment Fily choisit-il la « meilleure qualité » d'une piste ?</summary>
+        <p>Pour la vidéo : la plus grande définition, puis le plus d'images par seconde, puis le plus gros débit. Pour l'audio : un son sans perte (FLAC, TrueHD, PCM) d'abord, puis le plus de canaux (7.1 avant 5.1, 5.1 avant stéréo), puis le débit. C'est un repère, pas une obligation : vous pouvez préférer une autre langue ou une piste plus légère.</p>
+      </details>
+      <details class="question">
+        <summary>Pourquoi le bouton Pistes met-il un moment à apparaître ?</summary>
+        <p>Pour lire les pistes d'une vidéo, Fily a besoin du fichier entier : il est copié dans son dossier temporaire dès le dépôt (« Lecture des pistes… »). C'est une copie sur le PC, rien ne part sur Internet. La conversion reprend ensuite cette copie, sans la renvoyer.</p>
       </details>
       <details class="question">
         <summary>La vidéo convertie est-elle moins bonne ?</summary>
