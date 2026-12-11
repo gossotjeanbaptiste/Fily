@@ -147,3 +147,21 @@ def test_sous_titre_dessine_garde_seulement_en_mkv():
         media._carte(p, {"sous_titres": [1]}, "mp4", "film.mkv")
     with pytest.raises(ErreurConversion, match="pas encore être incrusté"):
         media._carte(p, {"incruster": 1}, "mp4", "film.mkv")
+
+
+@pytest.mark.parametrize("cible,choix", [("gif", None), ("gif", {"incruster": 4}), ("avi", {"audio": [2], "incruster": 5})])
+def test_gif_et_avi(film, tmp_path, cible, choix):
+    """Le GIF a son propre graphe de filtres (palette) : l'incrustation passe devant ; l'AVI n'a qu'une piste audio."""
+    from conversion import convertir
+    sortie = convertir(film, cible, tmp_path, pistes=choix)
+    assert [p["genre"] for p in media.pistes(EXE, sortie)] == (["video"] if cible == "gif" else ["video", "audio"])
+
+
+def test_son_seul_sans_piste_video(tmp_path):
+    """Un fichier audio ordinaire passe toujours : aucune piste vidéo n'est exigée pour une sortie son."""
+    import formats
+
+    from conversion import convertir
+    assert all(media._possible([], c)["video"] is False for c in formats.SORTIES["audio"])
+    _ffmpeg("-f", "lavfi", "-i", "sine=duration=0.5", "son.mp3", cwd=tmp_path)
+    assert [p["genre"] for p in media.pistes(EXE, convertir(tmp_path / "son.mp3", "wav", tmp_path))] == ["audio"]

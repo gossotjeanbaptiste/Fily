@@ -1,4 +1,4 @@
-SORTIES_SON = {"mp3", "wav", "flac", "ogg", "m4a"}
+import formats
 
 
 def _possible(pistes, cible):
@@ -7,7 +7,7 @@ def _possible(pistes, cible):
     seuls les sous-titres texte s'incrustent pour l'instant."""
     textes = [p["index"] for p in pistes if p["genre"] == "sous_titre" and not p["image"]]
     tous = [p["index"] for p in pistes if p["genre"] == "sous_titre"]
-    if cible in SORTIES_SON:
+    if cible in formats.SORTIES["audio"]:   # son seul
         return {"video": False, "audio_max": 1, "sous_titres": [], "incruster": []}
     return {
         "video": True,
