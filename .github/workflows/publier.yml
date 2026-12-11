@@ -37,15 +37,20 @@ jobs:
             Set-Content src/version.py -Encoding utf8
           "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: fily-unreal (assets Unreal, C# avec CUE4Parse)
+        run: dotnet publish outils-unreal -c Release -o build/fily-unreal
+
       - name: yt-dlp (dernière version officielle, empreinte vérifiée)
         run: python installeur/recuperer_yt_dlp.py
 
       - name: Compilation (PyInstaller)
         run: python -m PyInstaller installeur/Fily.spec --noconfirm
-
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: "8.0.x"
 
       - name: Installeur (WiX)
         shell: pwsh
@@ -61,6 +66,7 @@ jobs:
           "Installeur : $([math]::Round($msi.Length / 1MB, 1)) Mo"
           if ($msi.Length -lt 30MB) { throw "Installeur trop petit : ffmpeg ou les fichiers de l'application n'y sont pas." }
           if (-not (Test-Path dist/Fily/_internal/yt-dlp.exe)) { throw "yt-dlp.exe absent de dist/Fily." }
+          if (-not (Test-Path dist/Fily/_internal/fily-unreal.exe)) { throw "fily-unreal.exe absent de dist/Fily." }
 
       - name: Empreinte SHA-256
         shell: pwsh

@@ -12,6 +12,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 - yt-dlp est embarqué à part, vérifié par son empreinte au build, et se met à jour une fois par jour.
 - `outils/lancer_interface.bat` lance Fily depuis le code.
 - Textures DDS de jeux vidéo (DXT1, DXT3, DXT5, BC4 à BC7, non compressées) reconnues à leur contenu et converties en PNG, JPG, WEBP et les autres formats d'image.
+- Assets de jeux Unreal Engine (.uasset, .umap) convertis selon leur contenu, comme FModel : texture en PNG, modèle 3D en GLB, son en WAV, le reste en JSON. Programme `fily-unreal` (C#, CUE4Parse) embarqué ; le .uasset est rangé avec ses .uexp et .ubulk, version d'Unreal et .usmap au choix. Interface à venir.
 
 ### Modifié
 - Le badge devient « Serveur local sur 127.0.0.1 » et la note de confidentialité précise ce qui contacte Internet.

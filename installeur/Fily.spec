@@ -17,7 +17,8 @@ a = Analysis(
           + collect_data_files("docx")                     # modèle de document Word vide
           + collect_data_files("xhtml2pdf") + collect_data_files("reportlab"),   # CSS par défaut et polices du PDF
     binaries=collect_dynamic_libs("pillow_heif")           # photos HEIC d'iPhone
-             + [(str(RACINE / "outils" / "yt-dlp.exe"), ".")],   # liens vidéo (python installeur/recuperer_yt_dlp.py)
+             + [(str(RACINE / "outils" / "yt-dlp.exe"), "."),    # liens vidéo (python installeur/recuperer_yt_dlp.py)
+                (str(RACINE / "build" / "fily-unreal" / "fily-unreal.exe"), ".")],   # assets Unreal (dotnet publish outils-unreal)
     # modules chargés par leur nom (PyInstaller ne les voit pas) : extensions Markdown, codes-barres de reportlab (PDF)
     hiddenimports=["pillow_heif", "openpyxl"] + collect_submodules("markdown.extensions")
                   + collect_submodules("reportlab.graphics.barcode"),
