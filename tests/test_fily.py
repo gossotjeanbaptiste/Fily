@@ -261,3 +261,11 @@ def test_zip_rate_ne_laisse_rien():
     web.TACHES[ids[1]]["out"].unlink()
     assert client.post("/api/zip", data={"ids": ids}, base_url="http://127.0.0.1:47815").status_code == 500
     assert not list(web.TRAVAIL.glob("*.zip"))
+
+
+def test_accueil_assemble_toutes_les_pages():
+    """index.html insère les six pages de templates/pages/ : toutes présentes, aucune balise Jinja laissée."""
+    page = create_app().test_client().get("/", base_url="http://127.0.0.1:47815").get_data(as_text=True)
+    for nom in ("convertir", "telecharger", "unreal", "parametres", "compression", "faq"):
+        assert f'data-page="{nom}"' in page
+    assert "{%" not in page
