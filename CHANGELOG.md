@@ -12,6 +12,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 - Les vidéos reçues pour lire leurs pistes sont effacées dès que l'onglet est fermé, au lieu de rester jusqu'à la fermeture de Fily.
 - Un tableau avec deux colonnes du même nom ne perd plus la première (« Nom » et « Nom (2) »), et une cellule CSV sur plusieurs lignes garde ses retours à la ligne.
 - Un fichier de paramètres modifié à la main avec une valeur invalide n'empêche plus Fily de démarrer.
+- Un long document Word ou HTML converti en Markdown ou en texte n'est plus lent : 0,2 s au lieu de 16 s pour un document d'environ 1 Mo.
 
 ## [0.7.1] - 2026-12-11
 

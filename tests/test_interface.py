@@ -1,0 +1,35 @@
+"""Logique de la page (JavaScript), lancée avec Node : la vraie file d'attente de conversion.js, avec des doublures
+pour le navigateur (XMLHttpRequest, FormData) et pour les fonctions des autres scripts."""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+CONVERSION = Path(__file__).resolve().parent.parent / "web" / "static" / "conversion.js"
+
+ESSAI = r"""
+const vm = require("vm"), fs = require("fs");
+const envoyes = [];
+const ctx = {
+  items: [], running: 0, MAX_PARALLEL: 2, limite: null, Date,
+  setState(it, etat) { it.state = etat; },
+  FormData: class { append(cle, valeur) { if (cle === "file") this.fichier = valeur; } },
+  XMLHttpRequest: class { constructor() { this.upload = {}; } open() {} send(fd) { envoyes.push(fd.fichier); } },
+};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+for (const nom of ["a.png", "b.png"]) ctx.items.push({ file: nom, target: "jpg", state: "idle" });
+ctx.items.forEach((it) => ctx.start(it));
+console.log(JSON.stringify(envoyes));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+def test_chaque_fichier_envoye_une_seule_fois():
+    """Deux fichiers lancés : deux envois, un par fichier. Avant, pump() reprenait le premier, encore « en file »,
+    et l'envoyait deux fois (le second attendait)."""
+    r = subprocess.run(["node", "-e", ESSAI, str(CONVERSION)], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == ["a.png", "b.png"]

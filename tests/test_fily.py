@@ -249,3 +249,15 @@ def test_envoi_coupe_en_route_efface():
         flux.write(b"debut de video")
         request.close()
     assert not list(web.TRAVAIL.glob("envoi-*"))
+
+
+def test_zip_rate_ne_laisse_rien():
+    """Fichier converti effacé entre-temps : erreur, mais aucun .zip à moitié écrit ne reste dans le dossier."""
+    import web
+    app = create_app()
+    app.testing = False   # erreur 500 au lieu de l'exception remontée au test
+    client = app.test_client()
+    ids = [_convertir_png(client, "photo.png"), _convertir_png(client, "autre.png")]
+    web.TACHES[ids[1]]["out"].unlink()
+    assert client.post("/api/zip", data={"ids": ids}, base_url="http://127.0.0.1:47815").status_code == 500
+    assert not list(web.TRAVAIL.glob("*.zip"))

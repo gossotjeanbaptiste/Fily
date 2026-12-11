@@ -150,3 +150,17 @@ def test_serveur_texture_dds_sans_extension():
     r = _poster(client, dds.getvalue(), "T_Herbe", "png")
     assert r.status_code == 200 and _attendre(client, r.json["id"])["status"] == "done"
     assert _poster(client, dds.getvalue(), "T_Herbe.dds", "mp3").status_code == 422   # une texture reste une image
+
+
+def test_long_document_vers_markdown_reste_rapide():
+    """20 000 paragraphes (environ 1 Mo de HTML) : 16 s quand chaque morceau recollait tout le texte, 0,2 s ensuite."""
+    import time
+    from conversion import documents
+    html = "".join(f"<p>Paragraphe <b>numero</b> {i}.</p>" for i in range(20000))
+    debut = time.perf_counter()
+    lecteur = documents._HtmlVersMarkdown()
+    lecteur.feed(html)
+    lecteur.close()
+    texte = lecteur.resultat()
+    assert time.perf_counter() - debut < 5
+    assert texte.startswith("Paragraphe **numero** 0.\n\nParagraphe **numero** 1.")
