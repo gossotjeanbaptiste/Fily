@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Bouton **Pistes** sur une vidéo : choix de la piste vidéo, d'une ou plusieurs pistes audio et des sous-titres, gardés en pistes ou incrustés dans l'image. La meilleure qualité vidéo et audio est signalée. Sans choix, Fily garde désormais la langue par défaut du fichier et les sous-titres que le format accepte.
+
 ## [0.6.0] - 2026-12-11
 
 ### Ajouté
