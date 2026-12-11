@@ -11,7 +11,7 @@
   --acc: #8B83FF; --acc-ink: #0D0E12; --acc-soft: rgba(139, 131, 255, .14);
   --glow: linear-gradient(90deg, #8B83FF, #D946EF 45%, #FB923C 85%, #FACC15);
   --ok: #3DD68C; --err: #FF7272; --warn: #F5B547;
-  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C; --document: #F07AD8;
+  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C; --document: #F07AD8; --unreal: #B794F6;
   --r: 10px; --r-lg: 14px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -180,6 +180,25 @@ select option { background: #1B1E26; }
 .bye { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--bg); text-align: center; color: var(--mute); font-size: 15px; }
 .bye b { color: var(--ink); font-size: 20px; }
 
+/* Page Unreal */
+.row[data-family="unreal"] { --fam: var(--unreal); }
+.row .to.sortie { font-size: 13px; color: var(--mute); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+.row .kind { color: var(--fam); font-weight: 600; }
+.panel.jeu { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 14px 20px; align-items: end; padding: 18px 20px; margin-bottom: 16px; }
+.champ { display: grid; gap: 6px; font-size: 13px; color: var(--mute); }
+.champ select { height: 38px; }
+.usmap { display: flex; align-items: center; gap: 8px; }
+.usmap .fichier { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 38px; padding: 0 12px; border-radius: var(--r);
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--line); color: var(--ink); font-weight: 500; }
+.usmap .fichier span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.usmap .fichier svg { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--unreal); stroke-width: 1.8; }
+.aide { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--faint); }
+#note-ue { margin: -6px 0 14px; }
+.sorties { display: grid; gap: 8px; margin: 0; }
+.sorties div { display: flex; justify-content: space-between; font-size: 13.5px; }
+.sorties dt { color: var(--mute); } .sorties dd { margin: 0; color: var(--ink); font-weight: 500; }
+.side code { font-size: 12px; background: rgba(255, 255, 255, .06); padding: 1px 5px; border-radius: 5px; }
+
 @media (max-width: 1080px) {
   .layout { grid-template-columns: 1fr; }
   .side { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -194,5 +213,6 @@ select option { background: #1B1E26; }
   .row.from-link { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.from-link .to { grid-column: 2 / 4; }
   .pages { margin-left: 8px; } .pages a { padding: 0 9px; } .pages .long { display: none; }
   .group { flex-wrap: wrap; } .row.in-group { padding-left: 20px; }
+  .panel.jeu { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

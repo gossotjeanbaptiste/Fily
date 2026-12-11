@@ -37,6 +37,11 @@ def convertir():
     # le fichier prend sa vraie extension ; secure_filename retire les accents, le nom d'origine sert au téléchargement
     source = entree.rename(dossier / f"{secure_filename(base) or 'fichier'}.{info['ext']}")
     tache = {"status": "working", "progress": None, "name": f"{base}.{cible}"}
+    if info["family"] == "unreal":
+        erreur = routes._preparer_unreal(source, tache)
+        if erreur:
+            shutil.rmtree(dossier, ignore_errors=True)
+            return jsonify(error=erreur), 422
     web.TACHES[jid] = tache
     threading.Thread(target=routes._executer, args=(tache, source, cible, dossier), daemon=True).start()
     return jsonify(id=jid)

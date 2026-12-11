@@ -16,6 +16,7 @@ ENTREES = {
     "video": {"mp4", "webm", "mkv", "mov", "avi", "wmv", "flv", "m4v", "ogv"},
     "data": {"csv", "json", "xlsx"},
     "document": {"md", "markdown", "txt"},
+    "unreal": {"uasset", "umap"},   # assets de jeux Unreal Engine (fily-unreal.exe)
 }
 _AUDIO = ["mp3", "wav", "flac", "ogg", "m4a"]
 SORTIES = {
@@ -24,8 +25,9 @@ SORTIES = {
     "video": ["mp4", "webm", "mkv", "mov", "avi", "gif"] + _AUDIO,
     "data": ["csv", "json", "xlsx"],
     "document": ["html", "pdf", "docx"],   # page HTML avec son style, PDF, Word
+    "unreal": ["auto"],   # selon le contenu : texture en PNG, modèle en GLB, son en WAV, le reste en JSON
 }
-SYNONYMES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic", "markdown": "md"}   # même format, autre nom
+SYNONYMES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic", "markdown": "md", "umap": "uasset"}   # même format, autre nom
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par formats.nom
 from .extension import extension  # noqa: E402,F401

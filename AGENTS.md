@@ -15,6 +15,7 @@ python fily.py                                         # lance Fily (ou outils/l
 python -m pytest                                       # toute la suite
 python -m pytest -k donnees                            # un sous-ensemble
 python installeur/recuperer_yt_dlp.py                   # yt-dlp.exe dans outils/ (requis par le build)
+dotnet publish outils-unreal -c Release -o build/fily-unreal  # fily-unreal.exe (assets Unreal, .NET 10 ; requis par le build)
 python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 ```
 
@@ -26,11 +27,13 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `conversion/` : images, media (ffmpeg), donnees, documents.
   - `web/` : app Flask et routes.
   - `mise_a_jour/` : mise à jour automatique depuis les versions GitHub.
+  - `conversion/unreal/` : assets Unreal (.uasset) avec `fily-unreal.exe`, programme C# à part (CUE4Parse).
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`).
   - `fily/` : point d'entrée.
   - `version.py` : numéro de version, remplacé par le tag à la publication.
-- `web/` : `templates/` et `static/` (JS découpé : outils, formats, fichiers, conversion, liens, pages, actions).
+- `web/` : `templates/` et `static/` (JS découpé : outils, formats, fichiers, conversion, liens, unreal, pages, actions).
 - `installeur/` : `Fily.spec`, `Fily.wxs` et `recuperer_yt_dlp.py`.
+- `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
 - `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` y est téléchargé, non versionné.
 - `tests/` : pytest, sans réseau.
 - `.github/workflows/` : `tests.yml` à chaque push, `publier.yml` sur un tag `vX.Y.Z`.
@@ -60,6 +63,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   créées, puis `gh stack submit` ; `gh stack rebase` après une modification en bas de pile ;
   `gh stack merge` fusionne la pile de bas en haut.
 - Fusion dans `dev` en commit de fusion (pas de squash, qui casse les piles), quand le propriétaire le demande.
+  Les branches restent en place après la fusion, en local comme sur GitHub : ne jamais les supprimer.
 - Quand `dev` est prêt : une PR `dev` vers `main` qui liste les `Closes #N` (les issues ne se ferment
   qu'en arrivant sur `main`, la branche par défaut), fusionnée elle aussi sur demande.
 - Le travail en cours qui n'est pas prêt reste dans son issue (plan, avancement) ; les plans de `docs/` ne sont

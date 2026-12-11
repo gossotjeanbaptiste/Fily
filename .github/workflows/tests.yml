@@ -27,5 +27,12 @@ jobs:
       - name: Dépendances
         run: pip install -r requirements.txt pytest
 
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: fily-unreal (compilé pour le test qui lance le vrai programme)
+        run: dotnet publish outils-unreal -c Release -o build/fily-unreal
+
       - name: Tests
         run: python -m pytest -q
