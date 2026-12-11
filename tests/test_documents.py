@@ -39,8 +39,9 @@ LOCAL = "http://127.0.0.1:47815"
 
 
 def test_cibles_par_famille():
-    assert formats.cibles("md") == ["html", "pdf", "docx"]
-    assert formats.cibles("txt") == ["html", "pdf", "docx"]
+    assert formats.cibles("md") == ["html", "pdf", "docx", "txt"]
+    assert formats.cibles("txt") == ["html", "pdf", "docx", "md"]
+    assert formats.cibles("html") == ["pdf", "docx", "md", "txt"] and formats.cibles("docx") == ["html", "pdf", "md", "txt"]
     assert set(formats.cibles("png")) <= set(formats.SORTIES["image"]) and "mp3" not in formats.cibles("png")
     assert "jpg" not in formats.cibles("csv") and "pdf" in formats.cibles("jpg")
 
@@ -115,7 +116,7 @@ def test_route_detect():
     client = creer_app().test_client()
     r = client.post("/api/detect", data={"debut": (io.BytesIO(b"# Titre\n\n- a\n- b\n"), "debut"), "name": "notes"},
                     base_url=LOCAL)
-    assert r.json["ext"] == "md" and r.json["targets"] == ["md", "html", "pdf", "docx"] and r.json["declared"] == ""
+    assert r.json["ext"] == "md" and r.json["targets"] == ["md", "html", "pdf", "docx", "txt"] and r.json["declared"] == ""
 
 
 def test_csv_utf16_vers_json(tmp_path):

@@ -307,6 +307,8 @@ select option { background: #1B1E26; }
 .familles-faq .nom i { width: 8px; height: 8px; border-radius: 2px; background: var(--fam); }
 .familles-faq .formats { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .familles-faq .sorties .chip { color: var(--fam); background: color-mix(in srgb, var(--fam) 12%, transparent); border-color: color-mix(in srgb, var(--fam) 30%, transparent); }
+.raisons { margin: 0; padding-left: 18px; display: grid; gap: 10px; }
+.raisons b { color: var(--ink); }
 .familles-faq .note { font-size: 12px; color: var(--faint); }
 .familles-faq .vers { width: 18px; height: 18px; color: var(--faint); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 720px) {

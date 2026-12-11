@@ -11,6 +11,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 - Un fichier retiré de la liste est effacé tout de suite du dossier temporaire, au lieu d'attendre la fermeture de Fily. Les restes d'un Fily fermé brutalement sont effacés au lancement suivant.
 
 ### Ajouté
+- Documents Word et pages HTML acceptés en entrée, et Markdown et texte brut en sortie : un Word ou une page web devient du Markdown ou du texte (titres, listes, gras, liens et tableaux gardés), et inversement. La FAQ explique pourquoi certaines conversions ne vont que dans un sens.
 - Page **FAQ** (point d'interrogation en haut à droite) : les questions qu'on se pose sur Fily, de la confidentialité aux longues conversions. Les réponses se déplient en douceur.
 - Fily continue de convertir et de télécharger même si l'onglet est fermé, dès que les fichiers sont envoyés. En rouvrant Fily, la liste revient avec les fichiers prêts, et Windows prévient à la fin d'un long travail. Fermer l'onglet pendant un envoi demande confirmation.
 - Notification de Windows à la fin d'une conversion ou d'un téléchargement de plus de 30 secondes, quand Fily tourne en arrière-plan (réglage dans les Paramètres).

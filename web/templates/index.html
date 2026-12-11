@@ -56,7 +56,7 @@
       <ul class="rows" id="rows"></ul>
       <div class="empty" id="empty">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M12 11v6"/></svg>
-        <p><b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau, un tableau ou un document Markdown : Fily reconnaît son vrai format et propose les conversions possibles.</p>
+        <p><b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau, un tableau ou un document (Word, page web, Markdown) : Fily reconnaît son vrai format et propose les conversions possibles.</p>
       </div>
     </div>
     <p class="note-temp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v4M12 8h.01"/></svg><span>Les fichiers de cette liste, reçus et convertis, sont gardés dans un <b>dossier temporaire de Windows</b> tant qu'ils y sont, pour que vous puissiez les télécharger. Ils sont effacés dès que vous les retirez de la liste (croix ou Vider), ou à la fermeture de Fily. <span class="dossier-temp"></span></span></p>
@@ -287,10 +287,21 @@
           <li style="--fam: var(--audio)"><span class="nom"><i></i>Audio</span><span class="formats"><span class="chip">MP3</span><span class="chip">WAV</span><span class="chip">FLAC</span><span class="chip">OGG</span><span class="chip">OPUS</span><span class="chip">M4A</span><span class="chip">AAC</span><span class="chip">WMA</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">MP3</span><span class="chip">WAV</span><span class="chip">FLAC</span><span class="chip">OGG</span><span class="chip">M4A</span></span></li>
           <li style="--fam: var(--video)"><span class="nom"><i></i>Vidéo</span><span class="formats"><span class="chip">MP4</span><span class="chip">WEBM</span><span class="chip">MKV</span><span class="chip">MOV</span><span class="chip">AVI</span><span class="chip">WMV</span><span class="chip">FLV</span><span class="chip">M4V</span><span class="chip">OGV</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">MP4</span><span class="chip">WEBM</span><span class="chip">MKV</span><span class="chip">MOV</span><span class="chip">AVI</span><span class="chip">GIF</span><span class="note">+ le son seul</span></span></li>
           <li style="--fam: var(--data)"><span class="nom"><i></i>Données</span><span class="formats"><span class="chip">CSV</span><span class="chip">JSON</span><span class="chip">XLSX</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">CSV</span><span class="chip">JSON</span><span class="chip">XLSX</span></span></li>
-          <li style="--fam: var(--document)"><span class="nom"><i></i>Documents</span><span class="formats"><span class="chip">Markdown</span><span class="chip">texte brut</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">HTML</span><span class="chip">PDF</span><span class="chip">Word</span></span></li>
+          <li style="--fam: var(--document)"><span class="nom"><i></i>Documents</span><span class="formats"><span class="chip">Word</span><span class="chip">HTML</span><span class="chip">Markdown</span><span class="chip">texte brut</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">Word</span><span class="chip">PDF</span><span class="chip">HTML</span><span class="chip">Markdown</span><span class="chip">texte brut</span></span></li>
           <li style="--fam: var(--unreal)"><span class="nom"><i></i>Unreal</span><span class="formats"><span class="chip">UASSET</span><span class="chip">UMAP</span></span><svg class="vers" viewBox="0 0 24 24" aria-label="devient"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="formats sorties"><span class="chip">PNG</span><span class="chip">GLB</span><span class="chip">WAV</span><span class="chip">JSON</span><span class="note">selon le contenu</span></span></li>
         </ul>
       </div>
+      </details>
+      <details class="question">
+        <summary>Pourquoi certaines conversions ne vont que dans un sens ?</summary>
+        <div class="reponse">
+          <p>Trois raisons, selon le cas :</p>
+          <ul class="raisons">
+            <li><b>Ça n'aurait pas de sens.</b> Une image ne devient pas un son, ni un tableau une vidéo. Les seules passerelles entre familles sont celles qui servent : une image en PDF, une vidéo en GIF ou en son seul.</li>
+            <li><b>Le chemin inverse devinerait au lieu de convertir.</b> Un PDF fixe la place de chaque lettre sur la page, pas la structure du texte : en retrouver les titres, les paragraphes et les tableaux serait souvent faux. Fily lit donc Word, HTML, Markdown et texte brut, mais pas les PDF. Même chose pour Unreal : Fily extrait le contenu d'un asset, mais en refaire un demande l'éditeur du jeu.</li>
+            <li><b>Un choix, pas une limite.</b> Certains formats sont lus pour ouvrir ce que vous avez déjà (DDS des jeux, HEIC d'iPhone, OPUS, AAC, WMA, WMV, FLV, M4V, OGV), sans être proposés en sortie : Fily privilégie des fichiers qui s'ouvrent partout. Ils pourraient être ajoutés.</li>
+          </ul>
+        </div>
       </details>
       <details class="question">
         <summary>Pourquoi Fily dit « PNG détecté, nommé .jpg » ?</summary>
