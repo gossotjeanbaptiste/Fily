@@ -283,6 +283,28 @@ select option { background: #1B1E26; }
 .contreparties .conseil { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; }
 @media (max-width: 720px) { .reglage { flex-direction: column; align-items: flex-start; } .reglages span { display: none; } }
 
+/* Page FAQ : questions dépliables (details natifs) */
+.aide[aria-current] { background: var(--surface-2); color: var(--ink); }
+.faq { padding: 6px 22px; }
+.question { border-bottom: 1px solid var(--line); }
+.question:last-child { border-bottom: 0; }
+.question summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 16px 0; font-weight: 600; color: var(--ink); cursor: pointer; }
+.question summary::-webkit-details-marker { display: none; }
+.question summary::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute);
+  transform: rotate(45deg) translateY(-2px); transition: transform .2s var(--ease); }
+.question[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.question summary:hover { color: #fff; }
+.question summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
+.question p { margin: -4px 0 16px; color: var(--mute); max-width: 68ch; }
+.question p b { color: var(--ink); }
+@media (max-width: 1000px) { .top .aide { margin-left: auto; } .top #quit { margin-left: 0; } }   /* boutons de droite groupés */
+@media (max-width: 760px) { .top { gap: 8px; } }
+@media (max-width: 640px) {   /* onglets en icônes seules ; le nom reste lu (clip, pas display: none) */
+  .pages a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pages a { padding: 0 11px; }
+}
+
 /* Page Licences (/licences/) : la licence de Fily en tête, puis les composants par groupe ; texte complet dans une fenêtre */
 .retour { margin-left: auto; }
 .licences { max-width: 1100px; margin: 0 auto; padding: 44px 28px 72px; }

@@ -20,6 +20,9 @@
     <a href="#unreal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Unreal</span></a>
   </nav>
   <span class="badge" title="Le serveur de Fily n'écoute que sur cet ordinateur"><i class="dot"></i>Serveur local sur 127.0.0.1</span>
+  <a class="btn ghost icon-btn aide" href="#faq" title="Questions fréquentes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/></svg><span>FAQ</span>
+  </a>
   <a class="btn ghost icon-btn reglages" href="#parametres" title="Paramètres de Fily">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Paramètres</span>
   </a>
@@ -263,6 +266,67 @@
     </div>
     <p class="enregistre" id="notifier-statut" role="status"></p>
 
+  </section>
+</main>
+
+<main class="layout seule" data-page="faq" hidden>
+  <section class="work" aria-labelledby="titre-faq">
+    <h1 id="titre-faq">Questions fréquentes</h1>
+    <p class="lead">Ce que Fily fait de vos fichiers, et comment en tirer le meilleur.</p>
+    <div class="panel faq">
+      <details class="question">
+        <summary>Mes fichiers sont-ils envoyés sur Internet ?</summary>
+        <p>Non. Fily tourne entièrement sur votre PC : le navigateur ne parle qu'à Fily, à l'adresse 127.0.0.1, joignable seulement depuis cet ordinateur. Fily ne se connecte à Internet que pour deux choses : chercher une nouvelle version au lancement (sur GitHub), et, sur la page Télécharger une vidéo, contacter le site du lien que vous collez (yt-dlp se met aussi à jour une fois par jour).</p>
+      </details>
+      <details class="question">
+        <summary>Quels formats Fily sait-il convertir ?</summary>
+        <p>Images (PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS), audio (MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA), vidéo (MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV), données (CSV, JSON, XLSX), documents (Markdown et texte brut vers HTML, PDF ou Word), et assets Unreal sur la page Unreal. Un fichier ne change que dans sa famille : une image devient une autre image ou un PDF, une vidéo une autre vidéo, un GIF ou son seul son.</p>
+      </details>
+      <details class="question">
+        <summary>Pourquoi Fily dit « PNG détecté, nommé .jpg » ?</summary>
+        <p>Fily ne se fie jamais à l'extension : il lit le contenu du fichier pour trouver son vrai format. Un fichier mal nommé est donc converti correctement, et Fily le signale. Choisir le même format que le vrai corrige simplement l'extension.</p>
+      </details>
+      <details class="question">
+        <summary>Où vont les fichiers convertis ?</summary>
+        <p>Pendant qu'ils sont dans la liste, les fichiers reçus, convertis ou téléchargés sont gardés dans un dossier temporaire de Windows (le chemin est indiqué sous chaque liste). Le bouton Télécharger ou Enregistrer en fait une copie dans vos Téléchargements. Le dossier temporaire est vidé quand vous retirez un fichier de la liste, quand vous quittez Fily, et au lancement suivant si Fily a été fermé brutalement.</p>
+      </details>
+      <details class="question">
+        <summary>Que se passe-t-il si je ferme l'onglet ?</summary>
+        <p>Une fois les fichiers envoyés (la ligne affiche « Dans la file » ou « Conversion »), Fily continue sans l'onglet. Rouvrez Fily depuis le menu Démarrer ou le bureau : la liste revient avec les fichiers prêts. Seul un envoi en cours est perdu, et le navigateur demande confirmation avant de fermer. Le bouton <b>Quitter</b>, lui, arrête tout et efface les fichiers temporaires.</p>
+      </details>
+      <details class="question">
+        <summary>Comment savoir qu'une longue conversion est finie ?</summary>
+        <p>Si l'onglet est fermé, Windows affiche une notification « Fily » à la fin d'un travail de plus de 30 secondes ; un clic rouvre Fily. Si l'onglet est ouvert mais caché, activez « Prévenir à la fin d'une longue conversion » dans les Paramètres.</p>
+      </details>
+      <details class="question">
+        <summary>Fily ralentit-il mon PC ?</summary>
+        <p>Par défaut, non : la jauge « Ménager le PC » (Paramètres) limite les conversions à la moitié du processeur, Windows les fait passer après vos autres programmes, et un seul fichier est traité à la fois. Glissez la jauge, en cœurs ou en pourcentage, pour aller plus vite ou garder plus de marge. Au maximum, Fily utilise tout le processeur et traite deux fichiers à la fois.</p>
+      </details>
+      <details class="question">
+        <summary>Puis-je convertir un fichier de plus de 8 Go ?</summary>
+        <p>Oui, en désactivant la limite dans les Paramètres. Comptez alors environ trois fois la taille du fichier en place sur le disque, et pour un film plusieurs heures de recompression. Pour un film, un logiciel de montage ou d'encodage reste mieux adapté.</p>
+      </details>
+      <details class="question">
+        <summary>Pourquoi les sous-titres et les autres langues disparaissent ?</summary>
+        <p>Fily garde la meilleure piste vidéo et la meilleure piste audio, pour un fichier qui se lit partout. Les autres pistes audio et les sous-titres d'un film ne sont pas recopiés.</p>
+      </details>
+      <details class="question">
+        <summary>La vidéo convertie est-elle moins bonne ?</summary>
+        <p>Elle est recompressée avec une bonne qualité, proche de l'original à l'œil, mais une recompression n'est jamais parfaitement identique à l'original. Pour changer seulement de conteneur sans toucher à l'image, un logiciel spécialisé fera mieux.</p>
+      </details>
+      <details class="question">
+        <summary>Puis-je télécharger une vidéo depuis n'importe quel site ?</summary>
+        <p>Fily utilise yt-dlp, qui connaît des centaines de sites. Téléchargez seulement ce que vous avez le droit de garder : vos propres vidéos, du contenu libre, ou ce que le site autorise.</p>
+      </details>
+      <details class="question">
+        <summary>Je ne vois pas la page Unreal</summary>
+        <p>La partie Unreal est facultative à l'installation. Relancez l'installeur de Fily, choisissez Modifier et cochez-la.</p>
+      </details>
+      <details class="question">
+        <summary>Fily se met-il à jour tout seul ?</summary>
+        <p>Oui. Au lancement, Fily regarde s'il existe une nouvelle version sur GitHub, vérifie son empreinte, puis l'installe et redémarre. Vos réglages sont gardés.</p>
+      </details>
+    </div>
   </section>
 </main>
 

@@ -6,10 +6,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 ## Non publié
 
 ### Corrigé
+- Sur une fenêtre étroite, la barre du haut ne déborde plus : les onglets passent en icônes.
 - Après une mise à jour, le navigateur ne garde plus l'ancienne version de l'interface en cache.
 - Un fichier retiré de la liste est effacé tout de suite du dossier temporaire, au lieu d'attendre la fermeture de Fily. Les restes d'un Fily fermé brutalement sont effacés au lancement suivant.
 
 ### Ajouté
+- Page **FAQ** (point d'interrogation en haut à droite) : les questions qu'on se pose sur Fily, de la confidentialité aux longues conversions.
 - Fily continue de convertir et de télécharger même si l'onglet est fermé, dès que les fichiers sont envoyés. En rouvrant Fily, la liste revient avec les fichiers prêts, et Windows prévient à la fin d'un long travail. Fermer l'onglet pendant un envoi demande confirmation.
 - Notification de Windows à la fin d'une conversion ou d'un téléchargement de plus de 30 secondes, quand Fily tourne en arrière-plan (réglage dans les Paramètres).
 - Jauge **Ménager le PC** (Paramètres) : choisissez, en cœurs ou en pourcentage, la part du processeur que les conversions peuvent utiliser (la moitié par défaut). Windows applique un vrai plafond, et Fily passe après les autres programmes et traite un fichier à la fois.
