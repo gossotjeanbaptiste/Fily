@@ -1,64 +1,93 @@
-# Fily
+<p align="center">
+  <img src=".github/readme/logo.svg" alt="Fily" width="128" height="128">
+</p>
 
-Convertisseur de fichiers **100 % local** (prononcé « faï-li »). Fily tourne sur votre ordinateur, s'ouvre dans le
-navigateur, et vos fichiers ne quittent jamais la machine : pas de serveur distant, pas de connexion requise.
-Une deuxième page, **Télécharger une vidéo**, récupère une vidéo ou un son à partir d'un lien, et une troisième,
-**Unreal**, sort les textures, modèles 3D et sons des assets de jeux Unreal Engine (voir plus bas).
+<h1 align="center">Fily</h1>
 
-| Famille  | Entrées                                             | Sorties                                    |
-|----------|-----------------------------------------------------|--------------------------------------------|
-| Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS (textures de jeux) | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
-| Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA           | MP3, WAV, FLAC, OGG, M4A                   |
-| Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV       | MP4, WEBM, MKV, MOV, AVI, GIF + audio      |
-| Données   | CSV, JSON, XLSX                                    | CSV, JSON, XLSX                            |
-| Documents | Markdown, texte brut                               | page HTML (avec son style), PDF, Word      |
+<p align="center">
+  <b>Convertir ses fichiers sans les envoyer sur Internet.</b><br>
+  Images, sons, vidéos, tableaux et documents convertis sur votre ordinateur,<br>
+  plus le téléchargement de vidéos par lien et l'extraction d'assets Unreal Engine.
+</p>
 
-Chaque famille ne sort jamais de sa famille : une image ne devient qu'une autre image ou un PDF, un tableau qu'un
-autre tableau, etc. Le serveur refuse toute autre demande.
+<p align="center">
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-.msi-0078d4?logo=windows&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white">
+  <img alt="Flask" src="https://img.shields.io/badge/Flask-3-000000?logo=flask&logoColor=white">
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-10-512bd4?logo=dotnet&logoColor=white">
+  <img alt="100 % local" src="https://img.shields.io/badge/Fichiers-100%20%25%20local-3e8e41">
+  <img alt="Version" src="https://img.shields.io/github/v/release/gossotjeanbaptiste/Fily?label=Version&color=orange">
+</p>
 
-## Le vrai format, pas l'extension
+<p align="center">
+  <img src=".github/readme/convertir.png" alt="La page Convertir de Fily : cinq fichiers convertis" width="860">
+</p>
 
-Fily ne fait jamais confiance à l'extension : il ouvre chaque fichier et lit ses premiers et derniers octets
-(signatures comme `‰PNG`, `%PDF`, `OggS`, `PK` pour les ZIP, `ftyp` pour MP4/HEIC). Une photo JPG nommée `.png` est
-traitée comme un JPG, un fichier sans extension reçoit la sienne, et une archive ZIP est refusée avec un message clair.
-Le texte (CSV, JSON, Markdown) n'a pas de signature : il est reconnu à sa forme, l'extension servant seulement à
-départager un CSV, un Markdown et un texte brut qui se ressemblent.
+---
 
-## Télécharger une vidéo ou un son
+## À propos
 
-La page **Télécharger une vidéo** accepte un lien YouTube, TikTok, Instagram, X, SoundCloud, Vimeo… (plus de mille
-sites, grâce à [yt-dlp](https://github.com/yt-dlp/yt-dlp), embarqué comme programme à part).
+**Fily** (prononcé « faï-li ») est un convertisseur de fichiers qui tourne entièrement sur votre ordinateur. Il
+s'ouvre dans le navigateur, mais aucun fichier ne quitte la machine : pas de site en ligne, pas de compte, pas de
+limite de taille ni de file d'attente. On glisse ses fichiers, on choisit le format, on récupère le résultat.
 
-- Fily affiche les qualités **réellement disponibles** et, pour chacune, les **fps** possibles (une 4K peut exister
-  en 60 et en 30 fps) ; le maximum est présélectionné.
-- Formats : MP4, WEBM, MKV pour la vidéo ; MP3, M4A, WAV, FLAC, OGG pour le son.
-- Une playlist ajoute une ligne par élément (200 au plus), avec un format commun au choix.
-- Un fichier récupéré peut être envoyé à la page Convertir (vers GIF, AVI, MOV…), avec les mêmes garde-fous.
-- Les contenus qui demandent une connexion au site ne sont pas récupérables : Fily n'utilise ni compte ni cookies.
+Fily ne se fie jamais à l'extension : il lit le contenu de chaque fichier pour savoir ce qu'il est vraiment. Une
+photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension reçoit la sienne, et ce qui ne peut pas
+être converti est refusé avec un message clair.
 
-Cette page est la seule qui contacte Internet (le site du lien) ; yt-dlp se met à jour depuis GitHub une fois par
-jour. À réserver à vos propres vidéos ou à du contenu libre de droits.
+## Points forts
 
-## Installer
+- **Tout en un glisser-déposer** : plusieurs fichiers à la fois, tous types mélangés. Chacun reçoit son format de
+  sortie, son aperçu et son gain de poids, puis se télécharge seul ou dans une archive ZIP.
+- **Le vrai format, pas l'extension** : Fily reconnaît chaque fichier à ses premiers octets (`‰PNG`, `%PDF`,
+  `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
+- **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
+  tableau. Le serveur refuse le reste.
+- **Télécharger une vidéo ou un son** : un lien YouTube, TikTok, Instagram, SoundCloud, Vimeo… (plus de mille
+  sites), les qualités et les fps réellement disponibles, les playlists, puis l'envoi direct vers la conversion.
+- **Assets Unreal Engine** : textures, modèles 3D et sons des `.uasset` de jeux Unreal, comme
+  [FModel](https://github.com/4sval/FModel). Partie facultative à l'installation.
+- **Textures de jeux DDS** : DXT1 à BC7, converties en PNG, JPG, WEBP…
+- **Une application de bureau** : un installeur `.msi` sans droits administrateur, raccourcis dans le menu Démarrer
+  et sur le Bureau, et des **mises à jour automatiques** vérifiées par leur empreinte SHA-256.
 
-Téléchargez `Fily-X.Y.Z.msi` dans les [versions](https://github.com/gossotjeanbaptiste/fily/releases) et lancez-le :
-installation pour votre compte, sans droits administrateur, raccourcis dans le menu Démarrer et sur le Bureau.
-Le bouton **Quitter** de l'interface arrête Fily.
+## Formats
 
-## Assets Unreal Engine
+| Famille   | Entrées                                                     | Sorties                                        |
+|-----------|-------------------------------------------------------------|------------------------------------------------|
+| Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS         | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
+| Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA                     | MP3, WAV, FLAC, OGG, M4A                       |
+| Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
+| Données   | CSV, JSON, XLSX                                              | CSV, JSON, XLSX                                |
+| Documents | Markdown, texte brut                                         | HTML (avec son style), PDF, Word               |
+| Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
-La page **Unreal** lit les assets d'un jeu Unreal (`.uasset`, `.umap`), comme
-[FModel](https://github.com/4sval/FModel), avec la même bibliothèque,
-[CUE4Parse](https://github.com/FabianFG/CUE4Parse) (programme à part, `fily-unreal.exe`).
-Cette partie (environ 50 Mo) est facultative : l'installeur propose de la décocher, et la page Unreal est alors masquée.
-Pour l'ajouter plus tard : relancer l'installeur, ou Paramètres > Applications > Fily > Modifier.
+## Les trois pages
 
-| L'asset contient | Fily sort |
-|------------------|-----------|
-| une texture      | PNG       |
-| un modèle 3D     | GLB (Blender, Visionneuse 3D) |
-| un son           | WAV       |
-| autre chose      | JSON lisible |
+### Convertir
+
+La page d'accueil. Déposez vos fichiers : Fily affiche leur vrai format, propose les sorties possibles et convertit
+tout d'un clic. Un asset Unreal déposé ici renvoie vers sa page.
+
+### Télécharger une vidéo
+
+Collez un lien : Fily, grâce à [yt-dlp](https://github.com/yt-dlp/yt-dlp), liste les qualités et les fps
+disponibles (le maximum est présélectionné) et récupère la vidéo en MP4, WEBM ou MKV, ou le son en MP3, M4A, WAV,
+FLAC ou OGG. Une playlist ajoute une ligne par élément (200 au plus). Les contenus qui demandent une connexion au
+site ne sont pas récupérables : Fily n'utilise ni compte ni cookies. À réserver à vos propres vidéos ou à du
+contenu libre de droits.
+
+### Unreal
+
+Fily lit les assets d'un jeu Unreal avec [CUE4Parse](https://github.com/FabianFG/CUE4Parse), la bibliothèque de
+FModel, et sort chacun selon ce qu'il contient :
+
+| L'asset contient | Fily sort                          |
+|------------------|------------------------------------|
+| une texture      | PNG, avec un aperçu                |
+| un modèle 3D     | GLB (Blender, Visionneuse 3D)      |
+| un son           | WAV                                |
+| autre chose      | JSON lisible                       |
 
 - Déposez chaque `.uasset` avec ses `.uexp` et `.ubulk` : les morceaux d'un même asset se regroupent tout seuls.
 - La version d'Unreal du jeu (UE 5.4 par défaut) et son fichier `.usmap` valent pour toute la page. Les jeux en
@@ -66,56 +95,78 @@ Pour l'ajouter plus tard : relancer l'installeur, ou Paramètres > Applications 
 - Jeu cuit (`Saved/Cooked/…`) : textures, modèles et sons. Fichiers de l'éditeur (`Content/`) : textures et sons ;
   les modèles s'exportent depuis Unreal. Les `.pak` chiffrés ne sont pas lisibles.
 
-## Licences
+## Installation
 
-Fily embarque ffmpeg (GPL 3), yt-dlp (Unlicense), CUE4Parse (Apache 2.0) et des bibliothèques Python et .NET, chacun
-sous sa licence. Leurs textes sont dans [`licences/`](licences/LISEZMOI.md), installé avec Fily et ouvert par le lien
-« Licences des composants » de la page Convertir. Après un changement de dépendance :
-`python installeur/generer_licences.py`.
+1. Télécharger `Fily-<version>.msi` dans les [**versions**](https://github.com/gossotjeanbaptiste/Fily/releases) et
+   le lancer. L'installation se fait pour votre compte, sans droits administrateur (Windows peut afficher « éditeur
+   inconnu » : l'installeur n'est pas signé).
+2. L'écran **Installation personnalisée** permet de décocher **Assets Unreal** (environ 50 Mo) : la page Unreal est
+   alors masquée. Pour l'ajouter plus tard, relancer l'installeur, ou Paramètres > Applications > Fily > Modifier.
+3. Ouvrir **Fily** depuis le menu Démarrer ou le Bureau : l'interface s'ouvre dans le navigateur. Le bouton
+   **Quitter** arrête Fily.
 
-## Depuis le code
+Les **mises à jour s'installent toutes seules** : au lancement, Fily demande à GitHub la dernière version, télécharge
+le `.msi`, vérifie son empreinte SHA-256, l'installe et se relance. Sans connexion, il démarre normalement.
+
+## Confidentialité
+
+Le serveur de Fily écoute sur `127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites. Les
+fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans deux cas : la recherche de mise à
+jour au lancement (GitHub), et la page Télécharger une vidéo (le site du lien, et la mise à jour de yt-dlp une fois
+par jour).
+
+## Pour les développeurs
+
+Lancer Fily depuis le code (Python 3.12 ou plus, et le [SDK .NET 10](https://dotnet.microsoft.com/download) pour la
+page Unreal) :
 
 ```powershell
 pip install -r requirements.txt
-dotnet publish outils-unreal -c Release -o build/fily-unreal   # page Unreal (.NET 10)
+dotnet publish outils-unreal -c Release -o build/fily-unreal
 python fily.py
 ```
 
-Le serveur écoute sur `http://127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites.
+`outils\lancer_interface.bat` fait la même chose en un double-clic. Tests :
 
-**Mises à jour automatiques** (version installée seulement, comme LMAgent et MyCMS) : au lancement, Fily demande à
-GitHub la dernière version publiée. Si elle est plus récente, il télécharge le `.msi`, vérifie son empreinte SHA-256,
-l'installe avec la barre de progression de Windows et se relance. Avec la page Télécharger une vidéo, c'est la
-seule connexion de Fily à Internet ; sans connexion, il démarre normalement.
+```powershell
+pip install pytest
+python -m pytest
+```
 
-Organisation du code (une fonction par fichier, comme LMAgent) :
+Organisation du code (une fonction par fichier) :
 
 ```
-fily.py              lanceur (comme « python src »)
+fily.py              lanceur
 src/fily/            démarrage : serveur local, ouverture du navigateur
 src/formats/         familles, extensions acceptées, formats de sortie autorisés
 src/detection/       vrai format d'un fichier d'après son contenu
-src/conversion/      images/, media/ (ffmpeg), donnees/ (CSV, JSON, XLSX), documents/ (Markdown, texte),
-                     unreal/ (assets Unreal avec fily-unreal.exe)
-src/telechargement/  vidéo ou son depuis un lien (yt-dlp, copié dans %LOCALAPPDATA%\Fily pour se mettre à jour)
-src/mise_a_jour/     mise à jour automatique de Fily depuis les versions GitHub
+src/conversion/      images/, media/ (ffmpeg), donnees/, documents/, unreal/ (fily-unreal.exe)
+src/telechargement/  vidéo ou son depuis un lien (yt-dlp)
+src/mise_a_jour/     mise à jour automatique depuis les versions GitHub
 src/web/             serveur Flask : creer_app, routes/ (une route par fichier)
-web/                 templates/ (HTML) et static/ (CSS, JavaScript, polices, icône)
-installeur/          Fily.spec (PyInstaller), Fily.wxs (WiX), recuperer_yt_dlp.py (yt-dlp.exe vérifié, avant le build)
-outils-unreal/       programme C# fily-unreal (CUE4Parse), publié dans build/fily-unreal
-outils/              lancer_interface.bat (lance Fily depuis le code)
+web/                 templates/ (HTML) et static/ (CSS, JavaScript, polices)
+outils-unreal/       programme C# fily-unreal (CUE4Parse)
+installeur/          Fily.spec (PyInstaller), Fily.wxs (WiX), yt-dlp et licences
+licences/            licences des composants embarqués
 tests/
 ```
 
-```powershell
-pip install pytest; python -m pytest -q
-```
+Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unreal`, récupère yt-dlp, fabrique le
+`.msi` (PyInstaller puis WiX v5) et le publie dans une version avec son empreinte SHA-256. Les règles du dépôt
+(branches, PR, journal des versions) sont dans [**AGENTS.md**](AGENTS.md), et l'historique dans
+[**CHANGELOG.md**](CHANGELOG.md).
 
-## Publier une version
+## Crédits & Licences
 
-Pousser un tag `vX.Y.Z` : GitHub Actions lance les tests, compile `Fily.exe` (PyInstaller, `installeur/Fily.spec`),
-fabrique le `.msi` (WiX v5, `installeur/Fily.wxs`) et crée la version avec l'installeur et son empreinte SHA-256.
-
-```powershell
-git tag v1.0.0; git push origin v1.0.0
-```
+- Fily est développé par **Jean-Baptiste GOSSOT** ([portfolio](https://gossotjeanbaptiste.github.io)).
+- Il embarque [ffmpeg](https://ffmpeg.org/) (GPL 3, par [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)),
+  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) et [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
+  (Apache 2.0), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
+  [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
+  [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),
+  [Markdown](https://python-markdown.github.io/) et la police [Geist](https://vercel.com/font), chacun sous sa
+  propre licence.
+- Le texte de toutes ces licences est dans [`licences/`](licences/LISEZMOI.md), installé avec Fily et accessible
+  par le lien « Licences des composants » de la page Convertir. Après un changement de dépendance :
+  `python installeur/generer_licences.py`.
+- Fily n'est affilié ni à Epic Games (Unreal Engine), ni aux sites dont il télécharge les vidéos.

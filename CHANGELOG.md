@@ -8,6 +8,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - L'installeur propose de ne pas installer la partie Unreal (environ 50 Mo) ; sans elle, la page Unreal est masquée. Le choix est gardé aux mises à jour.
 
+### Modifié
+- README refait : logo, badges, capture d'écran, points forts, les trois pages, installation, confidentialité, crédits et licences.
+
 ## [0.4.0] - 2026-12-11
 
 ### Ajouté
