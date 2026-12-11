@@ -1,0 +1,4 @@
+Licence : Apache-2.0
+Copyright : Copyright (c) 2026 FabianFG
+Projet : 
+

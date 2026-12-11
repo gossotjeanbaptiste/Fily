@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : Copyright 2019–2025 Bradley Grainger
+Projet : https://github.com/bgrainger/IndexRange
+

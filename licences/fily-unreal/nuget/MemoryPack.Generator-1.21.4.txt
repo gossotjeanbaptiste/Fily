@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : © Cysharp, Inc.
+Projet : https://github.com/Cysharp/MemoryPack
+

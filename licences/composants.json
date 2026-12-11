@@ -1,0 +1,771 @@
+[
+ {
+  "groupe": "Fily",
+  "nom": "Fily",
+  "version": "",
+  "licence": "PolyForm Noncommercial 1.0.0",
+  "role": "Usage, modification et partage libres sans but commercial. Usage commercial réservé à son auteur.",
+  "projet": "https://github.com/gossotjeanbaptiste/Fily",
+  "fichiers": [
+   "Fily-LICENSE.md"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
+  "nom": "ffmpeg",
+  "version": "9.0.2",
+  "licence": "GPL-3.0",
+  "role": "Audio et vidéo (conversion, page Télécharger une vidéo)",
+  "projet": "https://ffmpeg.org",
+  "fichiers": [
+   "programmes/ffmpeg-GPL-3.0.txt",
+   "programmes/ffmpeg-LISEZMOI.txt"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
+  "nom": "yt-dlp",
+  "version": "",
+  "licence": "Unlicense",
+  "role": "Page Télécharger une vidéo",
+  "projet": "https://github.com/yt-dlp/yt-dlp",
+  "fichiers": [
+   "programmes/yt-dlp-LICENSE.txt",
+   "programmes/yt-dlp-THIRD_PARTY_LICENSES.txt"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
+  "nom": "CUE4Parse",
+  "version": "",
+  "licence": "Apache-2.0",
+  "role": "Page Unreal (programme fily-unreal)",
+  "projet": "https://github.com/FabianFG/CUE4Parse",
+  "fichiers": [
+   "fily-unreal/CUE4Parse-LICENSE.txt",
+   "fily-unreal/CUE4Parse-NOTICE.txt"
+  ]
+ },
+ {
+  "groupe": "Police",
+  "nom": "Geist",
+  "version": "",
+  "licence": "OFL-1.1",
+  "role": "Police de l'interface",
+  "projet": "https://vercel.com/font",
+  "fichiers": [
+   "polices/Geist-OFL.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "arabic-reshaper",
+  "version": "3.1.0",
+  "licence": "MIT",
+  "projet": "https://github.com/mpcabd/python-arabic-reshaper/",
+  "fichiers": [
+   "python/arabic-reshaper-3.1.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "blinker",
+  "version": "1.9.0",
+  "licence": "MIT",
+  "projet": "https://github.com/pallets-eco/blinker/",
+  "fichiers": [
+   "python/blinker-1.9.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "charset-normalizer",
+  "version": "3.5.2",
+  "licence": "MIT",
+  "projet": "https://github.com/jawah/charset_normalizer",
+  "fichiers": [
+   "python/charset-normalizer-3.5.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "click",
+  "version": "8.5.0",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/pallets/click/",
+  "fichiers": [
+   "python/click-8.5.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "cssselect2",
+  "version": "0.10.1",
+  "licence": "BSD",
+  "projet": "https://doc.courtbouillon.org/cssselect2/",
+  "fichiers": [
+   "python/cssselect2-0.10.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "et_xmlfile",
+  "version": "2.0.0",
+  "licence": "MIT",
+  "projet": "https://foss.heptapod.net/openpyxl/et_xmlfile",
+  "fichiers": [
+   "python/et_xmlfile-2.0.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "Flask",
+  "version": "3.1.1",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/pallets/flask/",
+  "fichiers": [
+   "python/Flask-3.1.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "html5lib",
+  "version": "1.1",
+  "licence": "MIT",
+  "projet": "https://github.com/html5lib/html5lib-python",
+  "fichiers": [
+   "python/html5lib-1.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "imageio-ffmpeg",
+  "version": "0.8.2",
+  "licence": "BSD-2-Clause",
+  "projet": "https://github.com/imageio/imageio-ffmpeg",
+  "fichiers": [
+   "python/imageio-ffmpeg-0.8.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "itsdangerous",
+  "version": "2.2.0",
+  "licence": "BSD",
+  "projet": "https://github.com/pallets/itsdangerous/",
+  "fichiers": [
+   "python/itsdangerous-2.2.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "Jinja2",
+  "version": "3.1.6",
+  "licence": "BSD",
+  "projet": "https://github.com/pallets/jinja/",
+  "fichiers": [
+   "python/Jinja2-3.1.6.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "lxml",
+  "version": "6.2.1",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/lxml/lxml",
+  "fichiers": [
+   "python/lxml-6.2.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "Markdown",
+  "version": "3.11.4",
+  "licence": "BSD-3-Clause",
+  "projet": "https://Python-Markdown.github.io/",
+  "fichiers": [
+   "python/Markdown-3.11.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "MarkupSafe",
+  "version": "3.0.4",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/pallets/markupsafe/",
+  "fichiers": [
+   "python/MarkupSafe-3.0.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "openpyxl",
+  "version": "3.1.5",
+  "licence": "MIT",
+  "projet": "https://foss.heptapod.net/openpyxl/openpyxl",
+  "fichiers": [
+   "python/openpyxl-3.1.5.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "pillow",
+  "version": "13.0.0",
+  "licence": "MIT-CMU",
+  "projet": "https://python-pillow.org",
+  "fichiers": [
+   "python/pillow-13.0.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "pillow_heif",
+  "version": "1.9.0",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/bigcat88/pillow_heif",
+  "fichiers": [
+   "python/pillow_heif-1.9.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "pypdf",
+  "version": "6.21.1",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/py-pdf/pypdf",
+  "fichiers": [
+   "python/pypdf-6.21.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "python-docx",
+  "version": "1.2.0",
+  "licence": "MIT",
+  "projet": "https://github.com/python-openxml/python-docx",
+  "fichiers": [
+   "python/python-docx-1.2.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "reportlab",
+  "version": "5.1.3",
+  "licence": "BSD",
+  "projet": "https://www.reportlab.com/",
+  "fichiers": [
+   "python/reportlab-5.1.3.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "six",
+  "version": "1.17.0",
+  "licence": "MIT",
+  "projet": "https://github.com/benjaminp/six",
+  "fichiers": [
+   "python/six-1.17.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "svglib",
+  "version": "2.5.0",
+  "licence": "LGPL-3.0-or-later",
+  "projet": "https://github.com/deeplook/svglib",
+  "fichiers": [
+   "python/svglib-2.5.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "tinycss2",
+  "version": "1.5.1",
+  "licence": "BSD",
+  "projet": "https://www.courtbouillon.org/tinycss2",
+  "fichiers": [
+   "python/tinycss2-1.5.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "typing_extensions",
+  "version": "4.16.0",
+  "licence": "PSF-2.0",
+  "projet": "https://github.com/python/typing_extensions",
+  "fichiers": [
+   "python/typing_extensions-4.16.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "webencodings",
+  "version": "0.6.1",
+  "licence": "BSD",
+  "projet": "https://github.com/CourtBouillon/webencodings",
+  "fichiers": [
+   "python/webencodings-0.6.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "Werkzeug",
+  "version": "3.1.9",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/pallets/werkzeug/",
+  "fichiers": [
+   "python/Werkzeug-3.1.9.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "xhtml2pdf",
+  "version": "0.2.29",
+  "licence": "Apache-2.0",
+  "projet": "https://github.com/xhtml2pdf/xhtml2pdf",
+  "fichiers": [
+   "python/xhtml2pdf-0.2.29.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "Python",
+  "version": "3.15.0",
+  "licence": "PSF-2.0",
+  "projet": "https://www.python.org",
+  "fichiers": [
+   "python/Python.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "CUE4Parse",
+  "version": "1.2.2.202612",
+  "licence": "Apache-2.0",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/CUE4Parse-1.2.2.202612.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "CUE4Parse-Conversion",
+  "version": "1.2.2.202612",
+  "licence": "Apache-2.0",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/CUE4Parse-Conversion-1.2.2.202612.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "AssetRipper.TextureDecoder",
+  "version": "2.6.2",
+  "licence": "MIT",
+  "projet": "https://github.com/AssetRipper/TextureDecoder",
+  "fichiers": [
+   "fily-unreal/nuget/AssetRipper.TextureDecoder-2.6.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Berrysoft.XXTea",
+  "version": "4.0.9",
+  "licence": "MIT",
+  "projet": "https://github.com/Berrysoft/Berrysoft.XXTea",
+  "fichiers": [
+   "fily-unreal/nuget/Berrysoft.XXTea-4.0.9.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Blake3",
+  "version": "3.0.2",
+  "licence": "BSD-2-Clause",
+  "projet": "https://github.com/xoofx/Blake3.NET",
+  "fichiers": [
+   "fily-unreal/nuget/Blake3-3.0.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "BouncyCastle.Cryptography",
+  "version": "2.6.2",
+  "licence": "MIT",
+  "projet": "https://www.bouncycastle.org/stable/nuget/csharp/website",
+  "fichiers": [
+   "fily-unreal/nuget/BouncyCastle.Cryptography-2.6.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "CommunityToolkit.HighPerformance",
+  "version": "8.4.2",
+  "licence": "MIT",
+  "projet": "https://github.com/CommunityToolkit/dotnet",
+  "fichiers": [
+   "fily-unreal/nuget/CommunityToolkit.HighPerformance-8.4.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "FixedMathSharp",
+  "version": "4.0.1",
+  "licence": "voir le texte",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/FixedMathSharp-4.0.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Fmod5Sharp",
+  "version": "3.1.0",
+  "licence": "MIT",
+  "projet": "https://github.com/SamboyCoding/Fmod5Sharp",
+  "fichiers": [
+   "fily-unreal/nuget/Fmod5Sharp-3.1.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "GenericReader",
+  "version": "2.3.0",
+  "licence": "MIT",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/GenericReader-2.3.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "IndexRange",
+  "version": "1.1.0",
+  "licence": "MIT",
+  "projet": "https://github.com/bgrainger/IndexRange",
+  "fichiers": [
+   "fily-unreal/nuget/IndexRange-1.1.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Infrablack.UE4Config",
+  "version": "0.7.2.97",
+  "licence": "MIT",
+  "projet": "https://github.com/Wortex17/UE4Config",
+  "fichiers": [
+   "fily-unreal/nuget/Infrablack.UE4Config-0.7.2.97.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "K4os.Compression.LZ4",
+  "version": "1.3.8",
+  "licence": "voir le texte",
+  "projet": "https://github.com/MiloszKrajewski/K4os.Compression.LZ4",
+  "fichiers": [
+   "fily-unreal/nuget/K4os.Compression.LZ4-1.3.8.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "K4os.Compression.LZ4.Streams",
+  "version": "1.3.8",
+  "licence": "voir le texte",
+  "projet": "https://github.com/MiloszKrajewski/K4os.Compression.LZ4",
+  "fichiers": [
+   "fily-unreal/nuget/K4os.Compression.LZ4.Streams-1.3.8.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "K4os.Hash.xxHash",
+  "version": "1.0.8",
+  "licence": "voir le texte",
+  "projet": "https://github.com/MiloszKrajewski/K4os.Hash.xxHash",
+  "fichiers": [
+   "fily-unreal/nuget/K4os.Hash.xxHash-1.0.8.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "LZMA-SDK",
+  "version": "22.1.1",
+  "licence": "MIT",
+  "projet": "https://github.com/monemihir/LZMA-SDK",
+  "fichiers": [
+   "fily-unreal/nuget/LZMA-SDK-22.1.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "MemoryPack",
+  "version": "1.21.4",
+  "licence": "MIT",
+  "projet": "https://github.com/Cysharp/MemoryPack",
+  "fichiers": [
+   "fily-unreal/nuget/MemoryPack-1.21.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "MemoryPack.Core",
+  "version": "1.21.4",
+  "licence": "MIT",
+  "projet": "https://github.com/Cysharp/MemoryPack",
+  "fichiers": [
+   "fily-unreal/nuget/MemoryPack.Core-1.21.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "MemoryPack.Generator",
+  "version": "1.21.4",
+  "licence": "MIT",
+  "projet": "https://github.com/Cysharp/MemoryPack",
+  "fichiers": [
+   "fily-unreal/nuget/MemoryPack.Generator-1.21.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Microsoft.Bcl.Memory",
+  "version": "11.0.0",
+  "licence": "MIT",
+  "projet": "https://dot.net/",
+  "fichiers": [
+   "fily-unreal/nuget/Microsoft.Bcl.Memory-11.0.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Microsoft.NETCore.Platforms",
+  "version": "1.1.0",
+  "licence": "voir le texte",
+  "projet": "https://dot.net/",
+  "fichiers": [
+   "fily-unreal/nuget/Microsoft.NETCore.Platforms-1.1.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "NAudio.Core",
+  "version": "2.2.1",
+  "licence": "MIT",
+  "projet": "https://github.com/naudio/NAudio",
+  "fichiers": [
+   "fily-unreal/nuget/NAudio.Core-2.2.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "NETStandard.Library",
+  "version": "1.6.1",
+  "licence": "voir le texte",
+  "projet": "https://dot.net/",
+  "fichiers": [
+   "fily-unreal/nuget/NETStandard.Library-1.6.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Newtonsoft.Json",
+  "version": "13.0.4",
+  "licence": "MIT",
+  "projet": "https://www.newtonsoft.com/json",
+  "fichiers": [
+   "fily-unreal/nuget/Newtonsoft.Json-13.0.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "OffiUtils",
+  "version": "3.2.0",
+  "licence": "MIT",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/OffiUtils-3.2.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "OggVorbisEncoder",
+  "version": "1.2.2",
+  "licence": "MIT",
+  "projet": "https://github.com/SteveLillis/.NET-Ogg-Vorbis-Encoder",
+  "fichiers": [
+   "fily-unreal/nuget/OggVorbisEncoder-1.2.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Oodle.NET",
+  "version": "2.2.0",
+  "licence": "MIT",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/Oodle.NET-2.2.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "OodleSharp",
+  "version": "0.0.1",
+  "licence": "MIT",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/OodleSharp-0.0.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Serilog",
+  "version": "4.3.1",
+  "licence": "Apache-2.0",
+  "projet": "https://serilog.net/",
+  "fichiers": [
+   "fily-unreal/nuget/Serilog-4.3.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Serilog.Sinks.Console",
+  "version": "6.1.1",
+  "licence": "Apache-2.0",
+  "projet": "https://github.com/serilog/serilog-sinks-console",
+  "fichiers": [
+   "fily-unreal/nuget/Serilog.Sinks.Console-6.1.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "SharpGLTF.Core",
+  "version": "1.0.6",
+  "licence": "MIT",
+  "projet": "https://github.com/vpenades/SharpGLTF",
+  "fichiers": [
+   "fily-unreal/nuget/SharpGLTF.Core-1.0.6.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "SharpGLTF.Runtime",
+  "version": "1.0.6",
+  "licence": "MIT",
+  "projet": "https://github.com/vpenades/SharpGLTF",
+  "fichiers": [
+   "fily-unreal/nuget/SharpGLTF.Runtime-1.0.6.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "SharpGLTF.Toolkit",
+  "version": "1.0.6",
+  "licence": "MIT",
+  "projet": "https://github.com/vpenades/SharpGLTF",
+  "fichiers": [
+   "fily-unreal/nuget/SharpGLTF.Toolkit-1.0.6.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "SixLabors.ImageSharp",
+  "version": "3.1.12",
+  "licence": "voir le texte",
+  "projet": "https://github.com/SixLabors/ImageSharp",
+  "fichiers": [
+   "fily-unreal/nuget/SixLabors.ImageSharp-3.1.12.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "SkiaSharp",
+  "version": "2.88.9",
+  "licence": "MIT",
+  "projet": "https://go.microsoft.com/fwlink/?linkid=868515",
+  "fichiers": [
+   "fily-unreal/nuget/SkiaSharp-2.88.9.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "SkiaSharp.NativeAssets.Win32",
+  "version": "2.88.9",
+  "licence": "MIT",
+  "projet": "https://go.microsoft.com/fwlink/?linkid=868515",
+  "fichiers": [
+   "fily-unreal/nuget/SkiaSharp.NativeAssets.Win32-2.88.9.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "SubstreamSharp",
+  "version": "1.0.3",
+  "licence": "MIT",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/SubstreamSharp-1.0.3.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "System.IO.Hashing",
+  "version": "10.0.8",
+  "licence": "MIT",
+  "projet": "https://dot.net/",
+  "fichiers": [
+   "fily-unreal/nuget/System.IO.Hashing-10.0.8.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "System.Numerics.Tensors",
+  "version": "10.0.10",
+  "licence": "MIT",
+  "projet": "https://dot.net/",
+  "fichiers": [
+   "fily-unreal/nuget/System.Numerics.Tensors-10.0.10.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "VGAudio",
+  "version": "2.2.1",
+  "licence": "voir le texte",
+  "projet": "https://github.com/Thealexbarney/VGAudio",
+  "fichiers": [
+   "fily-unreal/nuget/VGAudio-2.2.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Zlib-ng.NET",
+  "version": "1.2.0",
+  "licence": "MIT",
+  "projet": "",
+  "fichiers": [
+   "fily-unreal/nuget/Zlib-ng.NET-1.2.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "ZstdSharp.Port",
+  "version": "0.8.8",
+  "licence": "MIT",
+  "projet": "https://github.com/oleg-st/ZstdSharp",
+  "fichiers": [
+   "fily-unreal/nuget/ZstdSharp.Port-0.8.8.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques .NET (fily-unreal)",
+  "nom": "Runtime .NET",
+  "version": "10",
+  "licence": "MIT",
+  "projet": "https://dotnet.microsoft.com",
+  "fichiers": [
+   "fily-unreal/dotnet-LICENSE.txt",
+   "fily-unreal/dotnet-ThirdPartyNotices.txt"
+  ]
+ }
+]

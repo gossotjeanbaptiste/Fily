@@ -4,6 +4,7 @@ api("/api/info").then(({ version, formats, unreal }) => {
     unrealInstalle = false;
     $('.pages a[href="#unreal"]').hidden = true;
     if (location.hash === "#unreal") location.hash = "#convertir";
+    placerOnglet();
   }
   $("#version").textContent = `v${version}`;
   $("#families").innerHTML = Object.entries(formats).filter(([fam]) => fam !== "unreal").map(([fam, f]) => {   // Unreal : sa page

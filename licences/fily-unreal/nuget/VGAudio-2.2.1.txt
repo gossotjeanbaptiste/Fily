@@ -1,0 +1,4 @@
+Licence : https://raw.githubusercontent.com/Thealexbarney/VGAudio/master/LICENSE
+Copyright : Copyright © 2016 Alex Barney
+Projet : https://github.com/Thealexbarney/VGAudio
+

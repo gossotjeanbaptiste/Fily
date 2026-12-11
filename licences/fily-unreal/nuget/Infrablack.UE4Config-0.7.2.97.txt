@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : Patrick Michael Hopf (C) 2020
+Projet : https://github.com/Wortex17/UE4Config
+

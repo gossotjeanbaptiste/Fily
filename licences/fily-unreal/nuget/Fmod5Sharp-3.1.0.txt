@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : 
+Projet : https://github.com/SamboyCoding/Fmod5Sharp
+
