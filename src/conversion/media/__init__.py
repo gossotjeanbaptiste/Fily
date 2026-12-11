@@ -22,4 +22,6 @@ ARGUMENTS = {
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par media.nom
 from .ffmpeg_exe import ffmpeg_exe  # noqa: E402,F401
 from .duree import duree  # noqa: E402,F401
+from .pistes import pistes  # noqa: E402,F401
+from ._meilleure import _meilleure  # noqa: E402,F401
 from .convertir_media import convertir_media  # noqa: E402,F401
