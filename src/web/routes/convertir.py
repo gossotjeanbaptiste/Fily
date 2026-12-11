@@ -1,3 +1,5 @@
+import json
+import os
 import shutil
 import threading
 import time
@@ -17,8 +19,9 @@ def convertir():
     vrai format par le contenu (jamais par l'extension) et refuse toute conversion hors de sa famille (une image ne devient qu'une image ou un PDF, etc.)."""
     f, cible = request.files.get("file"), request.form.get("target", "")
     lien = web.TACHES.get(request.form.get("job", ""))
-    deja_la = lien["out"] if lien and lien.get("status") == "done" and lien.get("detected") else None
-    if deja_la:  # fichier venu d'un lien, déjà sur le PC
+    # fichier déjà sur le PC : venu d'un lien, ou vidéo reçue au dépôt pour lire ses pistes (/api/recevoir)
+    deja_la = lien["out"] if lien and lien.get("status") in ("done", "recu") and lien.get("detected") else None
+    if deja_la:
         nom = lien["name"]
     elif f and f.filename:
         nom = f.filename
@@ -28,7 +31,13 @@ def convertir():
     dossier = web.TRAVAIL / jid
     dossier.mkdir()
     entree = dossier / "entree"
-    shutil.copyfile(deja_la, entree) if deja_la else f.save(entree)
+    if deja_la:
+        try:
+            os.link(deja_la, entree)   # même fichier sous un second nom : instantané, sans place en plus
+        except OSError:
+            shutil.copyfile(deja_la, entree)
+    else:
+        f.save(entree)
     info = web._decrire(detection.detecter_fichier(entree, nom), nom)
     if info["error"] or cible not in info["targets"]:
         shutil.rmtree(dossier, ignore_errors=True)
@@ -44,6 +53,15 @@ def convertir():
         if erreur:
             shutil.rmtree(dossier, ignore_errors=True)
             return jsonify(error=erreur), 422
+    if info["family"] == "video" and request.form.get("pistes"):
+        try:
+            choix = json.loads(request.form["pistes"])
+        except ValueError:
+            choix = None
+        if not isinstance(choix, dict):
+            shutil.rmtree(dossier, ignore_errors=True)
+            return jsonify(error="Choix de pistes illisible."), 400
+        tache["reglages"] = {"pistes": choix}   # vérifié pendant la conversion, contre les vraies pistes
     web.TACHES[jid] = tache
     threading.Thread(target=routes._executer, args=(tache, source, cible, dossier), daemon=True).start()
     return jsonify(id=jid)

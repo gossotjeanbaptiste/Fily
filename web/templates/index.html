@@ -227,10 +227,10 @@
       <ul>
         <li><b>Place sur le disque.</b> Comptez environ trois fois la taille du fichier : une copie dans le dossier temporaire de Windows (sur le disque C:), le fichier converti, puis sa copie dans vos Téléchargements. Les deux premières sont effacées à la fermeture de Fily.</li>
         <li><b>Temps.</b> Une vidéo est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.</li>
-        <li><b>Pistes perdues.</b> Seules la meilleure piste vidéo et la meilleure piste audio sont gardées. Les autres langues et les sous-titres d'un film disparaissent.</li>
+        <li><b>Lecture des pistes.</b> Une vidéo est envoyée dès son dépôt, pour que Fily lise ses pistes (langues, sous-titres). Pour un gros film, cet envoi prend quelques minutes avant que le bouton <b>Pistes</b> apparaisse.</li>
         <li><b>Envoi à ne pas interrompre.</b> Le fichier est d'abord copié par le navigateur : fermer l'onglet pendant cet envoi l'annule. Une fois envoyé, la conversion continue même onglet fermé ; seul <b>Quitter</b> l'arrête.</li>
       </ul>
-      <p class="conseil">Pour un film, un logiciel de montage ou d'encodage (Premiere Pro, Media Encoder, HandBrake…) garde toutes les pistes et laisse choisir la qualité.</p>
+      <p class="conseil">Pour régler finement la qualité d'un film, un logiciel d'encodage (Media Encoder, HandBrake…) va plus loin que Fily.</p>
     </div>
 
 
@@ -328,8 +328,17 @@
         <p>Oui, en désactivant la limite dans les Paramètres. Comptez alors environ trois fois la taille du fichier en place sur le disque, et pour un film plusieurs heures de recompression. Pour un film, un logiciel de montage ou d'encodage reste mieux adapté.</p>
       </details>
       <details class="question">
-        <summary>Pourquoi les sous-titres et les autres langues disparaissent ?</summary>
-        <p>Fily garde la meilleure piste vidéo et la meilleure piste audio, pour un fichier qui se lit partout. Les autres pistes audio et les sous-titres d'un film ne sont pas recopiés.</p>
+        <summary>Comment garder les sous-titres et les autres langues d'un film ?</summary>
+        <p>Après le dépôt d'une vidéo qui a plusieurs pistes ou des sous-titres, un bouton <b>Pistes</b> apparaît sur sa ligne. Il déplie un panneau juste en dessous, pour choisir la piste vidéo, une ou plusieurs pistes audio (la première cochée est lue par défaut), les sous-titres à garder, et un sous-titre à incruster dans l'image. Le panneau suit le format de sortie choisi : ce qu'il ne peut pas garder est grisé, avec la raison.</p>
+        <p>Sans y toucher, Fily garde la meilleure vidéo, la langue prévue par défaut dans le fichier et tous les sous-titres que le format accepte. Le MKV garde tout ; le MP4, le MOV et le WEBM gardent les sous-titres en texte ; l'AVI et le GIF ne les gardent qu'incrustés dans l'image. Un sous-titre incrusté se voit partout, mais ne se désactive plus.</p>
+      </details>
+      <details class="question">
+        <summary>Comment Fily choisit-il la « meilleure qualité » d'une piste ?</summary>
+        <p>Pour la vidéo : la plus grande définition, puis le plus d'images par seconde, puis le plus gros débit. Pour l'audio : un son sans perte (FLAC, TrueHD, PCM) d'abord, puis le plus de canaux (7.1 avant 5.1, 5.1 avant stéréo), puis le débit. C'est un repère, pas une obligation : vous pouvez préférer une autre langue ou une piste plus légère.</p>
+      </details>
+      <details class="question">
+        <summary>Pourquoi le bouton Pistes met-il un moment à apparaître ?</summary>
+        <p>Pour lire les pistes d'une vidéo, Fily a besoin du fichier entier : il est copié dans son dossier temporaire dès le dépôt (« Lecture des pistes… »). C'est une copie sur le PC, rien ne part sur Internet. La conversion reprend ensuite cette copie, sans la renvoyer.</p>
       </details>
       <details class="question">
         <summary>La vidéo convertie est-elle moins bonne ?</summary>
@@ -372,10 +381,12 @@
     <label class="to"><span class="sr">Convertir vers</span><select></select></label>
     <div class="state"><span class="label"></span><span class="bar"><b></b></span></div>
     <div class="act">
+      <button class="btn link pistes-btn" type="button" aria-expanded="false" hidden>Pistes</button>
       <a class="btn link dl" hidden>Télécharger</a>
       <button class="btn link retry" type="button" hidden>Réessayer</button>
       <button class="btn ghost icon-btn rm" type="button" title="Retirer de la liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer</span></button>
     </div>
+    <div class="panneau-pistes" hidden></div>
   </li>
 </template>
 
@@ -415,6 +426,7 @@
 <script src="/static/formats.js"></script>
 <script src="/static/fichiers.js"></script>
 <script src="/static/conversion.js"></script>
+<script src="/static/pistes.js"></script>
 <script src="/static/liens.js"></script>
 <script src="/static/unreal.js"></script>
 <script src="/static/effets.js"></script>

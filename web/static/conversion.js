@@ -1,5 +1,6 @@
 // Conversion : file d'attente, envoi au serveur local, suivi de 0 à 100 %, résultat.
 function start(it) {
+  if (it.reception) { it.aLancer = true; return; }   // vidéo encore en lecture des pistes : lancée juste après
   if (!it.target || it.state === "uploading" || it.state === "working") return;
   setState(it, "queued", "Dans la file…");
   pump();
@@ -20,7 +21,9 @@ function upload(it) {
       return reject(new Error("Fichier de plus de 8 Go : la limite se désactive dans les Paramètres."));
     }
     const fd = new FormData();
-    it.job ? fd.append("job", it.job) : fd.append("file", it.file);   // job : fichier venu d'un lien, déjà sur le PC
+    const deja = it.job || it.recu;   // fichier venu d'un lien, ou vidéo déjà reçue au dépôt : déjà sur le PC
+    deja ? fd.append("job", deja) : fd.append("file", it.file);
+    if (it.recu && it.choix) fd.append("pistes", JSON.stringify(it.choix));
     fd.append("target", it.target);
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/convert");
