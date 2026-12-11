@@ -1,0 +1,4 @@
+Licence : https://github.com/MiloszKrajewski/K4os.Compression.LZ4/blob/master/LICENSE?raw=true
+Copyright : Milosz Krajewski
+Projet : https://github.com/MiloszKrajewski/K4os.Compression.LZ4
+

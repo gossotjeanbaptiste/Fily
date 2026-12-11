@@ -1,94 +1,83 @@
 # Licences des composants de Fily
 
-Fily embarque les programmes et bibliothèques ci-dessous. Chacun garde sa licence ; le texte complet est dans ce dossier.
-Fichier généré par `python installeur/generer_licences.py`.
+Fily embarque les programmes et bibliothèques ci-dessous. Chacun garde sa licence ; le texte complet est dans ce dossier. Dans Fily, le lien « Licences » de la page Convertir les présente sur une page.
+Fichier généré par `python installeur/generer_licences.py` (avec `composants.json`).
 
-## Programmes à part
-
-| Composant | Licence | Fichiers |
-|-----------|---------|----------|
-| ffmpeg (audio et vidéo) | GPL 3 | `programmes/ffmpeg-GPL-3.0.txt`, `programmes/ffmpeg-LISEZMOI.txt` (code source) |
-| yt-dlp (page Télécharger une vidéo) | Unlicense, et les licences de ce qu'il embarque | `programmes/yt-dlp-LICENSE.txt`, `programmes/yt-dlp-THIRD_PARTY_LICENSES.txt` |
-| fily-unreal (page Unreal), avec CUE4Parse | Apache 2.0 | `fily-unreal/CUE4Parse-LICENSE.txt`, `fily-unreal/CUE4Parse-NOTICE.txt` |
-
-## Police
-
-| Composant | Licence | Fichier |
-|-----------|---------|---------|
-| Geist | SIL Open Font License 1.1 | `polices/Geist-OFL.txt` |
-
-## Bibliothèques
-
-| Composant | Version | Licence | Fichier |
-|-----------|---------|---------|---------|
-| arabic-reshaper | 3.1.0 | MIT | `python/arabic-reshaper-3.1.0.txt` |
-| blinker | 1.9.0 | voir le fichier | `python/blinker-1.9.0.txt` |
-| charset-normalizer | 3.5.2 | MIT | `python/charset-normalizer-3.5.2.txt` |
-| click | 8.5.0 | BSD-3-Clause | `python/click-8.5.0.txt` |
-| cssselect2 | 0.10.1 | voir le fichier | `python/cssselect2-0.10.1.txt` |
-| et_xmlfile | 2.0.0 | MIT | `python/et_xmlfile-2.0.0.txt` |
-| Flask | 3.1.1 | BSD-3-Clause | `python/Flask-3.1.1.txt` |
-| html5lib | 1.1 | MIT License | `python/html5lib-1.1.txt` |
-| imageio-ffmpeg | 0.8.2 | BSD-2-Clause | `python/imageio-ffmpeg-0.8.2.txt` |
-| itsdangerous | 2.2.0 | voir le fichier | `python/itsdangerous-2.2.0.txt` |
-| Jinja2 | 3.1.6 | voir le fichier | `python/Jinja2-3.1.6.txt` |
-| lxml | 6.2.1 | BSD-3-Clause | `python/lxml-6.2.1.txt` |
-| Markdown | 3.11.4 | BSD-3-Clause | `python/Markdown-3.11.4.txt` |
-| MarkupSafe | 3.0.4 | BSD-3-Clause | `python/MarkupSafe-3.0.4.txt` |
-| openpyxl | 3.1.5 | MIT | `python/openpyxl-3.1.5.txt` |
-| pillow | 13.0.0 | MIT-CMU | `python/pillow-13.0.0.txt` |
-| pillow_heif | 1.9.0 | BSD-3-Clause | `python/pillow_heif-1.9.0.txt` |
-| pypdf | 6.21.1 | BSD-3-Clause | `python/pypdf-6.21.1.txt` |
-| python-docx | 1.2.0 | MIT | `python/python-docx-1.2.0.txt` |
-| reportlab | 5.1.3 | BSD license (see license.txt for details), Copyright (c) 200 | `python/reportlab-5.1.3.txt` |
-| six | 1.17.0 | MIT | `python/six-1.17.0.txt` |
-| svglib | 2.5.0 | LGPL-3.0-or-later | `python/svglib-2.5.0.txt` |
-| tinycss2 | 1.5.1 | voir le fichier | `python/tinycss2-1.5.1.txt` |
-| typing_extensions | 4.16.0 | PSF-2.0 | `python/typing_extensions-4.16.0.txt` |
-| webencodings | 0.6.1 | voir le fichier | `python/webencodings-0.6.1.txt` |
-| Werkzeug | 3.1.9 | BSD-3-Clause | `python/Werkzeug-3.1.9.txt` |
-| xhtml2pdf | 0.2.29 | Apache-2.0 | `python/xhtml2pdf-0.2.29.txt` |
-| Python | 3.15.0 | PSF-2.0 | `python/Python.txt` |
-| CUE4Parse | 1.2.2.202612 | Apache-2.0 | `fily-unreal/paquets-nuget.txt` |
-| CUE4Parse-Conversion | 1.2.2.202612 | Apache-2.0 | `fily-unreal/paquets-nuget.txt` |
-| AssetRipper.TextureDecoder | 2.6.2 | MIT | `fily-unreal/paquets-nuget.txt` |
-| Berrysoft.XXTea | 4.0.9 | MIT | `fily-unreal/paquets-nuget.txt` |
-| Blake3 | 3.0.2 | BSD-2-Clause | `fily-unreal/paquets-nuget.txt` |
-| BouncyCastle.Cryptography | 2.6.2 | MIT | `fily-unreal/paquets-nuget.txt` |
-| CommunityToolkit.HighPerformance | 8.4.2 | MIT | `fily-unreal/paquets-nuget.txt` |
-| FixedMathSharp | 4.0.1 | LICENSE | `fily-unreal/paquets-nuget.txt` |
-| Fmod5Sharp | 3.1.0 | MIT | `fily-unreal/paquets-nuget.txt` |
-| GenericReader | 2.3.0 | MIT | `fily-unreal/paquets-nuget.txt` |
-| IndexRange | 1.1.0 | MIT | `fily-unreal/paquets-nuget.txt` |
-| Infrablack.UE4Config | 0.7.2.97 | MIT | `fily-unreal/paquets-nuget.txt` |
-| K4os.Compression.LZ4 | 1.3.8 | https://github.com/MiloszKrajewski/K4os.Compression.LZ4/blob/master/LICENSE?raw=true | `fily-unreal/paquets-nuget.txt` |
-| K4os.Compression.LZ4.Streams | 1.3.8 | https://github.com/MiloszKrajewski/K4os.Compression.LZ4/blob/master/LICENSE?raw=true | `fily-unreal/paquets-nuget.txt` |
-| K4os.Hash.xxHash | 1.0.8 | https://raw.githubusercontent.com/MiloszKrajewski/K4os.Hash.xxHash/master/LICENSE | `fily-unreal/paquets-nuget.txt` |
-| LZMA-SDK | 22.1.1 | MIT | `fily-unreal/paquets-nuget.txt` |
-| MemoryPack | 1.21.4 | MIT | `fily-unreal/paquets-nuget.txt` |
-| MemoryPack.Core | 1.21.4 | MIT | `fily-unreal/paquets-nuget.txt` |
-| MemoryPack.Generator | 1.21.4 | MIT | `fily-unreal/paquets-nuget.txt` |
-| Microsoft.Bcl.Memory | 11.0.0 | MIT | `fily-unreal/paquets-nuget.txt` |
-| Microsoft.NETCore.Platforms | 1.1.0 | http://go.microsoft.com/fwlink/?LinkId=329770 | `fily-unreal/paquets-nuget.txt` |
-| NAudio.Core | 2.2.1 | MIT | `fily-unreal/paquets-nuget.txt` |
-| NETStandard.Library | 1.6.1 | http://go.microsoft.com/fwlink/?LinkId=329770 | `fily-unreal/paquets-nuget.txt` |
-| Newtonsoft.Json | 13.0.4 | MIT | `fily-unreal/paquets-nuget.txt` |
-| OffiUtils | 3.2.0 | MIT | `fily-unreal/paquets-nuget.txt` |
-| OggVorbisEncoder | 1.2.2 | MIT | `fily-unreal/paquets-nuget.txt` |
-| Oodle.NET | 2.2.0 | MIT | `fily-unreal/paquets-nuget.txt` |
-| OodleSharp | 0.0.1 | MIT | `fily-unreal/paquets-nuget.txt` |
-| Serilog | 4.3.1 | Apache-2.0 | `fily-unreal/paquets-nuget.txt` |
-| Serilog.Sinks.Console | 6.1.1 | Apache-2.0 | `fily-unreal/paquets-nuget.txt` |
-| SharpGLTF.Core | 1.0.6 | MIT | `fily-unreal/paquets-nuget.txt` |
-| SharpGLTF.Runtime | 1.0.6 | MIT | `fily-unreal/paquets-nuget.txt` |
-| SharpGLTF.Toolkit | 1.0.6 | MIT | `fily-unreal/paquets-nuget.txt` |
-| SixLabors.ImageSharp | 3.1.12 | LICENSE | `fily-unreal/paquets-nuget.txt` |
-| SkiaSharp | 2.88.9 | MIT | `fily-unreal/paquets-nuget.txt` |
-| SkiaSharp.NativeAssets.Win32 | 2.88.9 | MIT | `fily-unreal/paquets-nuget.txt` |
-| SubstreamSharp | 1.0.3 | MIT | `fily-unreal/paquets-nuget.txt` |
-| System.IO.Hashing | 10.0.8 | MIT | `fily-unreal/paquets-nuget.txt` |
-| System.Numerics.Tensors | 10.0.10 | MIT | `fily-unreal/paquets-nuget.txt` |
-| VGAudio | 2.2.1 | https://raw.githubusercontent.com/Thealexbarney/VGAudio/master/LICENSE | `fily-unreal/paquets-nuget.txt` |
-| Zlib-ng.NET | 1.2.0 | MIT | `fily-unreal/paquets-nuget.txt` |
-| ZstdSharp.Port | 0.8.8 | MIT | `fily-unreal/paquets-nuget.txt` |
-| Runtime .NET | 10 | MIT | `fily-unreal/dotnet-LICENSE.txt`, `dotnet-ThirdPartyNotices.txt` |
+| Groupe | Composant | Version | Licence | Fichiers |
+|--------|-----------|---------|---------|----------|
+| Fily | Fily |  | PolyForm Noncommercial 1.0.0 | `Fily-LICENSE.md` |
+| Programmes à part | ffmpeg | 9.0.2 | GPL-3.0 | `programmes/ffmpeg-GPL-3.0.txt`, `programmes/ffmpeg-LISEZMOI.txt` |
+| Programmes à part | yt-dlp |  | Unlicense | `programmes/yt-dlp-LICENSE.txt`, `programmes/yt-dlp-THIRD_PARTY_LICENSES.txt` |
+| Programmes à part | CUE4Parse |  | Apache-2.0 | `fily-unreal/CUE4Parse-LICENSE.txt`, `fily-unreal/CUE4Parse-NOTICE.txt` |
+| Police | Geist |  | OFL-1.1 | `polices/Geist-OFL.txt` |
+| Bibliothèques Python | arabic-reshaper | 3.1.0 | MIT | `python/arabic-reshaper-3.1.0.txt` |
+| Bibliothèques Python | blinker | 1.9.0 | MIT | `python/blinker-1.9.0.txt` |
+| Bibliothèques Python | charset-normalizer | 3.5.2 | MIT | `python/charset-normalizer-3.5.2.txt` |
+| Bibliothèques Python | click | 8.5.0 | BSD-3-Clause | `python/click-8.5.0.txt` |
+| Bibliothèques Python | cssselect2 | 0.10.1 | BSD | `python/cssselect2-0.10.1.txt` |
+| Bibliothèques Python | et_xmlfile | 2.0.0 | MIT | `python/et_xmlfile-2.0.0.txt` |
+| Bibliothèques Python | Flask | 3.1.1 | BSD-3-Clause | `python/Flask-3.1.1.txt` |
+| Bibliothèques Python | html5lib | 1.1 | MIT | `python/html5lib-1.1.txt` |
+| Bibliothèques Python | imageio-ffmpeg | 0.8.2 | BSD-2-Clause | `python/imageio-ffmpeg-0.8.2.txt` |
+| Bibliothèques Python | itsdangerous | 2.2.0 | BSD | `python/itsdangerous-2.2.0.txt` |
+| Bibliothèques Python | Jinja2 | 3.1.6 | BSD | `python/Jinja2-3.1.6.txt` |
+| Bibliothèques Python | lxml | 6.2.1 | BSD-3-Clause | `python/lxml-6.2.1.txt` |
+| Bibliothèques Python | Markdown | 3.11.4 | BSD-3-Clause | `python/Markdown-3.11.4.txt` |
+| Bibliothèques Python | MarkupSafe | 3.0.4 | BSD-3-Clause | `python/MarkupSafe-3.0.4.txt` |
+| Bibliothèques Python | openpyxl | 3.1.5 | MIT | `python/openpyxl-3.1.5.txt` |
+| Bibliothèques Python | pillow | 13.0.0 | MIT-CMU | `python/pillow-13.0.0.txt` |
+| Bibliothèques Python | pillow_heif | 1.9.0 | BSD-3-Clause | `python/pillow_heif-1.9.0.txt` |
+| Bibliothèques Python | pypdf | 6.21.1 | BSD-3-Clause | `python/pypdf-6.21.1.txt` |
+| Bibliothèques Python | python-docx | 1.2.0 | MIT | `python/python-docx-1.2.0.txt` |
+| Bibliothèques Python | reportlab | 5.1.3 | BSD | `python/reportlab-5.1.3.txt` |
+| Bibliothèques Python | six | 1.17.0 | MIT | `python/six-1.17.0.txt` |
+| Bibliothèques Python | svglib | 2.5.0 | LGPL-3.0-or-later | `python/svglib-2.5.0.txt` |
+| Bibliothèques Python | tinycss2 | 1.5.1 | BSD | `python/tinycss2-1.5.1.txt` |
+| Bibliothèques Python | typing_extensions | 4.16.0 | PSF-2.0 | `python/typing_extensions-4.16.0.txt` |
+| Bibliothèques Python | webencodings | 0.6.1 | BSD | `python/webencodings-0.6.1.txt` |
+| Bibliothèques Python | Werkzeug | 3.1.9 | BSD-3-Clause | `python/Werkzeug-3.1.9.txt` |
+| Bibliothèques Python | xhtml2pdf | 0.2.29 | Apache-2.0 | `python/xhtml2pdf-0.2.29.txt` |
+| Bibliothèques Python | Python | 3.15.0 | PSF-2.0 | `python/Python.txt` |
+| Bibliothèques .NET (fily-unreal) | CUE4Parse | 1.2.2.202612 | Apache-2.0 | `fily-unreal/nuget/CUE4Parse-1.2.2.202612.txt` |
+| Bibliothèques .NET (fily-unreal) | CUE4Parse-Conversion | 1.2.2.202612 | Apache-2.0 | `fily-unreal/nuget/CUE4Parse-Conversion-1.2.2.202612.txt` |
+| Bibliothèques .NET (fily-unreal) | AssetRipper.TextureDecoder | 2.6.2 | MIT | `fily-unreal/nuget/AssetRipper.TextureDecoder-2.6.2.txt` |
+| Bibliothèques .NET (fily-unreal) | Berrysoft.XXTea | 4.0.9 | MIT | `fily-unreal/nuget/Berrysoft.XXTea-4.0.9.txt` |
+| Bibliothèques .NET (fily-unreal) | Blake3 | 3.0.2 | BSD-2-Clause | `fily-unreal/nuget/Blake3-3.0.2.txt` |
+| Bibliothèques .NET (fily-unreal) | BouncyCastle.Cryptography | 2.6.2 | MIT | `fily-unreal/nuget/BouncyCastle.Cryptography-2.6.2.txt` |
+| Bibliothèques .NET (fily-unreal) | CommunityToolkit.HighPerformance | 8.4.2 | MIT | `fily-unreal/nuget/CommunityToolkit.HighPerformance-8.4.2.txt` |
+| Bibliothèques .NET (fily-unreal) | FixedMathSharp | 4.0.1 | voir le texte | `fily-unreal/nuget/FixedMathSharp-4.0.1.txt` |
+| Bibliothèques .NET (fily-unreal) | Fmod5Sharp | 3.1.0 | MIT | `fily-unreal/nuget/Fmod5Sharp-3.1.0.txt` |
+| Bibliothèques .NET (fily-unreal) | GenericReader | 2.3.0 | MIT | `fily-unreal/nuget/GenericReader-2.3.0.txt` |
+| Bibliothèques .NET (fily-unreal) | IndexRange | 1.1.0 | MIT | `fily-unreal/nuget/IndexRange-1.1.0.txt` |
+| Bibliothèques .NET (fily-unreal) | Infrablack.UE4Config | 0.7.2.97 | MIT | `fily-unreal/nuget/Infrablack.UE4Config-0.7.2.97.txt` |
+| Bibliothèques .NET (fily-unreal) | K4os.Compression.LZ4 | 1.3.8 | voir le texte | `fily-unreal/nuget/K4os.Compression.LZ4-1.3.8.txt` |
+| Bibliothèques .NET (fily-unreal) | K4os.Compression.LZ4.Streams | 1.3.8 | voir le texte | `fily-unreal/nuget/K4os.Compression.LZ4.Streams-1.3.8.txt` |
+| Bibliothèques .NET (fily-unreal) | K4os.Hash.xxHash | 1.0.8 | voir le texte | `fily-unreal/nuget/K4os.Hash.xxHash-1.0.8.txt` |
+| Bibliothèques .NET (fily-unreal) | LZMA-SDK | 22.1.1 | MIT | `fily-unreal/nuget/LZMA-SDK-22.1.1.txt` |
+| Bibliothèques .NET (fily-unreal) | MemoryPack | 1.21.4 | MIT | `fily-unreal/nuget/MemoryPack-1.21.4.txt` |
+| Bibliothèques .NET (fily-unreal) | MemoryPack.Core | 1.21.4 | MIT | `fily-unreal/nuget/MemoryPack.Core-1.21.4.txt` |
+| Bibliothèques .NET (fily-unreal) | MemoryPack.Generator | 1.21.4 | MIT | `fily-unreal/nuget/MemoryPack.Generator-1.21.4.txt` |
+| Bibliothèques .NET (fily-unreal) | Microsoft.Bcl.Memory | 11.0.0 | MIT | `fily-unreal/nuget/Microsoft.Bcl.Memory-11.0.0.txt` |
+| Bibliothèques .NET (fily-unreal) | Microsoft.NETCore.Platforms | 1.1.0 | voir le texte | `fily-unreal/nuget/Microsoft.NETCore.Platforms-1.1.0.txt` |
+| Bibliothèques .NET (fily-unreal) | NAudio.Core | 2.2.1 | MIT | `fily-unreal/nuget/NAudio.Core-2.2.1.txt` |
+| Bibliothèques .NET (fily-unreal) | NETStandard.Library | 1.6.1 | voir le texte | `fily-unreal/nuget/NETStandard.Library-1.6.1.txt` |
+| Bibliothèques .NET (fily-unreal) | Newtonsoft.Json | 13.0.4 | MIT | `fily-unreal/nuget/Newtonsoft.Json-13.0.4.txt` |
+| Bibliothèques .NET (fily-unreal) | OffiUtils | 3.2.0 | MIT | `fily-unreal/nuget/OffiUtils-3.2.0.txt` |
+| Bibliothèques .NET (fily-unreal) | OggVorbisEncoder | 1.2.2 | MIT | `fily-unreal/nuget/OggVorbisEncoder-1.2.2.txt` |
+| Bibliothèques .NET (fily-unreal) | Oodle.NET | 2.2.0 | MIT | `fily-unreal/nuget/Oodle.NET-2.2.0.txt` |
+| Bibliothèques .NET (fily-unreal) | OodleSharp | 0.0.1 | MIT | `fily-unreal/nuget/OodleSharp-0.0.1.txt` |
+| Bibliothèques .NET (fily-unreal) | Serilog | 4.3.1 | Apache-2.0 | `fily-unreal/nuget/Serilog-4.3.1.txt` |
+| Bibliothèques .NET (fily-unreal) | Serilog.Sinks.Console | 6.1.1 | Apache-2.0 | `fily-unreal/nuget/Serilog.Sinks.Console-6.1.1.txt` |
+| Bibliothèques .NET (fily-unreal) | SharpGLTF.Core | 1.0.6 | MIT | `fily-unreal/nuget/SharpGLTF.Core-1.0.6.txt` |
+| Bibliothèques .NET (fily-unreal) | SharpGLTF.Runtime | 1.0.6 | MIT | `fily-unreal/nuget/SharpGLTF.Runtime-1.0.6.txt` |
+| Bibliothèques .NET (fily-unreal) | SharpGLTF.Toolkit | 1.0.6 | MIT | `fily-unreal/nuget/SharpGLTF.Toolkit-1.0.6.txt` |
+| Bibliothèques .NET (fily-unreal) | SixLabors.ImageSharp | 3.1.12 | voir le texte | `fily-unreal/nuget/SixLabors.ImageSharp-3.1.12.txt` |
+| Bibliothèques .NET (fily-unreal) | SkiaSharp | 2.88.9 | MIT | `fily-unreal/nuget/SkiaSharp-2.88.9.txt` |
+| Bibliothèques .NET (fily-unreal) | SkiaSharp.NativeAssets.Win32 | 2.88.9 | MIT | `fily-unreal/nuget/SkiaSharp.NativeAssets.Win32-2.88.9.txt` |
+| Bibliothèques .NET (fily-unreal) | SubstreamSharp | 1.0.3 | MIT | `fily-unreal/nuget/SubstreamSharp-1.0.3.txt` |
+| Bibliothèques .NET (fily-unreal) | System.IO.Hashing | 10.0.8 | MIT | `fily-unreal/nuget/System.IO.Hashing-10.0.8.txt` |
+| Bibliothèques .NET (fily-unreal) | System.Numerics.Tensors | 10.0.10 | MIT | `fily-unreal/nuget/System.Numerics.Tensors-10.0.10.txt` |
+| Bibliothèques .NET (fily-unreal) | VGAudio | 2.2.1 | voir le texte | `fily-unreal/nuget/VGAudio-2.2.1.txt` |
+| Bibliothèques .NET (fily-unreal) | Zlib-ng.NET | 1.2.0 | MIT | `fily-unreal/nuget/Zlib-ng.NET-1.2.0.txt` |
+| Bibliothèques .NET (fily-unreal) | ZstdSharp.Port | 0.8.8 | MIT | `fily-unreal/nuget/ZstdSharp.Port-0.8.8.txt` |
+| Bibliothèques .NET (fily-unreal) | Runtime .NET | 10 | MIT | `fily-unreal/dotnet-LICENSE.txt`, `fily-unreal/dotnet-ThirdPartyNotices.txt` |

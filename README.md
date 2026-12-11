@@ -16,6 +16,7 @@
   <img alt="Flask" src="https://img.shields.io/badge/Flask-3-000000?logo=flask&logoColor=white">
   <img alt=".NET" src="https://img.shields.io/badge/.NET-10-512bd4?logo=dotnet&logoColor=white">
   <img alt="100 % local" src="https://img.shields.io/badge/Fichiers-100%20%25%20local-3e8e41">
+  <img alt="Licence" src="https://img.shields.io/badge/Licence-PolyForm%20Noncommercial-blue">
   <img alt="Version" src="https://img.shields.io/github/v/release/gossotjeanbaptiste/Fily?label=Version&color=orange">
 </p>
 
@@ -158,7 +159,10 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
 
 ## Crédits & Licences
 
-- Fily est développé par **Jean-Baptiste GOSSOT** ([portfolio](https://gossotjeanbaptiste.github.io)).
+- Fily est publié sous licence **[PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)**
+  (voir [LICENSE.md](LICENSE.md)). Vous pouvez l'utiliser, le modifier et le partager **sans but commercial**, en
+  gardant la mention de copyright. **Toute vente ou tout usage commercial est réservé à son auteur**,
+  **Jean-Baptiste GOSSOT** ([portfolio](https://gossotjeanbaptiste.github.io)).
 - Il embarque [ffmpeg](https://ffmpeg.org/) (GPL 3, par [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)),
   [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) et [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
   (Apache 2.0), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),

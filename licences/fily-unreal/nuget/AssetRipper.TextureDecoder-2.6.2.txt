@@ -1,0 +1,4 @@
+Licence : MIT
+Copyright : Copyright (c) 2022 - 2026 ds5678
+Projet : https://github.com/AssetRipper/TextureDecoder
+

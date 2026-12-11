@@ -1,0 +1,4 @@
+Licence : https://raw.githubusercontent.com/MiloszKrajewski/K4os.Hash.xxHash/master/LICENSE
+Copyright : Milosz Krajewski
+Projet : https://github.com/MiloszKrajewski/K4os.Hash.xxHash
+

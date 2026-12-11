@@ -5,6 +5,8 @@ function voirPage() {
   document.querySelectorAll(".pages a").forEach((a) => (a.hash === `#${page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   document.title = { telecharger: "Fily, télécharger une vidéo ou un son", unreal: "Fily, assets Unreal Engine" }[page]
     || "Fily, convertisseur de fichiers local";
+  placerOnglet();
+  cascade(document.querySelector(`main[data-page="${page}"]`), ".work > *, .side > *");
 }
 addEventListener("hashchange", () => { voirPage(); scrollTo(0, 0); });
 voirPage();

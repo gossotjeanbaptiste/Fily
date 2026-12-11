@@ -1,0 +1,4 @@
+Licence : Apache-2.0
+Copyright : 
+Projet : https://github.com/serilog/serilog-sinks-console
+

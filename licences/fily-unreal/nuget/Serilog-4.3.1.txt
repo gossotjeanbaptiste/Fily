@@ -1,0 +1,4 @@
+Licence : Apache-2.0
+Copyright : Copyright © Serilog Contributors
+Projet : https://serilog.net/
+

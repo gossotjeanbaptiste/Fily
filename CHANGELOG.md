@@ -5,6 +5,13 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Petites animations, comme LMAgent : lumières de fond qui dérivent lentement, blocs qui entrent en cascade à chaque page, onglet actif qui glisse, chiffres de la session qui défilent, boutons qui se soulèvent au survol, « Terminé » qui ressort et secousse en cas d'erreur. Rien avec le réglage « mouvement réduit » de Windows.
+- Vraie page **Licences** (lien « Licences des composants ») : la licence de Fily en tête, les 75 composants par groupe avec version, licence et site du projet, recherche, et texte complet de chaque licence dans une fenêtre.
+
+### Modifié
+- Fily est publié sous licence PolyForm Noncommercial 1.0.0 (`LICENSE.md`) : usage, modification et partage libres sans but commercial.
+
 ## [0.4.1] - 2026-12-11
 
 ### Ajouté
