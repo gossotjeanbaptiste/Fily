@@ -39,6 +39,7 @@ def test_menu_ouvrir_et_quitter(faux_pystray, monkeypatch):
     ouverts, fermes = [], []
     monkeypatch.setattr(icone_tache.webbrowser, "open", ouverts.append)
     monkeypatch.setattr(icone_tache.os, "_exit", fermes.append)
+    monkeypatch.setattr(icone_tache, "atexit", types.SimpleNamespace(_run_exitfuncs=lambda: fermes.append("nettoyage")))
 
     icone_tache.demarrer(fily.URL, fily.WEB / "static" / "favicon.ico")
     ouvrir, quitter = faux_pystray["menu"]
@@ -49,7 +50,7 @@ def test_menu_ouvrir_et_quitter(faux_pystray, monkeypatch):
     assert ouverts == [fily.URL]
 
     quitter.action()
-    assert faux_pystray["ordre"][-1] == "arrêtée, visible=False" and fermes == [0]
+    assert faux_pystray["ordre"][-1] == "arrêtée, visible=False" and fermes == ["nettoyage", 0]
     assert icone_tache.ICONE["objet"] is None
 
 

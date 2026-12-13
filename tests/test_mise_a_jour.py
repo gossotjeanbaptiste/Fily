@@ -46,3 +46,15 @@ def test_au_demarrage(monkeypatch, tmp_path):
     assert mise_a_jour.au_demarrage() is True and "/passive" in lance[0][-1]
     monkeypatch.setattr(mise_a_jour, "derniere_version", lambda depot: (_ for _ in ()).throw(OSError("hors ligne")))
     assert mise_a_jour.au_demarrage() is False          # sans connexion : Fily démarre normalement
+
+
+def test_a_jour_efface_l_ancien_msi(monkeypatch, tmp_path):
+    """Fily à jour : le .msi téléchargé pour la mise à jour déjà installée est effacé ; hors ligne, rien n'est touché."""
+    (tmp_path / "Fily-0.1.0.msi").write_bytes(b"msi")
+    monkeypatch.setattr(mise_a_jour, "dossier_telechargement", lambda: tmp_path)
+    monkeypatch.setattr(mise_a_jour, "INSTALLEE", True)
+    monkeypatch.setattr(mise_a_jour, "derniere_version", lambda depot: None)
+    assert mise_a_jour.au_demarrage() is False and tmp_path.exists()
+    monkeypatch.setattr(mise_a_jour, "derniere_version", lambda depot: {"version": "0.0.1"})
+    monkeypatch.setattr(mise_a_jour, "plus_recente", lambda version: False)
+    assert mise_a_jour.au_demarrage() is False and not tmp_path.exists()

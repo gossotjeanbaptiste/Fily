@@ -5,6 +5,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.7.5] - 2026-12-13
+
+### Corrigé
+- **Quitter** efface maintenant les fichiers temporaires de Fily tout de suite, comme annoncé dans Paramètres, au lieu d'attendre le lancement suivant.
+- Le programme d'installation d'une mise à jour (environ 130 Mo) est effacé une fois Fily à jour.
+
 ## [0.7.4] - 2026-12-13
 
 ### Corrigé
@@ -130,6 +136,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.7.5]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.5
 [0.7.4]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.4
 [0.7.3]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.3
 [0.7.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.2
