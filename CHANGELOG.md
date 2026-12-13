@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.7.4] - 2026-12-13
+
 ### Corrigé
 - Paramètres : le bloc « Ménager le PC » s'affichait écrasé sur une seule ligne (il reprenait le style des jauges de la page Compression).
 
@@ -128,6 +130,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.7.4]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.4
 [0.7.3]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.3
 [0.7.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.2
 [0.7.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.1
