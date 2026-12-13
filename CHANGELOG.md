@@ -5,6 +5,10 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- **Quitter** efface maintenant les fichiers temporaires de Fily tout de suite, comme annoncé dans Paramètres, au lieu d'attendre le lancement suivant.
+- Le programme d'installation d'une mise à jour (environ 130 Mo) est effacé une fois Fily à jour.
+
 ## [0.7.4] - 2026-12-13
 
 ### Corrigé
