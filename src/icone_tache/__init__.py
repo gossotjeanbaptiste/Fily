@@ -1,4 +1,5 @@
 """Icône de Fily près de l'horloge : montre que Fily tourne, l'ouvre ou le quitte."""
+import atexit  # noqa: F401
 import os  # noqa: F401  (lu par les fonctions du paquet, remplacé par les tests)
 import threading  # noqa: F401
 import webbrowser  # noqa: F401
