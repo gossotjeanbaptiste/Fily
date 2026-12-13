@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Paramètres : le bloc « Ménager le PC » s'affichait écrasé sur une seule ligne (il reprenait le style des jauges de la page Compression).
+
 ## [0.7.3] - 2026-12-12
 
 ### Modifié
