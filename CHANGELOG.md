@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Bouton **Convertir** sur chaque fichier en attente : il le convertit seul, sans passer par « Tout convertir ».
+
 ## [0.7.6] - 2026-12-14
 
 ### Corrigé
