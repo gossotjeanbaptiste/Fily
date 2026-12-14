@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.8.1] - 2026-12-14
+
+### Corrigé
+- Après l'écran d'ouverture, la page ne rejoue plus son animation d'arrivée : elle est déjà en place quand l'écran s'efface.
+
 ## [0.8.0] - 2026-12-14
 
 ### Ajouté
@@ -152,6 +157,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.8.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.1
 [0.8.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.0
 [0.7.7]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.7
 [0.7.6]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.6
