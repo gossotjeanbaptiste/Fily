@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Écran d'ouverture en plein écran au lancement de Fily : le logo se pose, ses flèches arrivent en sens opposé, puis la page apparaît. Une fois par onglet, passé d'un clic ou d'une touche, absent avec « mouvement réduit ».
+
 ## [0.7.7] - 2026-12-14
 
 ### Ajouté
