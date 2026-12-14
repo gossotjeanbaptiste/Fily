@@ -1,5 +1,6 @@
 """Tests de Fily : une conversion réelle par famille, et la protection « local uniquement » du serveur."""
 import io
+from pathlib import Path
 import sys
 import json
 import math
@@ -269,3 +270,21 @@ def test_accueil_assemble_toutes_les_pages():
     for nom in ("convertir", "telecharger", "unreal", "parametres", "compression", "faq"):
         assert f'data-page="{nom}"' in page
     assert "{%" not in page
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="verrou nommé de Windows")
+def test_second_fily_voit_le_premier_avant_son_port():
+    """Un Fily qui télécharge sa mise à jour n'a pas encore ouvert son port : un second lancement le voit quand même
+    à son verrou Windows, et ne télécharge pas une seconde fois. Le verrou part avec le processus."""
+    import subprocess
+    code = "import sys; sys.path.insert(0, 'src'); import fily; print(fily.deja_lancee())"
+    racine = Path(__file__).resolve().parent.parent
+    lancer = lambda: subprocess.run([sys.executable, "-c", code], cwd=racine, capture_output=True, text=True).stdout.strip()   # noqa: E731
+    premier = subprocess.Popen([sys.executable, "-c", code + "; sys.stdout.flush(); input()"], cwd=racine,
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    try:
+        assert premier.stdout.readline().strip() == "False"
+        assert lancer() == "True"
+    finally:
+        premier.communicate("\n", timeout=10)
+    assert lancer() == "False"

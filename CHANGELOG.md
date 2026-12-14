@@ -5,6 +5,10 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Word : l'adresse d'un lien n'est plus répétée quand son texte contient du gras ou de l'italique.
+- Mise à jour au lancement : l'icône de Fily apparaît près de l'horloge pendant le téléchargement, et un second double-clic ne lance plus un second Fily qui recommençait la mise à jour.
+
 ## [0.7.5] - 2026-12-13
 
 ### Corrigé

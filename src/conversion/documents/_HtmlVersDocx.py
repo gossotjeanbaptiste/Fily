@@ -30,7 +30,7 @@ class _HtmlVersDocx(HTMLParser):
         elif tag in ("strong", "b", "em", "i", "code"):
             self.styles.append(tag)
         elif tag == "a":
-            self.lien = dict(attrs).get("href")
+            self.lien, self.texte_lien = dict(attrs).get("href"), ""
         elif tag == "br" and self.para is not None:
             self.para.add_run().add_break()
         elif tag == "table":
@@ -52,6 +52,9 @@ class _HtmlVersDocx(HTMLParser):
         elif tag in ("strong", "b", "em", "i", "code") and tag in self.styles:
             self.styles.remove(tag)
         elif tag == "a":
+            # l'adresse une seule fois, après tout le texte du lien (gras ou italique compris)
+            if self.lien and not self.lien.startswith("#") and self.lien != self.texte_lien.strip() and self.para is not None:
+                self.para.add_run(f" ({self.lien})")
             self.lien = None
         elif tag in ("td", "th") and self.cellule is not None:
             self.tableau[-1].append((self.cellule.strip(), tag == "th"))
@@ -78,8 +81,7 @@ class _HtmlVersDocx(HTMLParser):
             run.font.name = "Consolas"
         if self.lien:
             run.underline = True
-            if self.lien != data.strip() and not self.lien.startswith("#"):
-                self.para.add_run(f" ({self.lien})")
+            self.texte_lien += data
 
     def _ecrire_tableau(self):
         lignes = [l for l in self.tableau if l]
