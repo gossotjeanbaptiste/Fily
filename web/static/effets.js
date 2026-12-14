@@ -47,3 +47,12 @@ function chiffre(el, texte) {
   };
   requestAnimationFrame(pas);
 }
+
+// Écran d'ouverture (index.html) : une fois effacé, ou passé d'un clic ou d'une touche, la page arrive en cascade.
+const intro = document.querySelector(".intro");
+if (intro) {
+  const finir = () => { if (!intro.isConnected) return; intro.remove(); removeEventListener("keydown", finir); voirPage(); };
+  intro.addEventListener("animationend", (e) => { if (e.target === intro) finir(); });
+  intro.addEventListener("click", finir);
+  addEventListener("keydown", finir);
+}
