@@ -29,6 +29,7 @@ function newRow(file) {
   el.querySelector(".meta").textContent = fmtSize(file.size);
   el.querySelector(".rm").onclick = () => remove(it);
   el.querySelector(".retry").onclick = () => start(it);
+  el.querySelector(".go").onclick = () => start(it);   // ce fichier seul, sans attendre « Tout convertir »
   el.querySelector("select").onchange = (e) => {
     it.target = e.target.value;
     it.choix = null;   // autre sortie : ses propres possibilités, on repart de ses choix par défaut
@@ -110,6 +111,7 @@ function setState(it, state, label, pct) {
   el.querySelector(".to select").disabled = busy || !it.target;
   el.querySelector(".dl").hidden = state !== "done";
   el.querySelector(".retry").hidden = state !== "error" || !it.target;
+  el.querySelector(".go").hidden = state !== "idle" || !it.target;
   refresh();
 }
 
