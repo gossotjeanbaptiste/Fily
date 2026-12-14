@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.8.0] - 2026-12-14
+
+### Ajouté
+- Écran d'ouverture en plein écran au lancement de Fily : le logo se pose, ses flèches arrivent en sens opposé, puis la page apparaît. Une fois par onglet, passé d'un clic ou d'une touche, absent avec « mouvement réduit ».
+
 ## [0.7.7] - 2026-12-14
 
 ### Ajouté
@@ -147,6 +152,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.8.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.0
 [0.7.7]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.7
 [0.7.6]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.6
 [0.7.5]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.5
