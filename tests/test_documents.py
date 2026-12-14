@@ -164,3 +164,15 @@ def test_long_document_vers_markdown_reste_rapide():
     texte = lecteur.resultat()
     assert time.perf_counter() - debut < 5
     assert texte.startswith("Paragraphe **numero** 0.\n\nParagraphe **numero** 1.")
+
+
+def test_lien_vers_word_adresse_une_seule_fois():
+    """Un lien dont le texte contient du gras : son adresse suit le texte entier, une seule fois."""
+    from docx import Document
+    from conversion import documents
+    doc = Document()
+    lecteur = documents._HtmlVersDocx(doc)
+    lecteur.feed('<p>Voir <a href="https://exemple.fr">la <b>doc</b> complète</a>. '
+                 '<a href="https://exemple.fr">https://exemple.fr</a></p>')
+    lecteur.close()
+    assert doc.paragraphs[-1].text == "Voir la doc complète (https://exemple.fr). https://exemple.fr"

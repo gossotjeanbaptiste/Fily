@@ -13,14 +13,15 @@ def main():
         return 0
     if sys.stdout is None:  # exécutable sans console : Flask/werkzeug écrivent sur stdout
         sys.stdout = sys.stderr = open(os.devnull, "w")
+    import icone_tache
+    icone_tache.demarrer(fily.URL, fily.WEB / "static" / "favicon.ico")  # près de l'horloge : Fily tourne, dès maintenant
     import mise_a_jour
     if mise_a_jour.au_demarrage():  # nouvelle version téléchargée et vérifiée : l'installeur relancera Fily
+        icone_tache.arreter()
         return 0
     import telechargement
     telechargement.mettre_a_jour_outil()  # yt-dlp suit les changements des sites (au plus une fois par jour)
     import web
-    import icone_tache
-    icone_tache.demarrer(fily.URL, fily.WEB / "static" / "favicon.ico")  # près de l'horloge : Fily tourne
     threading.Timer(0.8, webbrowser.open, [fily.URL]).start()
     web.creer_app().run(host=fily.HOTE, port=fily.PORT, threaded=True)
     return 0
