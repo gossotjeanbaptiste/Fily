@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Après l'écran d'ouverture, la page ne rejoue plus son animation d'arrivée : elle est déjà en place quand l'écran s'efface.
+
 ## [0.8.0] - 2026-12-14
 
 ### Ajouté
