@@ -5,7 +5,7 @@ const RANG_MAX = 12;   // au-delà, les blocs arrivent ensemble : la cascade ne 
 
 // Les blocs de racine arrivent l'un après l'autre (--i = rang) ; relancé à chaque changement de page.
 function cascade(racine, selecteur) {
-  if (CALME.matches || !racine) return;
+  if (CALME.matches || !racine || document.querySelector(".intro")) return;   // sous l'écran d'ouverture : la page est déjà là quand il s'efface
   racine.querySelectorAll(selecteur).forEach((el, i) => {
     el.classList.remove("entre");
     el.style.setProperty("--i", Math.min(i, RANG_MAX));
@@ -48,10 +48,11 @@ function chiffre(el, texte) {
   requestAnimationFrame(pas);
 }
 
-// Écran d'ouverture (index.html) : une fois effacé, ou passé d'un clic ou d'une touche, la page arrive en cascade.
+// Écran d'ouverture (index.html) : retiré une fois effacé, ou passé d'un clic ou d'une touche ; la page est déjà en
+// place dessous (pas de seconde animation d'arrivée).
 const intro = document.querySelector(".intro");
 if (intro) {
-  const finir = () => { if (!intro.isConnected) return; intro.remove(); removeEventListener("keydown", finir); voirPage(); };
+  const finir = () => { if (!intro.isConnected) return; intro.remove(); removeEventListener("keydown", finir); };
   intro.addEventListener("animationend", (e) => { if (e.target === intro) finir(); });
   intro.addEventListener("click", finir);
   addEventListener("keydown", finir);
