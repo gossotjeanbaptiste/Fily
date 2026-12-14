@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.7.6] - 2026-12-14
+
 ### Corrigé
 - Word : l'adresse d'un lien n'est plus répétée quand son texte contient du gras ou de l'italique.
 - Mise à jour au lancement : l'icône de Fily apparaît près de l'horloge pendant le téléchargement, et un second double-clic ne lance plus un second Fily qui recommençait la mise à jour.
@@ -140,6 +142,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.7.6]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.6
 [0.7.5]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.5
 [0.7.4]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.4
 [0.7.3]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.3
