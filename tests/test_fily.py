@@ -277,7 +277,9 @@ def test_second_fily_voit_le_premier_avant_son_port():
     """Un Fily qui télécharge sa mise à jour n'a pas encore ouvert son port : un second lancement le voit quand même
     à son verrou Windows, et ne télécharge pas une seconde fois. Le verrou part avec le processus."""
     import subprocess
-    code = "import sys; sys.path.insert(0, 'src'); import fily; print(fily.deja_lancee())"
+    # verrou et port à part : un vrai Fily ouvert sur ce PC ne fausse pas le test
+    code = ("import sys; sys.path.insert(0, 'src'); import fily; fily.NOM_VERROU = 'Local\\Fily-essai'; "
+            "fily.PORT = 1; print(fily.deja_lancee())")
     racine = Path(__file__).resolve().parent.parent
     lancer = lambda: subprocess.run([sys.executable, "-c", code], cwd=racine, capture_output=True, text=True).stdout.strip()   # noqa: E731
     premier = subprocess.Popen([sys.executable, "-c", code + "; sys.stdout.flush(); input()"], cwd=racine,

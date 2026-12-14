@@ -12,7 +12,7 @@ def deja_lancee():
     aussi un Fily qui télécharge sa mise à jour, avant d'ouvrir son port. Sinon (ou en plus), le port répond."""
     if sys.platform == "win32" and fily.VERROU["poignee"] is None:
         noyau = ctypes.WinDLL("kernel32", use_last_error=True)
-        fily.VERROU["poignee"] = noyau.CreateMutexW(None, False, "Local\\Fily")   # libéré par Windows à la fermeture
+        fily.VERROU["poignee"] = noyau.CreateMutexW(None, False, fily.NOM_VERROU)   # libéré par Windows à la fermeture
         if ctypes.get_last_error() == DEJA:
             return True
     with socket.socket() as s:
