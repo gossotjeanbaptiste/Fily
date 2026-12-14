@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.7.7] - 2026-12-14
+
 ### Ajouté
 - Bouton **Convertir** sur chaque fichier en attente : il le convertit seul, sans passer par « Tout convertir ».
 
@@ -145,6 +147,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.7.7]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.7
 [0.7.6]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.6
 [0.7.5]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.5
 [0.7.4]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.4
