@@ -19,6 +19,7 @@ WEB = ICI / "web"                                  # templates/ et static/ de l'
 
 HOTE, PORT = "127.0.0.1", 47815                    # 127.0.0.1 = joignable uniquement depuis ce PC
 URL = f"http://{HOTE}:{PORT}/"
+NOM_VERROU = "Local\\Fily"                         # verrou Windows nommé (deja_lancee)
 VERROU = {"poignee": None}                         # verrou Windows « Local\\Fily » (deja_lancee), gardé jusqu'à la fin
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par fily.nom
