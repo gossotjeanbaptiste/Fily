@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.8.2] - 2026-12-15
+
+### Modifié
+- Lien vers un site qui protège ses fichiers contre la copie (Spotify…) : Fily explique pourquoi il ne peut pas les récupérer, au lieu d'un message vague.
+
 ## [0.8.1] - 2026-12-14
 
 ### Corrigé
@@ -157,6 +162,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.8.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.2
 [0.8.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.1
 [0.8.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.0
 [0.7.7]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.7.7
