@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Modifié
+- Lien vers un site qui protège ses fichiers contre la copie (Spotify…) : Fily explique pourquoi il ne peut pas les récupérer, au lieu d'un message vague.
+
 ## [0.8.1] - 2026-12-14
 
 ### Corrigé
