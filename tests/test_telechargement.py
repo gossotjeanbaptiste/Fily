@@ -50,6 +50,8 @@ def test_message_erreur():
     assert m("ERROR: [youtube] abc: Private video. Sign in if you've been granted access") == "Cette vidéo est privée."
     assert "connexion au site" in m("ERROR: [instagram] x: Requested content is not available, rate-limit reached or login required")
     assert m("ERROR: Unsupported URL: https://exemple.fr") == "Ce site n'est pas pris en charge."
+    assert "(DRM)" in m("ERROR: [DRM] The requested site is known to use DRM protection. It will NOT be supported.")
+    assert "(DRM)" in m("ERROR: [site] 123: This video is DRM protected")
     assert m("ERROR: [youtube] xxxxxxxxxxx: This video is unavailable") == "Contenu introuvable ou supprimé."
     assert "Internet" in m("ERROR: [generic] Unable to download webpage: <urlopen error [Errno 11001] getaddrinfo failed>")
     assert "réessayez" in m("ERROR: unable to download video data: HTTP Error 403: Forbidden")
