@@ -82,6 +82,8 @@ try
         return Fin(new Dictionary<string, object> { ["type"] = "son", ["fichiers"] = new[] { fichier } });
     }
 
+    // CUE4Parse compose le chemin de sortie avec ces noms, lus dans l'asset : « ../ » sortirait du dossier
+    foreach (var o in objets) o.Name = string.Join('_', o.Name.Split('/', '\\', ':'));
     var options = new ExportOptions(meshFormat: EMeshFormat.Gltf2, textureFormat: ETextureFormat.Png,
                                     exportHdrTexturesAsHdr: false, exportMaterials: false);
     var session = new ExportSession();

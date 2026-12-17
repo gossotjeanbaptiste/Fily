@@ -130,3 +130,13 @@ def test_tableau_colonnes_en_double_et_cellule_sur_deux_lignes(tmp_path):
     classeur.active.append(["Ada", "Paris", "Lovelace"])
     classeur.save(tmp_path / "t.xlsx")
     assert donnees.lire_xlsx(tmp_path / "t.xlsx") == [{"Nom": "Ada", "Ville": "Paris", "Nom (2)": "Lovelace"}]
+
+
+def test_texte_en_egal_reste_du_texte_dans_le_xlsx(tmp_path):
+    from conversion import donnees
+    from openpyxl import load_workbook
+    texte = '=WEBSERVICE("https://exemple.test/")'
+    donnees.ecrire_xlsx([{"=1+1": texte, "prix": 3}], tmp_path / "t.xlsx")
+    cellules = [c for rangee in load_workbook(tmp_path / "t.xlsx").active.iter_rows() for c in rangee]
+    assert [c.value for c in cellules] == ["=1+1", "prix", texte, 3]
+    assert [c.data_type for c in cellules] == ["s", "s", "s", "n"]

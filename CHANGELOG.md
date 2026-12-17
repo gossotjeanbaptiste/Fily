@@ -5,6 +5,10 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Sécurité
+- Asset Unreal piégé : il ne peut plus faire écraser une image ou un modèle 3D en dehors du dossier de travail de Fily.
+- Tableau vers XLSX : un texte qui commence par « = » reste du texte, il ne devient plus une formule.
+
 ## [0.8.3] - 2026-12-17
 
 ### Sécurité
