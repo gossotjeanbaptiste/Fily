@@ -5,6 +5,6 @@ pillow-heif>=0.16      # photos HEIC d'iPhone
 openpyxl>=3.1          # XLSX
 imageio-ffmpeg>=0.5    # ffmpeg embarqué (audio / vidéo)
 markdown>=3.5          # Markdown vers HTML
-xhtml2pdf>=0.2.11      # HTML vers PDF (sans rien télécharger)
+xhtml2pdf>=0.2.29      # HTML vers PDF (sans rien télécharger : resource_policy)
 python-docx>=1.1       # Word (.docx)
 pystray>=0.19          # icône près de l'horloge (Ouvrir, Quitter)
