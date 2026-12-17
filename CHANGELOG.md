@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.8.3] - 2026-12-17
+
+### Sécurité
+- Conversion en PDF : un document Markdown ou HTML piégé ne peut plus faire contacter un site ou un partage réseau par Fily.
+
 ## [0.8.2] - 2026-12-15
 
 ### Modifié
@@ -162,6 +167,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.8.3]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.3
 [0.8.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.2
 [0.8.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.1
 [0.8.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.0

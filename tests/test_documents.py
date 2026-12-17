@@ -2,6 +2,7 @@
 import io
 import time
 
+import pytest
 from PIL import Image
 
 import formats
@@ -61,6 +62,20 @@ def test_markdown_vers_pdf_garde_les_accents(tmp_path):
     texte = "".join(p.extract_text() for p in PdfReader(convertir(src, "pdf", tmp_path)).pages)
     for mot in ("Facture", "’", "œ", "€", "«", "é", "premier point", "Café", "[image : logo distant]"):
         assert mot in texte, mot
+
+
+@pytest.mark.parametrize("adresse", ["http://exemple.test/x.png", "//127.0.0.1/partage/x.png", "file:////127.0.0.1/partage/x.png"])
+@pytest.mark.parametrize("balise", ['<IMG SRC="{}">', '<link rel="stylesheet" href="{}">', '<style>@import url("{}");</style>',
+                                    "<div style=\"background-image:url('{}')\">a</div>"])
+def test_pdf_ne_charge_rien_hors_du_document(tmp_path, monkeypatch, balise, adresse):
+    from xhtml2pdf import files
+    charges = []
+    for classe in (files.NetworkFileUri, files.LocalFileURI, files.LocalProtocolURI):
+        monkeypatch.setattr(classe, "extract_data", lambda self: charges.append(self.path))
+    src = tmp_path / "piege.md"
+    src.write_text("# Titre\n\n" + balise.format(adresse), encoding="utf-8")
+    assert convertir(src, "pdf", tmp_path).read_bytes().startswith(b"%PDF")
+    assert charges == []
 
 
 def test_markdown_vers_word(tmp_path):
