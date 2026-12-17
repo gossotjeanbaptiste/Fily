@@ -16,7 +16,9 @@ def convertir_unreal(source, dossier, jeu=None, usmap=None):
     reponse = unreal.lancer_outil(arguments)
     if reponse.get("erreur"):
         raise conversion.ErreurConversion(reponse["erreur"])
-    fichiers = [Path(f) for f in reponse.get("fichiers", []) if Path(f).is_file()]
+    # seulement ce qui est dans sortie : un asset piégé ne doit pas faire déplacer un autre fichier du PC
+    fichiers = [f for f in (Path(f).resolve() for f in reponse.get("fichiers", []))
+                if f.is_file() and f.is_relative_to(sortie.resolve())]
     if not fichiers:
         raise conversion.ErreurConversion("L'asset Unreal n'a produit aucun fichier.")
     if len(fichiers) == 1:

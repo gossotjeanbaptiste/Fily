@@ -67,6 +67,19 @@ def test_plusieurs_fichiers_dans_un_zip_et_erreur(tmp_path, outil):
         conversion.convertir(src, "auto", tmp_path)
 
 
+def test_fichier_hors_du_dossier_de_sortie_refuse(tmp_path, outil):
+    _, reponse = outil
+    photo = tmp_path / "photo.png"
+    photo.write_bytes(b"photo")
+    (tmp_path / "travail").mkdir()
+    src = tmp_path / "travail" / "T_Herbe.uasset"
+    src.write_bytes(ASSET)
+    reponse["noms"] = [str(photo)]
+    with pytest.raises(conversion.ErreurConversion, match="aucun fichier"):
+        conversion.convertir(src, "auto", src.parent)
+    assert photo.exists()
+
+
 def test_outil_absent(monkeypatch):
     monkeypatch.setattr(unreal, "fily_unreal_exe", lambda: None)
     with pytest.raises(conversion.ErreurConversion, match="pas installée"):
@@ -119,6 +132,23 @@ def test_vrai_fily_unreal_texture(tmp_path):
     (tmp_path / "T_BC6H.uexp").unlink()
     with pytest.raises(conversion.ErreurConversion, match="uexp"):
         conversion.convertir(tmp_path / "T_BC6H.uasset", "auto", tmp_path, jeu="GAME_UE5_8")
+
+
+@pytest.mark.skipif(unreal.fily_unreal_exe() is None, reason="fily-unreal.exe non compilé (build/fily-unreal)")
+def test_vrai_fily_unreal_nom_d_objet_piege(tmp_path):
+    travail = tmp_path / "travail" / "tache"
+    travail.mkdir(parents=True)
+    asset = bytearray((DONNEES / "T_BC6H.uasset").read_bytes())
+    nom, paquet = b"../../../../../victime________", b"/Game/Fixtures/Textures/T_BC6H"   # même longueur
+    place = asset.rindex(paquet)                        # nom 16 de la table des noms
+    asset[place:place + len(paquet)] = nom
+    asset[903:907] = (16).to_bytes(4, "little")         # nom de la texture : le 16 au lieu du 20
+    (travail / "T_BC6H.uasset").write_bytes(asset)
+    (travail / "T_BC6H.uexp").write_bytes((DONNEES / "T_BC6H.uexp").read_bytes())
+    victime = tmp_path / "victime________.png"
+    victime.write_bytes(b"photo")
+    png = conversion.convertir(travail / "T_BC6H.uasset", "auto", travail, jeu="GAME_UE5_8")
+    assert png == travail / "T_BC6H.png" and victime.read_bytes() == b"photo"
 
 
 def test_page_unreal_dans_l_interface():

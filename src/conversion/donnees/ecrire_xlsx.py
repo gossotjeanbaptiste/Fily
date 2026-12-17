@@ -9,4 +9,8 @@ def ecrire_xlsx(lignes, sortie):
     feuille.append(cols)
     for ligne in lignes:
         feuille.append([donnees._cellule(ligne.get(c)) for c in cols])
+    for rangee in feuille.iter_rows():
+        for cellule in rangee:
+            if cellule.data_type == "f":   # openpyxl fait une formule de tout texte en « = » : ici, ce n'est que du texte
+                cellule.data_type = "s"
     classeur.save(sortie)
