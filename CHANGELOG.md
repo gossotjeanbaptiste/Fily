@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.8.4] - 2026-12-17
+
 ### Sécurité
 - Asset Unreal piégé : il ne peut plus faire écraser une image ou un modèle 3D en dehors du dossier de travail de Fily.
 - Tableau vers XLSX : un texte qui commence par « = » reste du texte, il ne devient plus une formule.
@@ -171,6 +173,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.8.4]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.4
 [0.8.3]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.3
 [0.8.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.2
 [0.8.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.1
