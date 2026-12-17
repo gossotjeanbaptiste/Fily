@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Sécurité
+- Conversion en PDF : un document Markdown ou HTML piégé ne peut plus faire contacter un site ou un partage réseau par Fily.
+
 ## [0.8.2] - 2026-12-15
 
 ### Modifié
