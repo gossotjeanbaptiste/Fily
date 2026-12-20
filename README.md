@@ -64,6 +64,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS                         | CSV, JSON, XLSX                                |
 | Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
 | E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
+| Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page)       |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
@@ -76,6 +77,11 @@ paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale 
 
 Un e-mail devient une page avec son sujet, son expéditeur, ses destinataires, sa date et son corps ; ses pièces jointes
 sont listées, pas converties. La page HTML n'exécute aucun script et ne charge rien d'Internet (pas de pixel espion).
+
+Les documents bureautiques (Word ancien, OpenDocument, RTF, PowerPoint) passent par [LibreOffice](https://www.libreoffice.org),
+s'il est installé sur le PC : Fily ne l'embarque pas et ne le télécharge pas. Chaque conversion se fait sans fenêtre, avec
+un profil LibreOffice à part (macros coupées, liens vers des ressources extérieures bloqués). Sans LibreOffice, la ligne
+du fichier dit où le trouver.
 
 Pour une vidéo qui a plusieurs pistes, le bouton **Pistes** de sa ligne permet de choisir la piste vidéo, les pistes
 audio et les sous-titres à garder (ou à incruster dans l'image). La meilleure qualité vidéo et audio y est signalée.

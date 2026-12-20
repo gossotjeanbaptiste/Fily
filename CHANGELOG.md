@@ -6,10 +6,14 @@ Les changements pas encore publiés vont dans « Non publié ».
 ## Non publié
 
 ### Ajouté
+- Famille Bureautique : DOC, ODT, RTF, PPTX et ODP vers PDF, ou leurs pages en PNG, JPG ou WEBP, avec un LibreOffice déjà installé (Fily ne le télécharge pas). Sans fenêtre, profil à part, macros coupées ; sans LibreOffice, la ligne dit où le trouver.
 - Tableaux en entrée : TSV, XLSM (macros ignorées), anciens classeurs XLS et classeurs OpenDocument ODS, vers CSV, JSON et XLSX.
 - Famille E-mails : un .eml ou un .msg d'Outlook devient une page HTML, un PDF ou un texte, avec ses en-têtes et la liste de ses pièces jointes. La page HTML n'exécute rien et ne charge rien d'Internet.
 - Images en entrée : SVG, PSD (son image aplatie), JPEG XL et photos RAW (DNG, CR2, CR3, NEF, ARW, développées avec la balance des blancs de l'appareil), reconnus à leur contenu et convertis vers toutes les sorties images.
 - PDF en entrée : chaque page en PNG, JPG ou WEBP (un .zip au-delà d'une page), son texte en TXT, ou un Word qui garde le texte et les paragraphes mais pas la mise en page (indiqué sous le nom du fichier). Un PDF protégé par mot de passe ou sans texte (scan) donne un message clair.
+
+### Modifié
+- Toutes les pages utilisent la largeur de la fenêtre ; la page Formats range ses familles sur deux colonnes.
 
 ## [0.9.0] - 2026-12-20
 

@@ -23,6 +23,8 @@
         <li><b>De la musique</b> : M4A ou MP3 pour l'écouter partout, FLAC pour la garder intacte.</li>
         <li><b>Une vidéo</b> : MP4, lu partout ; MKV pour garder toutes les langues et les sous-titres.</li>
         <li><b>Un tableau</b> : XLSX pour le plus léger, CSV pour l'ouvrir avec n'importe quoi.</li>
+        <li><b>Un PDF ou un document bureautique</b> : PNG pour des pages nettes, TXT pour en reprendre le texte.</li>
+        <li><b>Un e-mail</b> : PDF pour l'archiver, HTML pour le relire tel qu'il a été écrit.</li>
       </ul>
     </div>
 
@@ -42,6 +44,7 @@
         <li><span class="fmts"><span class="chip">TIFF</span><span class="chip">BMP</span></span><span class="jauge" role="img" style="--n: 0" aria-label="Compression : aucune"></span><span class="perte sans">non compressé</span>
           <p>Pour l'impression (TIFF) ou les très vieux logiciels (BMP). <span class="cout">En échange : les fichiers les plus lourds de la famille.</span></p></li>
       </ul>
+      <p class="compr-note">Fily lit aussi les SVG, PSD (Photoshop, calques fusionnés), JXL et photos RAW (DNG, CR2, CR3, NEF, ARW), mais ne les produit pas : choisissez l'un des formats ci-dessus. Une photo RAW perd en passant en JPG la latitude qui permet de la retoucher ; gardez l'original.</p>
     </section>
 
     <section class="panel compr-famille" style="--fam: var(--audio)" aria-labelledby="compr-audio">
@@ -88,6 +91,26 @@
           <p>Faits pour les programmes et le web. <span class="cout">En échange : plus bavards, donc plus lourds que CSV ou TXT.</span></p></li>
         <li><span class="fmts"><span class="chip">PDF</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : variable"></span><span class="perte sans">mise en page figée</span>
           <p>S'affiche pareil partout, prêt à imprimer. <span class="cout">En échange : son poids dépend surtout des images, et il se modifie mal.</span></p></li>
+      </ul>
+      <p class="compr-note">En entrée, Fily lit aussi les tableaux TSV, XLSM (sans les macros), XLS et ODS.</p>
+    </section>
+
+    <section class="panel compr-famille" style="--fam: var(--pdf)" aria-labelledby="compr-pdf">
+      <h2 id="compr-pdf"><i></i>PDF, documents bureautiques et e-mails</h2>
+      <p class="compr-intro">Un PDF, un document bureautique (DOC, ODT, RTF, PPTX, ODP, avec LibreOffice installé) ou un e-mail (EML, MSG) devient l'un de ces formats. Plusieurs pages en images arrivent dans un ZIP, une image par page.</p>
+      <ul class="compr-liste">
+        <li><span class="fmts"><span class="chip">TXT</span></span><span class="jauge" role="img" style="--n: 5" aria-label="Compression : 5 sur 5"></span><span class="perte sans">texte seul</span>
+          <p>Le plus léger : seulement le texte, à copier ou à chercher. <span class="cout">En échange : ni mise en page, ni images ; un PDF scanné n'a pas de texte à extraire.</span></p></li>
+        <li><span class="fmts"><span class="chip">WEBP</span><span class="chip">JPG</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte">avec perte</span>
+          <p>Chaque page en image légère, à partager ou à mettre en ligne. <span class="cout">En échange : le texte n'est plus sélectionnable, et un peu de flou autour des lettres.</span></p></li>
+        <li><span class="fmts"><span class="chip">DOCX</span></span><span class="jauge" role="img" style="--n: 3" aria-label="Compression : 3 sur 5"></span><span class="perte">sans la mise en page</span>
+          <p>Le texte d'un PDF, à modifier dans Word. <span class="cout">En échange : colonnes, tableaux et images sont perdus : il reste les paragraphes.</span></p></li>
+        <li><span class="fmts"><span class="chip">HTML</span></span><span class="jauge" role="img" style="--n: 3" aria-label="Compression : 3 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Un e-mail relu dans le navigateur, comme il a été écrit. Fily bloque scripts et images distantes. <span class="cout">En échange : les images hébergées sur Internet ne s'affichent pas, et les pièces jointes sont seulement listées.</span></p></li>
+        <li><span class="fmts"><span class="chip">PDF</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : variable"></span><span class="perte sans">mise en page figée</span>
+          <p>Un e-mail ou un document bureautique prêt à imprimer ou à archiver. <span class="cout">En échange : il se modifie mal ensuite.</span></p></li>
+        <li><span class="fmts"><span class="chip">PNG</span></span><span class="jauge" role="img" style="--n: 1" aria-label="Compression : 1 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Chaque page en image nette au pixel près. <span class="cout">En échange : plusieurs fois plus lourd qu'en JPG ou WEBP.</span></p></li>
       </ul>
     </section>
 
