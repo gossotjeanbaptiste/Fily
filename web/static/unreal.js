@@ -124,7 +124,7 @@ async function suivreUe(a, id, debut) {
       const job = await api(`/api/job/${id}`);
       if (job.status === "done") { prevenir("Fily : asset exporté", job.name, debut); return recupereUe(a, job); }
       if (job.status === "error") throw new Error(job.error);
-      etatUe(a, "working", job.attente ? "Dans la file…" : "Lecture de l'asset…");
+      etatUe(a, "working", job.attente ? placeFile(job.attente) : "Lecture de l'asset…");
       await new Promise((r) => setTimeout(r, 300));
     }
   } catch (e) {

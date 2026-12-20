@@ -10,6 +10,8 @@ let limite = 8 * 1024 ** 3;   // taille maximale d'un fichier envoyé (null : d�
 let unrealInstalle = true;   // faux si la partie Unreal n'a pas été installée (/api/info)
 let running = 0;          // conversions en cours
 const MAX_PARALLEL = 2;    // envois simultanés vers le serveur (c'est lui qui règle combien de conversions tournent)
+let pauseFile = false;    // file du serveur en pause (/api/file) : ce qui tourne finit, rien de nouveau ne démarre
+const placeFile = (rang) => `${pauseFile ? "File en pause" : "Dans la file"}, ${rang === 1 ? "1er" : `${rang}e`}`;
 const ECHANTILLON = 64 * 1024;   // octets envoyés pour reconnaître le format (début et fin du fichier)
 
 const fmtSize = (b) => b < 1024 ? `${b} o` : b < 1048576 ? `${(b / 1024).toFixed(0)} Ko`

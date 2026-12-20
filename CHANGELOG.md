@@ -5,6 +5,10 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- File d'attente : les fichiers passent dans l'ordre où ils ont été lancés, et chaque ligne en attente affiche sa place (« Dans la file, 2e »).
+- Bouton « Mettre la file en pause » sur les pages Convertir, Télécharger une vidéo et Unreal : ce qui tourne finit, rien de nouveau ne démarre jusqu'à la reprise.
+
 ## [0.8.5] - 2026-12-20
 
 ### Corrigé
