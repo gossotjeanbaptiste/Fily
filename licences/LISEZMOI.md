@@ -18,19 +18,25 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | et_xmlfile | 2.0.0 | MIT | `python/et_xmlfile-2.0.0.txt` |
 | Bibliothèques Python | Flask | 3.1.1 | BSD-3-Clause | `python/Flask-3.1.1.txt` |
 | Bibliothèques Python | html5lib | 1.1 | MIT | `python/html5lib-1.1.txt` |
+| Bibliothèques Python | imagecodecs | 2026.11.11 | BSD-3-Clause | `python/imagecodecs-2026.11.11.txt` |
 | Bibliothèques Python | imageio-ffmpeg | 0.8.2 | BSD-2-Clause | `python/imageio-ffmpeg-0.8.2.txt` |
 | Bibliothèques Python | itsdangerous | 2.2.0 | BSD | `python/itsdangerous-2.2.0.txt` |
 | Bibliothèques Python | Jinja2 | 3.1.6 | BSD | `python/Jinja2-3.1.6.txt` |
 | Bibliothèques Python | lxml | 6.2.1 | BSD-3-Clause | `python/lxml-6.2.1.txt` |
 | Bibliothèques Python | Markdown | 3.11.4 | BSD-3-Clause | `python/Markdown-3.11.4.txt` |
 | Bibliothèques Python | MarkupSafe | 3.0.4 | BSD-3-Clause | `python/MarkupSafe-3.0.4.txt` |
+| Bibliothèques Python | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | `python/numpy-2.5.5.txt` |
+| Bibliothèques Python | olefile | 0.47 | BSD | `python/olefile-0.47.txt` |
 | Bibliothèques Python | openpyxl | 3.1.5 | MIT | `python/openpyxl-3.1.5.txt` |
 | Bibliothèques Python | pillow | 13.0.0 | MIT-CMU | `python/pillow-13.0.0.txt` |
 | Bibliothèques Python | pillow_heif | 1.9.0 | BSD-3-Clause | `python/pillow_heif-1.9.0.txt` |
 | Bibliothèques Python | pypdf | 6.21.1 | BSD-3-Clause | `python/pypdf-6.21.1.txt` |
+| Bibliothèques Python | pypdfium2 | 5.15.2 | BSD-3-Clause, Apache-2.0, dependency licenses | `python/pypdfium2-5.15.2.txt` |
 | Bibliothèques Python | pystray | 0.19.5 | LGPLv3 | `python/pystray-0.19.5.txt` |
 | Bibliothèques Python | python-docx | 1.2.0 | MIT | `python/python-docx-1.2.0.txt` |
+| Bibliothèques Python | rawpy | 0.28.0 | MIT | `python/rawpy-0.28.0.txt` |
 | Bibliothèques Python | reportlab | 5.1.3 | BSD | `python/reportlab-5.1.3.txt` |
+| Bibliothèques Python | resvg_py | 0.5.0 | voir le texte | `python/resvg_py-0.5.0.txt` |
 | Bibliothèques Python | six | 1.17.0 | MIT | `python/six-1.17.0.txt` |
 | Bibliothèques Python | svglib | 2.5.0 | LGPL-3.0-or-later | `python/svglib-2.5.0.txt` |
 | Bibliothèques Python | tinycss2 | 1.5.1 | BSD | `python/tinycss2-1.5.1.txt` |
@@ -38,6 +44,7 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | webencodings | 0.6.1 | BSD | `python/webencodings-0.6.1.txt` |
 | Bibliothèques Python | Werkzeug | 3.1.9 | BSD-3-Clause | `python/Werkzeug-3.1.9.txt` |
 | Bibliothèques Python | xhtml2pdf | 0.2.29 | Apache-2.0 | `python/xhtml2pdf-0.2.29.txt` |
+| Bibliothèques Python | xlrd | 2.0.2 | BSD | `python/xlrd-2.0.2.txt` |
 | Bibliothèques Python | Python | 3.15.0 | PSF-2.0 | `python/Python.txt` |
 | Bibliothèques .NET (fily-unreal) | CUE4Parse | 1.2.2.202612 | Apache-2.0 | `fily-unreal/nuget/CUE4Parse-1.2.2.202612.txt` |
 | Bibliothèques .NET (fily-unreal) | CUE4Parse-Conversion | 1.2.2.202612 | Apache-2.0 | `fily-unreal/nuget/CUE4Parse-Conversion-1.2.2.202612.txt` |

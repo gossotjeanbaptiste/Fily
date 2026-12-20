@@ -1,5 +1,5 @@
 """Conversions de Fily, toutes locales : images (Pillow), audio/vidéo (ffmpeg), données (CSV, JSON, XLSX),
-documents (Markdown, texte vers HTML, PDF, Word)."""
+documents (Markdown, texte vers HTML, PDF, Word), PDF (pages en images, texte, Word)."""
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par conversion.nom
 from .erreur import ErreurConversion  # noqa: E402,F401

@@ -3,11 +3,12 @@ import detection
 # (signature au début du fichier, extension, ou « _fonction » du paquet qui affine)
 SIGNATURES = [
     (b"\x89PNG\r\n\x1a\n", "png"), (b"\xff\xd8\xff", "jpg"), (b"GIF87a", "gif"), (b"GIF89a", "gif"),
-    (b"II*\x00", "tiff"), (b"MM\x00*", "tiff"), (b"DDS ", "dds"), (b"\xc1\x83\x2a\x9e", "uasset"), (b"RIFF", "_riff"), (b"\x1aE\xdf\xa3", "_ebml"),
+    (b"II*\x00", "_tiff"), (b"MM\x00*", "_tiff"), (b"8BPS\x00\x01", "psd"),
+    (b"\xff\x0a", "jxl"), (b"\x00\x00\x00\x0cJXL \r\n\x87\n", "jxl"), (b"DDS ", "dds"), (b"\xc1\x83\x2a\x9e", "uasset"), (b"RIFF", "_riff"), (b"\x1aE\xdf\xa3", "_ebml"),
     (b"OggS", "_ogg"), (b"fLaC", "flac"), (b"ID3", "mp3"), (b"0&\xb2u\x8ef\xcf\x11", "_asf"), (b"FLV", "flv"),
     (b"%PDF", "pdf"),
     (b"PK\x03\x04", "_zip"), (b"PK\x05\x06", "_zip"), (b"7z\xbc\xaf\x27\x1c", "7z"), (b"Rar!\x1a\x07", "rar"),
-    (b"\x1f\x8b", "gz"), (b"{\\rtf", "rtf"), (b"\xd0\xcf\x11\xe0", "doc"), (b"MZ", "exe"),
+    (b"\x1f\x8b", "gz"), (b"{\\rtf", "rtf"), (b"\xd0\xcf\x11\xe0", "_ole"), (b"MZ", "exe"),
 ]
 
 

@@ -102,8 +102,50 @@ def test_fichier_sur_disque_sans_extension(tmp_path):
 def test_texte_utf16_et_csv_entre_guillemets():
     utf16 = b"\xff\xfe" + "nom\tprix\nCafé\t3\nThé\t2\n".encode("utf-16-le")
     assert detection.detecter(utf16, b"", "export.txt") == "txt"
-    assert detection.detecter(utf16, b"", "export") == "csv"
+    assert detection.detecter(utf16, b"", "export") == "tsv"   # texte Unicode d'Excel : séparé par des tabulations
+    assert detection.detecter(utf16, b"", "export.csv") == "csv"
     guillemets = b'nom,ville\n"Dupont, Jean",Paris\n"Martin, Paul",Lyon\n'
     assert _detecter(guillemets, "clients.csv") == "csv"
     assert _detecter(guillemets) == "csv"
     assert _detecter(b"prix\n3\n2\n", "une-colonne.csv") == "csv"
+
+
+def _tiff(balises):
+    import fichiers_essai
+    return fichiers_essai.tiff(balises)
+
+
+@pytest.mark.parametrize("contenu,ext", [
+    (b"8BPS\x00\x01" + b"\x00" * 40, "psd"),
+    (b"\xff\x0a\xfa\x7f" + b"\x00" * 40, "jxl"),
+    (b"\x00\x00\x00\x0cJXL \r\n\x87\n" + b"\x00" * 40, "jxl"),
+    (b"\x00\x00\x00\x18ftypcrx \x00\x00\x00\x01crx isom" + b"\x00" * 40, "cr3"),
+    (b"II*\x00\x10\x00\x00\x00CR\x02\x00" + b"\x00" * 40, "cr2"),
+    (_tiff({256: (4, [8]), 50706: (1, [1, 4, 0, 0])}), "dng"),
+    (_tiff({271: (2, b"NIKON CORPORATION"), 330: (4, [0])}), "nef"),
+    (_tiff({271: (2, b"SONY"), 330: (4, [0])}), "arw"),
+    (_tiff({271: (2, b"Nikon"), 256: (4, [8])}), "tiff"),   # scan d'un scanner Nikon : un vrai TIFF, sans image brute
+    (_tiff({256: (4, [8])}), "tiff"),
+])
+def test_photos_raw_et_images_etendues(contenu, ext):
+    assert _detecter(contenu) == ext
+
+
+def test_svg_reconnu_a_sa_racine():
+    svg = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"></svg>'
+    assert detection.detecter(svg, b"", "dessin.txt") == "svg"
+    page = b"<!DOCTYPE html><html><body><svg width='4' height='4'></svg></body></html>"
+    assert detection.detecter(page, b"", "page.html") == "html"   # une page qui contient un dessin reste une page
+
+
+def test_fichiers_ole_selon_leurs_flux():
+    import fichiers_essai
+    from pathlib import Path
+    assert _detecter((Path(__file__).parent / "donnees" / "essai.xls").read_bytes()) == "xls"
+    assert _detecter(fichiers_essai.ole({"PowerPoint Document": b"x"})) == "ppt"
+    assert _detecter(fichiers_essai.ole({"WordDocument": b"x"})) == "doc"
+    assert _detecter(fichiers_essai.ole({"__substg1.0_0037001F": b"x"})) == "msg"
+
+
+def test_texte_qui_n_est_pas_un_email():
+    assert detection.detecter(b"Date: lundi\nlieu: Nancy\n\nRendez-vous.\n", b"", "notes") == "txt"   # un seul en-tête connu

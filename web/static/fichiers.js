@@ -33,6 +33,10 @@ function newRow(file) {
   el.querySelector("select").onchange = (e) => {
     it.target = e.target.value;
     it.choix = null;   // autre sortie : ses propres possibilités, on repart de ses choix par défaut
+    if (it.family === "pdf") {   // un PDF en Word garde le texte et les paragraphes, pas la mise en page : le dire
+      it.resume = it.target === "docx" ? "Word sans la mise en page" : "";
+      el.querySelector(".meta").textContent = [fmtSize(file.size), it.note, it.resume].filter(Boolean).join(", ");
+    }
     if (it.state !== "idle") reset(it);
     if (it.pistes && !it.el.querySelector(".panneau-pistes").hidden) dessinerPistes(it);
   };

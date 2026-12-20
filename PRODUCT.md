@@ -19,11 +19,14 @@ Fily (pronounced "fy-lee") converts files locally: drop files, pick a target for
 Online converters upload your files to someone else's server. Fily never does: the server runs on 127.0.0.1 and the files never leave the machine.
 
 ## Capabilities and Constraints
-- Images: PNG, JPG, WEBP, BMP, GIF, TIFF, ICO, DDS game textures as input (DXT1/3/5, BC4 to BC7, uncompressed), and image → PDF (Pillow).
+- Images: PNG, JPG, WEBP, BMP, GIF, TIFF, ICO, DDS game textures as input (DXT1/3/5, BC4 to BC7, uncompressed), and image → PDF (Pillow). Input only: SVG (resvg-py), PSD flattened image (Pillow), JPEG XL (imagecodecs; pillow-jxl-plugin rejected, GPL-3.0), camera RAW DNG/CR2/CR3/NEF/ARW (rawpy + LibRaw, LGPL-2.1, kept as a replaceable DLL).
 - Audio / video: MP3, WAV, FLAC, OGG, M4A, MP4, WEBM, MKV, MOV, AVI; video → audio and video → GIF (ffmpeg, bundled).
-- Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl).
+- Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl); also read: TSV, XLSM (macros ignored), XLS (xlrd), ODS (stdlib XML).
+- Office documents: DOC, ODT, RTF, PPTX, ODP → PDF or page images, only through a LibreOffice already installed (found in the registry, Program Files or PATH; never downloaded). Separate profile per conversion, macros disabled.
+- E-mails: EML (stdlib) and Outlook MSG (olefile) → HTML (no script, nothing loaded from the network), PDF, text; attachments listed, not converted.
 - Documents: Markdown and plain text → styled HTML page, PDF (xhtml2pdf, no network), Word (python-docx).
-- The real format is always detected from the file content (magic bytes), never trusted from the extension; each family only converts within itself (images also to PDF).
+- PDF as input (pypdfium2): each page as PNG/JPG/WEBP (a .zip past one page), its text, or Word with the text but not the layout (said in the row). PyMuPDF and pdf2docx were rejected: AGPL, incompatible with Fily's licence.
+- The real format is always detected from the file content (magic bytes), never trusted from the extension; each family only converts within itself (images also to PDF, PDF to images and text).
 - Local only: listens on 127.0.0.1, opens the browser at launch.
 - Second page, "Télécharger une vidéo": paste a link (YouTube, TikTok, Instagram, SoundCloud…), pick format, quality and fps among what is really available, then save the file or send it to the Convertir page. Uses the bundled yt-dlp; this page (and the update checks) are the only network traffic. No accounts or cookies.
 - Installer: per-user `.msi`, no admin rights, upgrades replace the previous version.

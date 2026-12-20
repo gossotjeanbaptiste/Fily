@@ -13,7 +13,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "licences"
-PYTHON = ["flask", "pillow", "pillow-heif", "openpyxl", "imageio-ffmpeg", "markdown", "xhtml2pdf", "python-docx", "pystray"]
+PYTHON = ["flask", "pillow", "pillow-heif", "openpyxl", "imageio-ffmpeg", "markdown", "xhtml2pdf", "python-docx", "pypdfium2", "resvg-py", "imagecodecs", "rawpy", "xlrd", "olefile", "pystray"]
 NUGET = Path.home() / ".nuget" / "packages"
 DOTNET = Path(r"C:\Program Files\dotnet")
 TEXTES = {   # textes qui ne sont pas sur le PC
@@ -59,17 +59,18 @@ def _projet(dist):
 def _licence_python(dist):
     """Licence courte d'un paquet Python : License-Expression, sinon License, sinon le classifieur « License :: »."""
     licence = dist.metadata.get("License-Expression") or (dist.metadata.get("License") or "").split("\n")[0]
-    if not licence or len(licence) > 40:
+    if not licence or len(licence) > 60:
         classes = [c.split("::")[-1].strip() for c in dist.metadata.get_all("Classifier") or [] if c.startswith("License ::")]
         licence = classes[0] if classes else licence
-    return licence[:40]
+    return licence[:60]
 
 
 def _python(composants):
     for dist in _paquets_python():
         nom, version = dist.metadata["Name"], dist.version
         licence = _licence_python(dist)
-        fichiers = [f for f in dist.files or [] if NOMS_LICENCE.search(f.name) and f.suffix not in (".py", ".pyc")]
+        fichiers = [f for f in dist.files or [] if any(NOMS_LICENCE.search(p) for p in f.parts)   # licenses/ de pypdfium2 : pdfium.txt…
+                    and f.suffix not in (".py", ".pyc")]
         textes = [f"===== {f} =====\n{Path(f.locate()).read_text(encoding='utf-8', errors='replace')}" for f in fichiers
                   if Path(f.locate()).is_file()]
         if not textes:

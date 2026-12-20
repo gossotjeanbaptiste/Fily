@@ -1,7 +1,7 @@
 // Outils communs de l'interface de Fily (chargé en premier).
 const $ = (s) => document.querySelector(s);
 const rows = $("#rows"), list = $("#list"), tpl = $("#row");
-const LABELS = { image: "Images", audio: "Audio", video: "Vidéo", data: "Données", document: "Documents" };
+const LABELS = { image: "Images", audio: "Audio", video: "Vidéo", data: "Données", document: "Documents", email: "E-mails", bureautique: "Bureautique", pdf: "PDF" };
 const SYNONYMES = ["jpeg", "tif", "heif", "markdown"];   // même format qu'une autre extension : pas affichés
 const APERCU = ["png", "jpg", "gif", "webp", "bmp", "ico", "avif"];   // images que le navigateur sait afficher
 const items = [];          // { file, el, family, target, state, jobId, note }
