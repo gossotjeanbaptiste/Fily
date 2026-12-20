@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.0.0] - 2026-12-20
+
 ### Ajouté
 - Famille Bureautique : DOC, ODT, RTF, PPTX et ODP vers PDF, ou leurs pages en PNG, JPG ou WEBP, avec un LibreOffice déjà installé (Fily ne le télécharge pas). Sans fenêtre, profil à part, macros coupées ; sans LibreOffice, la ligne dit où le trouver.
 - Tableaux en entrée : TSV, XLSM (macros ignorées), anciens classeurs XLS et classeurs OpenDocument ODS, vers CSV, JSON et XLSX.
@@ -195,6 +197,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.0.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.0.0
 [0.9.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.9.0
 [0.8.5]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.5
 [0.8.4]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.4
