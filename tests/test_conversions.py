@@ -3,9 +3,12 @@ Le résultat doit être reconnu à son contenu comme le format demandé, et gard
 lignes d'un tableau). Comme chaque format de sortie est aussi testé en entrée, chaque paire l'est dans les deux sens.
 Les fichiers audio et vidéo sont fabriqués par ffmpeg : cette suite prend une à deux minutes."""
 import json
+import shutil
 import subprocess
+import zipfile
+from pathlib import Path
 
-import echantillons_images
+import fichiers_essai
 import pytest
 from PIL import Image
 
@@ -45,13 +48,13 @@ def _fabriquer(ext, dossier):
             chemin.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="32"><rect width="48" height="32" fill="#5b4fe0"/>'
                               '<circle cx="24" cy="16" r="10" fill="#fff"/></svg>', encoding="utf-8")
         elif ext == "psd":
-            chemin.write_bytes(echantillons_images.psd(img))
+            chemin.write_bytes(fichiers_essai.psd(img))
         elif ext == "jxl":
             import imagecodecs
             import numpy
             chemin.write_bytes(imagecodecs.jpegxl_encode(numpy.asarray(img)))
         elif ext == "dng":
-            chemin.write_bytes(echantillons_images.dng(48, 32))
+            chemin.write_bytes(fichiers_essai.dng(48, 32))
         else:
             img.save(chemin, {"jpg": "JPEG", "tiff": "TIFF", "dds": "DDS"}.get(ext, ext.upper()))
     elif fam == "audio":
@@ -63,13 +66,22 @@ def _fabriquer(ext, dossier):
         chemin.write_text("ville;habitants\n" + "\n".join(f"{l['ville']};{l['habitants']}" for l in LIGNES), encoding="utf-8")
     elif ext == "json":
         chemin.write_text(json.dumps(LIGNES, ensure_ascii=False), encoding="utf-8")
-    elif ext == "xlsx":
+    elif ext == "tsv":
+        chemin.write_text("ville\thabitants\n" + "\n".join(f"{l['ville']}\t{l['habitants']}" for l in LIGNES), encoding="utf-8")
+    elif ext in ("xlsx", "xlsm"):
         from openpyxl import Workbook
         classeur = Workbook()
         classeur.active.append(["ville", "habitants"])
         for l in LIGNES:
             classeur.active.append([l["ville"], l["habitants"]])
         classeur.save(chemin)
+        if ext == "xlsm":   # un classeur à macros : son projet VBA (vide ici) est ce qui le distingue
+            with zipfile.ZipFile(chemin, "a") as z:
+                z.writestr("xl/vbaProject.bin", b"\xd0\xcf\x11\xe0")
+    elif ext == "xls":   # écrit une fois par xlwt (absent de Fily et de la CI)
+        shutil.copyfile(Path(__file__).parent / "donnees" / "essai.xls", chemin)
+    elif ext == "ods":
+        chemin.write_bytes(fichiers_essai.ods([["ville", "habitants"]] + [[l["ville"], int(l["habitants"])] for l in LIGNES]))
     elif ext == "html":
         chemin.write_text("<!DOCTYPE html><html><head><title>Compte rendu</title><script>alert(1)</script></head><body>"
                           "<h1>Compte rendu</h1><p>Réunion du <strong>11 décembre</strong>.</p>"

@@ -26,6 +26,7 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | Markdown | 3.11.4 | BSD-3-Clause | `python/Markdown-3.11.4.txt` |
 | Bibliothèques Python | MarkupSafe | 3.0.4 | BSD-3-Clause | `python/MarkupSafe-3.0.4.txt` |
 | Bibliothèques Python | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | `python/numpy-2.5.5.txt` |
+| Bibliothèques Python | olefile | 0.47 | BSD | `python/olefile-0.47.txt` |
 | Bibliothèques Python | openpyxl | 3.1.5 | MIT | `python/openpyxl-3.1.5.txt` |
 | Bibliothèques Python | pillow | 13.0.0 | MIT-CMU | `python/pillow-13.0.0.txt` |
 | Bibliothèques Python | pillow_heif | 1.9.0 | BSD-3-Clause | `python/pillow_heif-1.9.0.txt` |
@@ -43,6 +44,7 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | webencodings | 0.6.1 | BSD | `python/webencodings-0.6.1.txt` |
 | Bibliothèques Python | Werkzeug | 3.1.9 | BSD-3-Clause | `python/Werkzeug-3.1.9.txt` |
 | Bibliothèques Python | xhtml2pdf | 0.2.29 | Apache-2.0 | `python/xhtml2pdf-0.2.29.txt` |
+| Bibliothèques Python | xlrd | 2.0.2 | BSD | `python/xlrd-2.0.2.txt` |
 | Bibliothèques Python | Python | 3.15.0 | PSF-2.0 | `python/Python.txt` |
 | Bibliothèques .NET (fily-unreal) | CUE4Parse | 1.2.2.202612 | Apache-2.0 | `fily-unreal/nuget/CUE4Parse-1.2.2.202612.txt` |
 | Bibliothèques .NET (fily-unreal) | CUE4Parse-Conversion | 1.2.2.202612 | Apache-2.0 | `fily-unreal/nuget/CUE4Parse-Conversion-1.2.2.202612.txt` |

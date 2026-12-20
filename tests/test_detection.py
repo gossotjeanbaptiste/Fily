@@ -102,7 +102,8 @@ def test_fichier_sur_disque_sans_extension(tmp_path):
 def test_texte_utf16_et_csv_entre_guillemets():
     utf16 = b"\xff\xfe" + "nom\tprix\nCafé\t3\nThé\t2\n".encode("utf-16-le")
     assert detection.detecter(utf16, b"", "export.txt") == "txt"
-    assert detection.detecter(utf16, b"", "export") == "csv"
+    assert detection.detecter(utf16, b"", "export") == "tsv"   # texte Unicode d'Excel : séparé par des tabulations
+    assert detection.detecter(utf16, b"", "export.csv") == "csv"
     guillemets = b'nom,ville\n"Dupont, Jean",Paris\n"Martin, Paul",Lyon\n'
     assert _detecter(guillemets, "clients.csv") == "csv"
     assert _detecter(guillemets) == "csv"
@@ -110,8 +111,8 @@ def test_texte_utf16_et_csv_entre_guillemets():
 
 
 def _tiff(balises):
-    import echantillons_images
-    return echantillons_images.tiff(balises)
+    import fichiers_essai
+    return fichiers_essai.tiff(balises)
 
 
 @pytest.mark.parametrize("contenu,ext", [
@@ -135,3 +136,16 @@ def test_svg_reconnu_a_sa_racine():
     assert detection.detecter(svg, b"", "dessin.txt") == "svg"
     page = b"<!DOCTYPE html><html><body><svg width='4' height='4'></svg></body></html>"
     assert detection.detecter(page, b"", "page.html") == "html"   # une page qui contient un dessin reste une page
+
+
+def test_fichiers_ole_selon_leurs_flux():
+    import fichiers_essai
+    from pathlib import Path
+    assert _detecter((Path(__file__).parent / "donnees" / "essai.xls").read_bytes()) == "xls"
+    assert _detecter(fichiers_essai.ole({"PowerPoint Document": b"x"})) == "ppt"
+    assert _detecter(fichiers_essai.ole({"WordDocument": b"x"})) == "doc"
+    assert _detecter(fichiers_essai.ole({"__substg1.0_0037001F": b"x"})) == "msg"
+
+
+def test_texte_qui_n_est_pas_un_email():
+    assert detection.detecter(b"Date: lundi\nlieu: Nancy\n\nRendez-vous.\n", b"", "notes") == "txt"   # un seul en-tête connu

@@ -1,8 +1,9 @@
 def _zip(debut, fin):
-    """Archive ZIP (« PK ») : XLSX, DOCX, PPTX et OpenDocument sont des ZIP reconnaissables aux fichiers qu'ils
+    """Archive ZIP (« PK ») : XLSX (XLSM s'il a des macros), DOCX, PPTX et OpenDocument (ODS, ODP, ODT) sont des ZIP reconnaissables aux fichiers qu'ils
     contiennent, listés au début (en-têtes locaux) et à la fin (répertoire central)."""
     contenu = debut + fin
-    for repere, ext in ((b"xl/workbook.xml", "xlsx"), (b"word/document.xml", "docx"), (b"ppt/presentation.xml", "pptx"),
+    for repere, ext in ((b"xl/vbaProject.bin", "xlsm"), (b"xl/workbook.xml", "xlsx"), (b"word/document.xml", "docx"), (b"ppt/presentation.xml", "pptx"),
+                        (b"opendocument.spreadsheet", "ods"), (b"opendocument.presentation", "odp"),
                         (b"application/vnd.oasis.opendocument", "odt"), (b"META-INF/MANIFEST.MF", "jar")):
         if repere in contenu:
             return ext

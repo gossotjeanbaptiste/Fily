@@ -16,7 +16,7 @@ TAILLE = 64 * 1024   # octets lus au début et à la fin du fichier
 NON_PRIS_EN_CHARGE = {
     "zip": "archive ZIP", "7z": "archive 7-Zip", "rar": "archive RAR", "gz": "archive GZip",
     "exe": "programme Windows", "docx": "document Word", "pptx": "présentation PowerPoint", "odt": "document OpenDocument",
-    "doc": "ancien document Office", "rtf": "document RTF", "jar": "archive Java",
+    "doc": "ancien document Word", "ppt": "ancienne présentation PowerPoint", "rtf": "document RTF", "jar": "archive Java",
 }
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par detection.nom
@@ -27,10 +27,12 @@ from ._ebml import _ebml  # noqa: E402,F401
 from ._ogg import _ogg  # noqa: E402,F401
 from ._asf import _asf  # noqa: E402,F401
 from ._zip import _zip  # noqa: E402,F401
+from ._ole import _ole  # noqa: E402,F401
 from ._mpeg import _mpeg  # noqa: E402,F401
 from ._binaire import _binaire  # noqa: E402,F401
 from ._decoder_texte import _decoder_texte  # noqa: E402,F401
 from ._ressemble_csv import _ressemble_csv  # noqa: E402,F401
+from ._ressemble_eml import _ressemble_eml  # noqa: E402,F401
 from ._texte import _texte  # noqa: E402,F401
 from .detecter import detecter  # noqa: E402,F401
 from .detecter_fichier import detecter_fichier  # noqa: E402,F401

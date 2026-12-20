@@ -8,7 +8,7 @@ MARKDOWN = re.compile(r"^(#{1,6} \S|\s{0,3}[-*+] \S|\s{0,3}\d+\. \S|```|> |\|.*\
 
 
 def _texte(debut, nom, tronque=False):
-    """Format d'un fichier texte : html, svg, json, csv, md ou txt (None si ce n'est pas du texte).
+    """Format d'un fichier texte : html, svg, eml, json, csv, tsv, md ou txt (None si ce n'est pas du texte).
     Le texte n'a pas de signature : la forme décide, l'extension ne fait que départager CSV, Markdown et texte brut."""
     texte = detection._decoder_texte(debut, tronque)
     if texte is None or not texte.strip():
@@ -19,6 +19,8 @@ def _texte(debut, nom, tronque=False):
         return "html"   # page HTML : elle s'annonce, ou commence par une balise et se dit .html
     if debut_texte.startswith("<") and "<svg" in texte[:4096].lower():
         return "svg"   # dessin vectoriel : du XML dont la racine est <svg>
+    if detection._ressemble_eml(texte):
+        return "eml"
     if declare == "md":
         return "md"
     if declare == "csv" and texte.lstrip()[:1] not in "{[":  # CSV d'une seule colonne : rien ne le distingue du texte
@@ -31,7 +33,9 @@ def _texte(debut, nom, tronque=False):
             if tronque or declare == "json":  # JSON coupé par l'échantillon
                 return "json"
     if declare != "txt" and detection._ressemble_csv(texte):
-        return "csv"
+        premiere = texte.lstrip("\ufeff").split("\n", 1)[0]
+        tabulations = "\t" in premiere and not any(c in premiere for c in ",;|")
+        return "tsv" if tabulations and declare != "csv" else "csv"   # un « .csv » à tabulations reste un CSV
     if declare != "txt" and len(MARKDOWN.findall(texte)) >= 2:
         return "md"
     return "txt"

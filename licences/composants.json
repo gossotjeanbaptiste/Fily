@@ -219,6 +219,16 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "olefile",
+  "version": "0.47",
+  "licence": "BSD",
+  "projet": "https://www.decalage.info/python/olefileio",
+  "fichiers": [
+   "python/olefile-0.47.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "openpyxl",
   "version": "3.1.5",
   "licence": "MIT",
@@ -385,6 +395,16 @@
   "projet": "https://github.com/xhtml2pdf/xhtml2pdf",
   "fichiers": [
    "python/xhtml2pdf-0.2.29.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "xlrd",
+  "version": "2.0.2",
+  "licence": "BSD",
+  "projet": "http://www.python-excel.org/",
+  "fichiers": [
+   "python/xlrd-2.0.2.txt"
   ]
  },
  {
