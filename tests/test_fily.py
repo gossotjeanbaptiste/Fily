@@ -341,9 +341,9 @@ def test_zip_rate_ne_laisse_rien():
 
 
 def test_accueil_assemble_toutes_les_pages():
-    """index.html insère les six pages de templates/pages/ : toutes présentes, aucune balise Jinja laissée."""
+    """index.html insère les sept pages de templates/pages/ : toutes présentes, aucune balise Jinja laissée."""
     page = create_app().test_client().get("/", base_url="http://127.0.0.1:47815").get_data(as_text=True)
-    for nom in ("convertir", "telecharger", "unreal", "parametres", "compression", "faq"):
+    for nom in ("convertir", "telecharger", "unreal", "identifier", "parametres", "compression", "faq"):
         assert f'data-page="{nom}"' in page
     assert "{%" not in page
 

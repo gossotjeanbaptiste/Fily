@@ -32,7 +32,7 @@ $("#quit").onclick = async () => {
 };
 
 // --- glisser-déposer sur toute la fenêtre ----------------------------------------------------------------------
-const zone = () => (location.hash === "#unreal" ? $("#drop-ue") : $("#drop"));   // la page Unreal a la sienne
+const zone = () => ({ "#unreal": $("#drop-ue"), "#identifier": $("#drop-id") }[location.hash] || $("#drop"));   // pages qui ont la leur
 $("#picker").onchange = (e) => { add([...e.target.files]); e.target.value = ""; };
 let depth = 0;
 addEventListener("dragenter", (e) => { if (e.dataTransfer.types.includes("Files")) { depth++; zone().classList.add("over"); } });
@@ -44,6 +44,7 @@ addEventListener("drop", (e) => {
   zone().classList.remove("over");
   if (!e.dataTransfer.files.length) return;
   if (location.hash === "#unreal") return ajouterUe([...e.dataTransfer.files]);
+  if (location.hash === "#identifier") return identifier([...e.dataTransfer.files]);
   add([...e.dataTransfer.files]);
   if (["#telecharger", "#parametres", "#faq"].includes(location.hash)) location.hash = "#convertir";   // déposés ailleurs : vers la conversion
 });

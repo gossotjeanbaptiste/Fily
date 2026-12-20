@@ -1,0 +1,39 @@
+<main class="layout" data-page="identifier" hidden>
+  <section class="work" aria-labelledby="titre-id">
+    <h1 id="titre-id">Identifier un fichier</h1>
+    <p class="lead">Fily lit le contenu du fichier, pas son nom, pour trouver son vrai format. Rien n'est converti ni gardé.</p>
+
+    <label class="drop" id="drop-id">
+      <input type="file" id="picker-id" multiple hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M18.7 18.7L21 21"/></svg></span>
+      <span class="drop-text"><b>Glissez un ou plusieurs fichiers ici</b><span>ou cliquez pour parcourir. Seuls le début et la fin de chaque fichier sont lus, même pour une vidéo de plusieurs Go.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+
+    <div class="panel list" id="list-id" aria-live="polite">
+      <div class="list-head">
+        <h2>Fichiers <span class="count" id="count-id">0</span></h2>
+        <div class="tools">
+          <button class="btn ghost" id="clear-id" type="button" disabled>Vider</button>
+        </div>
+      </div>
+      <ul class="rows" id="rows-id"></ul>
+      <div class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M18.7 18.7L21 21"/></svg>
+        <p><b>Aucun fichier pour l'instant.</b><br>Déposez un fichier au nom douteux ou sans extension : Fily dit ce qu'il est vraiment et en quoi il peut le convertir.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h2>Comment Fily le reconnaît</h2>
+      <p class="more">Chaque format commence par une signature : <code>%PDF</code> pour un PDF, <code>PK</code> pour un fichier Word ou Excel, quelques octets précis pour une image ou une vidéo. Fily la cherche au début et à la fin du fichier, quel que soit son nom.</p>
+      <p class="more">Une extension fausse arrive souvent : une image enregistrée en PNG mais nommée .jpg, un fichier téléchargé sans extension.</p>
+    </div>
+    <div class="panel privacy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p><b>Vos fichiers restent ici.</b> La lecture se fait sur votre ordinateur, et rien n'est gardé une fois la réponse donnée.</p>
+    </div>
+  </aside>
+</main>
