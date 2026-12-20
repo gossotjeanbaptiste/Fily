@@ -10,6 +10,19 @@ function refresh() {
 $("#all").onclick = () => items.filter((i) => ["idle", "error"].includes(i.state)).forEach(start);
 $("#clear").onclick = () => [...items].forEach(remove);
 $("#zip").onclick = () => zipper(items.filter((i) => i.state === "done").map((i) => i.jobId));
+// Une seule file sur le serveur pour les trois pages : leurs trois boutons Pause disent la même chose.
+function montrerPause(pause) {
+  pauseFile = pause;
+  document.querySelectorAll(".pause-file").forEach((b) => {
+    b.textContent = pause ? "Reprendre la file" : "Mettre la file en pause";
+    b.setAttribute("aria-pressed", pause);
+  });
+}
+document.querySelectorAll(".pause-file").forEach((b) => b.onclick = () => api("/api/file", {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pause: !pauseFile }),
+}).then((r) => montrerPause(r.pause)).catch(() => {}));
+api("/api/file").then((r) => montrerPause(r.pause)).catch(() => {});
+
 $("#quit").onclick = async () => {
   const occupe = items.some((i) => ["uploading", "working"].includes(i.state)) || liens.some((i) => i.state === "working")
     || assets.some((a) => a.state === "working");

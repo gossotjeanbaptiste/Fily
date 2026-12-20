@@ -214,7 +214,7 @@ async function suivreLien(it, id, debut) {
       if (job.status === "error") { prevenir("Fily : le téléchargement a échoué", it.info.title, debut); throw new Error(job.error); }
       commence ||= job.progress != null;
       // pourcentage inconnu : avant le premier octet, ou pendant l'assemblage de l'image et du son
-      if (job.attente) etat(it, "working", "Dans la file…");
+      if (job.attente) etat(it, "working", placeFile(job.attente));
       else etat(it, "working", job.progress != null ? "Récupération…" : commence ? "Assemblage…" : "Connexion au site…", job.progress);
       await new Promise((r) => setTimeout(r, 500));
     }

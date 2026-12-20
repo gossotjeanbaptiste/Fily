@@ -21,3 +21,4 @@ from .archive import archive  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
 from .parametres_route import parametres_route  # noqa: E402,F401
 from .trop_gros import trop_gros  # noqa: E402,F401
+from .file_attente import file_attente  # noqa: E402,F401
