@@ -239,6 +239,16 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "pypdfium2",
+  "version": "5.15.2",
+  "licence": "BSD-3-Clause, Apache-2.0, dependency licenses",
+  "projet": "https://github.com/pypdfium2-team/pypdfium2",
+  "fichiers": [
+   "python/pypdfium2-5.15.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "pystray",
   "version": "0.19.5",
   "licence": "LGPLv3",

@@ -63,11 +63,15 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
 | Données   | CSV, JSON, XLSX                                              | CSV, JSON, XLSX                                |
 | Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
+| PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
 Jusqu'à **8 Go par fichier**. La limite se désactive dans les **Paramètres** (roue dentée en haut à droite), qui
 expliquent ce que ça implique : environ trois fois la taille du fichier en place sur le disque, plusieurs heures de
 recompression pour un film.
+
+Un PDF de plusieurs pages devient un `.zip` d'images (une par page, 150 dpi). En Word, il garde son texte et ses
+paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale sous le nom du fichier.
 
 Pour une vidéo qui a plusieurs pistes, le bouton **Pistes** de sa ligne permet de choisir la piste vidéo, les pistes
 audio et les sous-titres à garder (ou à incruster dans l'image). La meilleure qualité vidéo et audio y est signalée.
@@ -183,6 +187,7 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   (Apache 2.0), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
   [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),
+  [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (le moteur PDF de Chrome),
   [Markdown](https://python-markdown.github.io/) et la police [Geist](https://vercel.com/font), chacun sous sa
   propre licence.
 - Le texte de toutes ces licences est dans [`licences/`](licences/LISEZMOI.md), installé avec Fily et accessible

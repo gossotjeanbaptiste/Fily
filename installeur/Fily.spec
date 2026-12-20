@@ -16,8 +16,10 @@ a = Analysis(
            (str(RACINE / "web" / "static"), "web/static")]
           + collect_data_files("imageio_ffmpeg")           # ffmpeg.exe embarqué (audio / vidéo)
           + collect_data_files("docx")                     # modèle de document Word vide
+          + collect_data_files("pypdfium2_raw")            # version de pdfium (PDF en entrée)
           + collect_data_files("xhtml2pdf") + collect_data_files("reportlab"),   # CSS par défaut et polices du PDF
     binaries=collect_dynamic_libs("pillow_heif")           # photos HEIC d'iPhone
+             + collect_dynamic_libs("pypdfium2_raw")       # pdfium.dll (PDF en entrée)
              + [(str(RACINE / "outils" / "yt-dlp.exe"), "."),    # liens vidéo (python installeur/recuperer_yt_dlp.py)
                 (str(RACINE / "build" / "fily-unreal" / "fily-unreal.exe"), ".")],   # assets Unreal (dotnet publish outils-unreal)
     # modules chargés par leur nom (PyInstaller ne les voit pas) : extensions Markdown, codes-barres de reportlab (PDF)
