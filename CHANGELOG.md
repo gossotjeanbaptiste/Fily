@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Page Identifier : déposez un fichier, Fily dit son vrai format (lu dans son contenu), si son extension est juste et en quoi il peut le convertir.
+
 ## [0.8.5] - 2026-12-20
 
 ### Corrigé
