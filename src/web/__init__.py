@@ -11,6 +11,8 @@ TACHES = {}      # id -> {status: working|done|error, progress, name, size, erro
 TRAVAIL = None   # dossier temporaire des conversions (créé par creer_app, effacé à la fermeture)
 TOUR = threading.Condition()   # file d'attente des travaux lourds (_tour)
 ACTIFS = 0       # travaux lourds en cours
+FILE = []        # tâches qui attendent leur tour, dans l'ordre d'arrivée (_tour)
+PAUSE = False    # file en pause : aucun nouveau travail ne démarre (/api/file)
 VU = 0.0         # dernière requête d'une page : un onglet suit-il encore les travaux ?
 VERROU = None    # fichier .verrou de TRAVAIL, gardé ouvert : un autre Fily ne l'efface pas en nettoyant
 

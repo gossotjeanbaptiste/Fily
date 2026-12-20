@@ -61,7 +61,7 @@ async function suivre(it, id, debut) {
       const job = await api(`/api/job/${id}`);
       if (job.status === "done") { prevenir("Fily : conversion terminée", job.name, debut); return done(it, job); }
       if (job.status === "error") { prevenir("Fily : la conversion a échoué", it.file.name, debut); throw new Error(job.error); }
-      job.attente ? setState(it, "working", "Dans la file…") : setState(it, "working", "Conversion…", job.progress);
+      job.attente ? setState(it, "working", placeFile(job.attente)) : setState(it, "working", "Conversion…", job.progress);
       await new Promise((r) => setTimeout(r, 300));
     }
   } catch (e) {
