@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- La croix arrête vraiment une conversion ou un téléchargement par lien en cours : sa place se libère et les suivants démarrent. Un fichier retiré pendant qu'il attend son tour ou pendant son envoi n'est plus converti.
+
 ## [0.8.4] - 2026-12-17
 
 ### Sécurité
