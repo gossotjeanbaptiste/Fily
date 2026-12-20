@@ -11,4 +11,6 @@ pypdfium2>=4.30        # PDF en entrée : pages en images, texte
 resvg-py>=0.5          # SVG en entrée
 imagecodecs>=2024.1    # JPEG XL en entrée (libjxl)
 rawpy>=0.24            # photos RAW en entrée (LibRaw)
+xlrd>=2.0              # anciens classeurs Excel (.xls)
+olefile>=0.46          # e-mails Outlook (.msg)
 pystray>=0.19          # icône près de l'horloge (Ouvrir, Quitter)

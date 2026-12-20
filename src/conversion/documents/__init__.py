@@ -32,6 +32,7 @@ from ._images_en_texte import _images_en_texte  # noqa: E402,F401
 from ._lien_local_seulement import _lien_local_seulement  # noqa: E402,F401
 from ._HtmlVersDocx import _HtmlVersDocx  # noqa: E402,F401
 from ._HtmlVersMarkdown import _HtmlVersMarkdown  # noqa: E402,F401
+from ._nettoyer_html import _nettoyer_html  # noqa: E402,F401
 from ._lire_html import _lire_html  # noqa: E402,F401
 from ._lire_docx import _lire_docx  # noqa: E402,F401
 from .ecrire_markdown import ecrire_markdown  # noqa: E402,F401

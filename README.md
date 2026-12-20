@@ -61,8 +61,9 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS, SVG, PSD, JXL, RAW (DNG, CR2, CR3, NEF, ARW) | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
 | Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA                     | MP3, WAV, FLAC, OGG, M4A                       |
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
-| Données   | CSV, JSON, XLSX                                              | CSV, JSON, XLSX                                |
+| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS                         | CSV, JSON, XLSX                                |
 | Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
+| E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
@@ -72,6 +73,9 @@ recompression pour un film.
 
 Un PDF de plusieurs pages devient un `.zip` d'images (une par page, 150 dpi). En Word, il garde son texte et ses
 paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale sous le nom du fichier.
+
+Un e-mail devient une page avec son sujet, son expéditeur, ses destinataires, sa date et son corps ; ses pièces jointes
+sont listées, pas converties. La page HTML n'exécute aucun script et ne charge rien d'Internet (pas de pixel espion).
 
 Pour une vidéo qui a plusieurs pistes, le bouton **Pistes** de sa ligne permet de choisir la piste vidéo, les pistes
 audio et les sous-titres à garder (ou à incruster dans l'image). La meilleure qualité vidéo et audio y est signalée.
@@ -188,7 +192,8 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),
   [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (le moteur PDF de Chrome), [resvg-py](https://github.com/baseplate-admin/resvg-py) (SVG),
-  [imagecodecs](https://github.com/cgohlke/imagecodecs) (JPEG XL), [rawpy](https://github.com/letmaik/rawpy) et LibRaw (photos RAW, LGPL-2.1),
+  [imagecodecs](https://github.com/cgohlke/imagecodecs) (JPEG XL), [xlrd](https://github.com/python-excel/xlrd) (XLS),
+  [olefile](https://github.com/decalage2/olefile) (e-mails Outlook), [rawpy](https://github.com/letmaik/rawpy) et LibRaw (photos RAW, LGPL-2.1),
   [Markdown](https://python-markdown.github.io/) et la police [Geist](https://vercel.com/font), chacun sous sa
   propre licence.
 - Le texte de toutes ces licences est dans [`licences/`](licences/LISEZMOI.md), installé avec Fily et accessible

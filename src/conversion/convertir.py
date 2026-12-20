@@ -2,7 +2,7 @@ from pathlib import Path
 
 import conversion
 import formats
-from conversion import documents, donnees, images, media, pdf, unreal
+from conversion import courriels, documents, donnees, images, media, pdf, unreal
 
 
 def convertir(source, cible, dossier, progression=lambda fraction: None, **reglages):
@@ -26,6 +26,8 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
         sortie = pdf.convertir_pdf(source, sortie, cible, progression)
     elif fam == "image":
         images.convertir_image(source, sortie, cible)
+    elif fam == "email":
+        courriels.convertir_courriel(source, sortie, cible)
     elif fam == "document":
         documents.convertir_document(source, sortie, cible)
     else:
