@@ -1,5 +1,6 @@
 import contextlib
 
+import conversion
 import parametres
 import web
 
@@ -12,6 +13,8 @@ def _tour(tache):
     with web.TOUR:
         tache["attente"] = True
         while web.ACTIFS >= (1 if parametres.coeurs() else 2):
+            if tache.get("abandon"):   # retiré de la liste en attendant : jamais converti
+                raise conversion.ErreurConversion("Retiré de la liste.")
             web.TOUR.wait(timeout=5)   # timeout : relit la jauge si elle change pendant l'attente
         web.ACTIFS += 1
         tache["attente"] = False

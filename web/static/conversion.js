@@ -45,6 +45,7 @@ async function run(it) {
   const debut = Date.now();
   try {
     const { id } = await upload(it);
+    if (!items.includes(it)) return oublier(id);   // retiré pendant l'envoi : ne pas le convertir pour rien
     it.jobId = id;
     suivre(it, id, debut);
   } catch (e) {

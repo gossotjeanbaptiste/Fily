@@ -230,6 +230,54 @@ def test_ligne_retiree_pendant_la_conversion(tmp_path):
     assert not dossier.exists() and jid not in web.TACHES
 
 
+def test_croix_arrete_la_conversion_et_libere_la_file(tmp_path):
+    """Retiré pendant la conversion : ffmpeg s'arrête tout de suite et sa place dans la file se libère."""
+    import subprocess
+    import web
+    video = tmp_path / "longue.avi"
+    subprocess.run([ffmpeg_exe(), "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=320x180:r=25:d=900",
+                    "-c:v", "libx264", "-preset", "ultrafast", str(video)], check=True)
+    client = create_app().test_client()
+    jid = client.post("/api/convert", data={"file": (io.BytesIO(video.read_bytes()), "longue.avi"), "target": "webm"},
+                      base_url="http://127.0.0.1:47815").json["id"]
+    for _ in range(200):
+        if web.TACHES[jid].get("progress"):
+            break
+        time.sleep(0.05)
+    assert web.TACHES[jid]["status"] == "working"   # bien en pleine conversion
+    client.delete(f"/api/job/{jid}", base_url="http://127.0.0.1:47815")
+    for _ in range(60):
+        if not (web.TRAVAIL / jid).exists():
+            break
+        time.sleep(0.05)
+    assert not (web.TRAVAIL / jid).exists() and web.ACTIFS == 0
+
+
+def test_croix_sort_de_la_file_d_attente(monkeypatch):
+    """Retiré pendant qu'il attend son tour : il n'est jamais converti."""
+    import threading
+    import parametres
+    import web
+    monkeypatch.setattr(parametres, "coeurs", lambda: 1)
+    monkeypatch.setattr(web, "ACTIFS", 1)   # la place est prise par un autre travail
+    client = create_app().test_client()
+    tache = web.TACHES["attend"] = {"status": "working"}
+    passe = []
+
+    def attendre():
+        try:
+            with web._tour(tache):
+                passe.append(True)
+        except ErreurConversion:
+            pass
+    fil = threading.Thread(target=attendre)
+    fil.start()
+    time.sleep(0.1)
+    client.delete("/api/job/attend", base_url="http://127.0.0.1:47815")
+    fil.join(timeout=2)
+    assert not fil.is_alive() and not passe and web.ACTIFS == 1
+
+
 def test_gros_envoi_deplace_et_jamais_laisse(monkeypatch):
     import web
     monkeypatch.setitem(web._Requete._get_file_stream.__globals__, "SEUIL", 0)   # tout envoi passe par le disque
