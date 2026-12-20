@@ -23,7 +23,8 @@ Online converters upload your files to someone else's server. Fily never does: t
 - Audio / video: MP3, WAV, FLAC, OGG, M4A, MP4, WEBM, MKV, MOV, AVI; video → audio and video → GIF (ffmpeg, bundled).
 - Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl).
 - Documents: Markdown and plain text → styled HTML page, PDF (xhtml2pdf, no network), Word (python-docx).
-- The real format is always detected from the file content (magic bytes), never trusted from the extension; each family only converts within itself (images also to PDF).
+- PDF as input (pypdfium2): each page as PNG/JPG/WEBP (a .zip past one page), its text, or Word with the text but not the layout (said in the row). PyMuPDF and pdf2docx were rejected: AGPL, incompatible with Fily's licence.
+- The real format is always detected from the file content (magic bytes), never trusted from the extension; each family only converts within itself (images also to PDF, PDF to images and text).
 - Local only: listens on 127.0.0.1, opens the browser at launch.
 - Second page, "Télécharger une vidéo": paste a link (YouTube, TikTok, Instagram, SoundCloud…), pick format, quality and fps among what is really available, then save the file or send it to the Convertir page. Uses the bundled yt-dlp; this page (and the update checks) are the only network traffic. No accounts or cookies.
 - Installer: per-user `.msi`, no admin rights, upgrades replace the previous version.

@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- PDF en entrée : chaque page en PNG, JPG ou WEBP (un .zip au-delà d'une page), son texte en TXT, ou un Word qui garde le texte et les paragraphes mais pas la mise en page (indiqué sous le nom du fichier). Un PDF protégé par mot de passe ou sans texte (scan) donne un message clair.
+
 ## [0.9.0] - 2026-12-20
 
 ### Ajouté
