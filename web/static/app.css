@@ -221,6 +221,9 @@ select option { background: #1B1E26; }
 
 /* Page Unreal */
 .row[data-family="unreal"] { --fam: var(--unreal); }
+.row.ident { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.4fr) 40px; }
+.verdict { display: grid; gap: 2px; min-width: 0; } .verdict span { color: var(--mute); font-size: 13px; }
+.row.ident.juste .verdict b { color: var(--ok); } .row.ident.faux .verdict b { color: var(--warn); } .row.ident.inconnu .verdict b { color: var(--mute); }
 .row .to.sortie { font-size: 13px; color: var(--mute); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
 .row .kind { color: var(--fam); font-weight: 600; }
 .panel.jeu { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 14px 20px; align-items: end; padding: 18px 20px; margin-bottom: 16px; }
@@ -250,6 +253,7 @@ select option { background: #1B1E26; }
   .row { grid-template-columns: 44px minmax(0, 1fr) auto; row-gap: 10px; }
   .row .to { grid-column: 2; } .row .state { grid-column: 2 / 4; grid-row: 3; } .row .act { grid-column: 3; grid-row: 1; }
   .row.from-link { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.from-link .to { grid-column: 2 / 4; }
+  .row.ident { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.ident .verdict { grid-column: 2 / 4; grid-row: 2; }
   .pages { margin-left: 8px; } .pages a { padding: 0 9px; } .pages .long { display: none; }
   .group { flex-wrap: wrap; } .row.in-group { padding-left: 20px; }
   .panel.jeu { grid-template-columns: 1fr; }

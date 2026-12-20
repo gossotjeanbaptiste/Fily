@@ -48,6 +48,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   sites), les qualités et les fps réellement disponibles, les playlists, puis l'envoi direct vers la conversion.
 - **Assets Unreal Engine** : textures, modèles 3D et sons des `.uasset` de jeux Unreal, comme
   [FModel](https://github.com/4sval/FModel). Partie facultative à l'installation.
+- **Identifier un fichier** : son vrai format, si son extension est juste, et en quoi il peut devenir, sans le
+  convertir.
 - **Textures de jeux DDS** : DXT1 à BC7, converties en PNG, JPG, WEBP…
 - **Une application de bureau** : un installeur `.msi` sans droits administrateur, raccourcis dans le menu Démarrer
   et sur le Bureau, et des **mises à jour automatiques** vérifiées par leur empreinte SHA-256.
@@ -102,6 +104,12 @@ FModel, et sort chacun selon ce qu'il contient :
   Unreal 5 ont souvent besoin du `.usmap` pour que leurs assets cuits soient lisibles.
 - Jeu cuit (`Saved/Cooked/…`) : textures, modèles et sons. Fichiers de l'éditeur (`Content/`) : textures et sons ;
   les modèles s'exportent depuis Unreal. Les `.pak` chiffrés ne sont pas lisibles.
+
+### Identifier
+
+Déposez un fichier au nom douteux ou sans extension : Fily dit son vrai format, lu dans son contenu, si son
+extension est juste (« C'est un PNG, nommé .jpg ») et vers quels formats il peut le convertir. Seuls le début et la
+fin du fichier sont lus, et rien n'est gardé.
 
 ## Installation
 

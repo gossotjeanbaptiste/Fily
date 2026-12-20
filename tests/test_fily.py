@@ -173,6 +173,34 @@ def test_file_d_attente_du_serveur(monkeypatch):
     assert maxi[0] == 1 and web.ACTIFS == 0
 
 
+def test_file_dans_l_ordre_avec_sa_place_et_sa_pause(monkeypatch):
+    import threading
+    import parametres
+    import web
+    monkeypatch.setattr(parametres, "coeurs", lambda: 1)
+    monkeypatch.setattr(web, "PAUSE", False)   # remis à sa valeur après le test
+    client = create_app().test_client()
+    assert client.post("/api/file", json={"pause": "oui"}, base_url="http://127.0.0.1:47815").status_code == 400
+    assert client.post("/api/file", json={"pause": True}, base_url="http://127.0.0.1:47815").json == {"pause": True}
+    taches, ordre = [{} for _ in range(3)], []
+
+    def travail(i):
+        with web._tour(taches[i]):
+            ordre.append(i)
+            time.sleep(0.05)
+    fils = []
+    for i in range(3):
+        fils.append(threading.Thread(target=travail, args=(i,)))
+        fils[-1].start()
+        time.sleep(0.05)   # arrivées dans l'ordre 0, 1, 2
+    time.sleep(0.1)
+    assert not ordre and [t["attente"] for t in taches] == [1, 2, 3]   # en pause : rien ne démarre
+    assert client.get("/api/file", base_url="http://127.0.0.1:47815").json == {"pause": True}
+    client.post("/api/file", json={"pause": False}, base_url="http://127.0.0.1:47815")
+    [f.join(timeout=5) for f in fils]
+    assert ordre == [0, 1, 2] and not any(t["attente"] for t in taches) and web.ACTIFS == 0 and not web.FILE
+
+
 def test_notification_seulement_sans_onglet(monkeypatch):
     import web
     lances = []
@@ -313,9 +341,9 @@ def test_zip_rate_ne_laisse_rien():
 
 
 def test_accueil_assemble_toutes_les_pages():
-    """index.html insère les six pages de templates/pages/ : toutes présentes, aucune balise Jinja laissée."""
+    """index.html insère les sept pages de templates/pages/ : toutes présentes, aucune balise Jinja laissée."""
     page = create_app().test_client().get("/", base_url="http://127.0.0.1:47815").get_data(as_text=True)
-    for nom in ("convertir", "telecharger", "unreal", "parametres", "compression", "faq"):
+    for nom in ("convertir", "telecharger", "unreal", "identifier", "parametres", "compression", "faq"):
         assert f'data-page="{nom}"' in page
     assert "{%" not in page
 
