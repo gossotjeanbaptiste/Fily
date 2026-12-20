@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.8.5] - 2026-12-20
+
+### Corrigé
+- La croix arrête vraiment une conversion ou un téléchargement par lien en cours : sa place se libère et les suivants démarrent. Un fichier retiré pendant qu'il attend son tour ou pendant son envoi n'est plus converti.
+
 ## [0.8.4] - 2026-12-17
 
 ### Sécurité
@@ -173,6 +178,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.8.5]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.5
 [0.8.4]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.4
 [0.8.3]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.3
 [0.8.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.2

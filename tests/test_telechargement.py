@@ -193,6 +193,27 @@ def test_routes_lien_puis_reconversion(monkeypatch):
     assert client.post("/api/convert", data={"job": "inconnu", "target": "jpg"}, base_url=LOCAL).status_code == 400
 
 
+def test_lien_retire_pendant_le_telechargement(monkeypatch):
+    """Retiré de la liste : le téléchargement s'arrête (sa progression lève) et son dossier est effacé."""
+    import time
+    client = creer_app().test_client()
+
+    def long_telecharger(url, cible, hauteur, fps, dossier, progression):
+        for i in range(400):   # 20 s si rien ne l'arrête
+            progression(i / 400)
+            time.sleep(0.05)
+        raise AssertionError("jamais arrêté")
+    monkeypatch.setattr(telechargement, "telecharger", long_telecharger)
+    jid = client.post("/api/lien/telecharger", json={"url": "https://x.fr/v", "target": "mp4"}, base_url=LOCAL).json["id"]
+    time.sleep(0.3)
+    client.delete(f"/api/job/{jid}", base_url=LOCAL)
+    for _ in range(40):
+        if jid not in web.TACHES:
+            break
+        time.sleep(0.05)
+    assert jid not in web.TACHES and not (web.TRAVAIL / jid).exists()
+
+
 def test_yt_dlp_exe_copie_une_fois_dans_un_dossier_inscriptible(monkeypatch, tmp_path):
     embarque, local = tmp_path / "embarque", tmp_path / "local"
     embarque.mkdir()

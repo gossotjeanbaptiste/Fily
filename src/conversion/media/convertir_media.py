@@ -28,9 +28,13 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, errors="replace",
                           creationflags=media.SANS_FENETRE | parametres.priorite(), cwd=source.parent) as proc:
         parametres.brider(proc)   # plafond de la jauge Ménager le PC
-        for ligne in proc.stdout:  # lignes « out_time_us=12345678 » envoyées par -progress
-            if total and ligne.startswith("out_time_us=") and ligne[12:].strip().isdigit():
-                progression(min(int(ligne[12:]) / 1e6 / total, 1.0))
+        try:
+            for ligne in proc.stdout:  # lignes « out_time_us=12345678 » envoyées par -progress
+                if total and ligne.startswith("out_time_us=") and ligne[12:].strip().isdigit():
+                    progression(min(int(ligne[12:]) / 1e6 / total, 1.0))
+        except BaseException:   # progression interrompue (fichier retiré de la liste) : ffmpeg s'arrête aussi
+            proc.kill()
+            raise
     if proc.returncode != 0:
         sortie.unlink(missing_ok=True)
         raise conversion.ErreurConversion("Fichier audio/vidéo illisible ou endommagé.")
