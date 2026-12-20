@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [0.9.0] - 2026-12-20
+
 ### Ajouté
 - File d'attente : les fichiers passent dans l'ordre où ils ont été lancés, et chaque ligne en attente affiche sa place (« Dans la file, 2e »).
 - Bouton « Mettre la file en pause » sur les pages Convertir, Télécharger une vidéo et Unreal : ce qui tourne finit, rien de nouveau ne démarre jusqu'à la reprise.
@@ -183,6 +185,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[0.9.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.9.0
 [0.8.5]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.5
 [0.8.4]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.4
 [0.8.3]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.3
