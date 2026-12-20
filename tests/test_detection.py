@@ -107,3 +107,31 @@ def test_texte_utf16_et_csv_entre_guillemets():
     assert _detecter(guillemets, "clients.csv") == "csv"
     assert _detecter(guillemets) == "csv"
     assert _detecter(b"prix\n3\n2\n", "une-colonne.csv") == "csv"
+
+
+def _tiff(balises):
+    import echantillons_images
+    return echantillons_images.tiff(balises)
+
+
+@pytest.mark.parametrize("contenu,ext", [
+    (b"8BPS\x00\x01" + b"\x00" * 40, "psd"),
+    (b"\xff\x0a\xfa\x7f" + b"\x00" * 40, "jxl"),
+    (b"\x00\x00\x00\x0cJXL \r\n\x87\n" + b"\x00" * 40, "jxl"),
+    (b"\x00\x00\x00\x18ftypcrx \x00\x00\x00\x01crx isom" + b"\x00" * 40, "cr3"),
+    (b"II*\x00\x10\x00\x00\x00CR\x02\x00" + b"\x00" * 40, "cr2"),
+    (_tiff({256: (4, [8]), 50706: (1, [1, 4, 0, 0])}), "dng"),
+    (_tiff({271: (2, b"NIKON CORPORATION"), 330: (4, [0])}), "nef"),
+    (_tiff({271: (2, b"SONY"), 330: (4, [0])}), "arw"),
+    (_tiff({271: (2, b"Nikon"), 256: (4, [8])}), "tiff"),   # scan d'un scanner Nikon : un vrai TIFF, sans image brute
+    (_tiff({256: (4, [8])}), "tiff"),
+])
+def test_photos_raw_et_images_etendues(contenu, ext):
+    assert _detecter(contenu) == ext
+
+
+def test_svg_reconnu_a_sa_racine():
+    svg = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"></svg>'
+    assert detection.detecter(svg, b"", "dessin.txt") == "svg"
+    page = b"<!DOCTYPE html><html><body><svg width='4' height='4'></svg></body></html>"
+    assert detection.detecter(page, b"", "page.html") == "html"   # une page qui contient un dessin reste une page

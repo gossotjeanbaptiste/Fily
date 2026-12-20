@@ -58,7 +58,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 
 | Famille   | Entrées                                                     | Sorties                                        |
 |-----------|-------------------------------------------------------------|------------------------------------------------|
-| Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS         | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
+| Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS, SVG, PSD, JXL, RAW (DNG, CR2, CR3, NEF, ARW) | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
 | Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA                     | MP3, WAV, FLAC, OGG, M4A                       |
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
 | Données   | CSV, JSON, XLSX                                              | CSV, JSON, XLSX                                |
@@ -187,7 +187,8 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   (Apache 2.0), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
   [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),
-  [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (le moteur PDF de Chrome),
+  [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (le moteur PDF de Chrome), [resvg-py](https://github.com/baseplate-admin/resvg-py) (SVG),
+  [imagecodecs](https://github.com/cgohlke/imagecodecs) (JPEG XL), [rawpy](https://github.com/letmaik/rawpy) et LibRaw (photos RAW, LGPL-2.1),
   [Markdown](https://python-markdown.github.io/) et la police [Geist](https://vercel.com/font), chacun sous sa
   propre licence.
 - Le texte de toutes ces licences est dans [`licences/`](licences/LISEZMOI.md), installé avec Fily et accessible

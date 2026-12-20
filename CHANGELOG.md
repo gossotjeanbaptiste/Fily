@@ -6,6 +6,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ## Non publié
 
 ### Ajouté
+- Images en entrée : SVG, PSD (son image aplatie), JPEG XL et photos RAW (DNG, CR2, CR3, NEF, ARW, développées avec la balance des blancs de l'appareil), reconnus à leur contenu et convertis vers toutes les sorties images.
 - PDF en entrée : chaque page en PNG, JPG ou WEBP (un .zip au-delà d'une page), son texte en TXT, ou un Word qui garde le texte et les paragraphes mais pas la mise en page (indiqué sous le nom du fichier). Un PDF protégé par mot de passe ou sans texte (scan) donne un message clair.
 
 ## [0.9.0] - 2026-12-20

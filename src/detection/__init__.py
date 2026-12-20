@@ -5,7 +5,8 @@ archives ZIP dont la liste des fichiers est à la fin) disent ce qu'il est. Exem
     PNG  89 50 4E 47 (« .PNG »)      JPG  FF D8 FF            GIF  « GIF89a »        PDF  « %PDF »
     ZIP  « PK\x03\x04 »             (XLSX, DOCX : des ZIP qui contiennent xl/ ou word/)
     OGG  « OggS »                    FLAC « fLaC »            MP3  « ID3 » ou FF FB  WAV/AVI/WEBP « RIFF »
-    MP4, MOV, M4A, HEIC, AVIF : « ftyp » à l'octet 4, suivi d'une marque (isom, qt, M4A, heic, avif…)
+    MP4, MOV, M4A, HEIC, AVIF, CR3 : « ftyp » à l'octet 4, suivi d'une marque (isom, qt, M4A, heic, avif, crx…)
+    PSD  « 8BPS »                    JXL  FF 0A ou « JXL »    TIFF « II*\0 » (et les RAW DNG, CR2, NEF, ARW qui en ont la forme)
 Le texte (CSV, JSON, Markdown) n'a pas de signature : il est reconnu à sa forme, l'extension ne servant qu'à
 départager (un CSV et un texte brut peuvent se ressembler).
 """
@@ -20,6 +21,7 @@ NON_PRIS_EN_CHARGE = {
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par detection.nom
 from ._riff import _riff  # noqa: E402,F401
+from ._tiff import _tiff  # noqa: E402,F401
 from ._iso_bmff import _iso_bmff  # noqa: E402,F401
 from ._ebml import _ebml  # noqa: E402,F401
 from ._ogg import _ogg  # noqa: E402,F401

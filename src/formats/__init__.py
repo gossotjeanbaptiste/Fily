@@ -9,7 +9,8 @@ except ImportError:
 from PIL import features
 
 ENTREES = {
-    "image": {"png", "jpg", "jpeg", "webp", "bmp", "gif", "tif", "tiff", "ico", "dds"}   # dds : textures de jeux vidéo
+    "image": {"png", "jpg", "jpeg", "webp", "bmp", "gif", "tif", "tiff", "ico", "dds",   # dds : textures de jeux vidéo
+              "svg", "psd", "jxl", "dng", "cr2", "cr3", "nef", "arw"}   # vectoriel, Photoshop, JPEG XL, photos RAW
              | ({"heic", "heif"} if HEIF else set())
              | ({"avif"} if features.check("avif") else set()),
     "audio": {"mp3", "wav", "flac", "ogg", "m4a", "aac", "opus", "wma"},
