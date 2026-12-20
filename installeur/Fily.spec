@@ -2,6 +2,7 @@
 # Compilation de Fily.exe (dossier dist/Fily/) :
 #     python -m PyInstaller installeur/Fily.spec --noconfirm
 # Le .msi est ensuite fabriqué à partir de ce dossier par WiX (installeur/Fily.wxs).
+import sys
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, collect_submodules
@@ -17,15 +18,20 @@ a = Analysis(
           + collect_data_files("imageio_ffmpeg")           # ffmpeg.exe embarqué (audio / vidéo)
           + collect_data_files("docx")                     # modèle de document Word vide
           + collect_data_files("pypdfium2_raw")            # version de pdfium (PDF en entrée)
+          + collect_data_files("rawpy")                    # photos RAW (LibRaw)
           + collect_data_files("xhtml2pdf") + collect_data_files("reportlab"),   # CSS par défaut et polices du PDF
     binaries=collect_dynamic_libs("pillow_heif")           # photos HEIC d'iPhone
              + collect_dynamic_libs("pypdfium2_raw")       # pdfium.dll (PDF en entrée)
+             + collect_dynamic_libs("rawpy") + collect_dynamic_libs("imagecodecs") + collect_dynamic_libs("resvg_py")   # RAW, JPEG XL, SVG
+             # Python 3.15 : les modules « abi3t » (resvg-py) chargent python3t.dll, rangée à part ; absente en 3.12
+             + [(str(p), ".") for p in (Path(sys.base_prefix) / "abi3t-compat").glob("python3t.dll")]
              + [(str(RACINE / "outils" / "yt-dlp.exe"), "."),    # liens vidéo (python installeur/recuperer_yt_dlp.py)
                 (str(RACINE / "build" / "fily-unreal" / "fily-unreal.exe"), ".")],   # assets Unreal (dotnet publish outils-unreal)
     # modules chargés par leur nom (PyInstaller ne les voit pas) : extensions Markdown, codes-barres de reportlab (PDF)
-    hiddenimports=["pillow_heif", "openpyxl", "pystray._win32"] + collect_submodules("markdown.extensions")
+    hiddenimports=["pillow_heif", "openpyxl", "pystray._win32", "resvg_py", "rawpy", "imagecodecs._jpegxl", "imagecodecs._shared",
+                                                                 "imagecodecs._shared_cython", "imagecodecs.imagecodecs"] + collect_submodules("markdown.extensions")
                   + collect_submodules("reportlab.graphics.barcode"),
-    excludes=["tkinter", "pytest", "IPython", "numpy"],
+    excludes=["tkinter", "pytest", "IPython"],   # numpy : rawpy et imagecodecs en ont besoin
     noarchive=False,
 )
 pyz = PYZ(a.pure)

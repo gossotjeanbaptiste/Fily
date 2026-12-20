@@ -8,7 +8,7 @@ FORMATS_PIL = {"jpg": "JPEG", "tiff": "TIFF", "ico": "ICO", "avif": "AVIF"}
 
 def convertir_image(source, sortie, cible):
     try:
-        im = Image.open(source)
+        im = images._ouvrir(source)
         im.load()
     except Exception as e:
         raise conversion.ErreurConversion("Image illisible ou endommagée.") from e

@@ -139,6 +139,16 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "imagecodecs",
+  "version": "2026.11.11",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/cgohlke/imagecodecs",
+  "fichiers": [
+   "python/imagecodecs-2026.11.11.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "imageio-ffmpeg",
   "version": "0.8.2",
   "licence": "BSD-2-Clause",
@@ -195,6 +205,16 @@
   "projet": "https://github.com/pallets/markupsafe/",
   "fichiers": [
    "python/MarkupSafe-3.0.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "numpy",
+  "version": "2.5.5",
+  "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+  "projet": "https://numpy.org",
+  "fichiers": [
+   "python/numpy-2.5.5.txt"
   ]
  },
  {
@@ -269,12 +289,32 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "rawpy",
+  "version": "0.28.0",
+  "licence": "MIT",
+  "projet": "https://github.com/letmaik/rawpy",
+  "fichiers": [
+   "python/rawpy-0.28.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "reportlab",
   "version": "5.1.3",
   "licence": "BSD",
   "projet": "https://www.reportlab.com/",
   "fichiers": [
    "python/reportlab-5.1.3.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "resvg_py",
+  "version": "0.5.0",
+  "licence": "voir le texte",
+  "projet": "https://github.com/baseplate-admin/resvg-py",
+  "fichiers": [
+   "python/resvg_py-0.5.0.txt"
   ]
  },
  {
