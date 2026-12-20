@@ -19,6 +19,7 @@ ENTREES = {
     "document": {"md", "markdown", "txt", "html", "htm", "docx"},
     "pdf": {"pdf"},
     "email": {"eml", "msg"},
+    "bureautique": {"doc", "odt", "rtf", "pptx", "odp"},   # par un LibreOffice installé
     "unreal": {"uasset", "umap"},   # assets de jeux Unreal Engine (fily-unreal.exe)
 }
 _AUDIO = ["mp3", "wav", "flac", "ogg", "m4a"]
@@ -28,7 +29,8 @@ SORTIES = {
     "video": ["mp4", "webm", "mkv", "mov", "avi", "gif"] + _AUDIO,
     "data": ["csv", "json", "xlsx"],
     "document": ["html", "pdf", "docx", "md", "txt"],   # page HTML avec son style, PDF, Word, Markdown, texte brut
-    "email": ["html", "pdf", "txt"],   # en-têtes, corps et liste des pièces jointes
+    "email": ["html", "pdf", "txt"],
+    "bureautique": ["pdf", "png", "jpg", "webp"],   # PDF, ou ses pages en images   # en-têtes, corps et liste des pièces jointes
     "pdf": ["png", "jpg", "webp", "txt", "docx"],   # une image par page, son texte, un Word sans la mise en page
     "unreal": ["auto"],   # selon le contenu : texture en PNG, modèle en GLB, son en WAV, le reste en JSON
 }

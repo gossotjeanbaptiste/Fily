@@ -1,5 +1,6 @@
 import detection
 import formats
+from conversion import bureautique
 
 
 def _decrire(ext, nom):
@@ -10,7 +11,7 @@ def _decrire(ext, nom):
     mauvaise = bool(ext) and formats.SYNONYMES.get(declare, declare) != ext
     cibles = ([ext] if mauvaise else []) + (formats.cibles(ext) if ext else [])
     if cibles:
-        erreur = None
+        erreur = bureautique.ABSENT if formats.famille(ext) == "bureautique" and not bureautique.soffice_exe() else None
     elif ext:
         erreur = f"Format non pris en charge par Fily ({detection.NON_PRIS_EN_CHARGE.get(ext, ext.upper())})."
     else:
