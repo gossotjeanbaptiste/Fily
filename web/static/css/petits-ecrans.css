@@ -1,0 +1,23 @@
+/* Adaptations aux fenêtres étroites (communes à toutes les pages). */
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+@media (max-width: 760px) {
+  .top { padding: 0 16px; } .layout { padding: 24px 16px 48px; }
+  .icon-btn span:not(.sr) { display: none; }
+  .drop { flex-wrap: wrap; } .drop .btn { margin-left: 0; }
+  .list-head { flex-wrap: wrap; } .tools { margin-left: 0; width: 100%; } .tools .btn { flex: 1; }
+  .row { grid-template-columns: 44px minmax(0, 1fr) auto; row-gap: 10px; }
+  .row .to { grid-column: 2; } .row .state { grid-column: 2 / 4; grid-row: 3; } .row .act { grid-column: 3; grid-row: 1; }
+  .row.from-link { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.from-link .to { grid-column: 2 / 4; }
+  .row.ident { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.ident .verdict { grid-column: 2 / 4; grid-row: 2; }
+  .pages { margin-left: 8px; } .pages a { padding: 0 9px; } .pages .long { display: none; }
+  .group { flex-wrap: wrap; } .row.in-group { padding-left: 20px; }
+  .panel.jeu { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) { .top { gap: 8px; } }
+@media (max-width: 640px) {   /* onglets en icônes seules ; le nom reste lu (clip, pas display: none) */
+  .pages a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pages a { padding: 0 11px; }
+}

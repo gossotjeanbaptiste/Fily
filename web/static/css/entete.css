@@ -1,0 +1,25 @@
+/* Barre du haut et ouverture plein écran de Fily. */
+/* barre du haut */
+.top { height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 28px; border-bottom: 1px solid var(--line);
+  background: rgba(13, 14, 18, .45); backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+.mark { width: 28px; height: 28px; }
+/* ouverture de Fily, plein écran (une fois par onglet) : la feuille se pose, ses deux flèches arrivent en sens
+   opposé comme une conversion, le nom apparaît, puis l'écran s'efface sur la page. Absente avec « mouvement réduit ». */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px;
+  background: radial-gradient(40vmax 40vmax at 50% 45%, rgba(217, 70, 239, .16), transparent 70%), var(--bg);
+  cursor: pointer; animation: intro-part .45s var(--ease) 1.3s forwards; }
+.intro .mark { width: 112px; height: 112px; filter: drop-shadow(0 18px 40px rgba(217, 70, 239, .35));
+  animation: intro-zoom .45s var(--ease) 1.3s forwards; }
+.intro .feuille { transform-box: view-box; transform-origin: 16px 16px; animation: feuille-pose .55s var(--ease) backwards; }
+.intro .vers-droite { animation: fleche-droite .45s var(--ease) .35s backwards; }
+.intro .vers-gauche { animation: fleche-gauche .45s var(--ease) .45s backwards; }
+.intro-nom { font-size: 44px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); animation: intro-nom .5s var(--ease) .6s backwards; }
+@keyframes feuille-pose { from { opacity: 0; transform: scale(.55) rotate(-10deg); } }
+@keyframes fleche-droite { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes fleche-gauche { from { opacity: 0; transform: translateX(8px); } }
+@keyframes intro-nom { from { opacity: 0; transform: translateY(10px); } }
+@keyframes intro-zoom { to { transform: scale(1.15); } }
+@keyframes intro-part { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+.brand small { font-weight: 500; font-size: 12px; color: var(--faint); }
