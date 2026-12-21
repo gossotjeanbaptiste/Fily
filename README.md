@@ -65,6 +65,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
 | E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
 | Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page)       |
+| 3D        | STL, 3MF, OBJ, PLY, GLB, OFF                                 | STL, 3MF, OBJ, GLB, PLY                        |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
@@ -77,6 +78,9 @@ paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale 
 
 Un e-mail devient une page avec son sujet, son expéditeur, ses destinataires, sa date et son corps ; ses pièces jointes
 sont listées, pas converties. La page HTML n'exécute aucun script et ne charge rien d'Internet (pas de pixel espion).
+
+Un modèle 3D garde sa géométrie ; vers STL ou PLY, les objets d'une scène sont fusionnés. Les matériaux et textures
+rangés à côté d'un OBJ ne sont pas lus : Fily ne lit que le fichier déposé.
 
 Les documents bureautiques (Word ancien, OpenDocument, RTF, PowerPoint) passent par [LibreOffice](https://www.libreoffice.org),
 s'il est installé sur le PC : Fily ne l'embarque pas et ne le télécharge pas. Chaque conversion se fait sans fenêtre, avec
@@ -199,7 +203,8 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),
   [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (le moteur PDF de Chrome), [resvg-py](https://github.com/baseplate-admin/resvg-py) (SVG),
   [imagecodecs](https://github.com/cgohlke/imagecodecs) (JPEG XL), [xlrd](https://github.com/python-excel/xlrd) (XLS),
-  [olefile](https://github.com/decalage2/olefile) (e-mails Outlook), [rawpy](https://github.com/letmaik/rawpy) et LibRaw (photos RAW, LGPL-2.1),
+  [olefile](https://github.com/decalage2/olefile) (e-mails Outlook), [trimesh](https://github.com/mikedh/trimesh) et
+  [networkx](https://github.com/networkx/networkx) (modèles 3D), [rawpy](https://github.com/letmaik/rawpy) et LibRaw (photos RAW, LGPL-2.1),
   [Markdown](https://python-markdown.github.io/) et la police [Geist](https://vercel.com/font), chacun sous sa
   propre licence.
 - Le texte de toutes ces licences est dans [`licences/`](licences/LISEZMOI.md), installé avec Fily et accessible

@@ -25,6 +25,7 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | lxml | 6.2.1 | BSD-3-Clause | `python/lxml-6.2.1.txt` |
 | Bibliothèques Python | Markdown | 3.11.4 | BSD-3-Clause | `python/Markdown-3.11.4.txt` |
 | Bibliothèques Python | MarkupSafe | 3.0.4 | BSD-3-Clause | `python/MarkupSafe-3.0.4.txt` |
+| Bibliothèques Python | networkx | 3.7 | BSD-3-Clause | `python/networkx-3.7.txt` |
 | Bibliothèques Python | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | `python/numpy-2.5.5.txt` |
 | Bibliothèques Python | olefile | 0.47 | BSD | `python/olefile-0.47.txt` |
 | Bibliothèques Python | openpyxl | 3.1.5 | MIT | `python/openpyxl-3.1.5.txt` |
@@ -40,6 +41,7 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | six | 1.17.0 | MIT | `python/six-1.17.0.txt` |
 | Bibliothèques Python | svglib | 2.5.0 | LGPL-3.0-or-later | `python/svglib-2.5.0.txt` |
 | Bibliothèques Python | tinycss2 | 1.5.1 | BSD | `python/tinycss2-1.5.1.txt` |
+| Bibliothèques Python | trimesh | 5.2.5 | The MIT License (MIT) | `python/trimesh-5.2.5.txt` |
 | Bibliothèques Python | typing_extensions | 4.16.0 | PSF-2.0 | `python/typing_extensions-4.16.0.txt` |
 | Bibliothèques Python | webencodings | 0.6.1 | BSD | `python/webencodings-0.6.1.txt` |
 | Bibliothèques Python | Werkzeug | 3.1.9 | BSD-3-Clause | `python/Werkzeug-3.1.9.txt` |

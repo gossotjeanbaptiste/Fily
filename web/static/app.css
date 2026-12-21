@@ -11,7 +11,7 @@
   --acc: #8B83FF; --acc-ink: #0D0E12; --acc-soft: rgba(139, 131, 255, .14);
   --glow: linear-gradient(90deg, #8B83FF, #D946EF 45%, #FB923C 85%, #FACC15);
   --ok: #3DD68C; --err: #FF7272; --warn: #F5B547;
-  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C; --document: #F07AD8; --pdf: #4FD1C5; --email: #E8C468; --bureautique: #9BB0C9; --unreal: #B794F6;
+  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C; --document: #F07AD8; --pdf: #4FD1C5; --email: #E8C468; --bureautique: #9BB0C9; --modele3d: #A3D977; --unreal: #B794F6;
   --r: 10px; --r-lg: 14px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -120,7 +120,7 @@ h2 { font-size: 14px; font-weight: 650; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .row[data-family="image"] { --fam: var(--image); } .row[data-family="audio"] { --fam: var(--audio); }
 .row[data-family="video"] { --fam: var(--video); } .row[data-family="data"] { --fam: var(--data); }
-.row[data-family="document"] { --fam: var(--document); } .row[data-family="pdf"] { --fam: var(--pdf); } .row[data-family="email"] { --fam: var(--email); } .row[data-family="bureautique"] { --fam: var(--bureautique); } .row { --fam: var(--faint); }
+.row[data-family="document"] { --fam: var(--document); } .row[data-family="pdf"] { --fam: var(--pdf); } .row[data-family="email"] { --fam: var(--email); } .row[data-family="bureautique"] { --fam: var(--bureautique); } .row[data-family="modele3d"] { --fam: var(--modele3d); } .row { --fam: var(--faint); }
 .file { display: grid; min-width: 0; }
 .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .meta { color: var(--mute); font-size: 13px; }
@@ -507,3 +507,16 @@ select option { background: #1B1E26; }
   .compr-liste li { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "fmt jauge" "perte perte" "texte texte"; }
   .guide span { display: none; }
 }
+
+/* page Formats : tableau de tous les formats */
+.tous-formats { padding: 18px 22px 8px; }
+.tous-formats h2 { font-size: 16px; margin-bottom: 4px; }
+.tous-formats > p { color: var(--mute); font-size: 13px; margin-bottom: 10px; }
+.tous-formats table { width: 100%; border-collapse: collapse; }
+.tous-formats th, .tous-formats td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-top: 1px solid var(--line); }
+.tous-formats thead th { border-top: 0; color: var(--faint); font-size: 12px; font-weight: 500; padding-top: 0; }
+.tous-formats tbody th { white-space: nowrap; font-size: 14px; }
+.tous-formats tbody th i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--fam); margin-right: 8px; }
+.tous-formats td .chip { margin: 0 4px 4px 0; color: var(--fam); background: color-mix(in srgb, var(--fam) 12%, transparent); border-color: color-mix(in srgb, var(--fam) 30%, transparent); }
+.tous-formats .note { color: var(--faint); font-size: 12px; margin-left: 4px; }
+.layout[data-page="compression"] .work > .tous-formats { grid-column: 1 / -1; }

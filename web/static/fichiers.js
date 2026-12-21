@@ -51,6 +51,7 @@ function detect(file) {
   fd.append("debut", file.slice(0, ECHANTILLON));
   fd.append("fin", file.slice(Math.max(ECHANTILLON, file.size - ECHANTILLON)));
   fd.append("name", file.name);
+  fd.append("taille", file.size);   // un STL binaire ne se reconnaît qu'à sa taille
   return api("/api/detect", { method: "POST", body: fd });
 }
 

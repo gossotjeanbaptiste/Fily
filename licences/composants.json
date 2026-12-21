@@ -209,6 +209,16 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "networkx",
+  "version": "3.7",
+  "licence": "BSD-3-Clause",
+  "projet": "https://networkx.org/",
+  "fichiers": [
+   "python/networkx-3.7.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "numpy",
   "version": "2.5.5",
   "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
@@ -355,6 +365,16 @@
   "projet": "https://www.courtbouillon.org/tinycss2",
   "fichiers": [
    "python/tinycss2-1.5.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "trimesh",
+  "version": "5.2.5",
+  "licence": "The MIT License (MIT)",
+  "projet": "https://github.com/mikedh/trimesh",
+  "fichiers": [
+   "python/trimesh-5.2.5.txt"
   ]
  },
  {

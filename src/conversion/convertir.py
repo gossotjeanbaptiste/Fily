@@ -2,7 +2,7 @@ from pathlib import Path
 
 import conversion
 import formats
-from conversion import bureautique, courriels, documents, donnees, images, media, pdf, unreal
+from conversion import bureautique, courriels, documents, donnees, images, media, modeles3d, pdf, unreal
 
 
 def convertir(source, cible, dossier, progression=lambda fraction: None, **reglages):
@@ -22,6 +22,8 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
         sortie = unreal.convertir_unreal(source, dossier, **reglages)
     elif fam in ("audio", "video"):
         media.convertir_media(source, sortie, cible, progression, reglages.get("pistes"))
+    elif fam == "modele3d":
+        modeles3d.convertir_modele3d(source, sortie, cible)
     elif fam == "bureautique":
         sortie = bureautique.convertir_bureautique(source, sortie, cible, progression)
     elif fam == "pdf":

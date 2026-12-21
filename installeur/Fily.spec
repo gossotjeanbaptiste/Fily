@@ -19,6 +19,7 @@ a = Analysis(
           + collect_data_files("docx")                     # modèle de document Word vide
           + collect_data_files("pypdfium2_raw")            # version de pdfium (PDF en entrée)
           + collect_data_files("rawpy")                    # photos RAW (LibRaw)
+          + collect_data_files("trimesh")                  # modèles 3D (schémas et réglages de trimesh)
           + collect_data_files("xhtml2pdf") + collect_data_files("reportlab"),   # CSS par défaut et polices du PDF
     binaries=collect_dynamic_libs("pillow_heif")           # photos HEIC d'iPhone
              + collect_dynamic_libs("pypdfium2_raw")       # pdfium.dll (PDF en entrée)
@@ -30,7 +31,8 @@ a = Analysis(
     # modules chargés par leur nom (PyInstaller ne les voit pas) : extensions Markdown, codes-barres de reportlab (PDF)
     hiddenimports=["pillow_heif", "openpyxl", "pystray._win32", "resvg_py", "rawpy", "imagecodecs._jpegxl", "imagecodecs._shared",
                                                                  "imagecodecs._shared_cython", "imagecodecs.imagecodecs"] + collect_submodules("markdown.extensions")
-                  + collect_submodules("reportlab.graphics.barcode"),
+                  + collect_submodules("reportlab.graphics.barcode")
+                  + collect_submodules("trimesh.exchange") + ["networkx"],   # formats 3D chargés à la demande ; 3MF
     excludes=["tkinter", "pytest", "IPython"],   # numpy : rawpy et imagecodecs en ont besoin
     noarchive=False,
 )
