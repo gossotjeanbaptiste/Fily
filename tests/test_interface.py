@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-CONVERSION = Path(__file__).resolve().parent.parent / "web" / "static" / "conversion.js"
+CONVERSION = Path(__file__).resolve().parent.parent / "web" / "static" / "js" / "convertir" / "conversion.js"
 
 ESSAI = r"""
 const vm = require("vm"), fs = require("fs");

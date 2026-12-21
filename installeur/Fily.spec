@@ -41,7 +41,7 @@ exe = EXE(
     pyz, a.scripts, [],
     exclude_binaries=True,
     name="Fily",
-    icon=str(RACINE / "web" / "static" / "favicon.ico"),
+    icon=str(RACINE / "web" / "static" / "img" / "favicon.ico"),
     console=False,         # pas de fenêtre noire : Fily s'ouvre dans le navigateur, « Quitter » l'arrête
     upx=False,
 )

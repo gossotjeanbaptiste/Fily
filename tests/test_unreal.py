@@ -155,7 +155,7 @@ def test_page_unreal_dans_l_interface():
     client = creer_app().test_client()
     html = client.get("/", base_url=LOCAL).get_data(as_text=True)
     assert 'data-page="unreal"' in html and 'href="#unreal"' in html and 'value="GAME_UE5_4" selected' in html
-    assert 'src="/static/unreal.js"' in html and client.get("/static/unreal.js", base_url=LOCAL).status_code == 200
+    assert 'src="/static/js/pages/unreal.js"' in html and client.get("/static/js/pages/unreal.js", base_url=LOCAL).status_code == 200
     assert "—" not in html and "·" not in html
 
 

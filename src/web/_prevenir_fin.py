@@ -33,7 +33,7 @@ def _prevenir_fin(tache):
     if tache.get("page") == "lien":
         titre = {"done": "Fily : vidéo récupérée", "error": "Fily : le téléchargement a échoué"}.get(tache["status"])
     env = {**os.environ, "FILY_TITRE": titre or "Fily", "FILY_NOM": tache["name"], "FILY_URL": fily.URL,
-           "FILY_ICONE": str(fily.WEB / "static" / "favicon.ico")}
+           "FILY_ICONE": str(fily.WEB / "static" / "img" / "favicon.ico")}
     try:
         subprocess.Popen(["powershell", "-NoProfile", "-NonInteractive", "-Command", SCRIPT], env=env,
                          creationflags=media.SANS_FENETRE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
