@@ -10,4 +10,5 @@ def detecter():
     debut = request.files["debut"].read(detection.TAILLE) if "debut" in request.files else b""
     fin = request.files["fin"].read(detection.TAILLE) if "fin" in request.files else b""
     nom = request.form.get("name", "")
-    return jsonify(web._decrire(detection.detecter(debut, fin, nom), nom))
+    taille = request.form.get("taille", "")
+    return jsonify(web._decrire(detection.detecter(debut, fin, nom, int(taille) if taille.isdigit() else None), nom))

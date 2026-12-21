@@ -9,4 +9,4 @@ def detecter_fichier(chemin, nom):
         taille = f.tell()
         f.seek(max(taille - detection.TAILLE, len(debut)))
         fin = f.read()
-    return detection.detecter(debut, fin, nom)
+    return detection.detecter(debut, fin, nom, taille)

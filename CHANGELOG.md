@@ -5,6 +5,10 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Famille 3D : STL (binaire ou texte), 3MF, OBJ, PLY, GLB et OFF vers STL, 3MF, OBJ, GLB ou PLY. Le STL binaire, sans signature, est reconnu à sa taille.
+- Page Formats : un tableau de tous les formats que Fily lit et produit, famille par famille, tiré directement du serveur, et une section 3D.
+
 ## [1.0.0] - 2026-12-20
 
 ### Ajouté
