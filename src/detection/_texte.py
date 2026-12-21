@@ -21,6 +21,10 @@ def _texte(debut, nom, tronque=False):
         return "svg"   # dessin vectoriel : du XML dont la racine est <svg>
     if detection._ressemble_eml(texte):
         return "eml"
+    if (debut_texte.startswith("solid") and "facet" in texte[:4096].lower()):
+        return "stl"   # STL texte
+    if detection._ressemble_obj(texte):
+        return "obj"
     if declare == "md":
         return "md"
     if declare == "csv" and texte.lstrip()[:1] not in "{[":  # CSV d'une seule colonne : rien ne le distingue du texte

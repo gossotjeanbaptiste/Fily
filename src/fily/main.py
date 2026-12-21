@@ -14,7 +14,7 @@ def main():
     if sys.stdout is None:  # exécutable sans console : Flask/werkzeug écrivent sur stdout
         sys.stdout = sys.stderr = open(os.devnull, "w")
     import icone_tache
-    icone_tache.demarrer(fily.URL, fily.WEB / "static" / "favicon.ico")  # près de l'horloge : Fily tourne, dès maintenant
+    icone_tache.demarrer(fily.URL, fily.WEB / "static" / "img" / "favicon.ico")  # près de l'horloge : Fily tourne, dès maintenant
     import mise_a_jour
     if mise_a_jour.au_demarrage():  # nouvelle version téléchargée et vérifiée : l'installeur relancera Fily
         icone_tache.arreter()

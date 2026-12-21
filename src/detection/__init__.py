@@ -30,6 +30,8 @@ from ._zip import _zip  # noqa: E402,F401
 from ._ole import _ole  # noqa: E402,F401
 from ._mpeg import _mpeg  # noqa: E402,F401
 from ._binaire import _binaire  # noqa: E402,F401
+from ._stl_binaire import _stl_binaire  # noqa: E402,F401
+from ._ressemble_obj import _ressemble_obj  # noqa: E402,F401
 from ._decoder_texte import _decoder_texte  # noqa: E402,F401
 from ._ressemble_csv import _ressemble_csv  # noqa: E402,F401
 from ._ressemble_eml import _ressemble_eml  # noqa: E402,F401

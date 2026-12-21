@@ -13,4 +13,6 @@ imagecodecs>=2024.1    # JPEG XL en entrée (libjxl)
 rawpy>=0.24            # photos RAW en entrée (LibRaw)
 xlrd>=2.0              # anciens classeurs Excel (.xls)
 olefile>=0.46          # e-mails Outlook (.msg)
+trimesh>=4.0           # modèles 3D
+networkx>=3.0          # 3MF (utilisé par trimesh)
 pystray>=0.19          # icône près de l'horloge (Ouvrir, Quitter)

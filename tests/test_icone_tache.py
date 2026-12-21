@@ -41,7 +41,7 @@ def test_menu_ouvrir_et_quitter(faux_pystray, monkeypatch):
     monkeypatch.setattr(icone_tache.os, "_exit", fermes.append)
     monkeypatch.setattr(icone_tache, "atexit", types.SimpleNamespace(_run_exitfuncs=lambda: fermes.append("nettoyage")))
 
-    icone_tache.demarrer(fily.URL, fily.WEB / "static" / "favicon.ico")
+    icone_tache.demarrer(fily.URL, fily.WEB / "static" / "img" / "favicon.ico")
     ouvrir, quitter = faux_pystray["menu"]
     assert (faux_pystray["titre"], ouvrir.texte, quitter.texte) == ("Fily", "Ouvrir Fily", "Quitter Fily")
     assert ouvrir.default and faux_pystray["ordre"] == ["lancée"]
@@ -56,7 +56,7 @@ def test_menu_ouvrir_et_quitter(faux_pystray, monkeypatch):
 
 def test_sans_pystray_fily_demarre_quand_meme(monkeypatch):
     monkeypatch.setitem(sys.modules, "pystray", None)   # import pystray -> ImportError
-    assert icone_tache.demarrer(fily.URL, fily.WEB / "static" / "favicon.ico") is None
+    assert icone_tache.demarrer(fily.URL, fily.WEB / "static" / "img" / "favicon.ico") is None
     icone_tache.arreter()   # rien à retirer : pas d'erreur
 
 

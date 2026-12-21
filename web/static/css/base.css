@@ -1,0 +1,44 @@
+/* Polices, couleurs, lueurs d'ambiance et entrée des blocs. */
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --bg: #0D0E12; --surface: rgba(21, 23, 29, .78); --surface-2: rgba(32, 35, 45, .8); --raise: #232733; --line: #262A35; --line-2: #333847;
+  --ink: #ECEDF1; --mute: #9CA1AE; --faint: #6E7383;
+  --acc: #8B83FF; --acc-ink: #0D0E12; --acc-soft: rgba(139, 131, 255, .14);
+  --glow: linear-gradient(90deg, #8B83FF, #D946EF 45%, #FB923C 85%, #FACC15);
+  --ok: #3DD68C; --err: #FF7272; --warn: #F5B547;
+  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C; --document: #F07AD8; --pdf: #4FD1C5; --email: #E8C468; --bureautique: #9BB0C9; --modele3d: #A3D977; --unreal: #B794F6;
+  --r: 10px; --r-lg: 14px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body { margin: 0; font: 14px/1.5 Geist, "Segoe UI", system-ui, sans-serif; color: var(--ink); min-height: 100vh;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+/* lueurs d'ambiance (violet/magenta en haut à gauche, jaune/orangé en bas à droite) : deux couches fixes qui dérivent
+   lentement, à des rythmes différents, derrière tout (comme LMAgent) */
+body::before, body::after { content: ""; position: fixed; inset: -12vmax; z-index: -1; pointer-events: none; }
+body::before { background: radial-gradient(60vw 55vh at 12% 10%, rgba(217, 70, 239, .34), transparent 70%),
+                           radial-gradient(55vw 45vh at 50% 2%, rgba(124, 92, 255, .30), transparent 70%);
+  animation: derive-1 40s ease-in-out infinite alternate; }
+body::after { background: radial-gradient(55vw 60vh at 88% 90%, rgba(251, 146, 60, .30), transparent 70%),
+                          radial-gradient(40vw 40vh at 64% 96%, rgba(250, 204, 21, .20), transparent 70%);
+  animation: derive-2 55s ease-in-out infinite alternate; }
+@keyframes derive-1 { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.1); } }
+@keyframes derive-2 { to { transform: translate3d(-5vmax, -4vmax, 0) scale(1.08) rotate(6deg); } }
+
+/* entrée des blocs en cascade (classe et --i posées par cascade(), effets.js) ; « backwards » : rien ne reste après */
+@keyframes entree { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+.entre { animation: entree .45s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+::selection { background: var(--acc); color: var(--acc-ink); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+* { scrollbar-color: var(--line-2) transparent; }
+h1, h2, p { margin: 0; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

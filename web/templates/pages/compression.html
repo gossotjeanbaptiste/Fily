@@ -3,6 +3,15 @@
     <h1 id="titre-compression">Quel format choisir ?</h1>
     <p class="lead">Le format qui rend un fichier le plus léger, et ce qu'on y perd en échange. Dans chaque famille, les formats vont du plus léger au plus lourd : plus la barre est remplie, plus le fichier est compressé.</p>
 
+    <section class="panel tous-formats" aria-labelledby="titre-tous-formats">
+      <h2 id="titre-tous-formats">Tous les formats de Fily</h2>
+      <p>Ce que Fily sait lire, et ce qu'il peut en faire. Il reconnaît chaque fichier à son contenu, même mal nommé.</p>
+      <table id="tous-formats">
+        <thead><tr><th scope="col">Famille</th><th scope="col">Fily lit</th><th scope="col">Fily produit</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
     <div class="panel compr-bases">
       <div class="compr-carte">
         <h2>Sans perte</h2>
@@ -24,6 +33,7 @@
         <li><b>Une vidéo</b> : MP4, lu partout ; MKV pour garder toutes les langues et les sous-titres.</li>
         <li><b>Un tableau</b> : XLSX pour le plus léger, CSV pour l'ouvrir avec n'importe quoi.</li>
         <li><b>Un PDF ou un document bureautique</b> : PNG pour des pages nettes, TXT pour en reprendre le texte.</li>
+        <li><b>Un modèle 3D</b> : 3MF pour l'imprimer, STL pour l'ouvrir partout, GLB pour l'afficher.</li>
         <li><b>Un e-mail</b> : PDF pour l'archiver, HTML pour le relire tel qu'il a été écrit.</li>
       </ul>
     </div>
@@ -112,6 +122,23 @@
         <li><span class="fmts"><span class="chip">PNG</span></span><span class="jauge" role="img" style="--n: 1" aria-label="Compression : 1 sur 5"></span><span class="perte sans">sans perte</span>
           <p>Chaque page en image nette au pixel près. <span class="cout">En échange : plusieurs fois plus lourd qu'en JPG ou WEBP.</span></p></li>
       </ul>
+    </section>
+
+    <section class="panel compr-famille" style="--fam: var(--modele3d)" aria-labelledby="compr-3d">
+      <h2 id="compr-3d"><i></i>Modèles 3D</h2>
+      <ul class="compr-liste">
+        <li><span class="fmts"><span class="chip">GLB</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Un ou plusieurs objets avec leurs couleurs, dans un seul fichier binaire : le format du web et des visionneuses. <span class="cout">En échange : peu lu par les logiciels d'impression 3D.</span></p></li>
+        <li><span class="fmts"><span class="chip">3MF</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Le format moderne de l'impression 3D (PrusaSlicer, Bambu Studio, Cura) : compressé, en millimètres, objets séparés. <span class="cout">En échange : les vieux logiciels ne le connaissent pas.</span></p></li>
+        <li><span class="fmts"><span class="chip">STL</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : 2 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Le format universel de l'impression 3D : tout slicer l'ouvre. <span class="cout">En échange : un seul objet, sans couleur ni unité, et plus lourd que 3MF.</span></p></li>
+        <li><span class="fmts"><span class="chip">PLY</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : 2 sur 5"></span><span class="perte sans">sans perte</span>
+          <p>Pour les scans 3D, garde les couleurs par sommet. <span class="cout">En échange : un seul objet, et peu connu des slicers.</span></p></li>
+        <li><span class="fmts"><span class="chip">OBJ</span></span><span class="jauge" role="img" style="--n: 1" aria-label="Compression : 1 sur 5"></span><span class="perte sans">texte</span>
+          <p>Lu par tous les logiciels 3D (Blender, etc.). <span class="cout">En échange : le plus lourd, et ses matériaux et textures, rangés à côté du fichier, ne sont pas repris par Fily.</span></p></li>
+      </ul>
+      <p class="compr-note">Fily lit aussi les fichiers OFF. Vers STL ou PLY, les objets d'une scène sont fusionnés en un seul.</p>
     </section>
 
     <section class="panel compr-famille" style="--fam: var(--unreal)" aria-labelledby="compr-unreal">

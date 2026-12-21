@@ -309,6 +309,6 @@ def test_page_d_accueil_a_les_deux_pages():
     client = creer_app().test_client()
     html = client.get("/", base_url=LOCAL).get_data(as_text=True)
     assert 'data-page="convertir"' in html and 'data-page="telecharger"' in html and 'href="#telecharger"' in html
-    for js in ("liens.js", "pages.js"):
+    for js in ("js/pages/liens.js", "js/commun/pages.js"):
         assert f'src="/static/{js}"' in html and client.get(f"/static/{js}", base_url=LOCAL).status_code == 200
     assert "—" not in html and "·" not in html
