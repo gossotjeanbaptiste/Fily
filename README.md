@@ -21,6 +21,10 @@
 </p>
 
 <p align="center">
+  <img src=".github/readme/visuel.jpg" alt="Fily : tous tes fichiers, zéro Internet" width="860">
+</p>
+
+<p align="center">
   <img src=".github/readme/convertir.png" alt="La page Convertir de Fily : cinq fichiers convertis" width="860">
 </p>
 
