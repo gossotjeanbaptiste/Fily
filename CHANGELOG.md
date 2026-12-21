@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.1.0] - 2026-12-21
+
 ### Ajouté
 - Famille 3D : STL (binaire ou texte), 3MF, OBJ, PLY, GLB et OFF vers STL, 3MF, OBJ, GLB ou PLY. Le STL binaire, sans signature, est reconnu à sa taille.
 - Page Formats : un tableau de tous les formats que Fily lit et produit, famille par famille, tiré directement du serveur, et une section 3D.
@@ -204,6 +206,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.1.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.1.0
 [1.0.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.0.0
 [0.9.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.9.0
 [0.8.5]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.8.5
