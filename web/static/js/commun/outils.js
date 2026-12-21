@@ -33,7 +33,7 @@ function zipper(ids) {
 function prevenir(titre, nom, debut) {
   if (Date.now() - debut < 30000 || !document.hidden && document.hasFocus()) return;
   if (localStorage.getItem("fily-notifier") === "non" || !("Notification" in window) || Notification.permission !== "granted") return;
-  const n = new Notification(titre, { body: nom, icon: "/static/favicon.ico", tag: nom });
+  const n = new Notification(titre, { body: nom, icon: "/static/img/favicon.ico", tag: nom });
   n.onclick = () => { window.focus(); n.close(); };
 }
 
