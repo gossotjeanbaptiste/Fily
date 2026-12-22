@@ -1,0 +1,105 @@
+"""Encodage des vidéos selon les Paramètres : codec, copie sans réencodage, qualité, carte graphique et son relais."""
+import subprocess
+
+import pytest
+
+import conversion
+import parametres
+from conversion import media
+
+EXE = media.ffmpeg_exe()
+avec_ffmpeg = pytest.mark.skipif(not EXE, reason="ffmpeg absent")
+
+
+def _regler(monkeypatch, codec="h264", carte=False, qualite="equilibree"):
+    valeurs = {**parametres.DEFAUT, "video_codec": codec, "video_carte": carte, "video_qualite": qualite}
+    monkeypatch.setattr(parametres, "lire_parametres", lambda: valeurs)
+    return valeurs
+
+
+@pytest.fixture(scope="module")
+def film(tmp_path_factory):
+    """Une seconde de H.264 avec du son et un sous-titre, en MKV."""
+    d = tmp_path_factory.mktemp("encodage")
+    (d / "st.srt").write_text("1\n00:00:00,000 --> 00:00:00,900\nBonjour\n", encoding="utf-8")
+    subprocess.run([EXE, "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=320x240:rate=25:duration=1", "-f", "lavfi",
+                    "-i", "sine=duration=1", "-i", "st.srt", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "film.mkv"],
+                   check=True, cwd=d)
+    return d / "film.mkv"
+
+
+def _codec(chemin):
+    return media.pistes(EXE, chemin)[0]["codec"]
+
+
+def _image(chemin):
+    """Empreinte du flux vidéo compressé, sans le conteneur."""
+    return subprocess.run([EXE, "-loglevel", "error", "-i", str(chemin), "-map", "0:v:0", "-c", "copy", "-bsf:v",
+                           "h264_mp4toannexb", "-f", "md5", "-"], capture_output=True, text=True, check=True).stdout
+
+
+def test_par_defaut_comme_avant():
+    assert media._essais("h264", "mp4", parametres.DEFAUT) == [
+        ["-c:v", "libx264", "-preset", "fast", "-crf", "23", "-pix_fmt", "yuv420p"]]
+    assert media._essais(None, "mp3", parametres.DEFAUT) == media._essais("h264", "gif", parametres.DEFAUT) == [[]]
+
+
+def test_ordre_des_essais(monkeypatch):
+    r = _regler(monkeypatch, "origine", carte=True)
+    assert [e[1] for e in media._essais("h264", "mp4", r)] == ["copy", "h264_nvenc", "libx264"]
+    assert [e[1] for e in media._essais("h264", "mp4", r, "subtitles=x")] == ["h264_nvenc", "libx264"]   # incrusté : pas de copie
+    assert [e[1] for e in media._essais("h264", "webm", r)] == ["libvpx-vp9"]   # H.264 interdit en WEBM, pas de VP9 sur la carte
+    assert [e[1] for e in media._essais("h264", "mov", _regler(monkeypatch, "av1"))] == ["libx264"]
+
+
+def test_chaque_niveau_existe_partout():
+    for encodeurs in (media.PROCESSEUR, media.CARTE):
+        for _, niveaux in encodeurs.values():
+            assert tuple(niveaux) == parametres.CHOIX["video_qualite"]
+            assert sorted(niveaux.values(), reverse=True) == list(niveaux.values())   # plus haut : moins compressé
+
+
+@avec_ffmpeg
+@pytest.mark.parametrize("codec,cible,attendu", [("h265", "mp4", "hevc"), ("h265", "mov", "hevc"), ("av1", "mp4", "av1"),
+                                                 ("av1", "webm", "av1"), ("h264", "webm", "vp9")])
+def test_codec_choisi(film, tmp_path, monkeypatch, codec, cible, attendu):
+    _regler(monkeypatch, codec)
+    assert _codec(conversion.convertir(film, cible, tmp_path)) == attendu
+
+
+@avec_ffmpeg
+def test_garder_l_original(film, tmp_path, monkeypatch):
+    """Copie : exactement la même image compressée. Avec un sous-titre incrusté, l'image est forcément réencodée."""
+    _regler(monkeypatch, "origine")
+    assert _image(conversion.convertir(film, "mp4", tmp_path)) == _image(film)
+    incruste = conversion.convertir(film, "mov", tmp_path, pistes={"audio": [1], "sous_titres": [], "incruster": 2})
+    assert _codec(incruste) == "h264" and _image(incruste) != _image(film)
+
+
+@avec_ffmpeg
+def test_le_processeur_prend_le_relais(film, tmp_path, monkeypatch):
+    """La carte graphique refuse (absente, pilote, image trop petite) : la conversion aboutit quand même."""
+    _regler(monkeypatch, "h265", carte=True)
+    monkeypatch.setitem(media.CARTE, "h265", (["-c:v", "encodeur_absent", "-cq"], media.CARTE["h265"][1]))
+    assert _codec(conversion.convertir(film, "mp4", tmp_path)) == "hevc"
+
+
+@avec_ffmpeg
+def test_fichier_abime_message_clair(tmp_path, monkeypatch):
+    _regler(monkeypatch, "origine", carte=True)
+    (tmp_path / "x.mkv").write_bytes(b"\x1a\x45\xdf\xa3" + b"0" * 500)
+    with pytest.raises(conversion.ErreurConversion):
+        conversion.convertir(tmp_path / "x.mkv", "mp4", tmp_path)
+    assert not (tmp_path / "x.mp4").exists()
+
+
+@avec_ffmpeg
+def test_carte_graphique_de_ce_pc(film, tmp_path, monkeypatch):
+    """Sur un PC avec une carte NVIDIA, chaque codec annoncé donne un vrai fichier, sans le relais du processeur."""
+    codecs = media.codecs_carte()
+    if not codecs:
+        pytest.skip("pas de carte NVIDIA compatible")
+    monkeypatch.setattr(media, "PROCESSEUR", {})
+    for codec in codecs:
+        _regler(monkeypatch, codec, carte=True)
+        assert _codec(conversion.convertir(film, "mp4", tmp_path)) == {"h265": "hevc"}.get(codec, codec)

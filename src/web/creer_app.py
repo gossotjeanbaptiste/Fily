@@ -40,6 +40,7 @@ def creer_app():
         ("/api/zip", routes.archive, ["POST"]),
         ("/api/quit", routes.quitter, ["POST"]),
         ("/api/parametres", routes.parametres_route, ["GET", "POST"]),
+        ("/api/encodeurs", routes.encodeurs, ["GET"]),
         ("/api/file", routes.file_attente, ["GET", "POST"]),
         ("/licences/", routes.licences, ["GET"]),
         ("/licences/<path:nom>", routes.licences, ["GET"]),

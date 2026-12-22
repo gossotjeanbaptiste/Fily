@@ -6,9 +6,9 @@ import parametres
 def ecrire_parametres(changements):
     """Enregistre les paramètres connus de changements (les autres clés sont ignorées) ; renvoie l'ensemble."""
     valeurs = parametres.lire_parametres()
-    for cle, defaut in parametres.DEFAUT.items():
+    for cle in parametres.DEFAUT:
         if cle in changements:
-            if type(changements[cle]) is not type(defaut):   # strict : True n'est pas un nombre de cœurs
+            if not parametres._valide(cle, changements[cle]):
                 raise ValueError(f"Paramètre {cle} invalide.")
             valeurs[cle] = changements[cle]
     parametres.FICHIER.parent.mkdir(parents=True, exist_ok=True)

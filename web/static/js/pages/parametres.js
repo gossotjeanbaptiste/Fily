@@ -31,6 +31,27 @@ function majJauge() {
     : `Soit ${enPourcent ? `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}` : `${pc} % du processeur`}. Un fichier à la fois, en priorité basse.`;
 }
 
+// Encodage des vidéos : codec, processeur ou carte graphique, qualité (radios nommés comme les paramètres).
+const encodage = $("#encodage"), radioCarte = encodage.querySelector('[name="video_carte"][value="oui"]');
+let codecsCarte = null;   // codecs encodés par la carte graphique (null : essai en cours)
+
+function montrerVideo(r) {
+  for (const [nom, valeur] of [["video_codec", r.video_codec], ["video_carte", r.video_carte ? "oui" : "non"], ["video_qualite", r.video_qualite]]) {
+    encodage.querySelector(`[name="${nom}"][value="${valeur}"]`).checked = true;
+  }
+  majCarte();
+}
+
+function majCarte() {
+  const noms = { h264: "H.264", h265: "H.265", av1: "AV1" }, codec = encodage.querySelector('[name="video_codec"]:checked')?.value;
+  radioCarte.disabled = !codecsCarte?.length;
+  radioCarte.closest("label").classList.toggle("off", radioCarte.disabled);
+  $("#carte-note").textContent = !codecsCarte ? "Recherche d'une carte compatible…"
+    : !codecsCarte.length ? "Aucune carte NVIDIA compatible trouvée sur ce PC."
+    : noms[codec] && !codecsCarte.includes(codec) ? `Votre carte n'encode pas en ${noms[codec]} : le processeur s'en charge.`
+    : "NVIDIA, bien plus rapide. En cas d'échec, et pour le VP9, le processeur prend le relais.";
+}
+
 // Enregistre un réglage ; en cas d'échec, l'interrupteur revient où il était.
 async function enregistrer(caseACocher, statut, changement, message) {
   caseACocher.disabled = true;
@@ -39,11 +60,12 @@ async function enregistrer(caseACocher, statut, changement, message) {
       body: JSON.stringify(changement) });
     montrerLimite(r.limite);
     montrerMenager(r.coeurs, r.total);
+    montrerVideo(r);
     statut.textContent = message(r);
     statut.className = "enregistre ok";
   } catch (e) {
     if (caseACocher.type === "checkbox") caseACocher.checked = !caseACocher.checked;
-    else api("/api/parametres").then((r) => montrerMenager(r.coeurs, r.total)).catch(() => {});
+    else api("/api/parametres").then((r) => { montrerMenager(r.coeurs, r.total); montrerVideo(r); }).catch(() => {});
     statut.textContent = e.message;
     statut.className = "enregistre erreur";
   } finally {
@@ -56,6 +78,8 @@ caseLimite.onchange = () => enregistrer(caseLimite, $("#param-statut"), { sans_l
 jauge.oninput = majJauge;
 jauge.onchange = () => enregistrer(jauge, $("#menager-statut"), { coeurs: +jauge.value },
   (r) => (r.coeurs ? "Enregistré : appliqué dès la prochaine conversion." : "Pleine puissance dès la prochaine conversion."));
+encodage.onchange = ({ target: t }) => enregistrer(t, $("#encodage-statut"),
+  { [t.name]: t.name === "video_carte" ? t.value === "oui" : t.value }, () => "Enregistré : appliqué dès la prochaine conversion.");
 document.querySelectorAll(".unites button").forEach((b) => {
   b.onclick = () => { localStorage.setItem("fily-unite", b.dataset.unite); majJauge(); };
 });
@@ -89,4 +113,5 @@ caseNotifier.onchange = async () => {
 montrerNotifier();
 
 // chargé ici et non par formats.js : la réponse peut arriver avant que ce fichier soit lu
-api("/api/parametres").then((r) => { montrerLimite(r.limite); montrerMenager(r.coeurs, r.total); }).catch(() => {});
+api("/api/parametres").then((r) => { montrerLimite(r.limite); montrerMenager(r.coeurs, r.total); montrerVideo(r); }).catch(() => {});
+api("/api/encodeurs").then((r) => { codecsCarte = r.carte; }).catch(() => { codecsCarte = []; }).finally(majCarte);
