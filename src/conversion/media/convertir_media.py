@@ -23,7 +23,10 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
         else:
             options += ["-vf", incrustation]
     video = choix.get("video") if choix.get("video") is not None else media._meilleure(liste, "video")
-    codec = next((p["codec"] for p in liste if p["index"] == video), None)
+    piste = next((p for p in liste if p["index"] == video), {})
+    codec = piste.get("codec")
+    if codec == "h264" and cible in ("mp4", "mov") and piste["pixels"] not in ("yuv420p", "yuvj420p"):
+        codec = None   # H.264 en 10 bits ou 4:4:4 : presque aucun appareil ne le lit, on le réencode au lieu de le copier
     for essai in media._essais(codec, cible, parametres.lire_parametres(), incrustation):
         # lancé dans le dossier du fichier : le filtre d'incrustation le désigne par son seul nom
         cmd = [exe, "-hide_banner", "-loglevel", "error", "-nostats", "-progress", "pipe:1", "-y", "-i", source.name,

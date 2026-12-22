@@ -5,6 +5,13 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.3.0] - 2026-12-22
+
+### Modifié
+- Vidéos : par défaut, Fily garde l'image d'origine quand le format de sortie l'accepte. La conversion est presque instantanée et sans perte, mais le fichier n'est plus allégé. Pour alléger une vidéo ou la lire sur un vieil appareil, choisissez un codec dans les Paramètres. Un choix déjà enregistré ne change pas.
+- Petits PC (4 cœurs logiques au plus) : encodage H.264 par le processeur environ deux fois plus rapide, avec une légère perte de qualité.
+- « Garder l'original » : une vidéo H.264 en 10 bits ou 4:4:4, que presque aucun appareil ne lit en MP4 ou MOV, est maintenant réencodée vers ces formats.
+
 ## [1.2.1] - 2026-12-22
 
 ### Corrigé
@@ -221,6 +228,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.0
 [1.2.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.1
 [1.2.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.0
 [1.1.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.1.0

@@ -12,7 +12,7 @@ SOUS_TITRES_IMAGES = {"hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle", "xsub
 def pistes(exe, source, entete=None):
     """Pistes vidéo, audio et sous-titres d'un fichier, lues dans l'en-tête affiché par « ffmpeg -i ».
     Chaque piste : index (numéro du flux pour -map), genre, codec, langue, titre, defaut, forcee, et selon le genre
-    largeur, hauteur, ips (vidéo), canaux, frequence (audio), image (sous-titre dessiné, pas du texte), debit (kb/s).
+    largeur, hauteur, ips, pixels (vidéo), canaux, frequence (audio), image (sous-titre dessiné, pas du texte), debit (kb/s).
     entete : déjà lu (media._entete)."""
     entete = entete if entete is not None else media._entete(exe, source)
     liste = []
@@ -30,7 +30,8 @@ def pistes(exe, source, entete=None):
             if genre == "Video":
                 taille = re.search(r"\b(\d{2,5})x(\d{2,5})\b", reste)
                 ips = re.search(r"([\d.]+) fps", reste)
-                p.update(largeur=int(taille[1]) if taille else 0, hauteur=int(taille[2]) if taille else 0,
+                pixels = re.search(r"\b(yuvj?\d{3}p\w*)", reste)
+                p.update(pixels=pixels[1] if pixels else None, largeur=int(taille[1]) if taille else 0, hauteur=int(taille[2]) if taille else 0,
                          ips=float(ips[1]) if ips else None)
             elif genre == "Audio":
                 hz = re.search(r"(\d+) Hz", reste)
