@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.2.1] - 2026-12-22
+
 ### Corrigé
 - Page Licences : le trait du pied de page ne barre plus le texte des cartes, et le bas de chaque carte est de nouveau aligné.
 
@@ -219,6 +221,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.2.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.1
 [1.2.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.0
 [1.1.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.1.0
 [1.0.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.0.0
