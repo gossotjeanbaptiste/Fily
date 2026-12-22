@@ -16,6 +16,7 @@ dist/
 
 # --- Outils téléchargés au build (installeur/recuperer_yt_dlp.py)
 outils/yt-dlp.exe
+outils/deno.exe
 
 # --- Programme C# fily-unreal (publié dans build/fily-unreal) : sorties de compilation et fichiers locaux des éditeurs
 outils-unreal/bin/
