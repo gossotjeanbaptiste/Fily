@@ -20,7 +20,7 @@
       <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Sans limite, à savoir</h2>
       <ul>
         <li><b>Place sur le disque.</b> Comptez environ trois fois la taille du fichier : une copie dans le dossier temporaire de Windows (sur le disque C:), le fichier converti, puis sa copie dans vos Téléchargements. Les deux premières sont effacées à la fermeture de Fily.</li>
-        <li><b>Temps.</b> Sauf si vous gardez la vidéo d'origine (Encodage des vidéos, ci-dessous), elle est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.</li>
+        <li><b>Temps.</b> Si l'image d'origine ne peut pas être gardée, ou si vous choisissez un codec (Encodage des vidéos, ci-dessous), la vidéo est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.</li>
         <li><b>Lecture des pistes.</b> Une vidéo est envoyée dès son dépôt, pour que Fily lise ses pistes (langues, sous-titres). Pour un gros film, cet envoi prend quelques minutes avant que le bouton <b>Pistes</b> apparaisse.</li>
         <li><b>Envoi à ne pas interrompre.</b> Le fichier est d'abord copié par le navigateur : fermer l'onglet pendant cet envoi l'annule. Une fois envoyé, la conversion continue même onglet fermé ; seul <b>Quitter</b> l'arrête.</li>
       </ul>
@@ -38,7 +38,7 @@
           <label class="choix-piste"><input type="radio" name="video_codec" value="origine">
             <span>Garder l'original</span><span class="note-pistes">Sans réencodage si le format le permet : très rapide, aucune perte. Sinon, H.264 (VP9 en WEBM).</span></label>
           <label class="choix-piste"><input type="radio" name="video_codec" value="h264">
-            <span>H.264</span><span class="note-pistes">Lu partout, plus lourd. En WEBM : VP9.</span></label>
+            <span>H.264</span><span class="note-pistes">Lu partout, plus lourd que H.265. En WEBM : VP9.</span></label>
           <label class="choix-piste"><input type="radio" name="video_codec" value="h265">
             <span>H.265</span><span class="note-pistes">Plus léger, lu par beaucoup d'appareils. En WEBM : VP9.</span></label>
           <label class="choix-piste"><input type="radio" name="video_codec" value="av1">
