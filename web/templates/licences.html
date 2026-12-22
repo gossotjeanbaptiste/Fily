@@ -70,7 +70,7 @@
           {% if c.version %}<span class="version">{{ c.version }}</span>{% endif %}
         </div>
         {% if c.role %}<p class="role">{{ c.role }}</p>{% endif %}
-        <div class="pied">
+        <div class="bas-carte">
           <span class="chip licence">{{ c.licence }}</span>
           <span class="actions">
             <button class="btn link" type="button" aria-label="Lire la licence de {{ c.nom }}" data-nom="{{ c.nom }}" data-licence="{{ c.licence }}" data-fichiers="{{ c.fichiers | join('|') }}">Lire</button>
