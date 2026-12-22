@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.2.0] - 2026-12-22
+
 ### Ajouté
 - Paramètres, Encodage des vidéos : codec (H.264, H.265, AV1, ou garder la vidéo d'origine sans réencodage quand le format l'accepte), quatre niveaux de qualité, et processeur ou carte graphique NVIDIA. Si la carte échoue, le processeur prend le relais. Sans rien changer, MP4, MKV et MOV sont encodés comme avant.
 
@@ -214,6 +216,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.2.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.0
 [1.1.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.1.0
 [1.0.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.0.0
 [0.9.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v0.9.0
