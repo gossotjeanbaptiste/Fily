@@ -200,7 +200,7 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   gardant la mention de copyright. **Toute vente ou tout usage commercial est réservé à son auteur**,
   **Jean-Baptiste GOSSOT** ([portfolio](https://gossotjeanbaptiste.github.io)).
 - Il embarque [ffmpeg](https://ffmpeg.org/) (GPL 3, par [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)),
-  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [QuickJS-NG](https://github.com/quickjs-ng/quickjs) (MIT) et [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
+  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [Deno](https://github.com/denoland/deno) (MIT) et [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
   (Apache 2.0), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
   [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),

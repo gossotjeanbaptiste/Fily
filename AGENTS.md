@@ -14,7 +14,7 @@ pip install -r requirements.txt pytest
 python fily.py                                         # lance Fily (ou outils/lancer_interface.bat)
 python -m pytest                                       # toute la suite
 python -m pytest -k donnees                            # un sous-ensemble
-python installeur/recuperer_yt_dlp.py                   # yt-dlp.exe et qjs.exe dans outils/ (requis par le build)
+python installeur/recuperer_yt_dlp.py                   # yt-dlp.exe et deno.exe dans outils/ (requis par le build)
 dotnet publish outils-unreal -c Release -o build/fily-unreal  # fily-unreal.exe (assets Unreal, .NET 10 ; requis par le build)
 python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 ```
@@ -30,14 +30,14 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `icone_tache/` : icône de Fily près de l'horloge (pystray) : Ouvrir et Quitter.
   - `parametres/` : réglages gardés dans `%LOCALAPPDATA%\Fily\parametres.json` (limite de 8 Go par fichier).
   - `conversion/unreal/` : assets Unreal (.uasset) avec `fily-unreal.exe`, programme C# à part (CUE4Parse).
-  - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et `qjs.exe` (QuickJS-NG, son moteur JavaScript).
+  - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et `deno.exe` (son moteur JavaScript).
   - `fily/` : point d'entrée.
   - `version.py` : numéro de version, remplacé par le tag à la publication.
 - `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, fichiers, conversion, liens, unreal, effets, pages, parametres, actions, reprise).
 - `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
-- `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` et `qjs.exe` y sont téléchargés, non versionnés.
+- `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` et `deno.exe` y sont téléchargés, non versionnés.
 - `tests/` : pytest, sans réseau.
 - `.github/workflows/` : `tests.yml` à chaque push, `publier.yml` sur un tag `vX.Y.Z`.
 

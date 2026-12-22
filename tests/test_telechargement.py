@@ -172,8 +172,8 @@ def test_analyse_du_collage_reprise_puis_refaite_si_elle_echoue(monkeypatch, tmp
 def test_moteur_js_seulement_s_il_est_la(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path), raising=False)
     assert telechargement.moteur_js() == []
-    (tmp_path / "qjs.exe").write_bytes(b"")
-    assert telechargement.moteur_js() == ["--js-runtimes", f"quickjs:{tmp_path / 'qjs.exe'}"]
+    (tmp_path / "deno.exe").write_bytes(b"")
+    assert telechargement.moteur_js() == ["--js-runtimes", f"deno:{tmp_path / 'deno.exe'}"]
 
 
 def test_telecharger_audio_meilleure_qualite_et_erreur(monkeypatch, tmp_path):

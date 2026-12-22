@@ -36,13 +36,13 @@
  },
  {
   "groupe": "Programmes à part",
-  "nom": "QuickJS-NG",
-  "version": "0.18.0",
+  "nom": "Deno",
+  "version": "2.9.9",
   "licence": "MIT",
   "role": "Moteur JavaScript de yt-dlp (YouTube)",
-  "projet": "https://github.com/quickjs-ng/quickjs",
+  "projet": "https://github.com/denoland/deno",
   "fichiers": [
-   "programmes/quickjs-ng-LICENSE.txt"
+   "programmes/deno-LICENSE.md"
   ]
  },
  {

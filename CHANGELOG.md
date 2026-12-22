@@ -10,7 +10,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ### Modifié
 - Télécharger une vidéo : départ plus rapide, l'analyse faite au collage du lien n'est plus refaite au téléchargement. Sur les sites qui découpent leurs vidéos, quatre morceaux sont téléchargés à la fois.
-- YouTube plus fiable : Fily embarque QuickJS-NG, le moteur JavaScript que yt-dlp demande pour trouver tous les formats.
+- YouTube plus fiable : Fily embarque Deno, le moteur JavaScript que yt-dlp demande pour trouver tous les formats. L'installeur grossit d'environ 40 Mo.
 - Conversion vers WEBM plus rapide : l'encodage VP9 utilise mieux les cœurs du processeur.
 
 ## [1.1.0] - 2026-12-21
