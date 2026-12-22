@@ -9,6 +9,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 - Paramètres, Encodage des vidéos : codec (H.264, H.265, AV1, ou garder la vidéo d'origine sans réencodage quand le format l'accepte), quatre niveaux de qualité, et processeur ou carte graphique NVIDIA. Si la carte échoue, le processeur prend le relais. Sans rien changer, MP4, MKV et MOV sont encodés comme avant.
 
 ### Modifié
+- Télécharger une vidéo : départ plus rapide, l'analyse faite au collage du lien n'est plus refaite au téléchargement. Sur les sites qui découpent leurs vidéos, quatre morceaux sont téléchargés à la fois.
+- YouTube plus fiable : Fily embarque QuickJS-NG, le moteur JavaScript que yt-dlp demande pour trouver tous les formats.
 - Conversion vers WEBM plus rapide : l'encodage VP9 utilise mieux les cœurs du processeur.
 
 ## [1.1.0] - 2026-12-21

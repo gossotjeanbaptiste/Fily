@@ -36,6 +36,17 @@
  },
  {
   "groupe": "Programmes à part",
+  "nom": "QuickJS-NG",
+  "version": "0.18.0",
+  "licence": "MIT",
+  "role": "Moteur JavaScript de yt-dlp (YouTube)",
+  "projet": "https://github.com/quickjs-ng/quickjs",
+  "fichiers": [
+   "programmes/quickjs-ng-LICENSE.txt"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
   "nom": "CUE4Parse",
   "version": "",
   "licence": "Apache-2.0",

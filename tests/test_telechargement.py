@@ -137,6 +137,45 @@ def test_telecharger_video_progression_et_commande(monkeypatch, tmp_path):
     assert c[c.index("-f") + 1] == "bv*[height<=?720][fps<=?30]+ba/b[height<=?720][fps<=?30]" and c[c.index("--merge-output-format") + 1] == "mp4"
 
 
+def test_analyse_du_collage_reprise_puis_refaite_si_elle_echoue(monkeypatch, tmp_path):
+    """Le téléchargement reprend l'analyse du lien ; si les adresses ne marchent plus, il repart du lien."""
+    _faux_exe(monkeypatch, tmp_path)
+    monkeypatch.setattr(telechargement, "ANALYSES", {})
+    monkeypatch.setattr(telechargement, "MAX_ANALYSES", 2)
+    monkeypatch.setattr(telechargement.infos.__globals__["subprocess"], "run", lambda cmd, **kw: type("R", (), {
+        "returncode": 0, "stdout": '{"title": "Été"}', "stderr": ""}))
+    for i in range(3):
+        telechargement.infos(f"https://x.fr/{i}")
+    assert list(telechargement.ANALYSES) == ["https://x.fr/1", "https://x.fr/2"]   # les plus récentes seulement
+    cmds = []
+
+    def popen(codes):
+        def lancer(cmd, **kw):
+            cmds.append(cmd)
+            if "--load-info-json" in cmd:
+                assert Path(cmd[-1]).read_text(encoding="utf-8") == '{"title": "Été"}'
+            code = codes.pop(0)
+            return _FauxPopen("ERROR: HTTP Error 403: Forbidden\n" if code else SORTIE_VIDEO, code, cree=not code)(cmd, **kw)
+        return lancer
+    module = telechargement.telecharger.__globals__["subprocess"]
+    monkeypatch.setattr(module, "Popen", popen([0, 1, 0]))
+    telechargement.telecharger("https://x.fr/2", "mp4", None, None, tmp_path, lambda p: None)
+    assert len(cmds) == 1 and cmds[0][-2] == "--load-info-json" and not (tmp_path / "analyse.json").exists()
+    telechargement.telecharger("https://x.fr/2", "mp4", None, None, tmp_path, lambda p: None)
+    assert len(cmds) == 3 and cmds[2][-2:] == ["--", "https://x.fr/2"] and "https://x.fr/2" not in telechargement.ANALYSES
+    monkeypatch.setattr(telechargement, "VALIDITE", 0)   # trop ancienne : pas essayée
+    monkeypatch.setattr(module, "Popen", popen([0]))
+    telechargement.telecharger("https://x.fr/1", "mp4", None, None, tmp_path, lambda p: None)
+    assert cmds[3][-2:] == ["--", "https://x.fr/1"]
+
+
+def test_moteur_js_seulement_s_il_est_la(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path), raising=False)
+    assert telechargement.moteur_js() == []
+    (tmp_path / "qjs.exe").write_bytes(b"")
+    assert telechargement.moteur_js() == ["--js-runtimes", f"quickjs:{tmp_path / 'qjs.exe'}"]
+
+
 def test_telecharger_audio_meilleure_qualite_et_erreur(monkeypatch, tmp_path):
     _faux_exe(monkeypatch, tmp_path)
     module = telechargement.telecharger.__globals__["subprocess"]
