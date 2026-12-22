@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Page Licences : le trait du pied de page ne barre plus le texte des cartes, et le bas de chaque carte est de nouveau aligné.
+
 ## [1.2.0] - 2026-12-22
 
 ### Ajouté
