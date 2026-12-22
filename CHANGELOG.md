@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Paramètres, Encodage des vidéos : la carte graphique peut aussi être une puce Intel ou AMD, même intégrée au processeur.
+
 ## [1.2.1] - 2026-12-22
 
 ### Corrigé

@@ -74,7 +74,7 @@ expliquent ce que ça implique : environ trois fois la taille du fichier en plac
 recompression pour un film.
 
 Les **Paramètres** règlent aussi l'encodage des vidéos : garder l'image d'origine sans réencodage, ou choisir H.264, H.265
-ou AV1, la qualité, et le processeur ou la carte graphique (NVIDIA).
+ou AV1, la qualité, et le processeur ou la carte graphique (NVIDIA, Intel ou AMD).
 
 Un PDF de plusieurs pages devient un `.zip` d'images (une par page, 150 dpi). En Word, il garde son texte et ses
 paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale sous le nom du fichier.

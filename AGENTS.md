@@ -37,7 +37,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 - `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
-- `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` et `deno.exe` y sont téléchargés, non versionnés.
+- `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `essayer_carte.py` (vitesse et qualité des encodeurs de ce PC) ; `yt-dlp.exe` et `deno.exe` y sont téléchargés, non versionnés.
 - `tests/` : pytest, sans réseau.
 - `.github/workflows/` : `tests.yml` à chaque push, `publier.yml` sur un tag `vX.Y.Z`.
 
