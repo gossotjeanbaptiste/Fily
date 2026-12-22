@@ -10,8 +10,13 @@ MAX_PLAYLIST = 200
 TRI = {"mp4": "res,ext:mp4:m4a", "webm": "res,ext:webm:webm"}  # à qualité égale, flux du bon conteneur
 PROGRESSION = "download:fily %(progress.downloaded_bytes)s %(progress.total_bytes)s %(progress.total_bytes_estimate)s"
 
+ANALYSES = {}       # url -> (instant, JSON de yt-dlp) : l'analyse du lien collé, reprise par le téléchargement
+MAX_ANALYSES = 50   # les plus récentes seulement (environ 0,5 Mo chacune)
+VALIDITE = 3600     # secondes : ensuite les adresses données par le site ont pu expirer
+
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par telechargement.nom
 from .yt_dlp_exe import yt_dlp_exe  # noqa: E402,F401
+from .moteur_js import moteur_js  # noqa: E402,F401
 from .mettre_a_jour_outil import mettre_a_jour_outil  # noqa: E402,F401
 from .valider_lien import valider_lien  # noqa: E402,F401
 from ._message_erreur import _message_erreur  # noqa: E402,F401

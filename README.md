@@ -77,6 +77,9 @@ Jusqu'à **8 Go par fichier**. La limite se désactive dans les **Paramètres** 
 expliquent ce que ça implique : environ trois fois la taille du fichier en place sur le disque, plusieurs heures de
 recompression pour un film.
 
+Les **Paramètres** règlent aussi l'encodage des vidéos : garder l'image d'origine sans réencodage, ou choisir H.264, H.265
+ou AV1, la qualité, et le processeur ou la carte graphique (NVIDIA).
+
 Un PDF de plusieurs pages devient un `.zip` d'images (une par page, 150 dpi). En Word, il garde son texte et ses
 paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale sous le nom du fichier.
 
@@ -201,7 +204,7 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   gardant la mention de copyright. **Toute vente ou tout usage commercial est réservé à son auteur**,
   **Jean-Baptiste GOSSOT** ([portfolio](https://gossotjeanbaptiste.github.io)).
 - Il embarque [ffmpeg](https://ffmpeg.org/) (GPL 3, par [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)),
-  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) et [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
+  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [Deno](https://github.com/denoland/deno) (MIT) et [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
   (Apache 2.0), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
   [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),

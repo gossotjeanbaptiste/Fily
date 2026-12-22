@@ -1,5 +1,6 @@
 import json
 import subprocess
+import time
 
 import conversion
 import telechargement
@@ -16,7 +17,7 @@ def infos(url):
     if not exe:
         raise conversion.ErreurConversion("yt-dlp est introuvable : réinstallez Fily.")
     try:
-        r = subprocess.run([str(exe), "--ignore-config", "-J", "--flat-playlist", "--no-playlist",
+        r = subprocess.run([str(exe), "--ignore-config", *telechargement.moteur_js(), "-J", "--flat-playlist", "--no-playlist",
                             "-I", f"1:{telechargement.MAX_PLAYLIST}", "--", url],  # grosse chaîne : pas tout lister
                            capture_output=True, encoding="utf-8", errors="replace", timeout=120,
                            creationflags=media.SANS_FENETRE)
@@ -32,6 +33,10 @@ def infos(url):
             raise conversion.ErreurConversion("Aucune vidéo trouvée dans cette liste. Pour une chaîne, collez le lien de son onglet Vidéos.")
         return {"playlist": d.get("title") or "Playlist", "entries": elements[:telechargement.MAX_PLAYLIST],
                 "total": d.get("playlist_count") or len(elements)}
+    telechargement.ANALYSES.pop(url, None)   # remis à la fin : la plus récente
+    telechargement.ANALYSES[url] = (time.monotonic(), r.stdout)
+    for vieux in list(telechargement.ANALYSES)[:-telechargement.MAX_ANALYSES]:
+        telechargement.ANALYSES.pop(vieux, None)
     qualites = {}  # hauteur -> images par seconde disponibles (une vidéo 4K peut exister en 60 et en 30)
     for f in d.get("formats") or []:
         if f.get("height") and f.get("vcodec") != "none":

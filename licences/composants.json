@@ -36,6 +36,17 @@
  },
  {
   "groupe": "Programmes à part",
+  "nom": "Deno",
+  "version": "2.9.9",
+  "licence": "MIT",
+  "role": "Moteur JavaScript de yt-dlp (YouTube)",
+  "projet": "https://github.com/denoland/deno",
+  "fichiers": [
+   "programmes/deno-LICENSE.md"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
   "nom": "CUE4Parse",
   "version": "",
   "licence": "Apache-2.0",

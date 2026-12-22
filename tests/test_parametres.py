@@ -36,6 +36,14 @@ def test_desactiver_la_limite_est_garde_et_applique():
     assert client.get("/api/info", base_url=LOCAL).json["limite"] is None
 
 
+def test_reglages_video_gardes_et_verifies():
+    client = creer_app().test_client()
+    r = client.post("/api/parametres", json={"video_codec": "av1", "video_carte": True, "video_qualite": "haute"}, base_url=LOCAL)
+    assert (r.json["video_codec"], r.json["video_carte"], r.json["video_qualite"]) == ("av1", True, "haute")
+    assert client.post("/api/parametres", json={"video_codec": "divx"}, base_url=LOCAL).status_code == 400
+    assert parametres.lire_parametres()["video_codec"] == "av1"
+
+
 def test_valeur_invalide_refusee():
     r = creer_app().test_client().post("/api/parametres", json={"sans_limite": "oui"}, base_url=LOCAL)
     assert r.status_code == 400 and not parametres.FICHIER.exists()
@@ -76,7 +84,7 @@ def test_bride_un_vrai_programme(monkeypatch):
         proc.wait()
 
 
-@pytest.mark.parametrize("contenu", ['{"coeurs": null}', '{"sans_limite": "false"}', '[1, 2]'])
+@pytest.mark.parametrize("contenu", ['{"coeurs": null}', '{"sans_limite": "false"}', '{"video_codec": "divx"}', '[1, 2]'])
 def test_valeur_du_mauvais_type_valeur_par_defaut(contenu):
     """Fichier modifié à la main : Fily démarre quand même, avec les valeurs par défaut."""
     parametres.FICHIER.parent.mkdir(parents=True)

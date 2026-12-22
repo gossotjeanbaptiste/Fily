@@ -46,7 +46,7 @@ jobs:
       - name: fily-unreal (assets Unreal, C# avec CUE4Parse)
         run: dotnet publish outils-unreal -c Release -o build/fily-unreal
 
-      - name: yt-dlp (dernière version officielle, empreinte vérifiée)
+      - name: yt-dlp et son moteur JavaScript (empreintes vérifiées)
         run: python installeur/recuperer_yt_dlp.py
 
       - name: Compilation (PyInstaller)
@@ -67,6 +67,7 @@ jobs:
           "Installeur : $([math]::Round($msi.Length / 1MB, 1)) Mo"
           if ($msi.Length -lt 30MB) { throw "Installeur trop petit : ffmpeg ou les fichiers de l'application n'y sont pas." }
           if (-not (Test-Path dist/Fily/_internal/yt-dlp.exe)) { throw "yt-dlp.exe absent de dist/Fily." }
+          if (-not (Test-Path dist/Fily/_internal/deno.exe)) { throw "deno.exe absent de dist/Fily." }
           if (-not (Test-Path dist/Fily/_internal/fily-unreal.exe)) { throw "fily-unreal.exe absent de dist/Fily." }
 
       - name: Empreinte SHA-256

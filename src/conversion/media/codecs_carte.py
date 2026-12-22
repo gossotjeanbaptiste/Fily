@@ -1,0 +1,23 @@
+import functools
+import subprocess
+
+from conversion import media
+
+
+@functools.lru_cache(maxsize=1)
+def codecs_carte():
+    """Codecs que la carte graphique de ce PC sait vraiment encoder : un essai de quelques images par codec, une fois
+    par lancement (l'encodeur est toujours dans ffmpeg, mais la carte ou son pilote peut le refuser)."""
+    exe = media.ffmpeg_exe()
+    if not exe:
+        return []
+
+    def marche(codec):
+        options, niveaux = media.CARTE[codec]
+        try:
+            return subprocess.run([exe, "-loglevel", "error", "-f", "lavfi", "-i", "color=size=256x256:duration=0.2",
+                                   *options, str(niveaux["equilibree"]), "-pix_fmt", "yuv420p", "-f", "null", "-"],
+                                  capture_output=True, timeout=20, creationflags=media.SANS_FENETRE).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+    return [codec for codec in media.CARTE if marche(codec)]
