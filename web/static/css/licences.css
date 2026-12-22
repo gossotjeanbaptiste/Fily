@@ -34,7 +34,7 @@
 .composants strong { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .composants .version { flex: 0 10 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--faint); font-size: 12px; white-space: nowrap; }
 .composants .role { color: var(--mute); font-size: 13px; }
-.composants .pied { display: flex; align-items: center; gap: 8px; }
+.composants .bas-carte { display: flex; align-items: center; gap: 8px; }
 .composants .actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .projet { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; color: var(--mute); transition: background-color .15s, color .15s; }
 .projet:hover { background: var(--surface-2); color: var(--ink); }
