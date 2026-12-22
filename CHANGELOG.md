@@ -5,6 +5,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Paramètres, Encodage des vidéos : codec (H.264, H.265, AV1, ou garder la vidéo d'origine sans réencodage quand le format l'accepte), quatre niveaux de qualité, et processeur ou carte graphique NVIDIA. Si la carte échoue, le processeur prend le relais. Sans rien changer, MP4, MKV et MOV sont encodés comme avant.
+
+### Modifié
+- Conversion vers WEBM plus rapide : l'encodage VP9 utilise mieux les cœurs du processeur.
+
 ## [1.1.0] - 2026-12-21
 
 ### Ajouté

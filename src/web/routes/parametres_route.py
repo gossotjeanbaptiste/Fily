@@ -6,7 +6,7 @@ import parametres
 
 
 def parametres_route():
-    """GET : paramètres actuels. POST {sans_limite: bool, coeurs: int} : les enregistre et applique la limite de taille tout de suite."""
+    """GET : paramètres actuels. POST (clés de parametres.DEFAUT) : les enregistre et applique la limite de taille tout de suite."""
     valeurs = parametres.lire_parametres()
     if request.method == "POST":
         try:
