@@ -38,9 +38,10 @@ def _image(chemin):
                            "h264_mp4toannexb", "-f", "md5", "-"], capture_output=True, text=True, check=True).stdout
 
 
-def test_par_defaut_comme_avant():
-    assert media._essais("h264", "mp4", parametres.DEFAUT) == [
-        ["-c:v", "libx264", "-preset", "fast", "-crf", "23", "-pix_fmt", "yuv420p"]]
+def test_par_defaut_garde_l_original():
+    h264 = ["-c:v", "libx264", "-preset", media.PRESET_H264, "-crf", "23", "-pix_fmt", "yuv420p"]
+    assert media._essais("h264", "mp4", parametres.DEFAUT) == [["-c:v", "copy"], h264]
+    assert media._essais("mpeg4", "mp4", parametres.DEFAUT) == [h264]
     assert media._essais(None, "mp3", parametres.DEFAUT) == media._essais("h264", "gif", parametres.DEFAUT) == [[]]
 
 
@@ -75,6 +76,16 @@ def test_garder_l_original(film, tmp_path, monkeypatch):
     assert _image(conversion.convertir(film, "mp4", tmp_path)) == _image(film)
     incruste = conversion.convertir(film, "mov", tmp_path, pistes={"audio": [1], "sous_titres": [], "incruster": 2})
     assert _codec(incruste) == "h264" and _image(incruste) != _image(film)
+
+
+@avec_ffmpeg
+def test_h264_10_bits_reencode_en_mp4(film, tmp_path, monkeypatch):
+    """Un H.264 en 10 bits, illisible sur presque tous les appareils, n'est pas copié en MP4."""
+    _regler(monkeypatch, "origine")
+    subprocess.run([EXE, "-loglevel", "error", "-i", str(film), "-c:v", "libx264", "-pix_fmt", "yuv420p10le", "dix.mkv"],
+                   check=True, cwd=tmp_path)
+    assert media.pistes(EXE, tmp_path / "dix.mkv")[0]["pixels"] == "yuv420p10le"
+    assert media.pistes(EXE, conversion.convertir(tmp_path / "dix.mkv", "mp4", tmp_path))[0]["pixels"] == "yuv420p"
 
 
 @avec_ffmpeg

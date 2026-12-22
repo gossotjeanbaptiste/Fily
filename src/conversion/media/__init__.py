@@ -1,4 +1,5 @@
 """Conversions audio et vidéo avec ffmpeg (embarqué par imageio-ffmpeg), avec suivi de l'avancement."""
+import os
 import subprocess
 import sys
 
@@ -23,10 +24,12 @@ CODECS = {"mp4": ("h264", "h265", "av1"), "mkv": ("h264", "h265", "av1"), "mov":
 # codecs (noms de ffmpeg) copiés sans réencodage par format de sortie
 COPIABLES = {"mp4": {"h264", "hevc", "av1"}, "mov": {"h264", "hevc"}, "webm": {"vp8", "vp9", "av1"},
              "mkv": {"h264", "hevc", "av1", "vp8", "vp9", "mpeg4", "mpeg2video"}}
+# petit PC (4 cœurs logiques au plus) : deux fois plus rapide, pour environ 3 points de VMAF en moins
+PRESET_H264 = "veryfast" if (os.cpu_count() or 2) <= 4 else "fast"
 # encodeur : options (Q : la qualité), puis la qualité de chaque niveau. Niveaux alignés par mesure
 # VMAF (environ 75, 86, 91 et 94) sur une scène animée en 1080p ; VP9 garde son réglage d'origine en « équilibrée ».
 PROCESSEUR = {
-    "h264": (["-c:v", "libx264", "-preset", "fast", "-crf", "Q"], {"legere": 28, "equilibree": 23, "haute": 19, "maximale": 15}),
+    "h264": (["-c:v", "libx264", "-preset", PRESET_H264, "-crf", "Q"], {"legere": 28, "equilibree": 23, "haute": 19, "maximale": 15}),
     "h265": (["-c:v", "libx265", "-preset", "fast", "-crf", "Q"], {"legere": 29, "equilibree": 23, "haute": 19, "maximale": 15}),
     "av1": (["-c:v", "libaom-av1", "-usage", "realtime", "-cpu-used", "8", "-row-mt", "1", "-b:v", "0", "-crf", "Q"],
             {"legere": 45, "equilibree": 36, "haute": 28, "maximale": 18}),

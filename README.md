@@ -70,11 +70,12 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
 Jusqu'à **8 Go par fichier**. La limite se désactive dans les **Paramètres** (roue dentée en haut à droite), qui
-expliquent ce que ça implique : environ trois fois la taille du fichier en place sur le disque, plusieurs heures de
-recompression pour un film.
+expliquent ce que ça implique : environ trois fois la taille du fichier en place sur le disque, plusieurs heures pour
+un film qui doit être recompressé.
 
-Les **Paramètres** règlent aussi l'encodage des vidéos : garder l'image d'origine sans réencodage, ou choisir H.264, H.265
-ou AV1, la qualité, et le processeur ou la carte graphique (NVIDIA, Intel ou AMD).
+Les **Paramètres** règlent aussi l'encodage des vidéos : garder l'image d'origine sans réencodage quand le format
+l'accepte (par défaut), ou choisir H.264, H.265 ou AV1, la qualité, et le processeur ou la carte graphique
+(NVIDIA, Intel ou AMD).
 
 Un PDF de plusieurs pages devient un `.zip` d'images (une par page, 150 dpi). En Word, il garde son texte et ses
 paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale sous le nom du fichier.
