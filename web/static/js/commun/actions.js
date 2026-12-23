@@ -3,13 +3,13 @@ function refresh() {
   $("#count").textContent = items.length;
   list.classList.toggle("has-files", items.length > 0);
   $("#all").disabled = !items.some((i) => i.target && ["idle", "error"].includes(i.state));
-  $("#zip").disabled = !items.some((i) => i.state === "done");
+  $("#zip").disabled = zipEnCours || !items.some((i) => i.state === "done");
   $("#clear").disabled = !items.length || items.some((i) => ["uploading", "working"].includes(i.state));
 }
 
 $("#all").onclick = () => items.filter((i) => ["idle", "error"].includes(i.state)).forEach(start);
 $("#clear").onclick = () => [...items].forEach(remove);
-$("#zip").onclick = () => zipper(items.filter((i) => i.state === "done").map((i) => i.jobId));
+$("#zip").onclick = (e) => zipper(e.currentTarget, items.filter((i) => i.state === "done").map((i) => i.jobId));
 // Une seule file sur le serveur pour les trois pages : leurs trois boutons Pause disent la même chose.
 function montrerPause(pause) {
   pauseFile = pause;

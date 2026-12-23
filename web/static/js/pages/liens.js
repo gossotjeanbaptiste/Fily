@@ -250,10 +250,10 @@ function majLiens() {
   $("#count-lien").textContent = liens.length;
   $("#list-lien").classList.toggle("has-files", liens.length > 0);
   $("#all-lien").disabled = !liens.some((i) => i.info && ["idle", "error"].includes(i.state));
-  $("#zip-lien").disabled = !liens.some((i) => i.state === "done");
+  $("#zip-lien").disabled = zipEnCours || !liens.some((i) => i.state === "done");
   $("#clear-lien").disabled = !liens.length || liens.some((i) => i.state === "working");
 }
 
 $("#all-lien").onclick = () => liens.filter((i) => i.info && ["idle", "error"].includes(i.state)).forEach(lancer);
 $("#clear-lien").onclick = () => [...liens].forEach(retirer);
-$("#zip-lien").onclick = () => zipper(liens.filter((i) => i.state === "done").map((i) => i.jobId));
+$("#zip-lien").onclick = (e) => zipper(e.currentTarget, liens.filter((i) => i.state === "done").map((i) => i.jobId));

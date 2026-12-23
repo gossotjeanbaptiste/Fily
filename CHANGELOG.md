@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Tout télécharger et Tout enregistrer (.zip) : le bouton affiche « Préparation du .zip… » dès le clic et reste bloqué jusqu'au début de l'enregistrement. Rien ne s'affichait, et un second clic annulait le premier. Un échec est maintenant signalé.
+
 ## [1.3.0] - 2026-12-22
 
 ### Modifié
