@@ -234,7 +234,8 @@ def test_zip_sur_le_disque_sans_recompresser_puis_efface():
     import zipfile
     client = create_app().test_client()
     ids = [_convertir_png(client, "photo.png"), _convertir_png(client, "photo.png")]
-    r = client.post("/api/zip", data={"ids": ids + ["inconnu"]}, base_url="http://127.0.0.1:47815")   # formulaire de la page
+    r = client.post("/api/zip", data={"ids": ids + ["inconnu"], "jeton": "abc"}, base_url="http://127.0.0.1:47815")   # formulaire de la page
+    assert "fily-zip=abc" in r.headers["Set-Cookie"]   # la page débloque son bouton
     z = zipfile.ZipFile(io.BytesIO(r.data))
     assert z.namelist() == ["photo.jpg", "photo (2).jpg"]   # même nom : le second est renommé
     assert {i.compress_type for i in z.infolist()} == {zipfile.ZIP_STORED}   # rangé tel quel, pas recompressé

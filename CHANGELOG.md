@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.3.1] - 2026-12-23
+
+### Corrigé
+- Tout télécharger et Tout enregistrer (.zip) : le bouton affiche « Préparation du .zip… » dès le clic et reste bloqué jusqu'au début de l'enregistrement. Rien ne s'affichait, et un second clic annulait le premier. Un échec est maintenant signalé.
+
 ## [1.3.0] - 2026-12-22
 
 ### Modifié
@@ -228,6 +233,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.3.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.1
 [1.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.0
 [1.2.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.1
 [1.2.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.0

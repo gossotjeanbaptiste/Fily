@@ -38,4 +38,6 @@ def archive():
         chemin.unlink()
     reponse = send_file(os.fdopen(fd, "rb"), as_attachment=True, download_name="fily.zip", mimetype="application/zip")
     reponse.content_length = os.fstat(fd).st_size   # le navigateur affiche la progression
+    if request.form.get("jeton"):   # la page attend ce cookie pour savoir que l'enregistrement commence
+        reponse.set_cookie("fily-zip", request.form["jeton"], max_age=60, samesite="Strict")
     return reponse

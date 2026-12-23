@@ -80,7 +80,7 @@ function majUe() {
   $("#count-ue").textContent = assets.length;
   $("#list-ue").classList.toggle("has-files", assets.length > 0);
   $("#all-ue").disabled = !assets.some((a) => ["idle", "error"].includes(a.state));
-  $("#zip-ue").disabled = !assets.some((a) => a.state === "done");
+  $("#zip-ue").disabled = zipEnCours || !assets.some((a) => a.state === "done");
   $("#clear-ue").disabled = !assets.length || assets.some((a) => ["queued", "working"].includes(a.state));
 }
 
@@ -175,4 +175,4 @@ $("#jeu-ue").onchange = () => assets.filter((a) => a.state === "error").forEach(
 $("#picker-ue").onchange = (e) => { ajouterUe([...e.target.files]); e.target.value = ""; };
 $("#all-ue").onclick = () => assets.filter((a) => ["idle", "error"].includes(a.state)).forEach(lancerUe);
 $("#clear-ue").onclick = () => { [...assets].forEach(retirerUe); orphelins.clear(); noteUe(0); };
-$("#zip-ue").onclick = () => zipper(assets.filter((a) => a.state === "done").map((a) => a.jobId));
+$("#zip-ue").onclick = (e) => zipper(e.currentTarget, assets.filter((a) => a.state === "done").map((a) => a.jobId));
