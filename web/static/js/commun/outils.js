@@ -19,13 +19,35 @@ const fmtSize = (b) => b < 1024 ? `${b} o` : b < 1048576 ? `${(b / 1024).toFixed
 
 // Fichiers terminés (ids des tâches) réunis dans un .zip. Envoyé par un formulaire dans un cadre caché : le
 // navigateur l'enregistre directement sur le disque (avec fetch, plusieurs Go de vidéos resteraient en mémoire).
-function zipper(ids) {
+// Le bouton reste bloqué pendant la préparation (une minute pour 8 Go) : une seconde demande annulerait la première.
+let zipEnCours = false;
+function zipper(bouton, ids) {
+  if (zipEnCours) return;
+  zipEnCours = true;
+  const libelle = bouton.textContent, jeton = crypto.randomUUID();
+  bouton.textContent = "Préparation du .zip…";
   const cadre = $("#cadre-zip") || Object.assign(document.createElement("iframe"), { name: "cadre-zip", id: "cadre-zip", hidden: true });
   const form = Object.assign(document.createElement("form"), { method: "post", action: "/api/zip", target: "cadre-zip", hidden: true });
+  form.append(Object.assign(document.createElement("input"), { name: "jeton", value: jeton }));
   for (const id of ids) form.append(Object.assign(document.createElement("input"), { name: "ids", value: id }));
   document.body.append(cadre, form);
+  const fini = () => {
+    clearInterval(attente);
+    cadre.onload = null;
+    zipEnCours = false;
+    bouton.textContent = libelle;
+    refresh(); majLiens(); majUe();
+  };
+  // le navigateur ne signale pas le début d'un enregistrement : le serveur renvoie le jeton en cookie avec le .zip
+  const attente = setInterval(() => document.cookie.includes(`fily-zip=${jeton}`) && fini(), 300);
+  cadre.onload = () => {   // une page chargée dans le cadre est une erreur : un .zip n'en charge aucune
+    if (cadre.contentDocument?.URL === "about:blank") return;   // cadre tout juste créé
+    fini();
+    alert("Le .zip n'a pas pu être préparé. Vérifiez la place libre sur le disque, puis réessayez.");
+  };
   form.submit();
   form.remove();
+  refresh(); majLiens(); majUe();
 }
 
 // Fin d'un travail long (plus de 30 s) pendant que Fily n'est pas sous les yeux : notification de Windows.
