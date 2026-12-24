@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.5.0] - 2026-12-24
+
 ### Ajouté
 - Avec LibreOffice installé, un ancien Word (DOC), un ODT ou un RTF devient un Word récent (DOCX), et un classeur (XLSX, XLSM, XLS, ODS) devient un PDF.
 - Un son téléchargé depuis un lien a maintenant son titre, son artiste et sa pochette (sans pochette en WAV).
@@ -274,6 +276,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.5.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.5.0
 [1.4.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.4.0
 [1.3.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.1
 [1.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.0
