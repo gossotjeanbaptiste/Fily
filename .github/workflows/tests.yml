@@ -36,3 +36,6 @@ jobs:
 
       - name: Tests
         run: python -m pytest -q
+
+      - name: Vraies photos RAW (téléchargées puis effacées)
+        run: python -m pytest -m reseau -rs

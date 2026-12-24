@@ -14,6 +14,7 @@ pip install -r requirements.txt pytest
 python fily.py                                         # lance Fily (ou outils/lancer_interface.bat)
 python -m pytest                                       # toute la suite
 python -m pytest -k donnees                            # un sous-ensemble
+python -m pytest -m reseau                             # vraies photos RAW, téléchargées puis effacées (20 Mo)
 python installeur/recuperer_yt_dlp.py                   # yt-dlp.exe dans outils/ (requis par le build)
 dotnet publish outils-unreal -c Release -o build/fily-unreal  # fily-unreal.exe (assets Unreal, .NET 10 ; requis par le build)
 python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
@@ -38,7 +39,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
 - `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` y est téléchargé, non versionné.
-- `tests/` : pytest, sans réseau.
+- `tests/` : pytest, sans réseau, sauf `test_raw.py` (`-m reseau`, lancé aussi sur GitHub) qui télécharge de vraies photos RAW puis les efface.
 - `.github/workflows/` : `tests.yml` à chaque push, `publier.yml` sur un tag `vX.Y.Z`.
 
 ## Règles de code
