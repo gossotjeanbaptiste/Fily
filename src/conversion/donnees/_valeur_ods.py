@@ -12,5 +12,5 @@ def _valeur_ods(cellule, O, X):
         return datetime.fromisoformat(texte) if "T" in texte else date.fromisoformat(texte)
     if genre == "boolean":
         return cellule.get(f"{O}boolean-value") == "true"
-    paragraphes = ["".join(p.itertext()) for p in cellule.iter(f"{X}p")]
+    paragraphes = ["".join(p.itertext()) for p in cellule.findall(f"{X}p")]   # pas ceux d'un commentaire
     return "\n".join(paragraphes) if paragraphes else None

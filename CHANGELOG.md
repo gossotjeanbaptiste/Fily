@@ -22,6 +22,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 - E-mail en HTML : la page ne peut plus renvoyer vers un site dès son ouverture.
 - Quitter arrête aussi la conversion ou le téléchargement en cours : ffmpeg continuait tout seul après la fermeture.
 - Mise à jour : si l'installation échoue, Fily s'ouvre quand même. La même version n'est retentée que le lendemain.
+- CSV : une ligne plus longue que l'en-tête garde toutes ses valeurs, le séparateur est mieux reconnu, et un très long texte ne bloque plus la conversion.
+- Classeurs Excel : la copie temporaire est effacée dès la fin, et un caractère invisible ne fait plus échouer la conversion.
+- ODS : le commentaire d'une cellule ne se mélange plus à sa valeur.
+- Word : un titre numéroté reste un titre, une liste numérotée garde ses numéros, et une cellule fusionnée n'est plus répétée.
+- Photos : le profil de couleurs et la date de prise de vue sont gardés (jamais la position GPS). Les photos de 200 mégapixels sont acceptées.
 
 ## [1.3.1] - 2026-12-23
 

@@ -4,6 +4,8 @@ import docx
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 
+from conversion import documents
+
 
 def _lire_docx(source):
     """Document Word -> (morceau de HTML, titre) : titres, paragraphes, listes, gras, italique, liens et tableaux,
@@ -28,8 +30,8 @@ def _lire_docx(source):
     for bloc in doc.iter_inner_content():
         if isinstance(bloc, Paragraph):
             style = (bloc.style.name if bloc.style is not None else "").lower()
-            numerote = bloc._p.pPr is not None and bloc._p.pPr.numPr is not None
-            genre = "ol" if "number" in style or "numéro" in style else "ul" if ("list" in style or "liste" in style or numerote) else None
+            niveau = int(style.split()[-1]) if style.startswith(("heading ", "titre ")) and style.split()[-1].isdigit() else 0
+            genre = None if niveau or style in ("title", "titre") else documents._genre_liste(bloc, style)   # titre numéroté : un titre
             if genre != liste:
                 if liste:
                     morceaux.append(f"</{liste}>")
@@ -44,8 +46,8 @@ def _lire_docx(source):
             elif style == "title" or style == "titre":
                 morceaux.append(f"<h1>{contenu}</h1>")
                 titre = titre or bloc.text
-            elif style.startswith(("heading ", "titre ")) and style.split()[-1].isdigit():
-                n = min(int(style.split()[-1]), 6)
+            elif niveau:
+                n = min(niveau, 6)
                 morceaux.append(f"<h{n}>{contenu}</h{n}>")
                 titre = titre or (bloc.text if n == 1 else None)
             elif "quote" in style or "citation" in style:
@@ -56,10 +58,14 @@ def _lire_docx(source):
             if liste:
                 morceaux.append(f"</{liste}>")
                 liste = None
-            lignes = []
+            lignes, vues = [], set()   # cellules fusionnées : Word donne la même à chaque case, son texte n'est écrit qu'une fois
             for i, rang in enumerate(bloc.rows):
                 balise = "th" if i == 0 else "td"
-                lignes.append("<tr>" + "".join(f"<{balise}>{html.escape(c.text)}</{balise}>" for c in rang.cells) + "</tr>")
+                cases = []
+                for c in rang.cells:
+                    cases.append(f"<{balise}>{'' if c._tc in vues else html.escape(c.text)}</{balise}>")
+                    vues.add(c._tc)
+                lignes.append("<tr>" + "".join(cases) + "</tr>")
             morceaux.append("<table>" + "".join(lignes) + "</table>")
     if liste:
         morceaux.append(f"</{liste}>")
