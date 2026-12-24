@@ -17,9 +17,10 @@ api("/api/info").then(({ version, formats, unreal, travail }) => {
     return `<div style="--fam:var(--${fam})"><dt><i></i>${LABELS[fam] || fam}</dt><dd>${chips.join("")}</dd></div>`;
   }).join("");
   // page Formats : le tableau complet, entrées et sorties exactes de chaque famille
+  const notes = { unreal: "selon le contenu", data: "PDF : un classeur, avec LibreOffice", bureautique: "avec LibreOffice" };
   const puces = (l) => l.map((e) => `<span class="chip">${e.toUpperCase()}</span>`).join(" ");   // espaces : la ligne peut se couper
   $("#tous-formats tbody").innerHTML = Object.entries(formats).map(([fam, f]) => {
-    const sorties = fam === "unreal" ? puces(["png", "glb", "wav", "json"]) + '<span class="note">selon le contenu</span>' : puces(f.out);
+    const sorties = puces(fam === "unreal" ? ["png", "glb", "wav", "json"] : f.out) + (notes[fam] ? `<span class="note">${notes[fam]}</span>` : "");
     return `<tr style="--fam:var(--${fam})"><th scope="row"><i></i>${LABELS[fam] || fam}</th>`
       + `<td>${puces(f.in.filter((e) => !SYNONYMES.includes(e)))}</td><td>${sorties}</td></tr>`;
   }).join("");

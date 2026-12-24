@@ -21,12 +21,12 @@ Online converters upload your files to someone else's server. Fily never does: t
 ## Capabilities and Constraints
 - Images: PNG, JPG, WEBP, BMP, GIF, TIFF, ICO, DDS game textures as input (DXT1/3/5, BC4 to BC7, uncompressed), and image → PDF (Pillow). Input only: SVG (resvg-py), PSD flattened image (Pillow), JPEG XL (imagecodecs; pillow-jxl-plugin rejected, GPL-3.0), camera RAW DNG/CR2/CR3/NEF/ARW (rawpy + LibRaw, LGPL-2.1, kept as a replaceable DLL).
 - Audio / video: MP3, WAV, FLAC, OGG, M4A, MP4, WEBM, MKV, MOV, AVI; video → audio and video → GIF (ffmpeg, bundled).
-- Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl); also read: TSV, XLSM (macros ignored), XLS (xlrd), ODS (stdlib XML).
+- Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl); also read: TSV, XLSM (macros ignored), XLS (xlrd), ODS (stdlib XML). Workbooks (XLSX, XLSM, XLS, ODS) → PDF through LibreOffice, only offered when it is installed.
 - 3D printing: Prusa binary G-code (BGCODE) → GCODE, or its largest preview image as PNG. No mesh output: the file only holds toolpaths.
 - 3D models: STL (binary and text), 3MF, OBJ, PLY, GLB, OFF → STL, 3MF, OBJ, GLB, PLY (trimesh + networkx for 3MF). Read from memory only: an OBJ or GLB cannot make Fily read other files on disk.
-- Office documents: DOC, ODT, RTF, PPTX, ODP → PDF or page images, only through a LibreOffice already installed (found in the registry, Program Files or PATH; never downloaded). Separate profile per conversion, macros disabled.
+- Office documents: DOC, ODT, RTF, PPTX, ODP → PDF or page images, and DOC, ODT, RTF → DOCX, only through a LibreOffice already installed (found in the registry, Program Files or PATH; never downloaded). Separate profile per conversion, macros disabled.
 - E-mails: EML (stdlib) and Outlook MSG (olefile) → HTML (no script, nothing loaded from the network), PDF, text; attachments listed, not converted.
-- Documents: Markdown and plain text → styled HTML page, PDF (xhtml2pdf, no network), Word (python-docx).
+- Documents: Markdown and plain text → styled HTML page, PDF (xhtml2pdf, no network), Word (python-docx). DOCX → PDF goes through LibreOffice when it is installed, to keep the layout; otherwise the row says the layout is lost.
 - PDF as input (pypdfium2): each page as PNG/JPG/WEBP (a .zip past one page), its text, or Word with the text but not the layout (said in the row). PyMuPDF and pdf2docx were rejected: AGPL, incompatible with Fily's licence.
 - The real format is always detected from the file content (magic bytes), never trusted from the extension; each family only converts within itself (images also to PDF, PDF to images and text).
 - Local only: listens on 127.0.0.1, opens the browser at launch.
