@@ -77,6 +77,8 @@ un film qui doit être recompressé.
 Les **Paramètres** règlent aussi l'encodage des vidéos : garder l'image d'origine sans réencodage quand le format
 l'accepte (par défaut), ou choisir H.264, H.265 ou AV1, la qualité, et le processeur ou la carte graphique (NVIDIA).
 
+Une musique garde son titre, son artiste et son album. Sa pochette suit vers MP3, M4A et FLAC, pas vers OGG ni WAV.
+
 Un PDF de plusieurs pages devient un `.zip` d'images (une par page, 150 dpi). En Word, il garde son texte et ses
 paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale sous le nom du fichier.
 
@@ -109,9 +111,9 @@ tout d'un clic. Un asset Unreal déposé ici renvoie vers sa page.
 
 Collez un lien : Fily, grâce à [yt-dlp](https://github.com/yt-dlp/yt-dlp), liste les qualités et les fps
 disponibles (le maximum est présélectionné) et récupère la vidéo en MP4, WEBM ou MKV, ou le son en MP3, M4A, WAV,
-FLAC ou OGG. Une playlist ajoute une ligne par élément (200 au plus). Les contenus qui demandent une connexion au
-site ne sont pas récupérables : Fily n'utilise ni compte ni cookies. À réserver à vos propres vidéos ou à du
-contenu libre de droits.
+FLAC ou OGG, avec son titre, son artiste et sa pochette (sans pochette en WAV). Une playlist ajoute une ligne par
+élément (200 au plus). Les contenus qui demandent une connexion au site ne sont pas récupérables : Fily n'utilise ni
+compte ni cookies. À réserver à vos propres vidéos ou à du contenu libre de droits.
 
 ### Unreal
 

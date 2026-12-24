@@ -34,6 +34,9 @@ jobs:
       - name: fily-unreal (compilé pour le test qui lance le vrai programme)
         run: dotnet publish outils-unreal -c Release -o build/fily-unreal
 
+      - name: yt-dlp (pour le test qui lance le vrai programme)
+        run: python installeur/recuperer_yt_dlp.py
+
       - name: Tests
         run: python -m pytest -q
 

@@ -1,9 +1,11 @@
 import logging
+import re
 import subprocess
 import tempfile
 from pathlib import Path
 
 import conversion
+import formats
 import parametres
 from conversion import media
 
@@ -26,12 +28,16 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
         i = options.index("-vf")
         filtres.append(options[i + 1])
         del options[i:i + 2]
+    if cible in formats.SORTIES["audio"] and "Input #0, ogg" in entete:
+        # un Ogg range titre, artiste et album avec la piste : à recopier pour tout le fichier, sinon ils se perdent
+        options += ["-map_metadata", "0", "-map_metadata", "0:s:a"]
+    pochette = re.search(r"Stream #0:(\d+).*\(attached pic\)", entete)
     video = choix.get("video") if choix.get("video") is not None else media._meilleure(liste, "video")
     piste = next((p for p in liste if p["index"] == video), {})
     codec = piste.get("codec")
     if codec == "h264" and cible in ("mp4", "mov") and piste["pixels"] not in ("yuv420p", "yuvj420p"):
         codec = None   # H.264 en 10 bits ou 4:4:4 : presque aucun appareil ne le lit, on le réencode au lieu de le copier
-    for essai in media._essais(codec, cible, parametres.lire_parametres(), incrustation):
+    for essai in media._essais(codec, cible, parametres.lire_parametres(), incrustation, pochette and pochette[1]):
         if filtres and "copy" not in essai:   # une image copiée sans réencodage ne se filtre pas
             essai = [*essai, "-vf", ",".join(filtres)]
         # lancé dans le dossier du fichier : le filtre d'incrustation le désigne par son seul nom

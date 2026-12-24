@@ -7,12 +7,15 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ### Ajouté
 - Avec LibreOffice installé, un ancien Word (DOC), un ODT ou un RTF devient un Word récent (DOCX), et un classeur (XLSX, XLSM, XLS, ODS) devient un PDF.
+- Un son téléchargé depuis un lien a maintenant son titre, son artiste et sa pochette (sans pochette en WAV).
 
 ### Modifié
 - Word vers PDF : LibreOffice s'en charge s'il est installé, et le PDF garde les images, les couleurs, les en-têtes et les colonnes. Sans lui, Fily dit que la mise en page est perdue.
 
 ### Corrigé
 - Un ancien Word qui contient un tableau Excel, ou une police comme Franklin Gothic Book, n'est plus pris pour un classeur.
+- Musiques : la pochette n'est plus perdue vers MP3, M4A et FLAC. Un OGG ou un OPUS garde aussi son titre, son artiste et son album.
+- Télécharger un son en OGG fonctionne : ce choix échouait toujours.
 
 ## [1.4.0] - 2026-12-24
 
