@@ -8,6 +8,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Avec LibreOffice installé, un ancien Word (DOC), un ODT ou un RTF devient un Word récent (DOCX), et un classeur (XLSX, XLSM, XLS, ODS) devient un PDF.
 - Un son téléchargé depuis un lien a maintenant son titre, son artiste et sa pochette (sans pochette en WAV).
+- Un menu au-dessus de la liste change d'un coup le format de toutes les images, de toutes les vidéos… Un fichier déjà dans ce format est laissé tel quel.
 
 ### Modifié
 - Word vers PDF : LibreOffice s'en charge s'il est installé, et le PDF garde les images, les couleurs, les en-têtes et les colonnes. Sans lui, Fily dit que la mise en page est perdue.

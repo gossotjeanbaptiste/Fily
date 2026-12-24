@@ -39,7 +39,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 ## Points forts
 
 - **Tout en un glisser-déposer** : plusieurs fichiers à la fois, tous types mélangés. Chacun reçoit son format de
-  sortie, son aperçu et son gain de poids, puis se télécharge seul ou dans une archive ZIP.
+  sortie, son aperçu et son gain de poids, puis se télécharge seul ou dans une archive ZIP. Un menu par type choisit
+  d'un coup le format de toutes les images, de toutes les vidéos…
 - **Le vrai format, pas l'extension** : Fily reconnaît chaque fichier à ses premiers octets (`‰PNG`, `%PDF`,
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
