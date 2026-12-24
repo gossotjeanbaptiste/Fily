@@ -32,7 +32,7 @@ def _octets(t, v):
     return b"".join(struct.pack({1: "<B", 3: "<H", 4: "<I", 10: "<i"}[t], x) for x in v)
 
 
-def dng(largeur=32, hauteur=32):
+def dng(largeur=32, hauteur=32, date=None):
     """Petit DNG brut (mosaïque de Bayer RGGB, 16 bits) que LibRaw sait développer."""
     pixels = b"".join(struct.pack("<H", (20000 if (x + y) % 2 else 40000)) for y in range(hauteur) for x in range(largeur))
     balises = {254: (4, [0]), 256: (4, [largeur]), 257: (4, [hauteur]), 258: (3, [16]), 259: (3, [1]), 262: (3, [32803]),
@@ -40,7 +40,9 @@ def dng(largeur=32, hauteur=32):
                279: (4, [len(pixels)]), 284: (3, [1]), 33421: (3, [2, 2]), 33422: (1, [0, 1, 1, 2]),
                50706: (1, [1, 4, 0, 0]), 50708: (2, b"Fily Essai"), 50717: (4, [65535]),
                50721: (10, [1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1]), 50778: (3, [21])}
-    return tiff(balises, pixels)
+    if date:
+        balises[306] = (2, date)
+    return tiff(dict(sorted(balises.items())), pixels)
 
 
 def psd(image):

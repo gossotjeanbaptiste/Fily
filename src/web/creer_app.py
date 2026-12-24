@@ -18,6 +18,7 @@ def creer_app():
     app.json.sort_keys = False  # familles dans l'ordre images, audio, vidéo, données
     app.config["MAX_CONTENT_LENGTH"] = parametres.limite()   # 8 Go par fichier, ou rien si désactivée (Paramètres)
     app.register_error_handler(413, routes.trop_gros)
+    app.register_error_handler(500, routes.erreur_interne)
     web._nettoyer_anciens(tempfile.gettempdir())   # restes d'un Fily fermé brutalement
     web.TRAVAIL = Path(tempfile.mkdtemp(prefix="fily-"))
     web.VERROU = open(web.TRAVAIL / ".verrou", "w")

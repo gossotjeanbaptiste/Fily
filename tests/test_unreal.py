@@ -31,7 +31,7 @@ def outil(monkeypatch):
     """fily-unreal remplacé : note ses arguments et écrit les fichiers demandés dans le dossier de sortie."""
     appels, reponse = [], {"type": "texture", "noms": ["T_Herbe.png"]}
 
-    def faux(arguments):
+    def faux(arguments, progression=None):
         appels.append(arguments)
         if "erreur" in reponse:
             return {"erreur": reponse["erreur"]}
