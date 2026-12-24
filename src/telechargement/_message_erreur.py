@@ -1,4 +1,7 @@
+import conversion
+
 MESSAGES = [  # (morceaux du message de yt-dlp, en minuscules ; message pour l'utilisateur), dans l'ordre de priorité
+    (("no space left",), conversion.DISQUE_PLEIN),
     (("[drm]", "drm protect"),   # Spotify… : yt-dlp refuse ces sites exprès
      "Ce site protège ses fichiers contre la copie (DRM) : Fily ne peut pas les récupérer."),
     (("private video", "video is private"), "Cette vidéo est privée."),

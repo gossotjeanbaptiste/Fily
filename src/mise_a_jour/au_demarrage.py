@@ -1,21 +1,25 @@
-import shutil
+import datetime
+import logging
+import threading
 
 import mise_a_jour
 
 
 def au_demarrage():
-    """Appelé avant d'ouvrir l'interface : renvoie True si Fily doit se fermer pour installer une nouvelle version.
-    Toute erreur (pas de connexion, GitHub injoignable, empreinte fausse) laisse simplement Fily démarrer."""
+    """Appelé avant d'ouvrir l'interface : renvoie True si Fily doit se fermer pour installer une version déjà
+    téléchargée. Sinon Fily s'ouvre tout de suite et la recherche se fait en arrière-plan (chercher)."""
     if not mise_a_jour.INSTALLEE:
         return False
     try:
-        info = mise_a_jour.derniere_version(mise_a_jour.DEPOT)
-        if not info or not mise_a_jour.plus_recente(info["version"]):
-            if info:   # à jour : le .msi d'une mise à jour passée ne sert plus
-                shutil.rmtree(mise_a_jour.dossier_telechargement(), ignore_errors=True)
-            return False
-        msi = mise_a_jour.preparer(info)
+        prete = mise_a_jour.pret()
+        essai = prete and f"{prete[0]} {datetime.date.today().isoformat()}"
+        # déjà tentée aujourd'hui et toujours pas installée : ouvrir Fily, pas recommencer sans fin
+        if prete and not (mise_a_jour.ESSAI.exists() and mise_a_jour.ESSAI.read_text(encoding="utf-8") == essai):
+            mise_a_jour.ESSAI.parent.mkdir(parents=True, exist_ok=True)
+            mise_a_jour.ESSAI.write_text(essai, encoding="utf-8")   # avant de lancer : sans cette note, pas d'installation
+            mise_a_jour.lancer_detache(mise_a_jour.commande_installation(prete[1]))
+            return True
     except Exception:
-        return False
-    mise_a_jour.lancer_detache(mise_a_jour.commande_installation(msi))
-    return True
+        logging.getLogger("fily").warning("Mise à jour", exc_info=True)
+    threading.Thread(target=mise_a_jour.chercher, daemon=True).start()
+    return False

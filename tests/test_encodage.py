@@ -114,3 +114,27 @@ def test_carte_graphique_de_ce_pc(film, tmp_path, monkeypatch):
     for codec in codecs:
         _regler(monkeypatch, codec, carte=True)
         assert _codec(conversion.convertir(film, "mp4", tmp_path)) == {"h265": "hevc"}.get(codec, codec)
+
+
+@avec_ffmpeg
+@pytest.mark.parametrize("cible", ["mp4", "mov", "mkv", "avi", "webm", "gif"])
+def test_taille_impaire(monkeypatch, tmp_path, cible):
+    """Capture d'écran en 101 x 75 : H.264 et H.265 refusent une taille impaire, le dernier pixel est coupé."""
+    _regler(monkeypatch, "h265" if cible == "mov" else "h264")
+    subprocess.run([EXE, "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=101x75:rate=10:duration=1", "-c:v", "libvpx-vp9",
+                    "-pix_fmt", "yuv420p", "capture.webm" if cible != "webm" else "capture.mkv"], check=True, cwd=tmp_path)
+    source = next(tmp_path.glob("capture.*"))
+    assert media.pistes(EXE, source)[0]["largeur"] == 101
+    piste = media.pistes(EXE, conversion.convertir(source, cible, tmp_path))[0]
+    assert (piste["largeur"], piste["hauteur"]) == ((100, 74) if cible in ("mp4", "mov", "mkv") else (101, 75))
+
+
+@avec_ffmpeg
+@pytest.mark.parametrize("disposition, canaux", [("5.1(side)", 6), ("5.0(side)", 5), ("quad", 4), ("7.1", 8), ("mono", 1)])
+def test_son_de_film_en_webm(tmp_path, disposition, canaux):
+    """Opus refuse 5.1(side), la disposition des sons AC3 : ramenée à 5.1. Aucun canal perdu ni ajouté."""
+    subprocess.run([EXE, "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=64x48:rate=10:duration=1", "-f", "lavfi", "-i",
+                    f"anullsrc=channel_layout={disposition}:sample_rate=48000", "-t", "1", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "ac3" if "side" in disposition else "flac", "film.mkv"], check=True, cwd=tmp_path)
+    son = media.pistes(EXE, conversion.convertir(tmp_path / "film.mkv", "webm", tmp_path))[1]
+    assert (son["codec"], son["canaux"]) == ("opus", canaux)

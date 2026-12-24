@@ -1,4 +1,6 @@
+import logging
 import subprocess
+import tempfile
 from pathlib import Path
 
 import conversion
@@ -17,22 +19,26 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
     choix = pistes or media._defaut(liste, cible)
     carte, incrustation = media._carte(liste, choix, cible, source.name)
     options = list(media.ARGUMENTS[cible])
-    if incrustation:   # sous-titre dessiné dans l'image, avant le reste des filtres (GIF)
-        if "-vf" in options:
-            options[options.index("-vf") + 1] = f"{incrustation},{options[options.index('-vf') + 1]}"
-        else:
-            options += ["-vf", incrustation]
+    filtres = [incrustation] if incrustation else []   # sous-titre dessiné dans l'image, avant les autres filtres
+    if cible in ("mp4", "mov", "mkv"):
+        filtres.append(media.TAILLE_PAIRE)
+    if "-vf" in options:   # GIF
+        i = options.index("-vf")
+        filtres.append(options[i + 1])
+        del options[i:i + 2]
     video = choix.get("video") if choix.get("video") is not None else media._meilleure(liste, "video")
     piste = next((p for p in liste if p["index"] == video), {})
     codec = piste.get("codec")
     if codec == "h264" and cible in ("mp4", "mov") and piste["pixels"] not in ("yuv420p", "yuvj420p"):
         codec = None   # H.264 en 10 bits ou 4:4:4 : presque aucun appareil ne le lit, on le réencode au lieu de le copier
     for essai in media._essais(codec, cible, parametres.lire_parametres(), incrustation):
+        if filtres and "copy" not in essai:   # une image copiée sans réencodage ne se filtre pas
+            essai = [*essai, "-vf", ",".join(filtres)]
         # lancé dans le dossier du fichier : le filtre d'incrustation le désigne par son seul nom
         cmd = [exe, "-hide_banner", "-loglevel", "error", "-nostats", "-progress", "pipe:1", "-y", "-i", source.name,
                *carte, *essai, *options, *(["-threads", str(n)] if (n := parametres.coeurs()) else []), str(Path(sortie).resolve())]
-        # stderr jeté : un tuyau non lu bloquerait ffmpeg une fois plein
-        with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, errors="replace",
+        # stderr dans un fichier : un tuyau non lu bloquerait ffmpeg une fois plein
+        with tempfile.TemporaryFile() as erreurs, subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=erreurs, text=True, errors="replace",
                               creationflags=media.SANS_FENETRE | parametres.priorite(), cwd=source.parent) as proc:
             parametres.brider(proc)   # plafond de la jauge Ménager le PC
             try:
@@ -42,9 +48,15 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
             except BaseException:   # progression interrompue (fichier retiré de la liste) : ffmpeg s'arrête aussi
                 proc.kill()
                 raise
+            proc.wait()
+            erreurs.seek(0)
+            detail = erreurs.read(4000).decode("utf-8", errors="replace").strip()   # le début : la première erreur explique les autres
         if proc.returncode == 0:
             break
+        logging.getLogger("fily").warning("ffmpeg vers %s : %s", cible, detail)
     else:
         sortie.unlink(missing_ok=True)
+        if "No space left" in detail:
+            raise conversion.ErreurConversion(conversion.DISQUE_PLEIN)
         raise conversion.ErreurConversion("Fichier audio/vidéo illisible ou endommagé.")
     progression(1.0)

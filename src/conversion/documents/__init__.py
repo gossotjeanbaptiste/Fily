@@ -34,6 +34,7 @@ from ._HtmlVersDocx import _HtmlVersDocx  # noqa: E402,F401
 from ._HtmlVersMarkdown import _HtmlVersMarkdown  # noqa: E402,F401
 from ._nettoyer_html import _nettoyer_html  # noqa: E402,F401
 from ._lire_html import _lire_html  # noqa: E402,F401
+from ._genre_liste import _genre_liste  # noqa: E402,F401
 from ._lire_docx import _lire_docx  # noqa: E402,F401
 from .ecrire_markdown import ecrire_markdown  # noqa: E402,F401
 from .ecrire_texte import ecrire_texte  # noqa: E402,F401

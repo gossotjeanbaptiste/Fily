@@ -31,8 +31,8 @@ SORTIES = {
     "video": ["mp4", "webm", "mkv", "mov", "avi", "gif"] + _AUDIO,
     "data": ["csv", "json", "xlsx"],
     "document": ["html", "pdf", "docx", "md", "txt"],   # page HTML avec son style, PDF, Word, Markdown, texte brut
-    "email": ["html", "pdf", "txt"],
-    "bureautique": ["pdf", "png", "jpg", "webp"],   # PDF, ou ses pages en images   # en-têtes, corps et liste des pièces jointes
+    "email": ["html", "pdf", "txt"],   # en-têtes, corps et liste des pièces jointes
+    "bureautique": ["pdf", "png", "jpg", "webp"],   # PDF, ou ses pages en images
     "pdf": ["png", "jpg", "webp", "txt", "docx"],   # une image par page, son texte, un Word sans la mise en page
     "modele3d": ["stl", "3mf", "obj", "glb", "ply"],   # 3MF et GLB gardent les objets séparés
     "impression": ["gcode", "png"],   # G-code texte, ou l'image d'aperçu ; pas de modèle 3D : le fichier n'en contient pas
