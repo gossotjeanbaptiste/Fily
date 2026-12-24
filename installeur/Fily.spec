@@ -27,7 +27,6 @@ a = Analysis(
              # Python 3.15 : les modules « abi3t » (resvg-py) chargent python3t.dll, rangée à part ; absente en 3.12
              + [(str(p), ".") for p in (Path(sys.base_prefix) / "abi3t-compat").glob("python3t.dll")]
              + [(str(RACINE / "outils" / "yt-dlp.exe"), "."),    # liens vidéo (python installeur/recuperer_yt_dlp.py)
-                (str(RACINE / "outils" / "deno.exe"), "."),       # moteur JavaScript de yt-dlp (même script)
                 (str(RACINE / "build" / "fily-unreal" / "fily-unreal.exe"), ".")],   # assets Unreal (dotnet publish outils-unreal)
     # modules chargés par leur nom (PyInstaller ne les voit pas) : extensions Markdown, codes-barres de reportlab (PDF)
     hiddenimports=["pillow_heif", "openpyxl", "pystray._win32", "resvg_py", "rawpy", "imagecodecs._jpegxl", "imagecodecs._shared",

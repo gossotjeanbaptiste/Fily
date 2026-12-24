@@ -27,6 +27,8 @@ $("#paste").onsubmit = async (e) => {
   note.className = "paste-note";
   note.textContent = "Fily lit le lien…";
   try {
+    const { moteur } = await api("/api/info");
+    if (!moteur) note.textContent = "Premier lien : Fily récupère d'abord un outil pour YouTube (44 Mo, une seule fois), puis lit le lien…";
     const info = await api("/api/lien/infos", JSON_POST({ url: champ.value.trim() }));
     if (info.playlist) ajouterPlaylist(info);
     else remplir(nouvelleLigne(champ.value.trim()), info);

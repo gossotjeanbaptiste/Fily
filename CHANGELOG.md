@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Modifié
+- Installeur plus léger : environ 150 Mo au lieu de 190. Il est mieux compressé, et Deno, l'outil utile pour YouTube, n'y est plus : Fily le récupère une seule fois, au premier lien (44 Mo, empreinte vérifiée). S'il ne peut pas être récupéré, les liens marchent sans lui, avec moins de qualités proposées sur YouTube.
+
 ## [1.3.1] - 2026-12-23
 
 ### Corrigé

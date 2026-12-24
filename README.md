@@ -149,8 +149,8 @@ le `.msi`, vérifie son empreinte SHA-256, l'installe et se relance. Sans connex
 
 Le serveur de Fily écoute sur `127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites. Les
 fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans deux cas : la recherche de mise à
-jour au lancement (GitHub), et la page Télécharger une vidéo (le site du lien, et la mise à jour de yt-dlp une fois
-par jour).
+jour au lancement (GitHub), et la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
+par jour, et l'outil Deno récupéré au premier lien).
 
 ## Pour les développeurs
 
@@ -200,8 +200,8 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   gardant la mention de copyright. **Toute vente ou tout usage commercial est réservé à son auteur**,
   **Jean-Baptiste GOSSOT** ([portfolio](https://gossotjeanbaptiste.github.io)).
 - Il embarque [ffmpeg](https://ffmpeg.org/) (GPL 3, par [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)),
-  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [Deno](https://github.com/denoland/deno) (MIT) et [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
-  (Apache 2.0), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
+  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
+  (Apache 2.0) et, récupéré au premier lien, [Deno](https://github.com/denoland/deno) (MIT), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
   [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),
   [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (le moteur PDF de Chrome), [resvg-py](https://github.com/baseplate-admin/resvg-py) (SVG),
