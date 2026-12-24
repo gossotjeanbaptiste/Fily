@@ -5,6 +5,34 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.4.0] - 2026-12-24
+
+### Ajouté
+- Impression 3D : un fichier BGCODE (Prusa) se convertit en GCODE lisible, avec ses réglages et ses aperçus, ou en PNG (sa plus grande image d'aperçu). Un fichier abîmé est refusé.
+
+### Modifié
+- Installeur plus léger : environ 150 Mo au lieu de 190. Il est mieux compressé, et Deno, l'outil utile pour YouTube, n'y est plus : Fily le récupère une seule fois, au premier lien (44 Mo, empreinte vérifiée). S'il ne peut pas être récupéré, les liens marchent sans lui, avec moins de qualités proposées sur YouTube.
+
+### Corrigé
+- Photos de téléphone : une photo prise debout ne sort plus couchée.
+- Images en gris 16 bits (scanners, radios) : elles gardent leurs niveaux au lieu de sortir blanches.
+- TIFF de plusieurs pages vers PDF : toutes les pages y sont, pas seulement la première.
+- PDF vers image : les champs remplis d'un formulaire apparaissent.
+- ODS : une colonne sans titre à droite du tableau n'est plus perdue (elle s'appelle « colonne_N »).
+- Vidéos au son 5.1 de film (AC3) vers WEBM : la conversion n'échoue plus.
+- Vidéos de largeur ou de hauteur impaire (captures d'écran) vers MP4, MOV et MKV : la conversion n'échoue plus. Un pixel de bord est coupé quand la vidéo est réencodée.
+- E-mail en HTML : la page ne peut plus renvoyer vers un site dès son ouverture.
+- Quitter arrête aussi la conversion ou le téléchargement en cours : ffmpeg continuait tout seul après la fermeture.
+- Mise à jour : si l'installation échoue, Fily s'ouvre quand même. La même version n'est retentée que le lendemain.
+- CSV : une ligne plus longue que l'en-tête garde toutes ses valeurs, le séparateur est mieux reconnu, et un très long texte ne bloque plus la conversion.
+- Classeurs Excel : la copie temporaire est effacée dès la fin, et un caractère invisible ne fait plus échouer la conversion.
+- ODS : le commentaire d'une cellule ne se mélange plus à sa valeur.
+- Word : un titre numéroté reste un titre, une liste numérotée garde ses numéros, et une cellule fusionnée n'est plus répétée.
+- Photos : le profil de couleurs et la date de prise de vue sont gardés, la date aussi pour les photos RAW (jamais la position GPS). Les photos de 200 mégapixels sont acceptées.
+- Messages d'erreur : un disque plein, un fichier trop gros pour la mémoire ou une image trop grande pour le format choisi sont dits clairement. Les détails d'un échec sont notés dans un journal, sur votre PC.
+- Quitter arrête aussi un export Unreal en cours.
+- Mises à jour : Fily s'ouvre tout de suite. La nouvelle version se télécharge pendant que vous l'utilisez et s'installe au lancement suivant.
+
 ## [1.3.1] - 2026-12-23
 
 ### Corrigé
@@ -233,6 +261,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.4.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.4.0
 [1.3.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.1
 [1.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.0
 [1.2.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.1

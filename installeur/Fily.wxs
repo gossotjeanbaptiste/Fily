@@ -12,7 +12,7 @@
   <Package Name="Fily" Manufacturer="Fily" Version="$(var.Version)" Language="1036" Codepage="1252"
            UpgradeCode="5b0f3d6e-2c41-4a8e-9d77-b1e6c3a9f412" Scope="perUser" Compressed="yes">
     <MajorUpgrade DowngradeErrorMessage="Une version plus récente de Fily est déjà installée." />
-    <MediaTemplate EmbedCab="yes" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <Icon Id="icone" SourceFile="$(var.Dist)\_internal\web\static\img\favicon.ico" />
     <Property Id="ARPPRODUCTICON" Value="icone" />

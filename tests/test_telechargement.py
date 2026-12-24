@@ -14,6 +14,14 @@ import web
 from web import creer_app
 
 LOCAL = "http://127.0.0.1:47815"
+DENO_REEL = telechargement.deno_exe
+
+
+@pytest.fixture(autouse=True)
+def _sans_deno(monkeypatch):
+    """Les tests ne téléchargent rien."""
+    monkeypatch.setattr(telechargement, "deno_exe", lambda: None)
+
 
 # sortie réelle de yt-dlp (raccourcie) pour une vidéo YouTube en image + son séparés
 SORTIE_VIDEO = """[youtube] Extracting URL: https://www.youtube.com/watch?v=aqz-KE-bpKQ
@@ -169,11 +177,29 @@ def test_analyse_du_collage_reprise_puis_refaite_si_elle_echoue(monkeypatch, tmp
     assert cmds[3][-2:] == ["--", "https://x.fr/1"]
 
 
-def test_moteur_js_seulement_s_il_est_la(monkeypatch, tmp_path):
-    monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path), raising=False)
-    assert telechargement.moteur_js() == []
-    (tmp_path / "deno.exe").write_bytes(b"")
-    assert telechargement.moteur_js() == ["--js-runtimes", f"deno:{tmp_path / 'deno.exe'}"]
+def test_deno_recupere_une_fois_et_verifie(monkeypatch, tmp_path):
+    """Archive refusée si son empreinte diffère, pas de nouvel essai tout de suite, puis récupérée une seule fois."""
+    import hashlib
+    import zipfile
+    import mise_a_jour
+    module, exe, demandes = sys.modules["telechargement.deno_exe"], tmp_path / "Fily" / "deno-1.exe", []
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr("deno.exe", b"moteur")
+
+    def faux(url, dest, timeout):
+        demandes.append(url)
+        Path(dest).write_bytes(archive.getvalue())
+    monkeypatch.setattr(telechargement, "deno_exe", DENO_REEL)
+    monkeypatch.setattr(telechargement, "DENO_EXE", exe)
+    monkeypatch.setattr(mise_a_jour, "_telecharger", faux)
+    monkeypatch.setattr(module, "ECHEC", None)
+    assert telechargement.moteur_js() == [] and telechargement.moteur_js() == []   # mauvaise empreinte
+    assert len(demandes) == 1 and list(exe.parent.iterdir()) == []
+    monkeypatch.setattr(module, "ECHEC", None)   # dix minutes plus tard
+    monkeypatch.setattr(telechargement, "DENO_SHA256", hashlib.sha256(archive.getvalue()).hexdigest())
+    assert telechargement.moteur_js() == telechargement.moteur_js() == ["--js-runtimes", f"deno:{exe}"]
+    assert len(demandes) == 2 and exe.read_bytes() == b"moteur" and list(exe.parent.iterdir()) == [exe]
 
 
 def test_telecharger_audio_meilleure_qualite_et_erreur(monkeypatch, tmp_path):

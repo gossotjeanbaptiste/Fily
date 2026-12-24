@@ -17,8 +17,8 @@ from conversion import convertir, media
 from detection import detecter_fichier
 
 FAMILLES = ("image", "audio", "video", "data", "document")
-SANS_ECHANTILLON = {"cr2", "cr3", "nef", "arw"}   # RAW d'appareils : pas de fichier libre à fabriquer (détection : test_detection)
-ENTREES = {fam: sorted(e for e in formats.catalogue()[fam]["in"] if e not in formats.SYNONYMES.keys() | SANS_ECHANTILLON) for fam in FAMILLES}
+SANS_ECHANTILLON = {"cr2", "cr3", "nef", "arw"}   # RAW d'appareils : impossibles à fabriquer (vraies photos : test_raw)
+ENTREES = {fam: sorted(e for e in formats.catalogue()[fam]["in"] if e not in SANS_ECHANTILLON) for fam in FAMILLES}
 PAIRES = [(fam, e, c) for fam in FAMILLES for e in ENTREES[fam] for c in formats.cibles(e)]
 LIGNES = [{"ville": "Nancy", "habitants": "104000"}, {"ville": "Metz", "habitants": "118000"}, {"ville": "Épinal", "habitants": "32000"}]
 
@@ -104,13 +104,17 @@ def _fabriquer(ext, dossier):
 @pytest.fixture(scope="module")
 def echantillons(tmp_path_factory):
     dossier = tmp_path_factory.mktemp("echantillons")
-    return {e: _fabriquer(e, dossier) for fam in FAMILLES for e in ENTREES[fam]}
+    chemins = {e: _fabriquer(e, dossier) for fam in FAMILLES for e in ENTREES[fam] if e not in formats.SYNONYMES}
+    for autre, ext in formats.SYNONYMES.items():   # même fichier, autre extension : .jpeg, .tif, .htm…
+        if ext in chemins:
+            chemins[autre] = Path(shutil.copyfile(chemins[ext], dossier / f"essai.{autre}"))
+    return chemins
 
 
 def test_echantillons_reconnus(echantillons):
     """Les fichiers d'essai sont bien ceux qu'on croit (sinon le reste ne prouve rien)."""
     for ext, chemin in echantillons.items():
-        assert detecter_fichier(chemin, chemin.name) == ext, ext
+        assert detecter_fichier(chemin, chemin.name) == formats.SYNONYMES.get(ext, ext), ext
 
 
 def _lignes(chemin):
@@ -123,6 +127,7 @@ def _lignes(chemin):
 @pytest.mark.parametrize("fam,entree,cible", PAIRES, ids=[f"{e}-vers-{c}" for _, e, c in PAIRES])
 def test_conversion(echantillons, tmp_path, fam, entree, cible):
     sortie = convertir(echantillons[entree], cible, tmp_path)
+    entree = formats.SYNONYMES.get(entree, entree)
     assert sortie.suffix == f".{cible}" and sortie.stat().st_size > 0
     # texte brut vers Markdown : le même texte, sans rien qui trahisse du Markdown
     assert detecter_fichier(sortie, "sans_extension") == cible or (entree, cible) == ("txt", "md")

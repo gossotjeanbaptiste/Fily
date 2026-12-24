@@ -70,6 +70,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
 | Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page)       |
 | 3D        | STL, 3MF, OBJ, PLY, GLB, OFF                                 | STL, 3MF, OBJ, GLB, PLY                        |
+| Impression 3D | BGCODE (Prusa)                                           | GCODE, PNG (image d'aperçu)                    |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
@@ -146,15 +147,19 @@ fin du fichier sont lus, et rien n'est gardé.
 3. Ouvrir **Fily** depuis le menu Démarrer ou le Bureau : l'interface s'ouvre dans le navigateur. Le bouton
    **Quitter** arrête Fily.
 
-Les **mises à jour s'installent toutes seules** : au lancement, Fily demande à GitHub la dernière version, télécharge
-le `.msi`, vérifie son empreinte SHA-256, l'installe et se relance. Sans connexion, il démarre normalement.
+Les **mises à jour s'installent toutes seules** : pendant que Fily est ouvert, il demande à GitHub la dernière version,
+télécharge le `.msi` et vérifie son empreinte SHA-256. Il l'installe au lancement suivant et se relance. Sans connexion,
+il marche normalement.
 
 ## Confidentialité
 
 Le serveur de Fily écoute sur `127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites. Les
 fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans deux cas : la recherche de mise à
-jour au lancement (GitHub), et la page Télécharger une vidéo (le site du lien, et la mise à jour de yt-dlp une fois
-par jour).
+jour au lancement (GitHub), et la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
+par jour, et l'outil Deno récupéré au premier lien).
+
+Les erreurs sont notées dans `%LOCALAPPDATA%\Fily\journal.txt`, sur votre PC (1 Mo au plus) : ce fichier aide à comprendre une
+conversion ratée. Il peut contenir des noms de fichiers et n'est jamais envoyé.
 
 ## Pour les développeurs
 
@@ -181,7 +186,7 @@ fily.py              lanceur
 src/fily/            démarrage : serveur local, ouverture du navigateur
 src/formats/         familles, extensions acceptées, formats de sortie autorisés
 src/detection/       vrai format d'un fichier d'après son contenu
-src/conversion/      images/, media/ (ffmpeg), donnees/, documents/, unreal/ (fily-unreal.exe)
+src/conversion/      images/, media/ (ffmpeg), donnees/, documents/, impression/ (BGCODE), unreal/ (fily-unreal.exe)
 src/telechargement/  vidéo ou son depuis un lien (yt-dlp)
 src/mise_a_jour/     mise à jour automatique depuis les versions GitHub
 src/web/             serveur Flask : creer_app, routes/ (une route par fichier)
@@ -204,8 +209,8 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   gardant la mention de copyright. **Toute vente ou tout usage commercial est réservé à son auteur**,
   **Jean-Baptiste GOSSOT** ([portfolio](https://gossotjeanbaptiste.github.io)).
 - Il embarque [ffmpeg](https://ffmpeg.org/) (GPL 3, par [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)),
-  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [Deno](https://github.com/denoland/deno) (MIT) et [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
-  (Apache 2.0), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
+  [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
+  (Apache 2.0) et, récupéré au premier lien, [Deno](https://github.com/denoland/deno) (MIT), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
   [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),
   [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (le moteur PDF de Chrome), [resvg-py](https://github.com/baseplate-admin/resvg-py) (SVG),

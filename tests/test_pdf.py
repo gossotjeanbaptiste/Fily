@@ -48,6 +48,15 @@ def test_une_seule_page_donne_l_image(tmp_path):
     assert sortie.name == "seule.png" and Image.open(sortie).format == "PNG"
 
 
+def test_formulaire_rempli_visible_sur_l_image(tmp_path):
+    c = canvas.Canvas(str(tmp_path / "formulaire.pdf"), pagesize=(300, 200))
+    c.drawString(20, 170, "Nom")
+    c.acroForm.textfield(name="nom", x=20, y=80, width=200, height=30, value="LOVELACE", borderWidth=0, fillColor=None)
+    c.save()
+    with Image.open(convertir(tmp_path / "formulaire.pdf", "png", tmp_path)) as image:
+        assert image.convert("L").crop((45, 190, 450, 245)).getextrema()[0] < 100   # la valeur écrite dans le champ
+
+
 def test_texte_et_word(deux_pages, tmp_path):
     texte = convertir(deux_pages, "txt", tmp_path).read_text(encoding="utf-8")
     assert "Compte rendu\nBudget valide" in texte and "Seconde page" in texte

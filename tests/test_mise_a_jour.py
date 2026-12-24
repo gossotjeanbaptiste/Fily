@@ -12,6 +12,24 @@ RELEASE = {"tag_name": "v9.0.0", "html_url": "https://github.com/x/releases/v9.0
     {"name": "Fily-9.0.0.msi.sha256", "browser_download_url": "https://x/Fily-9.0.0.msi.sha256"}]}
 
 
+@pytest.fixture(autouse=True)
+def dossier(monkeypatch, tmp_path):
+    """Rien n'est lu ni écrit dans les vrais dossiers de Fily ; la recherche en arrière-plan se fait sur place."""
+    monkeypatch.setattr(mise_a_jour, "ESSAI", tmp_path / "Fily" / "mise-a-jour.txt")
+    monkeypatch.setattr(mise_a_jour, "NOTE", tmp_path / "maj" / "pret.json")
+    return tmp_path / "maj"
+
+
+@pytest.fixture
+def lance(monkeypatch):
+    """Fily installé ; renvoie les installations lancées (aucune pour de vrai)."""
+    lance = []
+    monkeypatch.setattr(mise_a_jour, "lancer_detache", lance.append)
+    monkeypatch.setattr(mise_a_jour, "INSTALLEE", True)
+    monkeypatch.setattr("threading.Thread", lambda target, daemon: type("Fil", (), {"start": staticmethod(target)}))
+    return lance
+
+
 def _faux_github(monkeypatch, msi=b"MSI", empreinte=None):
     corps = {"api.github.com": json.dumps(RELEASE).encode(), ".sha256": f"{empreinte or hashlib.sha256(msi).hexdigest()}  Fily.msi".encode(),
              ".msi": msi}
@@ -25,36 +43,54 @@ def test_versions():
     assert mise_a_jour.plus_recente("v0.10.0", "0.9.3") and not mise_a_jour.plus_recente("v0.2.0", "0.2.0")
 
 
-def test_preparer_verifie_l_empreinte(monkeypatch, tmp_path):
+def test_preparer_verifie_l_empreinte(monkeypatch, dossier):
     _faux_github(monkeypatch)
     info = mise_a_jour.derniere_version(mise_a_jour.DEPOT)
     assert info["version"] == "v9.0.0" and info["nom"] == "Fily-9.0.0.msi"
-    assert mise_a_jour.preparer(info, tmp_path).read_bytes() == b"MSI"
+    mise_a_jour.preparer(info)
+    assert mise_a_jour.pret() == ("v9.0.0", dossier / "Fily-9.0.0.msi")
+    (dossier / "Fily-9.0.0.msi").write_bytes(b"autre")   # modifié depuis le téléchargement : jamais installé
+    assert mise_a_jour.pret() is None
     _faux_github(monkeypatch, empreinte="0" * 64)
     with pytest.raises(ValueError):
-        mise_a_jour.preparer(info, tmp_path)
-    assert not (tmp_path / "Fily-9.0.0.msi").exists()
+        mise_a_jour.preparer(info)
+    assert not (dossier / "Fily-9.0.0.msi").exists() and mise_a_jour.pret() is None
 
 
-def test_au_demarrage(monkeypatch, tmp_path):
-    lance = []
-    monkeypatch.setattr(mise_a_jour, "lancer_detache", lance.append)
-    monkeypatch.setattr(mise_a_jour, "dossier_telechargement", lambda: tmp_path)
+def test_telechargee_puis_installee_au_lancement_suivant(monkeypatch, lance):
     _faux_github(monkeypatch)
-    assert mise_a_jour.au_demarrage() is False          # depuis le code : jamais de mise à jour
+    monkeypatch.setattr(mise_a_jour, "INSTALLEE", False)
+    assert mise_a_jour.au_demarrage() is False and mise_a_jour.pret() is None   # depuis le code : jamais de mise à jour
     monkeypatch.setattr(mise_a_jour, "INSTALLEE", True)
-    assert mise_a_jour.au_demarrage() is True and "/passive" in lance[0][-1]
+    assert mise_a_jour.au_demarrage() is False and not lance   # Fily s'ouvre, la nouvelle version arrive derrière
+    assert mise_a_jour.au_demarrage() is True and "/passive" in lance[0][-1] and "Fily-9.0.0.msi" in lance[0][-1]
+
+
+def test_hors_ligne_fily_s_ouvre(monkeypatch, lance):
     monkeypatch.setattr(mise_a_jour, "derniere_version", lambda depot: (_ for _ in ()).throw(OSError("hors ligne")))
-    assert mise_a_jour.au_demarrage() is False          # sans connexion : Fily démarre normalement
+    assert mise_a_jour.au_demarrage() is False and not lance
 
 
-def test_a_jour_efface_l_ancien_msi(monkeypatch, tmp_path):
-    """Fily à jour : le .msi téléchargé pour la mise à jour déjà installée est effacé ; hors ligne, rien n'est touché."""
-    (tmp_path / "Fily-0.1.0.msi").write_bytes(b"msi")
-    monkeypatch.setattr(mise_a_jour, "dossier_telechargement", lambda: tmp_path)
-    monkeypatch.setattr(mise_a_jour, "INSTALLEE", True)
+def test_installation_ratee_ne_recommence_pas(monkeypatch, lance):
+    """Fily relancé après une installation ratée : la même version n'est plus tentée du jour, ni téléchargée à nouveau."""
+    _faux_github(monkeypatch)
+    recues = []
+    vrai = mise_a_jour.preparer
+    monkeypatch.setattr(mise_a_jour, "preparer", lambda info: (recues.append(info["version"]), vrai(info)))
+    assert [mise_a_jour.au_demarrage() for _ in range(4)] == [False, True, False, False]
+    assert len(lance) == 1 and recues == ["v9.0.0"]
+    mise_a_jour.ESSAI.write_text("v9.0.0 2026-01-01", encoding="utf-8")   # un autre jour : nouvel essai
+    assert mise_a_jour.au_demarrage() is True
+    jour = mise_a_jour.ESSAI.read_text(encoding="utf-8").split()[1]
+    mise_a_jour.ESSAI.write_text(f"v8.9.9 {jour}", encoding="utf-8")   # plus récente que la ratée : essayée tout de suite
+    assert mise_a_jour.au_demarrage() is True and len(lance) == 3
+
+
+def test_a_jour_efface_l_ancien_msi(monkeypatch, lance, dossier):
+    """Fily à jour : le .msi déjà installé est effacé ; sans réponse de GitHub, rien n'est touché."""
+    dossier.mkdir()
     monkeypatch.setattr(mise_a_jour, "derniere_version", lambda depot: None)
-    assert mise_a_jour.au_demarrage() is False and tmp_path.exists()
+    assert mise_a_jour.au_demarrage() is False and dossier.exists()
     monkeypatch.setattr(mise_a_jour, "derniere_version", lambda depot: {"version": "0.0.1"})
     monkeypatch.setattr(mise_a_jour, "plus_recente", lambda version: False)
-    assert mise_a_jour.au_demarrage() is False and not tmp_path.exists()
+    assert mise_a_jour.au_demarrage() is False and not dossier.exists()

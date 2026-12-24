@@ -5,7 +5,7 @@ import conversion
 from conversion import unreal
 
 
-def convertir_unreal(source, dossier, jeu=None, usmap=None):
+def convertir_unreal(source, dossier, progression=lambda fraction: None, jeu=None, usmap=None):
     """Exporte l'asset source (ses .uexp/.ubulk à côté, même nom) selon son contenu ; renvoie le fichier produit,
     ou une archive ZIP si l'asset en donne plusieurs (tableau de textures)."""
     source, dossier = Path(source), Path(dossier)
@@ -13,7 +13,7 @@ def convertir_unreal(source, dossier, jeu=None, usmap=None):
     arguments = [str(source.parent), source.name, str(sortie), "--jeu", jeu or unreal.JEU_PAR_DEFAUT]
     if usmap:
         arguments += ["--usmap", str(usmap)]
-    reponse = unreal.lancer_outil(arguments)
+    reponse = unreal.lancer_outil(arguments, progression)
     if reponse.get("erreur"):
         raise conversion.ErreurConversion(reponse["erreur"])
     # seulement ce qui est dans sortie : un asset piégé ne doit pas faire déplacer un autre fichier du PC

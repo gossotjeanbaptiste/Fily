@@ -26,6 +26,8 @@ $x.LoadXml("<toast activationType='protocol' launch='$(& $e $env:FILY_URL)'><vis
 def _prevenir_fin(tache):
     """Travail long (plus de 30 s) fini alors qu'aucun onglet de Fily ne le suit (fermé, ou caché depuis plus
     d'une minute et demie) : notification de Windows, qui rouvre Fily au clic. L'onglet ouvert prévient lui-même."""
+    if tache.get("abandon"):   # retiré de la liste, ou Fily qu'on ferme : ni fini ni en échec
+        return
     maintenant = time.time()
     if sys.platform != "win32" or maintenant - tache.get("debut", maintenant) < 30 or maintenant - web.VU < 90:
         return

@@ -6,7 +6,10 @@ def lire_xlsx(source):
     """Lignes de la première feuille d'un classeur Excel (XLSX, ou XLSM dont les macros sont ignorées)."""
     from openpyxl import load_workbook
     try:
-        feuille = load_workbook(source, read_only=True, data_only=True).worksheets[0]
+        classeur = load_workbook(source, read_only=True, data_only=True)
     except Exception as e:
         raise conversion.ErreurConversion("Classeur Excel illisible.") from e
-    return donnees._en_lignes(feuille.iter_rows(values_only=True))
+    try:
+        return donnees._en_lignes(classeur.worksheets[0].iter_rows(values_only=True))
+    finally:
+        classeur.close()   # resté ouvert, Windows refuserait d'effacer la copie temporaire

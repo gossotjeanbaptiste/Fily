@@ -1,15 +1,20 @@
 """Documents bureautiques par LibreOffice : recherche du programme, appel (profil à part, macros coupées), arrêt par la
 croix, pages en images, et message clair quand LibreOffice n'est pas installé. LibreOffice est remplacé par un faux
-soffice (un script Python) qui écrit un PDF de deux pages."""
+soffice (un script Python) qui écrit un PDF de deux pages, sauf dans le dernier test."""
+import io
+import subprocess
 import sys
 import textwrap
 import time
 import zipfile
 
+import pypdfium2
 import pytest
+from PIL import Image
 
 import conversion
 from conversion import bureautique, convertir
+from detection import detecter_fichier
 from web._decrire import _decrire
 
 FAUX = textwrap.dedent("""
@@ -107,3 +112,48 @@ def test_reconnus_et_dans_la_famille(contenu, ext):
     import detection
     import formats
     assert detection.detecter(contenu, contenu, "sans_nom") == ext and formats.famille(ext) == "bureautique"
+
+
+# Le vrai LibreOffice, s'il est installé (absent de la CI). Il fabrique d'abord les documents, de deux pages chacun.
+TEXTE = ('<html><body><h1>Rapport</h1><p>Réunion du <b>11 décembre</b>.</p>'
+         '<p style="page-break-before: always">Annexe</p></body></html>')
+DIAPOS = ('<?xml version="1.0" encoding="UTF-8"?><office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"'
+          ' xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"'
+          ' xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.2"'
+          ' office:mimetype="application/vnd.oasis.opendocument.presentation"><office:body><office:presentation>'
+          + "".join('<draw:page><draw:frame svg:width="20cm" svg:height="3cm" svg:x="2cm" svg:y="2cm"><draw:text-box>'
+                    f'<text:p>{t}</text:p></draw:text-box></draw:frame></draw:page>' for t in ("Rapport", "Annexe"))
+          + '</office:presentation></office:body></office:document>')
+FILTRES = {"doc": "doc:MS Word 97", "odt": "odt:writer8", "rtf": "rtf:Rich Text Format", "pptx": "pptx", "odp": "odp"}
+
+
+@pytest.fixture(scope="module")
+def vrais_documents(tmp_path_factory):
+    dossier = tmp_path_factory.mktemp("documents")
+    (dossier / "texte.html").write_text(TEXTE, encoding="utf-8")
+    (dossier / "diapos.fodp").write_text(DIAPOS, encoding="utf-8")
+    for ext, filtre in FILTRES.items():
+        source, lecture = ("diapos.fodp", []) if ext in ("pptx", "odp") else ("texte.html", ["--infilter=HTML (StarWriter)"])
+        subprocess.run([bureautique.soffice_exe(), f"-env:UserInstallation={(dossier / 'profil').as_uri()}", "--headless", *lecture,
+                        "--convert-to", filtre, "--outdir", str(dossier), str(dossier / source)],
+                       check=True, capture_output=True, timeout=120)
+    return {ext: next(dossier.glob(f"*.{ext}")) for ext in FILTRES}
+
+
+@pytest.mark.skipif(bureautique.soffice_exe() is None, reason="LibreOffice non installé")
+@pytest.mark.parametrize("cible", ["pdf", "png", "jpg", "webp"])
+@pytest.mark.parametrize("ext", FILTRES)
+def test_vrai_libreoffice(vrais_documents, tmp_path, ext, cible):
+    source = vrais_documents[ext]
+    assert detecter_fichier(source, "sans_nom") == ext
+    sortie = convertir(source, cible, tmp_path)
+    if cible == "pdf":
+        with pypdfium2.PdfDocument(sortie) as pdf:
+            textes = [page.get_textpage().get_text_range() for page in pdf]
+        assert len(textes) == 2 and "Rapport" in textes[0] and "Annexe" in textes[1]
+        return
+    with zipfile.ZipFile(sortie) as z:
+        assert z.namelist() == [f"page-001.{cible}", f"page-002.{cible}"]
+        for nom in z.namelist():
+            with Image.open(io.BytesIO(z.read(nom))) as page:   # une page blanche n'aurait qu'une couleur
+                assert min(page.size) > 500 and len(set(page.convert("L").getextrema())) == 2

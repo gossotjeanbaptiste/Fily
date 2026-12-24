@@ -31,7 +31,7 @@ def outil(monkeypatch):
     """fily-unreal remplacé : note ses arguments et écrit les fichiers demandés dans le dossier de sortie."""
     appels, reponse = [], {"type": "texture", "noms": ["T_Herbe.png"]}
 
-    def faux(arguments):
+    def faux(arguments, progression=None):
         appels.append(arguments)
         if "erreur" in reponse:
             return {"erreur": reponse["erreur"]}
@@ -45,13 +45,14 @@ def outil(monkeypatch):
     return appels, reponse
 
 
-def test_un_fichier_renomme_comme_l_asset(tmp_path, outil):
+@pytest.mark.parametrize("ext", ["uasset", "umap"])
+def test_un_fichier_renomme_comme_l_asset(tmp_path, outil, ext):
     appels, _ = outil
-    src = tmp_path / "T_Herbe.uasset"
+    src = tmp_path / f"T_Herbe.{ext}"
     src.write_bytes(ASSET)
     sortie = conversion.convertir(src, "auto", tmp_path, jeu="GAME_UE5_3", usmap=tmp_path / "jeu.usmap")
     assert sortie == tmp_path / "T_Herbe.png" and sortie.read_bytes() == b"donnees"
-    assert appels[0][:2] == [str(tmp_path), "T_Herbe.uasset"]
+    assert appels[0][:2] == [str(tmp_path), f"T_Herbe.{ext}"]
     assert appels[0][3:] == ["--jeu", "GAME_UE5_3", "--usmap", str(tmp_path / "jeu.usmap")]
     assert not (tmp_path / "export").exists()
 
