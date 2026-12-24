@@ -17,17 +17,21 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
     choix = pistes or media._defaut(liste, cible)
     carte, incrustation = media._carte(liste, choix, cible, source.name)
     options = list(media.ARGUMENTS[cible])
-    if incrustation:   # sous-titre dessiné dans l'image, avant le reste des filtres (GIF)
-        if "-vf" in options:
-            options[options.index("-vf") + 1] = f"{incrustation},{options[options.index('-vf') + 1]}"
-        else:
-            options += ["-vf", incrustation]
+    filtres = [incrustation] if incrustation else []   # sous-titre dessiné dans l'image, avant les autres filtres
+    if cible in ("mp4", "mov", "mkv"):
+        filtres.append(media.TAILLE_PAIRE)
+    if "-vf" in options:   # GIF
+        i = options.index("-vf")
+        filtres.append(options[i + 1])
+        del options[i:i + 2]
     video = choix.get("video") if choix.get("video") is not None else media._meilleure(liste, "video")
     piste = next((p for p in liste if p["index"] == video), {})
     codec = piste.get("codec")
     if codec == "h264" and cible in ("mp4", "mov") and piste["pixels"] not in ("yuv420p", "yuvj420p"):
         codec = None   # H.264 en 10 bits ou 4:4:4 : presque aucun appareil ne le lit, on le réencode au lieu de le copier
     for essai in media._essais(codec, cible, parametres.lire_parametres(), incrustation):
+        if filtres and "copy" not in essai:   # une image copiée sans réencodage ne se filtre pas
+            essai = [*essai, "-vf", ",".join(filtres)]
         # lancé dans le dossier du fichier : le filtre d'incrustation le désigne par son seul nom
         cmd = [exe, "-hide_banner", "-loglevel", "error", "-nostats", "-progress", "pipe:1", "-y", "-i", source.name,
                *carte, *essai, *options, *(["-threads", str(n)] if (n := parametres.coeurs()) else []), str(Path(sortie).resolve())]

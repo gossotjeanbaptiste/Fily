@@ -17,6 +17,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 - TIFF de plusieurs pages vers PDF : toutes les pages y sont, pas seulement la première.
 - PDF vers image : les champs remplis d'un formulaire apparaissent.
 - ODS : une colonne sans titre à droite du tableau n'est plus perdue (elle s'appelle « colonne_N »).
+- Vidéos au son 5.1 de film (AC3) vers WEBM : la conversion n'échoue plus.
+- Vidéos de largeur ou de hauteur impaire (captures d'écran) vers MP4, MOV et MKV : la conversion n'échoue plus. Un pixel de bord est coupé quand la vidéo est réencodée.
 
 ## [1.3.1] - 2026-12-23
 
