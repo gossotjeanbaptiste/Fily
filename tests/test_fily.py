@@ -367,3 +367,11 @@ def test_second_fily_voit_le_premier_avant_son_port():
     finally:
         premier.communicate("\n", timeout=10)
     assert lancer() == "False"
+
+
+def test_ods_colonne_sans_titre_gardee(tmp_path):
+    """Une remarque écrite à droite du tableau, sans titre au-dessus, n'est pas perdue."""
+    import fichiers_essai
+    (tmp_path / "villes.ods").write_bytes(fichiers_essai.ods([["ville", "prix"], ["Nancy", 3, "à revoir"], ["Metz", 4]]))
+    lignes = json.loads(convert(tmp_path / "villes.ods", "json", tmp_path).read_text(encoding="utf-8"))
+    assert lignes[0] == {"ville": "Nancy", "prix": 3, "colonne_3": "à revoir"} and lignes[1]["ville"] == "Metz"

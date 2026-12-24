@@ -11,6 +11,13 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Modifié
 - Installeur plus léger : environ 150 Mo au lieu de 190. Il est mieux compressé, et Deno, l'outil utile pour YouTube, n'y est plus : Fily le récupère une seule fois, au premier lien (44 Mo, empreinte vérifiée). S'il ne peut pas être récupéré, les liens marchent sans lui, avec moins de qualités proposées sur YouTube.
 
+### Corrigé
+- Photos de téléphone : une photo prise debout ne sort plus couchée.
+- Images en gris 16 bits (scanners, radios) : elles gardent leurs niveaux au lieu de sortir blanches.
+- TIFF de plusieurs pages vers PDF : toutes les pages y sont, pas seulement la première.
+- PDF vers image : les champs remplis d'un formulaire apparaissent.
+- ODS : une colonne sans titre à droite du tableau n'est plus perdue (elle s'appelle « colonne_N »).
+
 ## [1.3.1] - 2026-12-23
 
 ### Corrigé
