@@ -375,3 +375,29 @@ def test_ods_colonne_sans_titre_gardee(tmp_path):
     (tmp_path / "villes.ods").write_bytes(fichiers_essai.ods([["ville", "prix"], ["Nancy", 3, "à revoir"], ["Metz", 4]]))
     lignes = json.loads(convert(tmp_path / "villes.ods", "json", tmp_path).read_text(encoding="utf-8"))
     assert lignes[0] == {"ville": "Nancy", "prix": 3, "colonne_3": "à revoir"} and lignes[1]["ville"] == "Metz"
+
+
+@pytest.mark.skipif(not ffmpeg_exe(), reason="ffmpeg absent")
+def test_quitter_arrete_la_conversion_en_cours(tmp_path, monkeypatch):
+    """Sans cela, ffmpeg continuait tout seul après la fermeture de Fily et gardait ses fichiers."""
+    import subprocess
+    import threading
+    import web
+    from web import routes
+    monkeypatch.setattr(web, "TACHES", {})
+    dossier = tmp_path / "travail"
+    dossier.mkdir()
+    source = dossier / "film.avi"
+    subprocess.run([ffmpeg_exe(), "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30:duration=60", "-c:v",
+                    "mpeg4", str(source)], check=True)
+    tache = web.TACHES["travail"] = {"status": "working", "progress": None, "name": "film.webm", "debut": time.time()}
+    fil = threading.Thread(target=routes._executer, args=(tache, source, "webm", dossier))
+    fil.start()
+    while not tache["progress"]:
+        assert fil.is_alive()
+        time.sleep(0.05)
+    debut = time.monotonic()
+    web._arreter_travaux()
+    assert web.ACTIFS == 0 and time.monotonic() - debut < 3 and tache["status"] == "error"
+    fil.join(5)
+    assert not dossier.exists()   # Windows refuse d'effacer un fichier que ffmpeg tiendrait encore
