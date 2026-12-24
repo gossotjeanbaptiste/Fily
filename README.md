@@ -143,8 +143,9 @@ fin du fichier sont lus, et rien n'est gardé.
 3. Ouvrir **Fily** depuis le menu Démarrer ou le Bureau : l'interface s'ouvre dans le navigateur. Le bouton
    **Quitter** arrête Fily.
 
-Les **mises à jour s'installent toutes seules** : au lancement, Fily demande à GitHub la dernière version, télécharge
-le `.msi`, vérifie son empreinte SHA-256, l'installe et se relance. Sans connexion, il démarre normalement.
+Les **mises à jour s'installent toutes seules** : pendant que Fily est ouvert, il demande à GitHub la dernière version,
+télécharge le `.msi` et vérifie son empreinte SHA-256. Il l'installe au lancement suivant et se relance. Sans connexion,
+il marche normalement.
 
 ## Confidentialité
 
@@ -152,6 +153,9 @@ Le serveur de Fily écoute sur `127.0.0.1:47815` uniquement et refuse les requê
 fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans deux cas : la recherche de mise à
 jour au lancement (GitHub), et la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
 par jour, et l'outil Deno récupéré au premier lien).
+
+Les erreurs sont notées dans `%LOCALAPPDATA%\Fily\journal.txt`, sur votre PC (1 Mo au plus) : ce fichier aide à comprendre une
+conversion ratée. Il peut contenir des noms de fichiers et n'est jamais envoyé.
 
 ## Pour les développeurs
 

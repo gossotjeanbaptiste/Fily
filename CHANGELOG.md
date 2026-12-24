@@ -29,6 +29,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 - Photos : le profil de couleurs et la date de prise de vue sont gardés (jamais la position GPS). Les photos de 200 mégapixels sont acceptées.
 - Messages d'erreur : un disque plein, un fichier trop gros pour la mémoire ou une image trop grande pour le format choisi sont dits clairement. Les détails d'un échec sont notés dans un journal, sur votre PC.
 - Quitter arrête aussi un export Unreal en cours.
+- Mises à jour : Fily s'ouvre tout de suite. La nouvelle version se télécharge pendant que vous l'utilisez et s'installe au lancement suivant.
 
 ## [1.3.1] - 2026-12-23
 
