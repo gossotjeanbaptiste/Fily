@@ -145,6 +145,12 @@ def test_fichiers_ole_selon_leurs_flux():
     assert _detecter(fichiers_essai.ole({"PowerPoint Document": b"x"})) == "ppt"
     assert _detecter(fichiers_essai.ole({"WordDocument": b"x"})) == "doc"
     assert _detecter(fichiers_essai.ole({"__substg1.0_0037001F": b"x"})) == "msg"
+    # un Word qui parle de « Book » (style, police) ou qui contient un tableau Excel reste un Word
+    polices = "Book Title\0Franklin Gothic Book\0Workbook\0".encode("utf-16-le")
+    assert _detecter(fichiers_essai.ole({"WordDocument": polices})) == "doc"
+    avec_excel = {"ObjectPool/Workbook": b"x", "WordDocument": b"x"}
+    assert _detecter(fichiers_essai.ole(avec_excel, classe=b"\x06\x09\x02\x00" + b"\x00" * 4 + b"\xc0" + b"\x00" * 6 + b"F")) == "doc"
+    assert _detecter(fichiers_essai.ole({"MBD1/WordDocument": b"x", "Workbook": b"x"})) == "xls"
 
 
 def test_texte_qui_n_est_pas_un_email():

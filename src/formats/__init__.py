@@ -38,6 +38,8 @@ SORTIES = {
     "impression": ["gcode", "png"],   # G-code texte, ou l'image d'aperçu ; pas de modèle 3D : le fichier n'en contient pas
     "unreal": ["auto"],   # selon le contenu : texture en PNG, modèle en GLB, son en WAV, le reste en JSON
 }
+# sorties en plus pour ces seules extensions, faites par LibreOffice : absentes de l'interface s'il n'est pas installé
+PAR_LIBREOFFICE = {**dict.fromkeys(("doc", "odt", "rtf"), ["docx"]), **dict.fromkeys(("xlsx", "xlsm", "xls", "ods"), ["pdf"])}
 SYNONYMES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic", "markdown": "md", "htm": "html", "umap": "uasset"}   # même format, autre nom
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par formats.nom

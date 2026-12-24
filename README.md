@@ -43,7 +43,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 ## Points forts
 
 - **Tout en un glisser-déposer** : plusieurs fichiers à la fois, tous types mélangés. Chacun reçoit son format de
-  sortie, son aperçu et son gain de poids, puis se télécharge seul ou dans une archive ZIP.
+  sortie, son aperçu et son gain de poids, puis se télécharge seul ou dans une archive ZIP. Un menu par type choisit
+  d'un coup le format de toutes les images, de toutes les vidéos…
 - **Le vrai format, pas l'extension** : Fily reconnaît chaque fichier à ses premiers octets (`‰PNG`, `%PDF`,
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
@@ -65,10 +66,10 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS, SVG, PSD, JXL, RAW (DNG, CR2, CR3, NEF, ARW) | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
 | Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA                     | MP3, WAV, FLAC, OGG, M4A                       |
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
-| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS                         | CSV, JSON, XLSX                                |
+| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS                         | CSV, JSON, XLSX, et PDF pour un classeur (avec LibreOffice) |
 | Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
 | E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
-| Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page)       |
+| Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page), et Word récent pour DOC, ODT et RTF |
 | 3D        | STL, 3MF, OBJ, PLY, GLB, OFF                                 | STL, 3MF, OBJ, GLB, PLY                        |
 | Impression 3D | BGCODE (Prusa)                                           | GCODE, PNG (image d'aperçu)                    |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
@@ -80,6 +81,8 @@ un film qui doit être recompressé.
 
 Les **Paramètres** règlent aussi l'encodage des vidéos : garder l'image d'origine sans réencodage quand le format
 l'accepte (par défaut), ou choisir H.264, H.265 ou AV1, la qualité, et le processeur ou la carte graphique (NVIDIA).
+
+Une musique garde son titre, son artiste et son album. Sa pochette suit vers MP3, M4A et FLAC, pas vers OGG ni WAV.
 
 Un PDF de plusieurs pages devient un `.zip` d'images (une par page, 150 dpi). En Word, il garde son texte et ses
 paragraphes, pas sa mise en page (colonnes, tableaux, images) : Fily le signale sous le nom du fichier.
@@ -95,6 +98,10 @@ s'il est installé sur le PC : Fily ne l'embarque pas et ne le télécharge pas.
 un profil LibreOffice à part (macros coupées, liens vers des ressources extérieures bloqués). Sans LibreOffice, la ligne
 du fichier dit où le trouver.
 
+LibreOffice sert aussi à faire un PDF d'un Word récent, avec ses images, ses couleurs, ses en-têtes et ses colonnes, ou
+d'un classeur (XLSX, XLSM, XLS, ODS). Sans lui, un classeur ne devient pas un PDF, et un Word en devient un sans sa mise
+en page : Fily le signale sous le nom du fichier.
+
 Pour une vidéo qui a plusieurs pistes, le bouton **Pistes** de sa ligne permet de choisir la piste vidéo, les pistes
 audio et les sous-titres à garder (ou à incruster dans l'image). La meilleure qualité vidéo et audio y est signalée.
 
@@ -109,9 +116,9 @@ tout d'un clic. Un asset Unreal déposé ici renvoie vers sa page.
 
 Collez un lien : Fily, grâce à [yt-dlp](https://github.com/yt-dlp/yt-dlp), liste les qualités et les fps
 disponibles (le maximum est présélectionné) et récupère la vidéo en MP4, WEBM ou MKV, ou le son en MP3, M4A, WAV,
-FLAC ou OGG. Une playlist ajoute une ligne par élément (200 au plus). Les contenus qui demandent une connexion au
-site ne sont pas récupérables : Fily n'utilise ni compte ni cookies. À réserver à vos propres vidéos ou à du
-contenu libre de droits.
+FLAC ou OGG, avec son titre, son artiste et sa pochette (sans pochette en WAV). Une playlist ajoute une ligne par
+élément (200 au plus). Les contenus qui demandent une connexion au site ne sont pas récupérables : Fily n'utilise ni
+compte ni cookies. À réserver à vos propres vidéos ou à du contenu libre de droits.
 
 ### Unreal
 

@@ -54,7 +54,7 @@ def psd(image):
 
 
 def ods(rangees):
-    """Classeur OpenDocument minimal : mimetype non compressé en tête (comme LibreOffice), puis content.xml."""
+    """Classeur OpenDocument minimal : mimetype non compressé en tête (comme LibreOffice), content.xml, et leur liste."""
     import io
     import zipfile
     from xml.sax.saxutils import escape
@@ -73,11 +73,15 @@ def ods(rangees):
     with zipfile.ZipFile(brut, "w") as z:
         z.writestr(zipfile.ZipInfo("mimetype"), "application/vnd.oasis.opendocument.spreadsheet")
         z.writestr("content.xml", contenu, zipfile.ZIP_DEFLATED)
+        z.writestr("META-INF/manifest.xml", '<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0">'
+                   '<manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.spreadsheet"/>'
+                   '<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/></manifest:manifest>')
     return brut.getvalue()
 
 
-def ole(flux):
-    """Fichier OLE (format des .msg et .xls) : flux {"chemin/nom": octets}, un niveau de dossier au plus.
+def ole(flux, classe=b""):
+    """Fichier OLE (format des .msg et .xls) : flux {"chemin/nom": octets}, un niveau de dossier au plus ;
+    classe : identifiant du programme (Word, Excel), rangé dans la racine.
     Chaque flux est allongé de zéros jusqu'à 4096 octets, pour rester hors du « mini-flux » (plus simple à écrire)."""
     import struct
     FIN, LIBRE, FAT = 0xFFFFFFFE, 0xFFFFFFFF, 0xFFFFFFFD
@@ -111,7 +115,7 @@ def ole(flux):
     for e in entrees:
         nom = e["nom"].encode("utf-16-le") + b"\x00\x00"
         repertoire += (nom.ljust(64, b"\x00") + struct.pack("<HBBIII", len(nom), e["genre"], 1, LIBRE, e["droite"], e["enfant"])
-                       + b"\x00" * 36 + struct.pack("<III", e["debut"], e["taille"], 0))
+                       + (classe if e is entrees[racine] else b"").ljust(36, b"\x00") + struct.pack("<III", e["debut"], e["taille"], 0))
     premier_rep = chaine(repertoire.ljust(-(-len(repertoire) // 512) * 512, b"\x00"))
     secteur_fat = len(secteurs)
     fat.append(FAT)

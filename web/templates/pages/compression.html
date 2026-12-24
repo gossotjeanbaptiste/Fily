@@ -71,6 +71,7 @@
         <li><span class="fmts"><span class="chip">WAV</span></span><span class="jauge" role="img" style="--n: 0" aria-label="Compression : aucune"></span><span class="perte sans">non compressé</span>
           <p>Pour le montage et l'enregistrement. <span class="cout">En échange : environ 10 Mo par minute.</span></p></li>
       </ul>
+      <p class="compr-note">Une musique garde son titre, son artiste et son album dans tous ces formats. Sa pochette ne suit que vers MP3, M4A et FLAC.</p>
     </section>
 
     <section class="panel compr-famille" style="--fam: var(--video)" aria-labelledby="compr-video">
@@ -102,7 +103,7 @@
         <li><span class="fmts"><span class="chip">PDF</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : variable"></span><span class="perte sans">mise en page figée</span>
           <p>S'affiche pareil partout, prêt à imprimer. <span class="cout">En échange : son poids dépend surtout des images, et il se modifie mal.</span></p></li>
       </ul>
-      <p class="compr-note">En entrée, Fily lit aussi les tableaux TSV, XLSM (sans les macros), XLS et ODS.</p>
+      <p class="compr-note">En entrée, Fily lit aussi les tableaux TSV, XLSM (sans les macros), XLS et ODS. Avec LibreOffice installé, un classeur devient aussi un PDF, et un Word garde ses images, ses couleurs et ses colonnes en PDF. Sans lui, le PDF d'un Word n'en reprend que le texte et les tableaux.</p>
     </section>
 
     <section class="panel compr-famille" style="--fam: var(--pdf)" aria-labelledby="compr-pdf">
@@ -114,7 +115,7 @@
         <li><span class="fmts"><span class="chip">WEBP</span><span class="chip">JPG</span></span><span class="jauge" role="img" style="--n: 4" aria-label="Compression : 4 sur 5"></span><span class="perte">avec perte</span>
           <p>Chaque page en image légère, à partager ou à mettre en ligne. <span class="cout">En échange : le texte n'est plus sélectionnable, et un peu de flou autour des lettres.</span></p></li>
         <li><span class="fmts"><span class="chip">DOCX</span></span><span class="jauge" role="img" style="--n: 3" aria-label="Compression : 3 sur 5"></span><span class="perte">sans la mise en page</span>
-          <p>Le texte d'un PDF, à modifier dans Word. <span class="cout">En échange : colonnes, tableaux et images sont perdus : il reste les paragraphes.</span></p></li>
+          <p>Le texte d'un PDF, à modifier dans Word. <span class="cout">En échange : colonnes, tableaux et images sont perdus : il reste les paragraphes.</span> Un ancien Word, un ODT ou un RTF garde, lui, sa mise en page.</p></li>
         <li><span class="fmts"><span class="chip">HTML</span></span><span class="jauge" role="img" style="--n: 3" aria-label="Compression : 3 sur 5"></span><span class="perte sans">sans perte</span>
           <p>Un e-mail relu dans le navigateur, comme il a été écrit. Fily bloque scripts et images distantes. <span class="cout">En échange : les images hébergées sur Internet ne s'affichent pas, et les pièces jointes sont seulement listées.</span></p></li>
         <li><span class="fmts"><span class="chip">PDF</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : variable"></span><span class="perte sans">mise en page figée</span>

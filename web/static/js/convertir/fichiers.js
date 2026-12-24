@@ -31,18 +31,26 @@ function newRow(file) {
   el.querySelector(".retry").onclick = () => start(it);
   el.querySelector(".go").onclick = () => start(it);   // ce fichier seul, sans attendre « Tout convertir »
   el.querySelector("select").onchange = (e) => {
-    it.target = e.target.value;
-    it.choix = null;   // autre sortie : ses propres possibilités, on repart de ses choix par défaut
-    if (it.family === "pdf") {   // un PDF en Word garde le texte et les paragraphes, pas la mise en page : le dire
-      it.resume = it.target === "docx" ? "Word sans la mise en page" : "";
-      el.querySelector(".meta").textContent = [fmtSize(file.size), it.note, it.resume].filter(Boolean).join(", ");
-    }
-    if (it.state !== "idle") reset(it);
-    if (it.pistes && !it.el.querySelector(".panneau-pistes").hidden) dessinerPistes(it);
+    communs[it.family] = "";   // cette ligne sort du format commun
+    choisir(it, e.target.value);
+    refresh();
   };
   rows.append(el);
   setState(it, "idle", "Analyse…");
   return it;
+}
+
+// Nouvelle sortie d'une ligne ; vide : le fichier est déjà dans le format commun (voir communs.js), rien à convertir.
+function choisir(it, cible) {
+  const refaire = it.state !== "idle" || !it.target || !cible;
+  it.target = it.el.querySelector("select").value = cible;
+  it.choix = null;   // autre sortie : ses propres possibilités, on repart de ses choix par défaut
+  if (it.notes) {   // une sortie qui perd la mise en page (PDF en Word, Word en PDF sans LibreOffice) : le dire
+    it.resume = it.notes[it.target] || "";
+    it.el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note, it.resume].filter(Boolean).join(", ");
+  }
+  if (refaire) reset(it);
+  if (it.pistes && !it.el.querySelector(".panneau-pistes").hidden) dessinerPistes(it);
 }
 
 // Le serveur lit le début et la fin du fichier pour trouver son vrai format, quelle que soit l'extension.
@@ -58,6 +66,7 @@ function detect(file) {
 function showDetection(it, t) {
   const el = it.el, thumb = el.querySelector(".thumb");
   it.family = t.family;
+  it.notes = t.notes;
   el.dataset.family = t.family || "";
   thumb.textContent = (t.ext || t.declared || "?").slice(0, 4).toUpperCase();
   if (t.ext && t.mismatch) {
@@ -73,6 +82,8 @@ function showDetection(it, t) {
     return setState(it, "error", t.error);
   }
   el.querySelector("select").innerHTML = t.targets.map((x) => `<option value="${x}">${x.toUpperCase()}${x === t.ext ? " (extension corrigée)" : ""}</option>`).join("");
+  it.cibles = t.targets;
+  it.ext = t.ext;
   it.target = t.targets[0];
   if (t.family === "image" && APERCU.includes(t.ext) && it.file instanceof Blob && it.file.size < 30e6) {
     const img = new Image();
@@ -81,6 +92,7 @@ function showDetection(it, t) {
     img.src = URL.createObjectURL(it.file);
   }
   setState(it, "idle", "En attente");
+  suivreCommun(it);   // ajouté après le choix d'un format commun : il le suit
 }
 
 function remove(it) {
@@ -96,7 +108,7 @@ function reset(it) {
   oublier(it.jobId);   // autre format choisi : l'ancien résultat ne sert plus
   it.jobId = null;
   it.el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note, it.resume].filter(Boolean).join(", ");
-  setState(it, "idle", "En attente");
+  setState(it, "idle", it.target ? "En attente" : `Déjà en ${it.ext.toUpperCase()}, laissé tel quel`);
 }
 
 function setState(it, state, label, pct) {
@@ -113,7 +125,7 @@ function setState(it, state, label, pct) {
   }
   el.querySelector(".bar b").style.width = pct != null ? `${pct * 100}%` : "";
   const busy = state === "uploading" || state === "working";
-  el.querySelector(".to select").disabled = busy || !it.target;
+  el.querySelector(".to select").disabled = busy || !it.cibles;
   el.querySelector(".dl").hidden = state !== "done";
   el.querySelector(".retry").hidden = state !== "error" || !it.target;
   el.querySelector(".go").hidden = state !== "idle" || !it.target;

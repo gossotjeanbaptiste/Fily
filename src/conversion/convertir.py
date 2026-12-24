@@ -8,7 +8,7 @@ from conversion import bureautique, courriels, documents, donnees, images, impre
 def convertir(source, cible, dossier, progression=lambda fraction: None, **reglages):
     """Convertit source vers l'extension cible dans dossier ; renvoie le chemin produit.
     progression(f) reçoit l'avancement entre 0 et 1 (audio, vidéo, pages d'un PDF, G-code ; le reste est quasi instantané),
-    ou None pendant un travail sans pourcentage (Unreal).
+    ou None pendant un travail sans pourcentage (Unreal, LibreOffice).
     reglages : jeu et usmap pour un asset Unreal, dont la sortie (cible « auto ») dépend du contenu ;
     pistes pour une vidéo (pistes vidéo, audio et sous-titres choisies, voir media._carte)."""
     source, cible = Path(source), cible.lower()
@@ -27,7 +27,9 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
         modeles3d.convertir_modele3d(source, sortie, cible)
     elif fam == "impression":
         impression.convertir_bgcode(source, sortie, cible, progression)
-    elif fam == "bureautique":
+    # un Word passe aussi par LibreOffice pour garder sa mise en page en PDF ; sans lui, convertir_document en garde le texte
+    elif (fam == "bureautique" or cible in formats.PAR_LIBREOFFICE.get(ext, [])
+          or (ext, cible) == ("docx", "pdf") and bureautique.soffice_exe()):
         sortie = bureautique.convertir_bureautique(source, sortie, cible, progression)
     elif fam == "pdf":
         sortie = pdf.convertir_pdf(source, sortie, cible, progression)

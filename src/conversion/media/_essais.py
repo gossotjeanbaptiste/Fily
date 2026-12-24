@@ -1,10 +1,13 @@
 from conversion import media
 
 
-def _essais(codec_source, cible, reglages, incrustation=None):
+def _essais(codec_source, cible, reglages, incrustation=None, pochette=None):
     """Options vidéo à essayer l'une après l'autre, selon les Paramètres : la copie sans réencodage si elle est voulue
     et possible, puis la carte graphique si elle est choisie, et toujours le processeur en dernier recours.
-    [[]] pour une sortie dont l'image ne se règle pas (son, GIF, AVI)."""
+    Pour un son : avec la pochette de l'album (pochette : index de son image), puis sans, si la sortie la refuse.
+    [[]] pour une sortie dont l'image ne se règle pas (GIF, AVI)."""
+    if pochette is not None and cible in media.AVEC_POCHETTE:
+        return [["-map", f"0:{pochette}", "-c:v", "copy", "-disposition:v", "attached_pic"], []]
     if cible not in media.CODECS:
         return [[]]
     voulu, essais = reglages["video_codec"], []

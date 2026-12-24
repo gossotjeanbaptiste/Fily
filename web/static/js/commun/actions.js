@@ -1,6 +1,7 @@
 // Barre d'outils, bouton Quitter et glisser-déposer sur toute la fenêtre (chargé en dernier).
 function refresh() {
   $("#count").textContent = items.length;
+  dessinerCommuns();
   list.classList.toggle("has-files", items.length > 0);
   $("#all").disabled = !items.some((i) => i.target && ["idle", "error"].includes(i.state));
   $("#zip").disabled = zipEnCours || !items.some((i) => i.state === "done");
