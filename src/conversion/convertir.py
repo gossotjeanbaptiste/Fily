@@ -7,7 +7,8 @@ from conversion import bureautique, courriels, documents, donnees, images, impre
 
 def convertir(source, cible, dossier, progression=lambda fraction: None, **reglages):
     """Convertit source vers l'extension cible dans dossier ; renvoie le chemin produit.
-    progression(f) reçoit l'avancement entre 0 et 1 (audio, vidéo, pages d'un PDF, G-code ; le reste est quasi instantané).
+    progression(f) reçoit l'avancement entre 0 et 1 (audio, vidéo, pages d'un PDF, G-code ; le reste est quasi instantané),
+    ou None pendant un travail sans pourcentage (Unreal).
     reglages : jeu et usmap pour un asset Unreal, dont la sortie (cible « auto ») dépend du contenu ;
     pistes pour une vidéo (pistes vidéo, audio et sous-titres choisies, voir media._carte)."""
     source, cible = Path(source), cible.lower()
@@ -19,7 +20,7 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
     sortie = Path(dossier) / f"{source.stem}.{cible}"
     fam = formats.famille(ext)
     if fam == "unreal":
-        sortie = unreal.convertir_unreal(source, dossier, **reglages)
+        sortie = unreal.convertir_unreal(source, dossier, progression, **reglages)
     elif fam in ("audio", "video"):
         media.convertir_media(source, sortie, cible, progression, reglages.get("pistes"))
     elif fam == "modele3d":

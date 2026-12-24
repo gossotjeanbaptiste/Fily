@@ -1,3 +1,5 @@
+import logging
+
 import conversion
 import detection
 import telechargement
@@ -18,10 +20,10 @@ def _telecharger_lien(tache, url, cible, hauteur, fps, dossier):
         decrit = web._decrire(detection.detecter_fichier(out, out.name), tache["name"])
         tache.update(out=out, size=out.stat().st_size, detected=decrit)
         tache.update(status="done", progress=1.0)
-    except conversion.ErreurConversion as e:
-        tache.update(status="error", error=str(e))
-    except Exception:  # bug inattendu : message lisible plutôt qu'un téléchargement figé
-        tache.update(status="error", error="Erreur inattendue pendant le téléchargement.")
+    except Exception as e:  # même un bug inattendu : message lisible plutôt qu'un téléchargement figé
+        if not tache.get("abandon"):
+            logging.getLogger("fily").warning("Téléchargement en %s", cible, exc_info=True)
+        tache.update(status="error", error=web._message_erreur(e, "Erreur inattendue pendant le téléchargement."))
     web._prevenir_fin(tache)
     if tache.get("abandon"):   # retiré de la liste pendant le téléchargement
         web._effacer_tache(dossier)
