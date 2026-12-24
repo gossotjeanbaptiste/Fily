@@ -2,6 +2,7 @@
 import struct
 from datetime import datetime
 
+import pypdfium2
 import pytest
 
 import fichiers_essai
@@ -67,7 +68,14 @@ def test_eml_en_texte_et_pdf(eml, tmp_path):
 
 
 def test_msg_outlook(tmp_path):
-    texte = convertir(_msg(tmp_path / "commande.msg"), "txt", tmp_path).read_text(encoding="utf-8")
+    msg = _msg(tmp_path / "commande.msg")
+    texte = convertir(msg, "txt", tmp_path).read_text(encoding="utf-8")
     for attendu in ("Commande Outlook", "Ada Lovelace <ada@exemple.fr>", "Charles Babbage", "11/12/2026 13:30",
                     "bon.xlsx", "Voici la commande."):
         assert attendu in texte, attendu
+    page = convertir(msg, "html", tmp_path).read_text(encoding="utf-8")
+    for attendu in ("<h1>Commande Outlook</h1>", "Ada Lovelace &lt;ada@exemple.fr&gt;", "bon.xlsx", "Voici la commande."):
+        assert attendu in page, attendu
+    with pypdfium2.PdfDocument(convertir(msg, "pdf", tmp_path)) as pdf:
+        contenu = pdf[0].get_textpage().get_text_range()
+    assert "Commande Outlook" in contenu and "Voici la commande." in contenu
