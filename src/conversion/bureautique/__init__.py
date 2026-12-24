@@ -1,5 +1,5 @@
-"""Documents bureautiques (Word ancien, OpenDocument, RTF, PowerPoint) en PDF ou en images, par un LibreOffice déjà
-installé sur le PC : Fily ne le télécharge pas. Chaque conversion a son propre profil LibreOffice, macros coupées."""
+"""Documents bureautiques (Word, OpenDocument, RTF, PowerPoint) et classeurs en PDF, en images ou en Word récent, par un
+LibreOffice déjà installé sur le PC : Fily ne le télécharge pas. Chaque conversion a son propre profil LibreOffice, macros coupées."""
 import subprocess
 import sys
 

@@ -5,6 +5,15 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Avec LibreOffice installé, un ancien Word (DOC), un ODT ou un RTF devient un Word récent (DOCX), et un classeur (XLSX, XLSM, XLS, ODS) devient un PDF.
+
+### Modifié
+- Word vers PDF : LibreOffice s'en charge s'il est installé, et le PDF garde les images, les couleurs, les en-têtes et les colonnes. Sans lui, Fily dit que la mise en page est perdue.
+
+### Corrigé
+- Un ancien Word qui contient un tableau Excel, ou une police comme Franklin Gothic Book, n'est plus pris pour un classeur.
+
 ## [1.4.0] - 2026-12-24
 
 ### Ajouté

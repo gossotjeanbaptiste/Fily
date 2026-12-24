@@ -61,10 +61,10 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS, SVG, PSD, JXL, RAW (DNG, CR2, CR3, NEF, ARW) | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
 | Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA                     | MP3, WAV, FLAC, OGG, M4A                       |
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
-| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS                         | CSV, JSON, XLSX                                |
+| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS                         | CSV, JSON, XLSX, et PDF pour un classeur (avec LibreOffice) |
 | Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
 | E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
-| Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page)       |
+| Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page), et Word récent pour DOC, ODT et RTF |
 | 3D        | STL, 3MF, OBJ, PLY, GLB, OFF                                 | STL, 3MF, OBJ, GLB, PLY                        |
 | Impression 3D | BGCODE (Prusa)                                           | GCODE, PNG (image d'aperçu)                    |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
@@ -90,6 +90,10 @@ Les documents bureautiques (Word ancien, OpenDocument, RTF, PowerPoint) passent 
 s'il est installé sur le PC : Fily ne l'embarque pas et ne le télécharge pas. Chaque conversion se fait sans fenêtre, avec
 un profil LibreOffice à part (macros coupées, liens vers des ressources extérieures bloqués). Sans LibreOffice, la ligne
 du fichier dit où le trouver.
+
+LibreOffice sert aussi à faire un PDF d'un Word récent, avec ses images, ses couleurs, ses en-têtes et ses colonnes, ou
+d'un classeur (XLSX, XLSM, XLS, ODS). Sans lui, un classeur ne devient pas un PDF, et un Word en devient un sans sa mise
+en page : Fily le signale sous le nom du fichier.
 
 Pour une vidéo qui a plusieurs pistes, le bouton **Pistes** de sa ligne permet de choisir la piste vidéo, les pistes
 audio et les sous-titres à garder (ou à incruster dans l'image). La meilleure qualité vidéo et audio y est signalée.

@@ -9,17 +9,18 @@ import zipfile
 from pathlib import Path
 
 import fichiers_essai
+import pypdfium2
 import pytest
 from PIL import Image
 
 import formats
-from conversion import convertir, media
+from conversion import bureautique, convertir, media
 from detection import detecter_fichier
 
 FAMILLES = ("image", "audio", "video", "data", "document")
 SANS_ECHANTILLON = {"cr2", "cr3", "nef", "arw"}   # RAW d'appareils : impossibles à fabriquer (vraies photos : test_raw)
 ENTREES = {fam: sorted(e for e in formats.catalogue()[fam]["in"] if e not in SANS_ECHANTILLON) for fam in FAMILLES}
-PAIRES = [(fam, e, c) for fam in FAMILLES for e in ENTREES[fam] for c in formats.cibles(e)]
+PAIRES = [(fam, e, c) for fam in FAMILLES for e in ENTREES[fam] for c in formats.cibles(e) if c not in formats.PAR_LIBREOFFICE.get(e, [])]
 LIGNES = [{"ville": "Nancy", "habitants": "104000"}, {"ville": "Metz", "habitants": "118000"}, {"ville": "Épinal", "habitants": "32000"}]
 
 # Fichiers audio et vidéo d'une seconde, écrits par ffmpeg (codec habituel de chaque format)
@@ -125,7 +126,8 @@ def _lignes(chemin):
 
 
 @pytest.mark.parametrize("fam,entree,cible", PAIRES, ids=[f"{e}-vers-{c}" for _, e, c in PAIRES])
-def test_conversion(echantillons, tmp_path, fam, entree, cible):
+def test_conversion(echantillons, tmp_path, monkeypatch, fam, entree, cible):
+    monkeypatch.setattr(bureautique, "soffice_exe", lambda: None)   # un Word en PDF par Fily seul (par LibreOffice : test_bureautique)
     sortie = convertir(echantillons[entree], cible, tmp_path)
     entree = formats.SYNONYMES.get(entree, entree)
     assert sortie.suffix == f".{cible}" and sortie.stat().st_size > 0
@@ -145,6 +147,14 @@ def test_conversion(echantillons, tmp_path, fam, entree, cible):
         assert "Compte rendu" in texte and "alert" not in texte   # contenu gardé, script jamais recopié
         if entree in ("html", "docx", "md"):   # titre et gras reconnus
             assert texte.startswith("# Compte rendu") and "**11 décembre**" in texte if cible == "md" else "**" not in texte
+
+
+@pytest.mark.skipif(bureautique.soffice_exe() is None, reason="LibreOffice non installé")
+@pytest.mark.parametrize("entree", [e for e, cibles in formats.PAR_LIBREOFFICE.items() if "pdf" in cibles])
+def test_classeur_en_pdf(echantillons, tmp_path, entree):
+    with pypdfium2.PdfDocument(convertir(echantillons[entree], "pdf", tmp_path)) as pdf:
+        texte = pdf[0].get_textpage().get_text_range()
+    assert all(valeur in texte for ligne in LIGNES for valeur in ligne.values())
 
 
 def test_tableau_colonnes_en_double_et_cellule_sur_deux_lignes(tmp_path):

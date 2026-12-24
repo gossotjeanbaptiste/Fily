@@ -33,8 +33,8 @@ function newRow(file) {
   el.querySelector("select").onchange = (e) => {
     it.target = e.target.value;
     it.choix = null;   // autre sortie : ses propres possibilités, on repart de ses choix par défaut
-    if (it.family === "pdf") {   // un PDF en Word garde le texte et les paragraphes, pas la mise en page : le dire
-      it.resume = it.target === "docx" ? "Word sans la mise en page" : "";
+    if (it.notes) {   // une sortie qui perd la mise en page (PDF en Word, Word en PDF sans LibreOffice) : le dire
+      it.resume = it.notes[it.target] || "";
       el.querySelector(".meta").textContent = [fmtSize(file.size), it.note, it.resume].filter(Boolean).join(", ");
     }
     if (it.state !== "idle") reset(it);
@@ -58,6 +58,7 @@ function detect(file) {
 function showDetection(it, t) {
   const el = it.el, thumb = el.querySelector(".thumb");
   it.family = t.family;
+  it.notes = t.notes;
   el.dataset.family = t.family || "";
   thumb.textContent = (t.ext || t.declared || "?").slice(0, 4).toUpperCase();
   if (t.ext && t.mismatch) {
