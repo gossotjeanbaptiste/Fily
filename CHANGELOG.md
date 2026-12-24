@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.4.0] - 2026-12-24
+
 ### Ajouté
 - Impression 3D : un fichier BGCODE (Prusa) se convertit en GCODE lisible, avec ses réglages et ses aperçus, ou en PNG (sa plus grande image d'aperçu). Un fichier abîmé est refusé.
 
@@ -239,6 +241,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.4.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.4.0
 [1.3.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.1
 [1.3.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.0
 [1.2.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.2.1
