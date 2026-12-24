@@ -9,4 +9,6 @@ def _nettoyer_html(page):
     corps = re.search(r"<body[^>]*>(.*)</body>", page, re.S | re.I)
     fragment = corps[1] if corps else page
     fragment = re.sub(r"<!--.*?-->|<(script|style|noscript|template|head)\b.*?</\1\s*>", "", fragment, flags=re.S | re.I)
+    # <meta> peut renvoyer vers un site dès l'ouverture : balise sans effet à la place (la retirer pourrait en recoller une autre)
+    fragment = re.sub(r"<meta\b", "<wbr", fragment, flags=re.I)
     return fragment, html.unescape(re.sub(r"<[^>]+>|\s+", " ", titre[1])).strip() if titre else ""
