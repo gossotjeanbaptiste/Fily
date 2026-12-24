@@ -129,3 +129,31 @@ def _ajouter(entrees, parent, n):
     while entrees[i]["droite"] != 0xFFFFFFFF:
         i = entrees[i]["droite"]
     entrees[i]["droite"] = n
+
+
+def bgcode(compression=1, apercus=True):
+    """Petit BGCODE : informations, deux aperçus, réglages, puis un bloc de G-code sans MeatPack, compressé au choix."""
+    import io
+    import zlib
+    from PIL import Image
+
+    def bloc(genre, parametres, donnees, compression=0):
+        reduit = zlib.compress(donnees) if compression == 1 else _heatshrink(donnees, 9 + compression) if compression else donnees
+        tete = struct.pack("<HHI", genre, compression, len(donnees)) + (struct.pack("<I", len(reduit)) if compression else b"")
+        tete += struct.pack(f"<{len(parametres)}H", *parametres) + reduit
+        return tete + struct.pack("<I", zlib.crc32(tete))
+
+    def png(taille):
+        f = io.BytesIO()
+        Image.new("RGB", taille, "red").save(f, "PNG")
+        return f.getvalue()
+    vignettes = b"".join(bloc(5, (0, *t), png(t)) for t in ((8, 4), (2, 2))) if apercus else b""
+    return (struct.pack("<4sIH", b"GCDE", 1, 1) + bloc(0, (0,), b"Producer=Essai\n") + bloc(3, (0,), b"printer_model=MK4\n") + vignettes
+            + bloc(4, (0,), b"temps=1m\n") + bloc(2, (0,), b"couche=0.2\n", 1) + bloc(1, (0,), b"G28\n" + b"G1 X1\n" * 3, compression))
+
+
+def _heatshrink(donnees, fenetre):
+    """Tel quel, sauf les 12 derniers octets : recopie de ce qui précède de 6 octets (elle se chevauche)."""
+    bits = "".join(f"1{o:08b}" for o in donnees[:-12]) + f"0{6 - 1:0{fenetre}b}{12 - 1:04b}"
+    bits += "0" * (-len(bits) % 8)
+    return int(bits, 2).to_bytes(len(bits) // 8, "big")

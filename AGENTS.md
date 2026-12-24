@@ -24,7 +24,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 - `src/` : packages Python.
   - `detection/` : vrai format par le contenu.
   - `formats/` : catalogue, familles, cibles.
-  - `conversion/` : images, media (ffmpeg), donnees, documents.
+  - `conversion/` : images, media (ffmpeg), donnees, documents, impression (BGCODE)
   - `web/` : app Flask et routes.
   - `mise_a_jour/` : mise à jour automatique depuis les versions GitHub.
   - `icone_tache/` : icône de Fily près de l'horloge (pystray) : Ouvrir et Quitter.

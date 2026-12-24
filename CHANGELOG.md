@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Impression 3D : un fichier BGCODE (Prusa) se convertit en GCODE lisible, avec ses réglages et ses aperçus, ou en PNG (sa plus grande image d'aperçu). Un fichier abîmé est refusé.
+
 ### Modifié
 - Installeur plus léger : environ 150 Mo au lieu de 190. Il est mieux compressé, et Deno, l'outil utile pour YouTube, n'y est plus : Fily le récupère une seule fois, au premier lien (44 Mo, empreinte vérifiée). S'il ne peut pas être récupéré, les liens marchent sans lui, avec moins de qualités proposées sur YouTube.
 
