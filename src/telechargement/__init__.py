@@ -14,6 +14,9 @@ DENO = f"https://github.com/denoland/deno/releases/download/v{DENO_VERSION}/deno
 DENO_SHA256 = "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade"
 DENO_EXE = DOSSIER / f"deno-{DENO_VERSION}.exe"
 TRI = {"mp4": "res,ext:mp4:m4a", "webm": "res,ext:webm:webm"}  # à qualité égale, flux du bon conteneur
+# titre, artiste et album d'un son ; ni l'adresse du lien, ni la description (trop longue, elle ferait échouer la commande sous Windows)
+TITRES = ["--embed-metadata", *(option for champ in ("description", "synopsis", "comment", "purl")
+                                for option in ("--parse-metadata", f":(?P<meta_{champ}>)"))]
 PROGRESSION = "download:fily %(progress.downloaded_bytes)s %(progress.total_bytes)s %(progress.total_bytes_estimate)s"
 
 ANALYSES = {}       # url -> (instant, JSON de yt-dlp) : l'analyse du lien collé, reprise par le téléchargement

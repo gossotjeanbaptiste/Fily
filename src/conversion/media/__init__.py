@@ -14,12 +14,13 @@ ARGUMENTS = {
     "mov": ["-c:a", "aac"],
     "mkv": ["-c:a", "aac"],
     "avi": ["-c:v", "mpeg4", "-q:v", "4", "-c:a", "libmp3lame"],
-    "mp3": ["-vn", "-c:a", "libmp3lame", "-q:a", "2"],
-    "wav": ["-vn", "-c:a", "pcm_s16le"],
-    "flac": ["-vn", "-c:a", "flac"],
-    "ogg": ["-vn", "-c:a", "libvorbis", "-q:a", "5"],
-    "m4a": ["-vn", "-c:a", "aac", "-b:a", "192k"],
+    "mp3": ["-c:a", "libmp3lame", "-q:a", "2", "-id3v2_version", "3"],   # en version 4 (défaut), Windows ne montre pas la pochette
+    "wav": ["-c:a", "pcm_s16le"],
+    "flac": ["-c:a", "flac"],
+    "ogg": ["-c:a", "libvorbis", "-q:a", "5"],
+    "m4a": ["-c:a", "aac", "-b:a", "192k"],
 }
+AVEC_POCHETTE = ("mp3", "flac", "m4a")   # sons où ffmpeg sait ranger la pochette de l'album
 # H.264, H.265 et AV1 veulent une taille paire : au plus un pixel de bord en moins, rien si elle l'est déjà
 TAILLE_PAIRE = "crop=trunc(iw/2)*2:trunc(ih/2)*2:0:0"
 # codecs vidéo proposés par format de sortie ; le premier sert quand le codec réglé n'y va pas

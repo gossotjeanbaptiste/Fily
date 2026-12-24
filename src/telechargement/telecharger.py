@@ -17,7 +17,10 @@ def telecharger(url, cible, hauteur, fps, dossier, progression):
     if not exe:
         raise conversion.ErreurConversion("yt-dlp est introuvable : réinstallez Fily.")
     if cible in telechargement.AUDIO:
-        choix = ["-f", "ba/b", "-x", "--audio-format", cible]
+        # yt-dlp appelle « vorbis » le son d'un .ogg, et refuse « ogg »
+        choix = ["-f", "ba/b", "-x", "--audio-format", "vorbis" if cible == "ogg" else cible, *telechargement.TITRES]
+        if cible != "wav":   # yt-dlp ne sait pas y ranger d'image, et s'arrêterait en erreur
+            choix += ["--embed-thumbnail", "--convert-thumbnails", "jpg"]
     else:
         # « ? » : garde aussi les flux dont la hauteur ou les images par seconde sont inconnues
         h = (f"[height<=?{int(hauteur)}]" if hauteur else "") + (f"[fps<=?{int(fps)}]" if fps else "")
@@ -34,6 +37,7 @@ def telecharger(url, cible, hauteur, fps, dossier, progression):
     if analyse and time.monotonic() - instant < telechargement.VALIDITE:
         fichier.write_text(analyse, encoding="utf-8")
         essais.insert(0, ["--load-info-json", str(fichier)])   # déjà analysé au collage ; en cas d'échec, tout refaire
+    sortie = dossier / f"media.{cible}"
     for essai in essais:
         flux, n, dernieres = 1, -1, collections.deque(maxlen=30)
         with subprocess.Popen(base + essai, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace",
@@ -57,11 +61,12 @@ def telecharger(url, cible, hauteur, fps, dossier, progression):
             except BaseException:   # progression interrompue (lien retiré de la liste) : yt-dlp s'arrête aussi
                 proc.kill()   # son second processus (yt-dlp.exe se relance) s'arrête avec lui
                 raise
-        if proc.returncode == 0:
+        # un son est complet quand yt-dlp passe à ses titres : un titre ou une pochette refusés ensuite ne l'annulent pas
+        reussi = sortie.exists() and (proc.returncode == 0 or any(l.startswith("[Metadata]") for l in dernieres))
+        if reussi:
             break
         telechargement.ANALYSES.pop(url, None)
     fichier.unlink(missing_ok=True)
-    sortie = dossier / f"media.{cible}"
-    if proc.returncode != 0 or not sortie.exists():
+    if not reussi:
         raise conversion.ErreurConversion(telechargement._message_erreur("".join(dernieres)))
     return sortie

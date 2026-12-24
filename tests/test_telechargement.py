@@ -1,7 +1,11 @@
-"""Téléchargement par lien (yt-dlp) : sans réseau, yt-dlp est remplacé par de fausses sorties."""
+"""Téléchargement par lien (yt-dlp) : sans réseau, yt-dlp est remplacé par de fausses sorties, sauf dans le dernier test,
+où le vrai lit un petit site local."""
+import http.server
 import io
 import json
+import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -11,6 +15,7 @@ from PIL import Image
 import conversion
 import telechargement
 import web
+from conversion import media
 from web import creer_app
 
 LOCAL = "http://127.0.0.1:47815"
@@ -208,7 +213,14 @@ def test_telecharger_audio_meilleure_qualite_et_erreur(monkeypatch, tmp_path):
     faux = _FauxPopen("[download] Destination: a.webm\nfily 5 10 NA\n[ExtractAudio] Destination: a.mp3\n")
     monkeypatch.setattr(module, "Popen", faux)
     assert telechargement.telecharger("https://x.fr/v", "mp3", None, None, tmp_path, lambda p: None).name == "media.mp3"
-    assert faux.cmd[faux.cmd.index("-f") + 1] == "ba/b" and "-x" in faux.cmd
+    assert faux.cmd[faux.cmd.index("-f") + 1] == "ba/b" and "-x" in faux.cmd and "--embed-thumbnail" in faux.cmd
+    # pochette refusée : le son, déjà complet, est rendu sans elle ; un son inachevé (extraction ratée) ne l'est pas
+    refus = '[ExtractAudio] Destination: a.mp3\n{}ERROR: Postprocessing: Conversion failed!\n'
+    monkeypatch.setattr(module, "Popen", _FauxPopen(refus.format('[Metadata] Adding metadata to "a.mp3"\n'), code=1))
+    assert telechargement.telecharger("https://x.fr/v", "mp3", None, None, tmp_path, lambda p: None).name == "media.mp3"
+    monkeypatch.setattr(module, "Popen", _FauxPopen(refus.format(""), code=1))
+    with pytest.raises(conversion.ErreurConversion):
+        telechargement.telecharger("https://x.fr/v", "mp3", None, None, tmp_path, lambda p: None)
     faux = _FauxPopen("ERROR: [youtube] abc: Private video\n", code=1, cree=False)
     monkeypatch.setattr(module, "Popen", faux)
     with pytest.raises(conversion.ErreurConversion, match="privée"):
@@ -377,3 +389,41 @@ def test_page_d_accueil_a_les_deux_pages():
     for js in ("js/pages/liens.js", "js/commun/pages.js"):
         assert f'src="/static/{js}"' in html and client.get(f"/static/{js}", base_url=LOCAL).status_code == 200
     assert "—" not in html and "·" not in html
+
+
+YT_DLP = Path(__file__).resolve().parent.parent / "outils" / "yt-dlp.exe"
+
+
+@pytest.fixture(scope="module")
+def page_locale(tmp_path_factory):
+    """Adresse d'une page, servie par ce PC, qui décrit un son : titre, auteur et vignette."""
+    dossier = tmp_path_factory.mktemp("site")
+    subprocess.run([media.ffmpeg_exe(), "-loglevel", "error", "-f", "lavfi", "-i", "sine=duration=1", str(dossier / "son.m4a")], check=True)
+    Image.linear_gradient("L").convert("RGB").save(dossier / "vignette.webp")
+
+    class Site(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args):
+            super().__init__(*args, directory=str(dossier))
+
+        def log_message(self, *a):
+            pass
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Site) as serveur:
+        url = f"http://127.0.0.1:{serveur.server_port}"
+        fiche = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Été", "author": {"@type": "Person", "name": "Zoé"},
+                 "contentUrl": f"{url}/son.m4a", "thumbnailUrl": [f"{url}/vignette.webp"], "description": "blabla " * 8000}
+        (dossier / "page.html").write_text(f'<html><head><script type="application/ld+json">{json.dumps(fiche)}</script></head></html>',
+                                           encoding="utf-8")
+        threading.Thread(target=serveur.serve_forever, daemon=True).start()
+        yield f"{url}/page.html"
+        serveur.shutdown()
+
+
+@pytest.mark.skipif(not YT_DLP.exists(), reason="yt-dlp.exe absent de outils/ (installeur/recuperer_yt_dlp.py)")
+@pytest.mark.parametrize("cible", telechargement.AUDIO)
+def test_vrai_yt_dlp_titres_et_pochette(monkeypatch, tmp_path, page_locale, cible):
+    """Chaque format de son proposé est accepté par yt-dlp, et garde le titre, l'artiste et la pochette."""
+    monkeypatch.setattr(telechargement, "yt_dlp_exe", lambda: YT_DLP)
+    sortie = telechargement.telecharger(page_locale, cible, None, None, tmp_path, lambda p: None)
+    entete = media._entete(media.ffmpeg_exe(), sortie)
+    assert "Été" in entete and "Zoé" in entete and "blabla" not in entete and page_locale not in entete
+    assert ("(attached pic)" in entete) is (cible != "wav")
