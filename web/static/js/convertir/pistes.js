@@ -37,6 +37,7 @@ function recevoirPistes(it) {
       if (!items.includes(it)) { oublier(data.id); return fini(); }   // retirée pendant l'envoi
       if (xhr.status === 200) pistesRecues(it, data);   // sinon : conversion classique, fichier envoyé au moment voulu
       setState(it, "idle", "En attente");
+      suivreCommun(it);   // format commun choisi pendant la lecture
       if (it.aLancer) { it.aLancer = false; start(it); }
       fini();
     };
