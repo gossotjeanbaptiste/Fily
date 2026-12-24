@@ -6,6 +6,7 @@ import formats  # noqa: F401  (active la lecture des HEIC)
 
 # Pillow refuse au double de cette valeur, contre les fichiers piégés : 300 mégapixels (les téléphones montent à 200)
 Image.MAX_IMAGE_PIXELS = 150_000_000
+DETAILS = 0x8769   # sous-ensemble Exif d'une photo (dates, réglages)
 COTE_MAX = {"webp": 16383, "jpg": 65500, "pdf": 65500, "gif": 65535, "avif": 65536}   # pixels, limites de ces formats
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par images.nom

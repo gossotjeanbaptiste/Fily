@@ -92,3 +92,11 @@ def test_commentaire_de_cellule_ods_pas_dans_la_valeur():
         '<t:table-cell xmlns:t="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:x="urn:oasis:names:tc:opendocument:xmlns:text:1.0"'
         ' xmlns:o="urn:oasis:names:tc:opendocument:xmlns:office:1.0"><o:annotation><x:p>commentaire</x:p></o:annotation><x:p>valeur</x:p></t:table-cell>')
     assert donnees._valeur_ods(cellule, "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}", "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}") == "valeur"
+
+
+def test_photo_raw_garde_sa_date(tmp_path):
+    import fichiers_essai
+    for date, attendu in ((b"2024:05:01 10:00:00", "2024:05:01 10:00:00"), (None, None)):
+        (tmp_path / "p.dng").write_bytes(fichiers_essai.dng(date=date))
+        exif = Image.open(convertir(tmp_path / "p.dng", "jpg", tmp_path)).getexif()
+        assert exif.get(0x0132) == exif.get_ifd(0x8769).get(0x9003) == attendu

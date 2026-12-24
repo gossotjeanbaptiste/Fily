@@ -1,6 +1,6 @@
 from PIL import Image
 
-DETAILS = 0x8769   # sous-ensemble Exif d'une photo
+from conversion import images
 
 
 def _profil_et_date(im):
@@ -12,9 +12,9 @@ def _profil_et_date(im):
         if 0x0132 in exif:   # DateTime
             garde[0x0132] = exif[0x0132]
         # DateTimeOriginal, DateTimeDigitized, et leurs décalages horaires
-        dates = {t: v for t, v in exif.get_ifd(DETAILS).items() if t in (0x9003, 0x9004, 0x9010, 0x9011, 0x9012)}
+        dates = {t: v for t, v in exif.get_ifd(images.DETAILS).items() if t in (0x9003, 0x9004, 0x9010, 0x9011, 0x9012)}
         if dates:
-            garde[DETAILS] = dates
+            garde[images.DETAILS] = dates
         garde = garde.tobytes() if len(garde) else None
     except Exception:   # Exif abîmé : la photo se convertit sans sa date
         garde = None
