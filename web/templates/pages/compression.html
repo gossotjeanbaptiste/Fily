@@ -141,6 +141,16 @@
       <p class="compr-note">Fily lit aussi les fichiers OFF. Vers STL ou PLY, les objets d'une scène sont fusionnés en un seul.</p>
     </section>
 
+    <section class="panel compr-famille" style="--fam: var(--impression)" aria-labelledby="compr-impression">
+      <h2 id="compr-impression"><i></i>Impression 3D (.bgcode)</h2>
+      <ul class="compr-liste">
+        <li><span class="fmts"><span class="chip">GCODE</span></span><span class="jauge" role="img" style="--n: 1" aria-label="Compression : 1 sur 5"></span><span class="perte sans">texte</span>
+          <p>Les mêmes instructions en texte : lisible, modifiable, et accepté par les imprimantes sans BGCODE. <span class="cout">En échange : souvent trois à quatre fois plus lourd.</span></p></li>
+        <li><span class="fmts"><span class="chip">PNG</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : 2 sur 5"></span><span class="perte sans">aperçu seul</span>
+          <p>La plus grande image de la pièce rangée dans le fichier par le slicer. <span class="cout">En échange : une petite image, sans les instructions d'impression.</span></p></li>
+      </ul>
+    </section>
+
     <section class="panel compr-famille" style="--fam: var(--unreal)" aria-labelledby="compr-unreal">
       <h2 id="compr-unreal"><i></i>Assets Unreal (.uasset, .umap)</h2>
       <p class="compr-intro">Ici, pas de choix : Fily lit ce que contient l'asset et le sort dans le format qui lui va.</p>

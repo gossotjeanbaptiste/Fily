@@ -66,6 +66,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
 | Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page)       |
 | 3D        | STL, 3MF, OBJ, PLY, GLB, OFF                                 | STL, 3MF, OBJ, GLB, PLY                        |
+| Impression 3D | BGCODE (Prusa)                                           | GCODE, PNG (image d'aperçu)                    |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
@@ -177,7 +178,7 @@ fily.py              lanceur
 src/fily/            démarrage : serveur local, ouverture du navigateur
 src/formats/         familles, extensions acceptées, formats de sortie autorisés
 src/detection/       vrai format d'un fichier d'après son contenu
-src/conversion/      images/, media/ (ffmpeg), donnees/, documents/, unreal/ (fily-unreal.exe)
+src/conversion/      images/, media/ (ffmpeg), donnees/, documents/, impression/ (BGCODE), unreal/ (fily-unreal.exe)
 src/telechargement/  vidéo ou son depuis un lien (yt-dlp)
 src/mise_a_jour/     mise à jour automatique depuis les versions GitHub
 src/web/             serveur Flask : creer_app, routes/ (une route par fichier)
