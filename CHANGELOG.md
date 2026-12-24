@@ -11,6 +11,18 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Modifié
 - Installeur plus léger : environ 150 Mo au lieu de 190. Il est mieux compressé, et Deno, l'outil utile pour YouTube, n'y est plus : Fily le récupère une seule fois, au premier lien (44 Mo, empreinte vérifiée). S'il ne peut pas être récupéré, les liens marchent sans lui, avec moins de qualités proposées sur YouTube.
 
+### Corrigé
+- Photos de téléphone : une photo prise debout ne sort plus couchée.
+- Images en gris 16 bits (scanners, radios) : elles gardent leurs niveaux au lieu de sortir blanches.
+- TIFF de plusieurs pages vers PDF : toutes les pages y sont, pas seulement la première.
+- PDF vers image : les champs remplis d'un formulaire apparaissent.
+- ODS : une colonne sans titre à droite du tableau n'est plus perdue (elle s'appelle « colonne_N »).
+- Vidéos au son 5.1 de film (AC3) vers WEBM : la conversion n'échoue plus.
+- Vidéos de largeur ou de hauteur impaire (captures d'écran) vers MP4, MOV et MKV : la conversion n'échoue plus. Un pixel de bord est coupé quand la vidéo est réencodée.
+- E-mail en HTML : la page ne peut plus renvoyer vers un site dès son ouverture.
+- Quitter arrête aussi la conversion ou le téléchargement en cours : ffmpeg continuait tout seul après la fermeture.
+- Mise à jour : si l'installation échoue, Fily s'ouvre quand même. La même version n'est retentée que le lendemain.
+
 ## [1.3.1] - 2026-12-23
 
 ### Corrigé

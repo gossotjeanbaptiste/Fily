@@ -23,6 +23,7 @@ from ._poser import _poser  # noqa: E402,F401
 from ._decrire import _decrire  # noqa: E402,F401
 from ._nettoyer_anciens import _nettoyer_anciens  # noqa: E402,F401
 from ._effacer_tache import _effacer_tache  # noqa: E402,F401
+from ._arreter_travaux import _arreter_travaux  # noqa: E402,F401
 from ._tour import _tour  # noqa: E402,F401
 from ._prevenir_fin import _prevenir_fin  # noqa: E402,F401
 from .creer_app import creer_app  # noqa: E402,F401

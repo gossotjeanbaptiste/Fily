@@ -23,6 +23,7 @@ def creer_app():
     web.VERROU = open(web.TRAVAIL / ".verrou", "w")
     atexit.register(shutil.rmtree, web.TRAVAIL, ignore_errors=True)
     atexit.register(web.VERROU.close)   # atexit dans l'ordre inverse : fermé avant l'effacement
+    atexit.register(web._arreter_travaux)   # et avant tout : un programme encore lancé tiendrait ses fichiers ouverts
     app.before_request(web._local_seulement)
     for regle, vue, methodes in (
         ("/", routes.accueil, ["GET"]),

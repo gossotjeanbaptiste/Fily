@@ -8,7 +8,8 @@ SANS_FENETRE = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0  # 
 # options ffmpeg par format de sortie ; l'image des formats de CODECS se règle dans les Paramètres (_essais)
 ARGUMENTS = {
     "gif": ["-vf", "fps=12,scale='min(640,iw)':-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse", "-an"],
-    "webm": ["-c:a", "libopus"],
+    # aformat : Opus refuse la disposition « 5.1(side) » des sons AC3, courante dans les films ; ramenée à une qu'il accepte
+    "webm": ["-c:a", "libopus", "-af", "aformat=channel_layouts=7.1|6.1|5.1|5.0|quad|3.0|stereo|mono"],
     "mp4": ["-c:a", "aac", "-movflags", "+faststart"],
     "mov": ["-c:a", "aac"],
     "mkv": ["-c:a", "aac"],
@@ -19,6 +20,8 @@ ARGUMENTS = {
     "ogg": ["-vn", "-c:a", "libvorbis", "-q:a", "5"],
     "m4a": ["-vn", "-c:a", "aac", "-b:a", "192k"],
 }
+# H.264, H.265 et AV1 veulent une taille paire : au plus un pixel de bord en moins, rien si elle l'est déjà
+TAILLE_PAIRE = "crop=trunc(iw/2)*2:trunc(ih/2)*2:0:0"
 # codecs vidéo proposés par format de sortie ; le premier sert quand le codec réglé n'y va pas
 CODECS = {"mp4": ("h264", "h265", "av1"), "mkv": ("h264", "h265", "av1"), "mov": ("h264", "h265"), "webm": ("vp9", "av1")}
 # codecs (noms de ffmpeg) copiés sans réencodage par format de sortie

@@ -60,6 +60,18 @@ def test_eml_en_html_sans_script_ni_chargement(eml, tmp_path):
     assert "<script" not in page and "default-src 'none'" in page   # l'image espionne ne se chargera pas
 
 
+def test_eml_ne_renvoie_vers_aucun_site(tmp_path):
+    """<meta http-equiv="refresh"> ouvrirait un site dès l'ouverture de la page, même coupée en deux pour ruser."""
+    piege = ('<META HTTP-EQUIV="refresh" content="0;url=http://exemple.fr/a">'
+             '<me<meta>ta http-equiv="refresh" content="0;url=http://exemple.fr/b"><me<!-- -->ta http-equiv="refresh" content="0">')
+    (tmp_path / "piege.eml").write_text("From: a@exemple.fr\nTo: b@exemple.fr\nSubject: Piège\nMIME-Version: 1.0\n"
+                                        f"Content-Type: text/html; charset=utf-8\n\n<html><body>{piege}Bonjour</body></html>", encoding="utf-8")
+    page = convertir(tmp_path / "piege.eml", "html", tmp_path).read_text(encoding="utf-8")
+    assert page.lower().count("<meta") == 3 and "Bonjour" in page   # encodage, protection et taille d'écran : ceux de Fily
+    assert "Bonjour" in convertir(tmp_path / "piege.eml", "txt", tmp_path).read_text(encoding="utf-8")
+    assert convertir(tmp_path / "piege.eml", "pdf", tmp_path).read_bytes().startswith(b"%PDF")
+
+
 def test_eml_en_texte_et_pdf(eml, tmp_path):
     texte = convertir(eml, "txt", tmp_path).read_text(encoding="utf-8")
     assert "Compte rendu de réunion" in texte and "Budget validé" in texte and "alert" not in texte
