@@ -12,6 +12,12 @@ RELEASE = {"tag_name": "v9.0.0", "html_url": "https://github.com/x/releases/v9.0
     {"name": "Fily-9.0.0.msi.sha256", "browser_download_url": "https://x/Fily-9.0.0.msi.sha256"}]}
 
 
+@pytest.fixture(autouse=True)
+def _essai_a_part(monkeypatch, tmp_path_factory):
+    """La note de la dernière mise à jour tentée n'est jamais écrite dans le vrai dossier de Fily."""
+    monkeypatch.setattr(mise_a_jour, "ESSAI", tmp_path_factory.mktemp("fily") / "Fily" / "mise-a-jour.txt")
+
+
 def _faux_github(monkeypatch, msi=b"MSI", empreinte=None):
     corps = {"api.github.com": json.dumps(RELEASE).encode(), ".sha256": f"{empreinte or hashlib.sha256(msi).hexdigest()}  Fily.msi".encode(),
              ".msi": msi}
@@ -46,6 +52,21 @@ def test_au_demarrage(monkeypatch, tmp_path):
     assert mise_a_jour.au_demarrage() is True and "/passive" in lance[0][-1]
     monkeypatch.setattr(mise_a_jour, "derniere_version", lambda depot: (_ for _ in ()).throw(OSError("hors ligne")))
     assert mise_a_jour.au_demarrage() is False          # sans connexion : Fily démarre normalement
+
+
+def test_installation_ratee_ne_recommence_pas(monkeypatch, tmp_path):
+    """Fily relancé après une installation ratée : la même version n'est plus tentée du jour, Fily s'ouvre."""
+    lance = []
+    monkeypatch.setattr(mise_a_jour, "lancer_detache", lance.append)
+    monkeypatch.setattr(mise_a_jour, "dossier_telechargement", lambda: tmp_path)
+    monkeypatch.setattr(mise_a_jour, "INSTALLEE", True)
+    _faux_github(monkeypatch)
+    assert [mise_a_jour.au_demarrage() for _ in range(3)] == [True, False, False] and len(lance) == 1
+    mise_a_jour.ESSAI.write_text("v9.0.0 2026-01-01", encoding="utf-8")   # un autre jour : nouvel essai
+    assert mise_a_jour.au_demarrage() is True
+    jour = mise_a_jour.ESSAI.read_text(encoding="utf-8").split()[1]
+    mise_a_jour.ESSAI.write_text(f"v8.9.9 {jour}", encoding="utf-8")   # une version plus récente que la ratée : essayée tout de suite
+    assert mise_a_jour.au_demarrage() is True and len(lance) == 3
 
 
 def test_a_jour_efface_l_ancien_msi(monkeypatch, tmp_path):
