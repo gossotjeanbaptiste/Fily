@@ -18,6 +18,7 @@ python -m pytest -m reseau                             # vraies photos RAW, tél
 python installeur/recuperer_yt_dlp.py                   # yt-dlp.exe dans outils/ (requis par le build)
 dotnet publish outils-unreal -c Release -o build/fily-unreal  # fily-unreal.exe (assets Unreal, .NET 10 ; requis par le build)
 python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
+python installeur/essayer_exe.py                       # lance cet exe et convertit un fichier de chaque sorte (Fily fermé)
 ```
 
 ## Arborescence
@@ -35,7 +36,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `fily/` : point d'entrée, et journal des erreurs (`%LOCALAPPDATA%\Fily\journal.txt`).
   - `version.py` : numéro de version, remplacé par le tag à la publication.
 - `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, fichiers, conversion, liens, unreal, detourer, effets, pages, parametres, actions, reprise).
-- `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py` et `generer_licences.py`.
+- `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py`, `essayer_exe.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
 - `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` y est téléchargé, non versionné.

@@ -48,8 +48,9 @@ def convertir():
         ext = (info["ext"] or "?").upper()
         return jsonify(error=info["error"] or f"Ce fichier est un {ext} : il ne peut pas devenir un {cible.upper() or '?'}."), 422
     base = Path(nom).stem
-    # le fichier prend sa vraie extension ; secure_filename retire les accents, le nom d'origine sert au téléchargement
-    source = entree.rename(dossier / f"{secure_filename(base) or 'fichier'}.{info['ext']}")
+    # le fichier prend sa vraie extension ; secure_filename retire les accents, le nom d'origine sert au téléchargement ;
+    # 80 caractères : Windows refuse par défaut un chemin de plus de 260
+    source = entree.rename(dossier / f"{secure_filename(base)[:80] or 'fichier'}.{info['ext']}")
     tache = {"status": "working", "progress": None, "name": f"{base}.{cible}", "page": "convertir",
              "source": nom, "taille": source.stat().st_size, "cible": cible, "debut": time.time()}
     if fond:

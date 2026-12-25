@@ -10,8 +10,11 @@ class _HtmlVersDocx(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.doc, self.para, self.styles, self.listes = doc, None, [], []
         self.lien, self.pre, self.citation, self.tableau, self.cellule = None, False, 0, None, None
+        self.exterieurs = []   # tableaux autour de celui qu'on lit : (tableau, cellule en cours)
 
     def handle_starttag(self, tag, attrs):
+        if tag in ("tr", "td", "th") and self.cellule is not None:   # </td> facultatif en HTML
+            self.handle_endtag("td")
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self.para = self.doc.add_heading("", int(tag[1]))
         elif tag == "p" and self.cellule is None:
@@ -34,10 +37,13 @@ class _HtmlVersDocx(HTMLParser):
         elif tag == "br" and self.para is not None:
             self.para.add_run().add_break()
         elif tag == "table":
-            self.tableau = []
+            self.exterieurs.append((self.tableau, self.cellule))
+            self.tableau, self.cellule = [], None
         elif tag == "tr" and self.tableau is not None:
             self.tableau.append([])
         elif tag in ("td", "th") and self.tableau is not None:
+            if not self.tableau:   # case sans ligne
+                self.tableau.append([])
             self.cellule = ""
         elif tag == "hr":
             self.doc.add_paragraph("_" * 40)
@@ -60,7 +66,14 @@ class _HtmlVersDocx(HTMLParser):
             self.tableau[-1].append((self.cellule.strip(), tag == "th"))
             self.cellule = None
         elif tag == "table" and self.tableau is not None:
-            self._ecrire_tableau()
+            if self.cellule is not None:
+                self.handle_endtag("td")
+            lignes = [l for l in self.tableau if l]
+            self.tableau, self.cellule = self.exterieurs.pop()
+            if self.cellule is None:
+                self._ecrire_tableau(lignes)
+            else:   # tableau dans une case : son texte y reste, une ligne par rangée
+                self.cellule += "\n" + "\n".join("\t".join(texte for texte, _ in l) for l in lignes) + "\n"
         elif tag in ("p", "li", "h1", "h2", "h3", "h4", "h5", "h6"):
             self.para = None
 
@@ -83,9 +96,7 @@ class _HtmlVersDocx(HTMLParser):
             run.underline = True
             self.texte_lien += data
 
-    def _ecrire_tableau(self):
-        lignes = [l for l in self.tableau if l]
-        self.tableau = None
+    def _ecrire_tableau(self, lignes):
         if not lignes:
             return
         t = self.doc.add_table(rows=len(lignes), cols=max(len(l) for l in lignes))

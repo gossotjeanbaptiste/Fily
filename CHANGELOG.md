@@ -8,6 +8,24 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Page Détourer : déposez des images, Fily enlève leur fond tout seul et montre l'avant / après, dont la séparation se fait glisser sur l'image. Fond transparent en PNG, WEBP, AVIF, TIFF, GIF et ICO, blanc en JPG, BMP et PDF. Tout se fait sur le PC ; seul le modèle (IS-Net, 178 Mo) est récupéré sur Internet, à la première image.
 
+### Corrigé
+- Un PDF de plusieurs pages converti en images se télécharge bien en .zip : il portait l'extension de l'image, et Windows ne pouvait pas l'ouvrir.
+- Un classeur Excel qui note mal sa propre taille ne donne plus un tableau vide.
+- PDF créé depuis un texte, un e-mail, une page web ou du Markdown : le polonais, le russe, le grec… s'écrivent, au lieu de carrés noirs. Le japonais, le chinois et les emojis manquent encore.
+- Un gros texte qui commence par « [ » (journal, discussion WhatsApp exportée) n'est plus pris pour du JSON.
+- Vidéo sans durée connue, comme celles enregistrées par un navigateur : la croix et « Quitter » arrêtent vraiment la conversion.
+- Page web vers Word : le texte autour d'un tableau placé dans un autre n'est plus perdu.
+- GIF et WEBP animés : chaque image garde sa durée.
+- Un JSON en UTF-16 (PowerShell) est accepté.
+- E-mails : la date s'affiche à l'heure du PC, pour les .eml comme pour les .msg.
+- Un nom de fichier très long ne fait plus échouer la conversion.
+- CSV : une colonne sans titre s'appelle « colonne_2 » et non plus « (2) ».
+- Deux réglages enregistrés au même instant ne se perdent plus.
+- Un lien mal écrit donne un message clair, et deux fichiers dont les noms ne diffèrent que par une majuscule ne s'écrasent plus à l'ouverture du .zip.
+
+### Interne
+- Avant chaque publication, le vrai Fily.exe est lancé et convertit un fichier de chaque sorte.
+
 ## [1.6.0] - 2026-12-25
 
 ### Ajouté

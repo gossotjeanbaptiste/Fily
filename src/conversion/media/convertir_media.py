@@ -51,6 +51,8 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
                 for ligne in proc.stdout:  # lignes « out_time_us=12345678 » envoyées par -progress
                     if total and ligne.startswith("out_time_us=") and ligne[12:].strip().isdigit():
                         progression(min(int(ligne[12:]) / 1e6 / total, 1.0))
+                    elif not total:   # durée inconnue (vidéo enregistrée par un navigateur) : pas de pourcentage, mais la croix arrête
+                        progression(None)
             except BaseException:   # progression interrompue (fichier retiré de la liste) : ffmpeg s'arrête aussi
                 proc.kill()
                 raise

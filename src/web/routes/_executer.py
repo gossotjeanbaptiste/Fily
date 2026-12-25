@@ -15,8 +15,8 @@ def _executer(tache, source, cible, dossier):
     try:
         with web._tour(tache):
             tache["out"] = conversion.convertir(source, cible, dossier, avancer, **tache.get("reglages", {}))
-        if cible == "auto":  # l'extension n'est connue qu'après l'export (asset Unreal)
-            tache["name"] = Path(tache["name"]).stem + tache["out"].suffix
+        # vraie extension du résultat : un .zip pour un PDF de plusieurs pages, selon le contenu pour un asset Unreal
+        tache["name"] = Path(tache["name"]).stem + tache["out"].suffix
         tache.update(status="done", progress=1.0, size=tache["out"].stat().st_size)
     except Exception as e:  # même un bug inattendu : message lisible plutôt qu'une conversion figée
         if not tache.get("abandon"):

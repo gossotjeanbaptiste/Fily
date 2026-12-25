@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import conversion
 
@@ -40,4 +40,4 @@ def _date(ole):
         if balise & 0xFFFF == 0x0040:   # type date
             dates[balise >> 16] = int.from_bytes(brut[i + 8:i + 16], "little")
     valeur = dates.get(0x0039) or dates.get(0x0E06)
-    return datetime(1601, 1, 1) + timedelta(microseconds=valeur // 10) if valeur else None
+    return datetime(1601, 1, 1, tzinfo=timezone.utc) + timedelta(microseconds=valeur // 10) if valeur else None

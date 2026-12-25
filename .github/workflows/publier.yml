@@ -52,6 +52,9 @@ jobs:
       - name: Compilation (PyInstaller)
         run: python -m PyInstaller installeur/Fily.spec --noconfirm
 
+      - name: Essai de Fily.exe (un fichier de chaque sorte)
+        run: python installeur/essayer_exe.py
+
       - name: Installeur (WiX)
         shell: pwsh
         run: |

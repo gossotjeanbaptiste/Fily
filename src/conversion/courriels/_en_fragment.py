@@ -7,7 +7,12 @@ def _en_fragment(courriel):
     """E-mail lu -> (morceau de HTML, titre) : sujet en titre, en-têtes, pièces jointes, puis le corps (son HTML
     nettoyé, sinon son texte)."""
     titre = courriel["sujet"] or "E-mail sans sujet"
-    date = courriel["date"].strftime("%d/%m/%Y %H:%M") if courriel["date"] else ""
+    date = courriel["date"]
+    try:   # à l'heure de ce PC, comme dans un logiciel de messagerie
+        date = date.astimezone() if date else None
+    except (OSError, OverflowError, ValueError):   # date absurde (avant 1970) : telle quelle
+        pass
+    date = date.strftime("%d/%m/%Y %H:%M") if date else ""
     lignes = [(etiquette, valeur) for etiquette, valeur in (("De", courriel["de"]), ("À", courriel["a"]),
                                                                ("Cc", courriel["cc"]), ("Date", date)) if valeur]
     entetes = "<br>".join(f"<strong>{e} :</strong> {html.escape(v)}" for e, v in lignes)

@@ -6,6 +6,8 @@ import formats
 
 MARKDOWN = re.compile(r"^(#{1,6} \S|\s{0,3}[-*+] \S|\s{0,3}\d+\. \S|```|> |\|.*\|\s*$)|\*\*\S|\]\(", re.M)
 
+DEBUT_JSON = re.compile(r'[\ufeff\s\[]*\{\s*["}]')   # « [{"nom" » : ni un journal « [12:00] », ni un texte entre crochets
+
 
 def _texte(debut, nom, tronque=False):
     """Format d'un fichier texte : html, svg, eml, json, csv, tsv, md ou txt (None si ce n'est pas du texte).
@@ -33,8 +35,8 @@ def _texte(debut, nom, tronque=False):
         try:
             json.loads(texte)
             return "json"
-        except ValueError:
-            if tronque or declare == "json":  # JSON coupé par l'échantillon
+        except (ValueError, RecursionError):   # RecursionError : des milliers de crochets ouverts
+            if declare == "json" or tronque and DEBUT_JSON.match(texte):  # JSON coupé par l'échantillon
                 return "json"
     if declare != "txt" and detection._ressemble_csv(texte):
         premiere = texte.lstrip("\ufeff").split("\n", 1)[0]

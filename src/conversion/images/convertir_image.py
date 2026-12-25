@@ -53,4 +53,12 @@ def convertir_image(source, sortie, cible, fond=False, progression=lambda fracti
             options["exif"] = date
     if animee and cible in ("gif", "webp"):
         options["save_all"] = True
+        durees = []   # celle de chaque image : Pillow donnerait à toutes celle de la première
+        for i in range(im.n_frames):
+            im.seek(i)
+            im.load()
+            durees.append(round(im.info.get("duration") or 0))
+        im.seek(0)
+        if any(durees):
+            options["duration"] = durees
     im.save(sortie, FORMATS_PIL.get(cible, cible.upper()), **options)

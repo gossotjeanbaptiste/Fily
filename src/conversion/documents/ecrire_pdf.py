@@ -6,6 +6,7 @@ from conversion import documents
 
 def ecrire_pdf(fragment, titre, sortie):
     from xhtml2pdf import pisa
+    documents._polices_pdf()
     from xhtml2pdf.config.resources import ResourceAccessPolicy
     page = (f'<html><head><meta charset="utf-8"><title>{html.escape(titre)}</title><style>{documents.STYLE_PDF}</style>'
             f"</head><body>{documents._images_en_texte(fragment)}</body></html>")
