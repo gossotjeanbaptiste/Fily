@@ -11,6 +11,7 @@ VERROU = threading.RLock()   # pdfium ne supporte pas deux appels à la fois (vi
 from ._Protege import _Protege  # noqa: E402,F401
 from ._ouvrir import _ouvrir  # noqa: E402,F401
 from ._fermer import _fermer  # noqa: E402,F401
+from ._signe import _signe  # noqa: E402,F401
 from ._image import _image  # noqa: E402,F401
 from ._pages_en_images import _pages_en_images  # noqa: E402,F401
 from ._texte_des_pages import _texte_des_pages  # noqa: E402,F401

@@ -32,6 +32,7 @@ python installeur/essayer_exe.py                       # lance cet exe et conver
   - `icone_tache/` : icône de Fily près de l'horloge (pystray) : Ouvrir et Quitter.
   - `parametres/` : réglages gardés dans `%LOCALAPPDATA%\Fily\parametres.json` (limite de 8 Go par fichier).
   - `conversion/allegement/` : page Alléger, une fonction par sorte de fichier (vidéo, son, PDF, Office, STL ; les images sont dans `conversion/images/`).
+  - `conversion/infos/` : infos cachées d'une photo ou d'un PDF (page Identifier), retirées sans recompresser l'image.
   - `conversion/pdf/` : PDF en entrée, et la page PDF (`preparer_pdf`, `assembler_pdf`). Tout appel à pdfium se fait sous `pdf.VERROU`.
   - `conversion/unreal/` : assets Unreal (.uasset) avec `fily-unreal.exe`, programme C# à part (CUE4Parse).
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et Deno (son moteur JavaScript, téléchargé au premier lien dans ce même dossier, empreinte vérifiée ; écarté : QuickJS, 10 s de plus par lien).

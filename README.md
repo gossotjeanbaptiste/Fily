@@ -59,6 +59,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   [FModel](https://github.com/4sval/FModel). Partie facultative à l'installation.
 - **Identifier un fichier** : son vrai format, si son extension est juste, et en quoi il peut devenir, sans le
   convertir.
+- **Retirer les infos cachées** : le lieu, l'auteur ou l'appareil notés dans une photo ou un PDF, sans recompresser
+  l'image.
 - **Textures de jeux DDS** : DXT1 à BC7, converties en PNG, JPG, WEBP…
 - **Une application de bureau** : un installeur `.msi` sans droits administrateur, raccourcis dans le menu Démarrer
   et sur le Bureau, et des **mises à jour automatiques** vérifiées par leur empreinte SHA-256.
@@ -188,8 +190,12 @@ Les images animées, les textes, les e-mails, les anciens formats Office et les 
 ### Identifier
 
 Déposez un fichier au nom douteux ou sans extension : Fily dit son vrai format, lu dans son contenu, si son
-extension est juste (« C'est un PNG, nommé .jpg ») et vers quels formats il peut le convertir. Seuls le début et la
-fin du fichier sont lus, et rien n'est gardé.
+extension est juste (« C'est un PNG, nommé .jpg ») et vers quels formats il peut le convertir.
+
+Pour une photo (JPG, PNG, WEBP, HEIC, AVIF) ou un PDF, Fily montre aussi les infos cachées : lieu GPS, auteur, appareil
+et numéro de série, dates, logiciel, titre et commentaires. Décochez celles à garder, et Fily crée une copie sans les
+autres. L'image n'est pas recompressée, son sens et ses couleurs sont gardés, et l'original ne change pas. Fily relit la
+copie avant de la donner. Les noms des auteurs de commentaires écrits dans un PDF ne sont pas retirés.
 
 ## Installation
 

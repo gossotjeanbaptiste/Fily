@@ -13,6 +13,7 @@ Les changements pas encore publiés vont dans « Non publié ».
   - livres EPUB vers PDF, Word, HTML, Markdown et texte, sans leurs images ;
   - sous-titres SRT, VTT, ASS et SSA entre eux ;
   - archives 7Z, TAR et TAR.GZ vers ZIP, et ZIP vers TAR.GZ, avec leurs dossiers et leurs dates.
+- Page Identifier : elle montre les infos cachées d'une photo ou d'un PDF (lieu GPS, auteur, appareil, dates, logiciel, titre) et crée une copie sans celles que vous cochez. La photo n'est pas recompressée : l'image reste la même au pixel près. JPG, PNG, WEBP, HEIC, AVIF et PDF.
 
 ### Corrigé
 - Deux PDF convertis en même temps ne risquent plus de fermer Fily.
