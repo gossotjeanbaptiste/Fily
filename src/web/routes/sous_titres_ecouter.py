@@ -1,7 +1,3 @@
-import threading
-import time
-import uuid
-
 from flask import jsonify, request
 
 import web
@@ -20,13 +16,4 @@ def sous_titres_ecouter():
         return jsonify(error="Le fichier n'est plus là : déposez-le à nouveau."), 409
     if langue not in ("auto", *transcription.LANGUES) or modele not in tuple(transcription.MODELES):
         return jsonify(error="Demande illisible."), 400
-    nouveau = uuid.uuid4().hex
-    dossier = web.TRAVAIL / nouveau
-    dossier.mkdir()
-    source = dossier / recu["out"].name
-    web._relier(recu["out"], source)
-    tache = {"status": "working", "progress": None, "name": "transcription.json", "page": "ecoute", "source": recu["name"],
-             "taille": recu["taille"], "cible": "json", "debut": time.time(), "reglages": {"langue": langue, "modele": modele}}
-    web.TACHES[nouveau] = tache
-    threading.Thread(target=routes._executer, args=(tache, source, "json", dossier), daemon=True).start()
-    return jsonify(id=nouveau)
+    return routes._lancer_tache(recu, "ecoute", "transcription.json", "json", langue=langue, modele=modele)

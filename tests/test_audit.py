@@ -1,5 +1,6 @@
 """Défauts trouvés par l'audit : tableaux, Word, photos."""
 import gc
+import hashlib
 import io
 import os
 import subprocess
@@ -11,6 +12,8 @@ import pytest
 from PIL import Image, ImageCms
 
 import conversion
+import mise_a_jour
+import web
 from conversion import convertir, documents, donnees
 
 
@@ -238,3 +241,43 @@ def test_reglages_ecrits_en_meme_temps(tmp_path, monkeypatch):
 def test_lien_mal_ecrit():
     import telechargement
     assert telechargement.valider_lien("http://[abc").startswith("Lien invalide")
+
+
+def test_csv_guillemets_doubles_loin_du_debut(tmp_path):
+    """Le premier guillemet doublé arrive après le morceau lu pour deviner la forme du fichier."""
+    (tmp_path / "a.csv").write_text('"nom","avis"\n' + '"Ada","bien, merci"\n' * 600 + '"Zoé","elle dit ""super"", puis part"\n', encoding="utf-8")
+    assert donnees.lire_csv(tmp_path / "a.csv")[-1] == {"nom": "Zoé", "avis": 'elle dit "super", puis part'}
+
+
+@pytest.mark.parametrize("objet, attendu", [({"nom": "Ada", "enfants": []}, [{"nom": "Ada", "enfants": []}]), ({"nom": "Ada", "tags": ["a"]}, [{"nom": "Ada", "tags": ["a"]}]),
+                                            ({"total": 1, "villes": [{"n": 1}]}, [{"n": 1}])])
+def test_objet_dont_la_liste_n_est_pas_un_tableau(objet, attendu):
+    assert donnees._en_tableau(objet) == attendu
+
+
+def test_modele_recupere_une_seule_fois_a_deux(tmp_path, monkeypatch):
+    appels, erreurs, chemin = [], [], tmp_path / "modele.bin"
+
+    def telecharger(url, tmp, timeout, progression):
+        appels.append(url)
+        time.sleep(0.3)
+        tmp.write_bytes(b"modele")
+    monkeypatch.setattr(mise_a_jour, "_telecharger", telecharger)
+
+    def image():
+        try:
+            conversion._recuperer_modele(chemin, "x", hashlib.sha256(b"modele").hexdigest(), "Raté.", lambda p: None)
+        except Exception as e:
+            erreurs.append(e)
+    fils = [threading.Thread(target=image) for _ in range(2)]
+    [f.start() for f in fils]
+    [f.join() for f in fils]
+    assert appels == ["x"] and not erreurs and chemin.read_bytes() == b"modele"
+
+
+def test_recevoir_ne_laisse_rien_apres_une_erreur(client, monkeypatch):
+    def casse(*a):
+        raise OSError("bloqué")
+    monkeypatch.setattr(web, "_decrire", casse)
+    assert client.post("/api/recevoir", data={"file": (io.BytesIO(b"x"), "a.mp4")}, base_url="http://127.0.0.1:47815").status_code == 500
+    assert [p.name for p in web.TRAVAIL.iterdir()] == [".verrou"]

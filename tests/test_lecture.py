@@ -94,7 +94,7 @@ def test_pdf_scanne_devient_selectionnable(tmp_path, tour, cadre):
     [page] = json.loads(lu.read_text(encoding="utf-8"))
     assert "Épinal" in page["texte"] and "Plaquettes avant  124,50" in page["texte"], page["texte"]
     corrige = page["texte"].replace("GARAGE DU PONT", "GARAGE DES PONTS")
-    sortie = lecture.creer_texte(source, tmp_path, lambda p: None, lu, [corrige], "pdf", "scan")
+    sortie = lecture.creer_texte(source, tmp_path, lambda p: None, [page], [corrige], "pdf", "scan")
     places = _places(sortie)
     rogne_x, rogne_y = {(0, True): (20, 0), (90, True): (10, 20)}.get((tour, cadre), (0, 0))   # points perdus à gauche et en haut
     bas = 10 if cadre and not tour else 0
@@ -121,7 +121,7 @@ def test_page_qui_a_deja_son_texte(tmp_path, monkeypatch):
     lu = lecture.lire_texte(source, tmp_path, lambda p: None, "fr")
     [page] = json.loads(lu.read_text(encoding="utf-8"))
     assert page["rangees"] is None and page["texte"].startswith("Un vrai texte")
-    lecture.creer_texte(source, tmp_path, lambda p: None, lu, [page["texte"]], "pdf", "vrai")
+    lecture.creer_texte(source, tmp_path, lambda p: None, [page], [page["texte"]], "pdf", "vrai")
     doc = pdf._ouvrir(tmp_path / "resultat.pdf")
     assert pdf._texte_des_pages(doc, lambda p: None)[0].count("Un vrai texte") == 1
     pdf._fermer(doc)

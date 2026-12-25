@@ -67,6 +67,10 @@ AMD = {
 }
 CARTES = [NVIDIA, INTEL, AMD]   # essayées dans cet ordre ; celle qui manque échoue aussitôt
 
+# MOV n'écrit que les codes de langue de l'ancienne table Mac : « fra » oui, « fre » non ; « ger » oui, « deu » non
+# shortcut: seules les langues courantes sont traduites, compléter si une autre langue se perd en MOV
+LANGUE_MOV = {"fre": "fra", "deu": "ger", "nld": "dut", "ell": "gre", "isl": "ice", "zho": "chi"}
+
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par media.nom
 from .ffmpeg_exe import ffmpeg_exe  # noqa: E402,F401
 from ._entete import _entete  # noqa: E402,F401

@@ -92,13 +92,15 @@ jobs:
 
       - name: Version GitHub
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v3
-        with:
-          name: Fily ${{ github.ref_name }}
-          files: |
-            dist/Fily-*.msi
-            dist/Fily-*.msi.sha256
-          body: |
-            Installeur Windows : télécharge `Fily-*.msi` et lance-le (installation pour ton compte, sans droits
-            administrateur). Windows peut afficher « éditeur inconnu » : l'installeur n'est pas signé.
-            Fily s'ouvre dans ton navigateur ; tes fichiers ne quittent jamais ton ordinateur.
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @'
+          Installeur Windows : télécharge `Fily-*.msi` et lance-le (installation pour ton compte, sans droits
+          administrateur). Windows peut afficher « éditeur inconnu » : l'installeur n'est pas signé.
+          Fily s'ouvre dans ton navigateur ; tes fichiers ne quittent jamais ton ordinateur.
+          '@
+          $msi = "dist/Fily-$env:VERSION.msi"
+          gh release create "v$env:VERSION" $msi "$msi.sha256" --verify-tag --title "Fily v$env:VERSION" --notes $notes
+          if ($LASTEXITCODE) { throw "La version n'a pas pu être créée." }

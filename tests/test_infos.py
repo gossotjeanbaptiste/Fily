@@ -167,6 +167,25 @@ def test_pdf_modifie_ne_garde_pas_ses_anciennes_infos(tmp_path):
     assert not [s for s in SECRETS if s in _retirer(avec).read_bytes()]
 
 
+def test_pdf_auteur_des_commentaires(tmp_path):
+    """Le nom et la date d'un commentaire partent, son texte reste ; un champ de formulaire garde son nom."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import ArrayObject, DictionaryObject, NameObject, TextStringObject
+    w = PdfWriter()
+    page = w.add_blank_page(300, 300)
+    note = DictionaryObject({NameObject("/Subtype"): NameObject("/Text"), NameObject("/Contents"): TextStringObject("à revoir"),
+                             NameObject("/T"): TextStringObject("Camille Martin"), NameObject("/M"): TextStringObject("D:20260814164200")})
+    champ = DictionaryObject({NameObject("/Subtype"): NameObject("/Widget"), NameObject("/T"): TextStringObject("ville")})
+    page[NameObject("/Annots")] = ArrayObject([note, w._add_object(champ)])
+    source = tmp_path / "note.pdf"
+    w.write(source)
+    assert _lire(source)["auteur"] == "Camille Martin" and _lire(source)["date"] == "2026-08-14 16:42"
+    copie = _retirer(source, ["date"])
+    assert _lire(copie) == {"date": "2026-08-14 16:42"}
+    note, champ = (a.get_object() for a in PdfReader(copie).pages[0]["/Annots"])
+    assert "/T" not in note and note["/Contents"] == "à revoir" and champ["/T"] == "ville"
+
+
 def test_fichier_abime(tmp_path):
     source = tmp_path / "photo.jpg"
     source.write_bytes(_photo(tmp_path, "jpg").read_bytes()[:900] + b"\0" * 50)

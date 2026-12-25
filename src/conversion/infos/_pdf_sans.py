@@ -22,6 +22,10 @@ def _pdf_sans(lu, sortie, garder):
                 objet._data = infos._jpeg_sans(objet._data, None)[0]
             except Exception:   # photo bancale : laissée comme elle est, le PDF reste lisible
                 pass
+    for commentaire in infos._commentaires(neuf):
+        for cle in ("/T", "/M", "/CreationDate"):
+            if infos.TEXTES[cle[1:].lower()] not in garder:
+                commentaire.pop(cle, None)
     if gardees:
         neuf.metadata = gardees
     neuf.compress_identical_objects(remove_duplicates=False, remove_unreferenced=True)   # l'ancien XMP, que rien ne désigne plus

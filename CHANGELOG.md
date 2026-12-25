@@ -13,12 +13,15 @@ Les changements pas encore publiés vont dans « Non publié ».
   - livres EPUB vers PDF, Word, HTML, Markdown et texte, sans leurs images ;
   - sous-titres SRT, VTT, ASS et SSA entre eux ;
   - archives 7Z, TAR et TAR.GZ vers ZIP, et ZIP vers TAR.GZ, avec leurs dossiers et leurs dates.
-- Page Identifier : elle montre les infos cachées d'une photo ou d'un PDF (lieu GPS, auteur, appareil, dates, logiciel, titre) et crée une copie sans celles que vous cochez. La photo n'est pas recompressée : l'image reste la même au pixel près. JPG, PNG, WEBP, HEIC, AVIF et PDF.
+- Page Identifier : elle montre les infos cachées d'une photo ou d'un PDF (lieu GPS, auteur, appareil, dates, logiciel, titre) et crée une copie sans celles que vous cochez. La photo n'est pas recompressée : l'image reste la même au pixel près. JPG, PNG, WEBP, HEIC, AVIF et PDF, auteurs et dates des commentaires compris.
 - Page Texte : une photo, un scan ou un PDF scanné devient du texte. Corrigez-le à côté de l'image, copiez-le, ou créez un PDF dont le texte se sélectionne, un Word ou un fichier texte. La lecture est faite par Windows, sans connexion, dans les langues installées sur le PC.
 - Page Sous-titres : Fily écoute une vidéo ou un son, sur votre PC, et écrit ce qui est dit. Corrigez les lignes, puis créez un fichier SRT, VTT ou texte, ou la vidéo avec des sous-titres à activer dans le lecteur. Deux écoutes au choix, Rapide (190 Mo) et Précis (570 Mo), téléchargées une seule fois. L'installeur permet de ne pas installer cette partie.
 
 ### Corrigé
 - Deux PDF convertis en même temps ne risquent plus de fermer Fily.
+- CSV : une cellule avec des guillemets doublés loin dans le fichier n'est plus coupée en deux colonnes.
+- JSON, YAML, TOML et XML vers CSV ou XLSX : un objet dont la seule liste est vide, ou ne contient que des valeurs, donne une ligne au lieu d'un tableau vide ou d'un refus.
+- Enlever le fond : deux images lancées ensemble à la première utilisation ne se gênent plus pendant le téléchargement du modèle.
 
 ## [1.8.0] - 2026-12-25
 

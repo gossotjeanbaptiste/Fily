@@ -1,12 +1,10 @@
-import json
-
 import conversion
 from conversion import documents, lecture
 
 
-def creer_texte(source, dossier, progression, lu, textes, cible, titre):
+def creer_texte(source, dossier, progression, pages, textes, cible, titre):
     """Fichier fait du texte lu, corrigé page par page (textes) : txt, docx, ou le PDF d'origine avec ce texte par-dessus,
-    invisible. lu : le JSON de lire_texte. Renvoie le chemin produit."""
+    invisible. pages : ce que lire_texte a trouvé. Renvoie le chemin produit."""
     sortie = dossier / f"resultat.{cible}"
     if cible != "pdf":
         texte = "\n\n".join(t.strip("\n") for t in textes if t.strip())
@@ -16,7 +14,6 @@ def creer_texte(source, dossier, progression, lu, textes, cible, titre):
             documents.ecrire_docx(documents._en_html(texte, "txt"), titre, sortie)
         return sortie
     from pypdf import PdfWriter
-    pages = json.loads(lu.read_text(encoding="utf-8"))
     try:
         neuf = PdfWriter(clone_from=str(source))
         for i, (page, lue, texte) in enumerate(zip(neuf.pages, pages, textes, strict=True)):

@@ -28,9 +28,11 @@ def creer_sous_titres(source, dossier, progression, lignes, cible, langue):
     entete = media._entete(exe, source)
     rang = sum(p["genre"] == "sous_titre" for p in media.pistes(exe, source, entete))   # la nouvelle se range après celles d'origine
     sortie = dossier / f"resultat.{ext}"
+    code = transcription.LANGUES.get(langue, "und")
+    code = media.LANGUE_MOV.get(code, code) if ext == "mov" else code
     detail = media._lancer([exe, "-hide_banner", "-loglevel", "error", "-nostats", "-progress", "pipe:1", "-y", "-i", source.name,
                             "-i", str((dossier / "ajout.srt").resolve()), "-map", "0:v", "-map", "0:a?", "-map", "0:s?", "-map", "1:0", "-c", "copy",
-                            f"-c:s:{rang}", transcription.AVEC_PISTE[ext], f"-metadata:s:s:{rang}", f"language={transcription.LANGUES.get(langue, 'und')}",
+                            f"-c:s:{rang}", transcription.AVEC_PISTE[ext], f"-metadata:s:s:{rang}", f"language={code}",
                             f"-metadata:s:s:{rang}", "title=Sous-titres Fily", *(["-movflags", "+faststart"] if ext in ("mp4", "mov") else []),
                             str(sortie.resolve())], source, allegement._duree(exe, source, entete), progression)
     if detail:

@@ -22,15 +22,19 @@ def recevoir():
     jid = uuid.uuid4().hex
     dossier = web.TRAVAIL / jid
     dossier.mkdir()
-    entree = dossier / "entree"
-    web._poser(f, entree)
-    info = web._decrire(detection.detecter_fichier(entree, f.filename), f.filename)
-    if info["error"] or info["family"] != "video":
+    try:
+        entree = dossier / "entree"
+        web._poser(f, entree)
+        info = web._decrire(detection.detecter_fichier(entree, f.filename), f.filename)
+        if info["error"] or info["family"] != "video":
+            web._effacer_tache(dossier)
+            return jsonify(error=info["error"] or "Seules les vidéos ont des pistes à choisir."), 422
+        source = entree.rename(dossier / f"{secure_filename(Path(f.filename).stem)[:80] or 'video'}.{info['ext']}")
+        exe = media.ffmpeg_exe()
+        pistes = media.pistes(exe, source) if exe else []
+    except BaseException:
         web._effacer_tache(dossier)
-        return jsonify(error=info["error"] or "Seules les vidéos ont des pistes à choisir."), 422
-    source = entree.rename(dossier / f"{secure_filename(Path(f.filename).stem)[:80] or 'video'}.{info['ext']}")
-    exe = media.ffmpeg_exe()
-    pistes = media.pistes(exe, source) if exe else []
+        raise
     web.TACHES[jid] = {"status": "recu", "name": f.filename, "page": "convertir", "out": source, "detected": info,
                        "source": f.filename, "taille": source.stat().st_size, "debut": time.time()}
     cibles = [c for c in info["targets"] if c in formats.SORTIES["video"]]

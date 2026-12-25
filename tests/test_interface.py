@@ -230,3 +230,23 @@ def test_page_couper_temps_et_bornes():
     assert lus == [62.5, 62.5, 3723, 7, None, None, None, None]
     attendu = [[10, 60.04], [10, 10.1], [10, 60.04], [59.94, 60.04], [59.94, 60.04], [0, 60.04]]
     assert [[round(v, 2) for v in b] for b in bornes] == attendu
+
+
+FERMETURE = r"""
+const vm = require("vm"), fs = require("fs");
+const ecoute = {}, ctx = { items: [], assets: [], ateliers: [], ficheTexte: {}, ficheSt: {}, api: () => Promise.resolve([]), addEventListener(nom, f) { ecoute[nom] = f; } };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+const previent = () => { let oui = false; ecoute.beforeunload({ preventDefault() { oui = true; } }); return oui; };
+const sorties = [previent()];
+ctx.ficheTexte.corrige = true; sorties.push(previent());
+ctx.ficheTexte.corrige = false; ctx.ficheSt.corrige = true; sorties.push(previent());
+console.log(JSON.stringify(sorties));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+def test_fermer_l_onglet_previent_si_un_texte_est_corrige():
+    r = subprocess.run(["node", "-e", FERMETURE, str(CONVERSION.parent.parent / "commun" / "reprise.js")], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == [False, True, True]

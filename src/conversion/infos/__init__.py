@@ -20,7 +20,7 @@ XMP = {"lieu": {"gpslatitude", "gpslongitude", "city", "country", "countryname",
        "logiciel": {"creatortool", "software", "producer"}, "titre": {"title", "description", "subject", "headline", "keywords", "usercomment"}}
 IPTC = {"lieu": {90, 92, 95, 101}, "auteur": {80, 85, 110, 115, 116}, "date": {55, 60, 62}, "logiciel": {65}, "titre": {5, 25, 105, 120}}
 TEXTES = {"author": "auteur", "artist": "auteur", "copyright": "auteur", "creator": "logiciel", "producer": "logiciel", "software": "logiciel",
-          "creation time": "date", "date:create": "date", "date:modify": "date", "date:timestamp": "date", "creationdate": "date", "moddate": "date",
+          "creation time": "date", "date:create": "date", "date:modify": "date", "date:timestamp": "date", "creationdate": "date", "moddate": "date", "t": "auteur", "m": "date",
           "source": "appareil"}   # le reste : titre et commentaires
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par infos.nom
@@ -28,6 +28,7 @@ from ._propre import _propre  # noqa: E402,F401
 from ._lire_exif import _lire_exif  # noqa: E402,F401
 from ._lire_xmp import _lire_xmp  # noqa: E402,F401
 from ._lire_image import _lire_image  # noqa: E402,F401
+from ._commentaires import _commentaires  # noqa: E402,F401
 from ._lire_pdf import _lire_pdf  # noqa: E402,F401
 from ._nouvel_exif import _nouvel_exif  # noqa: E402,F401
 from ._jpeg_sans import _jpeg_sans  # noqa: E402,F401
