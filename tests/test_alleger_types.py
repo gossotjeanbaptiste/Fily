@@ -238,6 +238,21 @@ def test_opendocument_garde_son_premier_fichier(tmp_path):
         assert premier.filename == "mimetype" and premier.compress_type == zipfile.ZIP_STORED and not premier.extra
 
 
+@pytest.mark.parametrize("mode", ["RGB", "RGBA"])
+def test_png_allege_sans_bandes(mode):
+    """En 256 couleurs, un dégradé vu de loin reste un dégradé, et la transparence est exacte."""
+    pente = Image.linear_gradient("L").resize((600, 600))
+    im = Image.merge("RGB", (pente, pente.rotate(90), Image.new("L", pente.size, 120)))
+    if mode == "RGBA":
+        im.putalpha(pente)
+    octets = allegement._recompresser(im, None, 60, "PNG")
+    refaite = Image.open(io.BytesIO(octets)).convert(mode)
+    de_loin = [numpy.asarray(i.convert("RGB").reduce(20), int) for i in (im, refaite)]
+    assert abs(de_loin[0] - de_loin[1]).mean() < 0.5   # plus de 1 avec des bandes
+    if mode == "RGBA":
+        assert refaite.getchannel("A").tobytes() == pente.tobytes()
+
+
 def test_excel_images_allegees_cellules_intactes(tmp_path):
     import openpyxl
     from openpyxl.drawing.image import Image as Dessin
