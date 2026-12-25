@@ -49,6 +49,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
 - **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
   nulle part
+- **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
   tableau. Le serveur refuse le reste.
 - **Télécharger une vidéo ou un son** : un lien YouTube, TikTok, Instagram, SoundCloud, Vimeo… (plus de mille
@@ -107,7 +108,7 @@ en page : Fily le signale sous le nom du fichier.
 Pour une vidéo qui a plusieurs pistes, le bouton **Pistes** de sa ligne permet de choisir la piste vidéo, les pistes
 audio et les sous-titres à garder (ou à incruster dans l'image). La meilleure qualité vidéo et audio y est signalée.
 
-## Les trois pages
+## Les pages
 
 ### Convertir
 
@@ -145,6 +146,16 @@ FModel, et sort chacun selon ce qu'il contient :
 Déposez une ou plusieurs images : le fond est enlevé tout de suite, et la séparation entre avant et après se fait
 glisser sur l'image. Le résultat est transparent (blanc en JPG, BMP et PDF). La première image demande une connexion,
 le temps de récupérer le modèle (178 Mo) ; ensuite tout se fait hors ligne, en une seconde environ par image.
+
+### PDF
+
+Déposez des PDF et des images : toutes leurs pages arrivent dans une grille. Glissez une page pour la déplacer, choisissez-en
+une ou plusieurs pour les tourner, les retirer ou ne garder qu'elles, puis créez un seul PDF ou un PDF par page (`.zip`).
+
+- Un PDF protégé demande son mot de passe ; recréé sans protection, il n'en a plus. Fily ne devine pas un mot de passe perdu.
+- Le nouveau PDF peut être protégé à son tour (AES-256).
+- Une image plus grande qu'une page A4 est ramenée à cette taille, sans perdre de pixels.
+- Réorganiser un PDF signé annule sa signature : Fily le signale.
 
 ### Alléger
 

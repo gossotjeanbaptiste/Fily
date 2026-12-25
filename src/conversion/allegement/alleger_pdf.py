@@ -6,12 +6,12 @@ from conversion import pdf as pdfs
 def alleger_pdf(source, dossier, progression, poids, acceptes=None, cote=None, reduire=True):
     """(fichier, bilan) : les images du PDF sont recompressées juste assez ; il reste un PDF, au texte intact."""
     from pypdf import PdfReader
-    vue = lambda d: d[0].render(scale=min(2, 1600 / max(d[0].get_size()))).to_pil()   # noqa: E731
+    vue = lambda d: pdfs._image(d, 0, min(2, 1600 / max(d.get_page_size(0))))   # noqa: E731
     doc = pdfs._ouvrir(source)   # erreur claire s'il est protégé ou endommagé
     try:
         avant, pages = vue(doc), len(doc)
     finally:
-        doc.close()
+        pdfs._fermer(doc)
     bilan = allegement._bilan("pdf", "pdf", apercu=True, images=0)
     if source.stat().st_size <= poids:
         images._poser_apercus(dossier, avant, avant)
@@ -38,6 +38,6 @@ def alleger_pdf(source, dossier, progression, poids, acceptes=None, cote=None, r
             raise conversion.ErreurConversion("Ce PDF est abîmé : il se lit, mais Fily ne peut pas le réécrire.")
         images._poser_apercus(dossier, avant, vue(doc))
     finally:
-        doc.close()
+        pdfs._fermer(doc)
     bilan.update(images=trouve[1], intacte=False)
     return sortie, bilan

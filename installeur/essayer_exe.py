@@ -27,12 +27,19 @@ def demander(chemin, corps=None, genre="application/json"):
         return r.read()
 
 
-def convertir(nom, contenu, cible, **champs):
+def convertir(nom, contenu, cible, chemin="/api/convert", **champs):
     """(nom du résultat, ses octets), ou (None, message d'erreur)."""
     limite = uuid.uuid4().hex
     corps = b"".join(f'--{limite}\r\nContent-Disposition: form-data; name="{c}"\r\n\r\n{v}\r\n'.encode() for c, v in {"target": cible, **champs}.items())
     corps += f'--{limite}\r\nContent-Disposition: form-data; name="file"; filename="{nom}"\r\n\r\n'.encode() + contenu + f"\r\n--{limite}--\r\n".encode()
-    jid = json.loads(demander("/api/convert", corps, f"multipart/form-data; boundary={limite}"))["id"]
+    return attendre(json.loads(demander(chemin, corps, f"multipart/form-data; boundary={limite}")))
+
+
+def attendre(reponse):
+    """Résultat de la tâche lancée ; la réponse elle-même si elle n'en a pas lancé (fichier reçu)."""
+    jid = reponse["id"]
+    if len(reponse) > 1:
+        return reponse
     fin = time.monotonic() + 300   # le modèle qui enlève le fond (178 Mo) se télécharge pendant l'essai
     while time.monotonic() < fin:
         tache = json.loads(demander(f"/api/job/{jid}"))
@@ -113,6 +120,11 @@ def main():
             bon = resultat.startswith(debut) if sortie else resultat.startswith("Aucun sujet")
             rates += not bon
             print("ok   " if bon else "RATÉ ", nom, "vers", cible, "" if sortie else f": {resultat}", flush=True)
+        recu = convertir("photo.png", next(fichiers())[1], "", "/api/pdf/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/pdf/creer", json.dumps(
+            {"pages": [{"id": recu["id"], "page": 0, "tour": 90}], "mot_de_passe": "essai"}).encode())))
+        rates += not sortie or b"/Encrypt" not in resultat
+        print("ok   " if sortie else "RATÉ ", "page PDF, avec mot de passe", "" if sortie else f": {resultat}", flush=True)
         demander("/api/quit", b"")
         fily.wait(30)
     finally:

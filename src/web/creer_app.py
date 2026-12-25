@@ -45,6 +45,9 @@ def creer_app():
         ("/api/parametres", routes.parametres_route, ["GET", "POST"]),
         ("/api/encodeurs", routes.encodeurs, ["GET"]),
         ("/api/file", routes.file_attente, ["GET", "POST"]),
+        ("/api/pdf/ajouter", routes.pdf_ajouter, ["POST"]),
+        ("/api/pdf/vignette/<jid>/<int:rang>", routes.pdf_vignette, ["GET"]),
+        ("/api/pdf/creer", routes.pdf_creer, ["POST"]),
         ("/licences/", routes.licences, ["GET"]),
         ("/licences/<path:nom>", routes.licences, ["GET"]),
     ):
