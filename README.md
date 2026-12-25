@@ -50,6 +50,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 - **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
   nulle part
 - **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
+- **Couper une vidéo ou un son** : ne garder qu'un passage, à l'endroit exact ou sans toucher à la qualité.
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
   tableau. Le serveur refuse le reste.
 - **Télécharger une vidéo ou un son** : un lien YouTube, TikTok, Instagram, SoundCloud, Vimeo… (plus de mille
@@ -156,6 +157,18 @@ une ou plusieurs pour les tourner, les retirer ou ne garder qu'elles, puis crée
 - Le nouveau PDF peut être protégé à son tour (AES-256).
 - Une image plus grande qu'une page A4 est ramenée à cette taille, sans perdre de pixels.
 - Réorganiser un PDF signé annule sa signature : Fily le signale.
+
+### Couper
+
+Déposez une vidéo ou un son, puis réglez le début et la fin du passage : avec les poignées de la frise, en écrivant les temps,
+ou avec « Début ici » et « Fin ici » pendant la lecture. Le fichier garde son format (WMV, FLV, M4V et OGV deviennent un MP4 en
+coupe précise).
+
+- **Précis** : la vidéo est réencodée et commence à l'image exacte.
+- **Rapide** : la qualité d'origine, en peu de temps, mais la vidéo peut commencer quelques secondes plus tôt.
+- **Un son** est coupé à l'endroit choisi sans perdre en qualité.
+
+Une vidéo que le navigateur ne sait pas lire (AVI, WMV…) est montrée par des images fixes. Un seul passage, d'un seul fichier à la fois.
 
 ### Alléger
 

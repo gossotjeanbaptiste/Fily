@@ -7,6 +7,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ### Ajouté
 - Page PDF : déposez des PDF et des images, toutes leurs pages arrivent dans une grille. Glissez-les pour les réordonner, tournez-les, retirez-les ou ne gardez que certaines, puis créez un seul PDF ou un PDF par page. Fily ouvre un PDF protégé avec son mot de passe, et peut en mettre un au nouveau. Rien du contenu des pages retirées ne reste dans le fichier créé.
+- Page Couper : choisissez le début et la fin du passage à garder dans une vidéo ou un son, avec la lecture sous les yeux. Une vidéo se coupe à l'endroit exact (réencodée) ou rapidement (qualité d'origine, elle peut commencer quelques secondes plus tôt). Un son garde toujours sa qualité d'origine, son titre et sa pochette.
 
 ### Corrigé
 - Deux PDF convertis en même temps ne risquent plus de fermer Fily.

@@ -48,6 +48,9 @@ def creer_app():
         ("/api/pdf/ajouter", routes.pdf_ajouter, ["POST"]),
         ("/api/pdf/vignette/<jid>/<int:rang>", routes.pdf_vignette, ["GET"]),
         ("/api/pdf/creer", routes.pdf_creer, ["POST"]),
+        ("/api/couper/ajouter", routes.couper_ajouter, ["POST"]),
+        ("/api/couper/image/<jid>/<float:instant>", routes.couper_image, ["GET"]),
+        ("/api/couper/lancer", routes.couper_lancer, ["POST"]),
         ("/licences/", routes.licences, ["GET"]),
         ("/licences/<path:nom>", routes.licences, ["GET"]),
     ):

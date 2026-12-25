@@ -81,3 +81,4 @@ from ._lancer import _lancer  # noqa: E402,F401
 from ._echec import _echec  # noqa: E402,F401
 from .codecs_carte import codecs_carte  # noqa: E402,F401
 from .convertir_media import convertir_media  # noqa: E402,F401
+from .couper_media import couper_media  # noqa: E402,F401
