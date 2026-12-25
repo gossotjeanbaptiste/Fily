@@ -1,8 +1,8 @@
 /* Adaptations aux fenêtres étroites (communes à toutes les pages). */
 /* barre du haut repliée par étapes, pour ne jamais dépasser la fenêtre : boutons de droite en icônes,
    puis onglet Télécharger raccourci, puis onglets en icônes */
-@media (max-width: 1450px) { .icon-btn span:not(.sr) { display: none; } }
-@media (max-width: 1210px) { .pages .long { display: none; } }
+@media (max-width: 1560px) { .icon-btn span:not(.sr) { display: none; } }
+@media (max-width: 1320px) { .pages .long { display: none; } }
 @media (max-width: 1080px) {
   .layout { grid-template-columns: minmax(0, 1fr); }   /* minmax : la colonne ne dépasse jamais la fenêtre */
   .side { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -21,11 +21,11 @@
   .panel.jeu { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) { .top { gap: 8px; } }
-@media (max-width: 1140px) {   /* onglets en icônes seules ; le nom reste lu (clip, pas display: none) */
+@media (max-width: 1250px) {   /* onglets en icônes seules ; le nom reste lu (clip, pas display: none) */
   .pages a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .pages a { padding: 0 11px; }
 }
-@media (max-width: 620px) {   /* barre du haut serrée : sans numéro de version */
+@media (max-width: 690px) {   /* barre du haut serrée : sans numéro de version */
   .brand small { display: none; } .top { gap: 6px; padding: 0 10px; } .pages { margin-left: 4px; } .icon-btn, .pages a { padding: 0 8px; }
 }
-@media (max-width: 530px) { .top { overflow-x: auto; scrollbar-width: thin; } }   /* dernier recours : la barre défile, pas la page */
+@media (max-width: 580px) { .top { overflow-x: auto; scrollbar-width: thin; } }   /* dernier recours : la barre défile, pas la page */

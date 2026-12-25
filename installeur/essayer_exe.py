@@ -125,6 +125,10 @@ def main():
             {"pages": [{"id": recu["id"], "page": 0, "tour": 90}], "mot_de_passe": "essai"}).encode())))
         rates += not sortie or b"/Encrypt" not in resultat
         print("ok   " if sortie else "RATÉ ", "page PDF, avec mot de passe", "" if sortie else f": {resultat}", flush=True)
+        recu = convertir("son.wav", {f[0]: f[1] for f in fichiers()}["son.wav"], "", "/api/couper/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/couper/lancer", json.dumps({"id": recu["id"], "debut": 0.2, "fin": 0.7}).encode())))
+        rates += not sortie or not resultat.startswith(b"RIFF")
+        print("ok   " if sortie else "RATÉ ", "page Couper", "" if sortie else f": {resultat}", flush=True)
         demander("/api/quit", b"")
         fily.wait(30)
     finally:

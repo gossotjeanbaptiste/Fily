@@ -29,3 +29,6 @@ from .file_attente import file_attente  # noqa: E402,F401
 from .pdf_ajouter import pdf_ajouter  # noqa: E402,F401
 from .pdf_vignette import pdf_vignette  # noqa: E402,F401
 from .pdf_creer import pdf_creer  # noqa: E402,F401
+from .couper_ajouter import couper_ajouter  # noqa: E402,F401
+from .couper_image import couper_image  # noqa: E402,F401
+from .couper_lancer import couper_lancer  # noqa: E402,F401

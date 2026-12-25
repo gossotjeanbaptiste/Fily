@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/static/css/detourer.css">
 <link rel="stylesheet" href="/static/css/alleger.css">
 <link rel="stylesheet" href="/static/css/pdf.css">
+<link rel="stylesheet" href="/static/css/couper.css">
 </head>
 <body>
 <!-- ouverture de Fily, plein écran, une fois par onglet (effets.js) ; un clic ou une touche la passe -->
@@ -39,6 +40,7 @@
   <nav class="pages" aria-label="Pages">
     <a href="#convertir" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span>Convertir</span></a>
     <a href="#pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l4 4v10H8z"/><path d="M5 7v14h10"/></svg><span>PDF</span></a>
+    <a href="#couper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h4M17 8h4M3 16h4M17 16h4M10.5 9.5v5l4-2.5z"/></svg><span>Couper</span></a>
     <a href="#detourer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg><span>Détourer</span></a>
     <a href="#alleger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Alléger</span></a>
     <a href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Télécharger<span class="long"> une vidéo</span></span></a>
@@ -62,6 +64,8 @@
 {% include "pages/convertir.html" %}
 
 {% include "pages/pdf.html" %}
+
+{% include "pages/couper.html" %}
 
 {% include "pages/detourer.html" %}
 
@@ -178,6 +182,7 @@
 <script src="/static/js/pages/alleger.js"></script>
 <script src="/static/js/commun/creation.js"></script>
 <script src="/static/js/pages/pdf.js"></script>
+<script src="/static/js/pages/couper.js"></script>
 <script src="/static/js/pages/identifier.js"></script>
 <script src="/static/js/commun/effets.js"></script>
 <script src="/static/js/commun/pages.js"></script>

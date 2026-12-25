@@ -1,0 +1,41 @@
+<main class="layout seule" data-page="couper" hidden>
+  <section class="work" aria-labelledby="titre-couper">
+    <h1 id="titre-couper">Couper une vidéo ou un son</h1>
+    <p class="lead">Choisissez le début et la fin du passage à garder. Tout se passe sur votre ordinateur.</p>
+
+    <label class="drop" id="drop-couper">
+      <input type="file" id="picker-couper" accept="video/*,audio/*,.mkv,.flv,.wma,.opus" hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h4M17 8h4M3 16h4M17 16h4M10.5 9.5v5l4-2.5z"/></svg></span>
+      <span class="drop-text"><b>Glissez une vidéo ou un son ici</b><span>ou cliquez pour parcourir. Un fichier à la fois.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+    <p class="etat-coupe" id="etat-coupe" role="status"></p>
+
+    <div id="travail-couper" hidden>
+      <div class="panel decoupe">
+        <div class="detour-tete"><h2 class="detour-nom" id="nom-coupe"></h2><span class="meta" id="infos-coupe"></span></div>
+        <div class="ecran" id="ecran-coupe"></div>
+        <p class="aide-pdf" id="note-coupe" hidden></p>
+        <div class="frise">
+          <span class="garde" id="garde-coupe"></span><span class="tete-lecture" id="tete-coupe"></span>
+          <input type="range" id="debut-coupe" min="0" step="0.1" aria-label="Début du passage">
+          <input type="range" id="fin-coupe" min="0" step="0.1" aria-label="Fin du passage">
+        </div>
+        <div class="bornes">
+          <div><button class="btn secondary lecture" id="ici-debut" type="button">Début ici</button><input id="temps-debut" type="text" inputmode="decimal" aria-label="Début, en minutes et secondes"></div>
+          <div class="milieu"><b id="longueur-coupe"></b><button class="btn secondary lecture" id="lire-coupe" type="button">Lire le passage</button></div>
+          <div><input id="temps-fin" type="text" inputmode="decimal" aria-label="Fin, en minutes et secondes"><button class="btn secondary lecture" id="ici-fin" type="button">Fin ici</button></div>
+        </div>
+      </div>
+      <form class="panel creer" id="creer-coupe">
+        <fieldset id="facon-coupe"><legend class="sr">Façon de couper</legend>
+          <label class="case"><input type="radio" name="facon" value="precis" checked> <span>Précis <small>réencodé, plus long</small></span></label>
+          <label class="case"><input type="radio" name="facon" value="rapide"> <span>Rapide <small>qualité d'origine, peut commencer quelques secondes plus tôt</small></span></label>
+        </fieldset>
+        <p class="case" id="son-coupe">Le son garde sa qualité d'origine.</p>
+        <button class="btn primary" type="submit">Couper</button>
+      </form>
+      <div class="panel creation" id="creation-coupe" hidden></div>
+    </div>
+  </section>
+</main>
