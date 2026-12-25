@@ -14,6 +14,7 @@ Les changements pas encore publiés vont dans « Non publié ».
   - sous-titres SRT, VTT, ASS et SSA entre eux ;
   - archives 7Z, TAR et TAR.GZ vers ZIP, et ZIP vers TAR.GZ, avec leurs dossiers et leurs dates.
 - Page Identifier : elle montre les infos cachées d'une photo ou d'un PDF (lieu GPS, auteur, appareil, dates, logiciel, titre) et crée une copie sans celles que vous cochez. La photo n'est pas recompressée : l'image reste la même au pixel près. JPG, PNG, WEBP, HEIC, AVIF et PDF.
+- Page Texte : une photo, un scan ou un PDF scanné devient du texte. Corrigez-le à côté de l'image, copiez-le, ou créez un PDF dont le texte se sélectionne, un Word ou un fichier texte. La lecture est faite par Windows, sans connexion, dans les langues installées sur le PC.
 
 ### Corrigé
 - Deux PDF convertis en même temps ne risquent plus de fermer Fily.

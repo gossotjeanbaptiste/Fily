@@ -1,0 +1,14 @@
+/* Page Texte : l'image à gauche, son texte à corriger à droite, page par page. */
+.lecture-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 16px; margin-top: 16px; padding: 16px; }
+.lecture-tete p { flex: 1 1 240px; min-width: 0; } .lecture-tete b { display: block; overflow-wrap: anywhere; } .lecture-tete p span { color: var(--mute); }
+.lecture-tete.error p span { color: var(--err); }
+.lecture-aide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 12px; }
+.lecture-aide p { flex: 1 1 260px; color: var(--warn); }
+.page-lue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; padding: 16px; }
+.page-lue h2, .page-lue > p { grid-column: 1 / -1; margin: 0; } .page-lue > p { color: var(--mute); }
+.page-lue img { width: 100%; max-height: 75vh; min-height: 120px; object-fit: contain; object-position: top; background: var(--raise); border-radius: 8px; }
+.page-lue textarea { width: 100%; min-height: 260px; resize: vertical; padding: 12px; font: inherit; line-height: 1.55; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; }
+/* la liste et son bouton restent côte à côte, même dans une petite fenêtre */
+.creer.cote { flex-wrap: nowrap; } .creer.cote .champ { flex: 0 1 300px; } .creer.cote select { width: 100%; }
+.creer.cote > .btn { margin-left: 0; flex: none; }
+@media (max-width: 760px) { .page-lue { grid-template-columns: minmax(0, 1fr); } .page-lue img { max-height: 45vh; } }

@@ -34,3 +34,7 @@ from .couper_image import couper_image  # noqa: E402,F401
 from .couper_lancer import couper_lancer  # noqa: E402,F401
 from .infos_ajouter import infos_ajouter  # noqa: E402,F401
 from .infos_retirer import infos_retirer  # noqa: E402,F401
+from .texte_langues import texte_langues  # noqa: E402,F401
+from .texte_lire import texte_lire  # noqa: E402,F401
+from .texte_lu import texte_lu  # noqa: E402,F401
+from .texte_creer import texte_creer  # noqa: E402,F401

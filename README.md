@@ -50,6 +50,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 - **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
   nulle part
 - **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
+- **Lire le texte d'une image** : une photo ou un PDF scanné devient du texte à corriger, un Word ou un PDF dont le
+  texte se sélectionne.
 - **Couper une vidéo ou un son** : ne garder qu'un passage, à l'endroit exact ou sans toucher à la qualité.
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
   tableau. Le serveur refuse le reste.
@@ -161,6 +163,16 @@ une ou plusieurs pour les tourner, les retirer ou ne garder qu'elles, puis crée
 - Le nouveau PDF peut être protégé à son tour (AES-256).
 - Une image plus grande qu'une page A4 est ramenée à cette taille, sans perdre de pixels.
 - Réorganiser un PDF signé annule sa signature : Fily le signale.
+
+### Texte
+
+Page **Texte** : déposez une photo, un scan ou un PDF scanné. Fily montre chaque page à côté du texte lu, que vous
+corrigez avant de le copier ou de créer un fichier : PDF avec texte sélectionnable, Word ou texte simple. Dans le PDF,
+l'image ne change pas : le texte est posé dessus, invisible, corrections comprises. Une page de PDF qui a déjà son texte
+n'est pas relue.
+
+La lecture est faite par Windows, sans connexion, dans les langues installées sur votre PC (Paramètres de Windows, Heure
+et langue, Langue et région). Elle ne lit pas l'écriture à la main, et une photo floue donne des erreurs.
 
 ### Couper
 
