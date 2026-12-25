@@ -47,9 +47,9 @@ function majCarte() {
   radioCarte.disabled = !codecsCarte?.length;
   radioCarte.closest("label").classList.toggle("off", radioCarte.disabled);
   $("#carte-note").textContent = !codecsCarte ? "Recherche d'une carte compatible…"
-    : !codecsCarte.length ? "Aucune carte NVIDIA ni puce Intel compatible trouvée sur ce PC."
+    : !codecsCarte.length ? "Aucune carte ou puce NVIDIA, Intel ou AMD compatible trouvée sur ce PC."
     : noms[codec] && !codecsCarte.includes(codec) ? `Votre carte n'encode pas en ${noms[codec]} : le processeur s'en charge.`
-    : "NVIDIA ou Intel, plus rapide et le processeur reste libre. En cas d'échec, et pour le VP9, le processeur prend le relais.";
+    : "NVIDIA, Intel ou AMD, plus rapide et le processeur reste libre. En cas d'échec, et pour le VP9, le processeur prend le relais.";
 }
 
 // Enregistre un réglage ; en cas d'échec, l'interrupteur revient où il était.

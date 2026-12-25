@@ -18,6 +18,6 @@ def _essais(codec_source, cible, reglages, incrustation=None, pochette=None):
     for encodeurs in (media.CARTES if reglages["video_carte"] else []) + [media.PROCESSEUR]:
         if codec in encodeurs:
             options, niveaux = encodeurs[codec]
-            essais.append([*options, str(niveaux[reglages["video_qualite"]]),
+            essais.append([*(o.format(niveaux[reglages["video_qualite"]]) for o in options),
                            *(["-pix_fmt", "yuv420p"] if cible in ("mp4", "mov") else []), *(apple if codec == "h265" else [])])
     return essais

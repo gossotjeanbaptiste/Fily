@@ -76,7 +76,7 @@ expliquent ce que ça implique : environ trois fois la taille du fichier en plac
 un film qui doit être recompressé.
 
 Les **Paramètres** règlent aussi l'encodage des vidéos : garder l'image d'origine sans réencodage quand le format
-l'accepte (par défaut), ou choisir H.264, H.265 ou AV1, la qualité, et le processeur ou la carte graphique (NVIDIA ou Intel).
+l'accepte (par défaut), ou choisir H.264, H.265 ou AV1, la qualité, et le processeur ou la carte graphique (NVIDIA, Intel ou AMD).
 
 Une musique garde son titre, son artiste et son album. Sa pochette suit vers MP3, M4A et FLAC, pas vers OGG ni WAV.
 

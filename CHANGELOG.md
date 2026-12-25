@@ -7,6 +7,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ### Ajouté
 - Encodage des vidéos avec une puce graphique Intel (Quick Sync), en H.264, H.265 et AV1, comme avec une carte NVIDIA. Les quatre niveaux de qualité sont alignés sur ceux du processeur.
+- Encodage des vidéos avec une carte ou une puce AMD, pas encore essayé sur un vrai PC AMD : qualité estimée, et le processeur prend le relais si elle refuse.
 
 ## [1.5.0] - 2026-12-24
 

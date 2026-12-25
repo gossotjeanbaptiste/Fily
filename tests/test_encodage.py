@@ -47,10 +47,17 @@ def test_par_defaut_garde_l_original():
 
 def test_ordre_des_essais(monkeypatch):
     r = _regler(monkeypatch, "origine", carte=True)
-    assert [e[1] for e in media._essais("h264", "mp4", r)] == ["copy", "h264_nvenc", "h264_qsv", "libx264"]
-    assert [e[1] for e in media._essais("h264", "mp4", r, "subtitles=x")] == ["h264_nvenc", "h264_qsv", "libx264"]   # incrusté : pas de copie
+    assert [e[1] for e in media._essais("h264", "mp4", r)] == ["copy", "h264_nvenc", "h264_qsv", "h264_amf", "libx264"]
+    assert [e[1] for e in media._essais("h264", "mp4", r, "subtitles=x")] == ["h264_nvenc", "h264_qsv", "h264_amf", "libx264"]   # incrusté : pas de copie
     assert [e[1] for e in media._essais("h264", "webm", r)] == ["libvpx-vp9"]   # H.264 interdit en WEBM, pas de VP9 sur la carte
     assert [e[1] for e in media._essais("h264", "mov", _regler(monkeypatch, "av1"))] == ["libx264"]
+
+
+def test_options_amd(monkeypatch):
+    """AMD veut la qualité dans plusieurs options : la même valeur partout, sans {} oublié."""
+    essai = media._essais("mpeg4", "mkv", _regler(monkeypatch, "h264", carte=True))[-2]
+    q = str(media.AMD["h264"][1]["equilibree"])
+    assert essai[1] == "h264_amf" and essai[-6:] == ["-qp_i", q, "-qp_p", q, "-qp_b", q]
 
 
 def test_chaque_niveau_existe_partout():
@@ -92,7 +99,7 @@ def test_le_processeur_prend_le_relais(film, tmp_path, monkeypatch):
     """La carte graphique refuse (absente, pilote, image trop petite) : la conversion aboutit quand même."""
     _regler(monkeypatch, "h265", carte=True)
     for carte in media.CARTES:
-        monkeypatch.setitem(carte, "h265", (["-c:v", "encodeur_absent", "-cq"], carte["h265"][1]))
+        monkeypatch.setitem(carte, "h265", (["-c:v", "encodeur_absent", "-cq", "{}"], carte["h265"][1]))
     assert _codec(conversion.convertir(film, "mp4", tmp_path)) == "hevc"
 
 
@@ -107,10 +114,10 @@ def test_fichier_abime_message_clair(tmp_path, monkeypatch):
 
 @avec_ffmpeg
 def test_carte_graphique_de_ce_pc(film, tmp_path, monkeypatch):
-    """Sur un PC avec une carte NVIDIA ou une puce Intel, chaque codec annoncé donne un vrai fichier, sans le relais du processeur."""
+    """Sur un PC avec une carte ou une puce compatible, chaque codec annoncé donne un vrai fichier, sans le relais du processeur."""
     codecs = media.codecs_carte()
     if not codecs:
-        pytest.skip("pas de carte NVIDIA ni de puce Intel compatible")
+        pytest.skip("pas de carte ni de puce compatible")
     monkeypatch.setattr(media, "PROCESSEUR", {})
     for codec in codecs:
         _regler(monkeypatch, codec, carte=True)

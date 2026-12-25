@@ -15,7 +15,7 @@ def codecs_carte():
     def marche(options, niveaux):
         try:
             return subprocess.run([exe, "-loglevel", "error", "-f", "lavfi", "-i", "color=size=256x256:duration=0.2",
-                                   *options, str(niveaux["equilibree"]), "-pix_fmt", "yuv420p", "-f", "null", "-"],
+                                   *(o.format(niveaux["equilibree"]) for o in options), "-pix_fmt", "yuv420p", "-f", "null", "-"],
                                   capture_output=True, timeout=20, creationflags=media.SANS_FENETRE).returncode == 0
         except (OSError, subprocess.TimeoutExpired):
             return False
