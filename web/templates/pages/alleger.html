@@ -1,6 +1,6 @@
 <main class="layout seule" data-page="alleger" hidden>
   <section class="work" aria-labelledby="titre-allege">
-    <h1 id="titre-allege">Alléger des images</h1>
+    <h1 id="titre-allege">Alléger des fichiers</h1>
     <p class="lead">Dites ce que le site demande : Fily trouve la meilleure qualité qui passe. Tout se passe sur votre ordinateur.</p>
 
     <form class="panel exigences" id="exigences" autocomplete="off">
@@ -8,10 +8,15 @@
       <div class="demandes">
         <div class="demande"><label for="poids-allege">Poids maximum</label>
           <div><input id="poids-allege" name="poids" type="number" min="0" step="any" value="2"><select name="unite" aria-label="Unité du poids"><option>Mo</option><option>Ko</option></select></div></div>
-        <fieldset class="demande"><legend>Formats acceptés</legend><div><label class="coche"><input type="checkbox" name="format" value="jpg" checked><span>JPG</span></label><label class="coche"><input type="checkbox" name="format" value="png" checked><span>PNG</span></label><label class="coche"><input type="checkbox" name="format" value="webp" checked><span>WEBP</span></label><label class="coche"><input type="checkbox" name="format" value="avif"><span>AVIF</span></label><label class="coche"><input type="checkbox" name="format" value="pdf" checked><span>PDF</span></label></div></fieldset>
-        <div class="demande"><label for="cote-allege">Plus grand côté (facultatif)</label>
+        <div class="demande"><label for="cote-allege">Plus grand côté, images et vidéos (facultatif)</label>
           <div><input id="cote-allege" name="cote" type="number" min="1" step="1" placeholder="1920"><span>pixels</span></div></div>
       </div>
+      <fieldset class="demande familles"><legend>Formats acceptés</legend>
+        <div class="famille" role="group" aria-label="Images"><span>Images</span><div><label class="coche"><input type="checkbox" name="format" value="jpg" checked><span>JPG</span></label><label class="coche"><input type="checkbox" name="format" value="png" checked><span>PNG</span></label><label class="coche"><input type="checkbox" name="format" value="webp" checked><span>WEBP</span></label><label class="coche"><input type="checkbox" name="format" value="avif"><span>AVIF</span></label><label class="coche"><input type="checkbox" name="format" value="pdf" checked><span>PDF</span></label></div></div>
+        <div class="famille" role="group" aria-label="Vidéos"><span>Vidéos</span><div><label class="coche"><input type="checkbox" name="format" value="mp4" checked><span>MP4</span></label><label class="coche"><input type="checkbox" name="format" value="webm" checked><span>WEBM</span></label><label class="coche"><input type="checkbox" name="format" value="mov" checked><span>MOV</span></label><label class="coche"><input type="checkbox" name="format" value="mkv"><span>MKV</span></label></div></div>
+        <div class="famille" role="group" aria-label="Sons"><span>Sons</span><div><label class="coche"><input type="checkbox" name="format" value="mp3" checked><span>MP3</span></label><label class="coche"><input type="checkbox" name="format" value="m4a" checked><span>M4A</span></label><label class="coche"><input type="checkbox" name="format" value="ogg" checked><span>OGG</span></label></div></div>
+        <div class="famille"><span>Documents</span><p>Gardent leur format : seules leurs images sont allégées, le texte ne change pas.</p></div>
+      </fieldset>
       <label class="reduire"><input type="checkbox" name="reduire" checked> Réduire les dimensions si la qualité devenait trop basse</label>
       <p class="erreur-exigences" id="erreur-exigences" role="alert"></p>
     </form>
@@ -19,13 +24,13 @@
     <label class="drop" id="drop-allege">
       <input type="file" id="picker-allege" multiple hidden>
       <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></span>
-      <span class="drop-text"><b>Glissez vos images ici</b><span>ou cliquez pour parcourir. Fily cherche tout seul, sur plusieurs images à la fois si vous voulez.</span></span>
+      <span class="drop-text"><b>Glissez vos fichiers ici</b><span>ou cliquez pour parcourir. Images, vidéos, sons, PDF, Word, PowerPoint, Excel, OpenDocument et STL.</span></span>
       <span class="btn secondary" aria-hidden="true">Parcourir</span>
     </label>
 
     <div class="detours" id="liste-allege" hidden>
       <div class="panel">
-        <div class="list-head"><h2>Images <span class="count" id="count-allege">0</span></h2></div>
+        <div class="list-head"><h2>Fichiers <span class="count" id="count-allege">0</span></h2></div>
         <ul class="rows" id="rows-allege"></ul>
         <div class="detours-pied">
           <button class="btn secondary" id="zip-allege" type="button" disabled>Tout télécharger (.zip)</button>
@@ -42,6 +47,7 @@
           <div class="comparer"><img class="apres" alt=""><img class="avant" alt=""><span class="trait"></span>
             <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Séparation entre avant et après"></div>
           <div class="legende" aria-hidden="true"><span>Avant</span><span>Après</span></div>
+          <audio controls preload="none" hidden></audio>
           <ul class="bilan"></ul>
         </div>
       </div>

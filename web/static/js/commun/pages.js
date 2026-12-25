@@ -3,7 +3,7 @@ function voirPage() {
   const page = ["#detourer", "#alleger", "#telecharger", "#unreal", "#identifier", "#parametres", "#faq", "#compression"].includes(location.hash) ? location.hash.slice(1) : "convertir";
   document.querySelectorAll("main[data-page]").forEach((m) => { m.hidden = m.dataset.page !== page; });
   document.querySelectorAll(".pages a").forEach((a) => (a.hash === `#${page}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  document.title = { detourer: "Fily, enlever le fond d'une image", alleger: "Fily, alléger des images", telecharger: "Fily, télécharger une vidéo ou un son", unreal: "Fily, assets Unreal Engine", identifier: "Fily, identifier un fichier", parametres: "Fily, paramètres", faq: "Fily, questions fréquentes", compression: "Fily, quel format choisir" }[page]
+  document.title = { detourer: "Fily, enlever le fond d'une image", alleger: "Fily, alléger des fichiers", telecharger: "Fily, télécharger une vidéo ou un son", unreal: "Fily, assets Unreal Engine", identifier: "Fily, identifier un fichier", parametres: "Fily, paramètres", faq: "Fily, questions fréquentes", compression: "Fily, quel format choisir" }[page]
     || "Fily, convertisseur de fichiers local";
   placerOnglet();
   document.querySelector(".reglages").toggleAttribute("aria-current", page === "parametres");

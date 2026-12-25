@@ -10,6 +10,8 @@ const detourage = atelier("detour", {
   // un pourcentage n'arrive que pendant la récupération du modèle, à la toute première image
   travail: (job) => job.progress == null ? ["Détourage…"] : ["Première fois : récupération du modèle", job.progress],
   fini: (job) => `Terminé, ${fmtSize(job.size)}`,
+  refus: (t) => t.error || (t.family === "image" ? "" : "Ce n'est pas une image."),
+  apercu: () => true,
   blanc: (it) => FOND_BLANC.includes(it.target),
   montrer(panneau, it, occupe, relancable) {
     const menu = panneau.querySelector("select");

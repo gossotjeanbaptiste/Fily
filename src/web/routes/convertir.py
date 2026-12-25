@@ -12,6 +12,7 @@ from werkzeug.utils import secure_filename
 import detection
 import formats
 import web
+from conversion import allegement
 from web import routes
 
 
@@ -46,8 +47,10 @@ def convertir():
         web._poser(f, entree)
     info = web._decrire(detection.detecter_fichier(entree, nom), nom)
     fond = request.form.get("fond") == "1"   # page Détourer : une image sans son fond peut garder son format (PNG vers PNG)
-    if (fond or exigences) and info["family"] != "image":
-        info["error"] = info["error"] or f"Seule une image peut être {'détourée' if fond else 'allégée'}."
+    if exigences and info["ext"] and info["family"]:   # sans LibreOffice, un document s'allège quand même
+        info["error"] = allegement.refus(info["ext"])
+    elif fond and info["family"] != "image":
+        info["error"] = info["error"] or "Seule une image peut être détourée."
     if info["error"] or not exigences and cible not in info["targets"] + (formats.SORTIES["image"] if fond else []):
         shutil.rmtree(dossier, ignore_errors=True)
         ext = (info["ext"] or "?").upper()
@@ -61,7 +64,7 @@ def convertir():
     if fond:
         tache.update(name=f"{base}-sans-fond.{cible}", page="detourer", reglages={"fond": True})
     elif exigences:
-        tache.update(name=f"{base}-allegee.{info['ext']}", page="alleger", reglages=exigences)
+        tache.update(name=f"{base}-allege.{info['ext']}", page="alleger", reglages=exigences)
     if info["family"] == "unreal":
         erreur = routes._preparer_unreal(source, tache)
         if erreur:

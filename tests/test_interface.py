@@ -133,8 +133,9 @@ ALLEGER = r"""
 const vm = require("vm"), fs = require("fs");
 const champs = { poids: { value: "2" }, unite: { value: "Mo" }, cote: { value: "", validity: {} }, reduire: { checked: true } };
 let coches = ["jpg", "webp"];
-const formulaire = { elements: champs, querySelectorAll: () => coches.map((value) => ({ value })) }, texte = {};
-const ctx = { $: (s) => s === "#exigences" ? formulaire : texte, atelier: () => ({ images: [] }), setTimeout, clearTimeout, fmtSize: String };
+const formulaire = { elements: champs, querySelectorAll: () => coches.map((value) => ({ value })) }, texte = {}, images = [], refaits = [];
+const ctx = { $: (s) => s === "#exigences" ? formulaire : texte, atelier: () => ({ images, lancer: (i) => refaits.push(i.nom) }),
+  Blob, setTimeout: (f) => f(), clearTimeout() {}, fmtSize: String };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
 const lire = () => { try { return ctx.exigences(); } catch (e) { return e.message; } }, sortie = [lire()];
@@ -142,6 +143,14 @@ champs.unite.value = "Ko"; champs.poids.value = "0.5"; champs.cote.value = "1920
 champs.cote.value = "12.5"; sortie.push(lire());
 champs.cote.value = ""; champs.poids.value = ""; sortie.push(lire());
 champs.poids.value = "1"; coches = []; sortie.push(lire());
+// une vidéo n'est pas refaite quand un format d'image change, mais l'est quand le poids change
+const e = { poids: 1, formats: ["jpg", "mp4"], cote: null, reduire: true }, sansJpg = { ...e, formats: ["mp4"] };
+sortie.push(["video", "image", "pdf"].map((f) => ctx.demande(e, f) === ctx.demande(sansJpg, f)), ctx.demande(e, "video") === ctx.demande({ ...e, poids: 2 }, "video"));
+// MP3 décoché : le son est refait, et aussi le MP4 qui ne contient que du son ; pas la vraie vidéo
+champs.poids.value = "2"; coches = ["mp4", "mp3", "ogg"];
+for (const [nom, famille, genre] of [["film", "video", "video"], ["voix", "video", "son"], ["chanson", "audio", "son"]])
+  images.push({ nom, famille, file: new Blob(), demande: ctx.demande(ctx.exigences(), famille), job: { bilan: { genre } } });
+coches = ["mp4", "ogg"]; formulaire.oninput(); sortie.push([...refaits]);
 console.log(JSON.stringify(sortie));
 """
 
@@ -154,4 +163,5 @@ def test_page_alleger_exigences():
     assert json.loads(r.stdout) == [
         {"poids": 2_000_000, "formats": ["jpg", "webp"], "cote": None, "reduire": True},
         {"poids": 500, "formats": ["jpg", "webp"], "cote": 1920, "reduire": True},
-        "Indiquez un nombre entier de pixels.", "Indiquez un poids supérieur à zéro.", "Choisissez au moins un format."]
+        "Indiquez un nombre entier de pixels.", "Indiquez un poids supérieur à zéro.", "Choisissez au moins un format.",
+        [True, False, True], False, ["voix", "chanson"]]

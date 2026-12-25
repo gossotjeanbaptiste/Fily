@@ -1,4 +1,4 @@
-// Atelier d'images, commun aux pages Détourer et Alléger : chaque image déposée part tout de suite au serveur. Celle
+// Atelier commun aux pages Détourer et Alléger : chaque fichier déposé part tout de suite au serveur. Celle
 // choisie dans la liste s'affiche en grand, avant et après superposés ; la séparation se fait glisser sur l'image
 // elle-même (un curseur invisible la couvre, qui marche aussi au clavier).
 const ateliers = [];
@@ -6,6 +6,8 @@ const ateliers = [];
 // nom : fin des identifiants de la page (#drop-nom, #liste-nom…). page : ce qui lui est propre.
 //   nouvelle() : champs d'une image ajoutée        remplir(fd, it) : ce qu'on demande au serveur
 //   travail(job) : [message, part]                 fini(job) : message d'une image terminée
+//   refus(t) : pourquoi ce fichier (réponse de /api/detect) n'est pas pris, ou rien
+//   apercu(job) : false s'il n'y a rien à comparer (son, document)
 //   blanc(it) : fond blanc sous le résultat        montrer(vue, it, occupe, relancable) : reste du panneau
 function atelier(nom, page) {
   const images = [];         // { file, el, state, message, part, jobId, job, essai }
@@ -17,6 +19,7 @@ function atelier(nom, page) {
     const el = $("#row-detour").content.firstElementChild.cloneNode(true);
     const it = { file, el, ...champs };
     el.querySelector(".name").textContent = el.querySelector(".name").title = file.name;   // nom venu du fichier : jamais en HTML
+    el.querySelector(".thumb").textContent = (file.name.split(".").pop() || "?").slice(0, 4).toUpperCase();
     el.querySelector(".voir").onclick = () => { vue = it; dessiner(); };
     el.querySelector(".rm").onclick = () => retirer(it);
     images.push(it);
@@ -35,7 +38,9 @@ function atelier(nom, page) {
       if (!actif()) return;
       try {
         const t = await detect(it.file);
-        if (t.error || t.family !== "image") throw new Error(t.error || "Ce n'est pas une image.");
+        const refus = page.refus(t);
+        if (refus) throw new Error(refus);
+        it.famille = it.el.dataset.family = t.family;
         const fd = new FormData();
         fd.append("file", it.file);
         page.remplir(fd, it);
@@ -65,8 +70,10 @@ function atelier(nom, page) {
     const img = new Image(), thumb = it.el.querySelector(".thumb");
     it.job = job;
     img.alt = "";
-    img.src = `/api/apercu/${it.jobId}/apres`;
-    thumb.replaceChildren(img);
+    if (page.apercu(job)) {
+      img.src = `/api/apercu/${it.jobId}/apres`;
+      thumb.replaceChildren(img);
+    }
     thumb.classList.toggle("blanc", page.blanc(it));
     etat(it, "done", page.fini(job));
   }
@@ -114,10 +121,12 @@ function atelier(nom, page) {
     page.montrer?.(panneau, it, occupe, relancable);
     if (!fini || comparer.dataset.id === it.jobId) return;   // déjà affichée : la séparation reste où elle est
     comparer.dataset.id = it.jobId;
-    comparer.classList.toggle("blanc", page.blanc(it));
-    for (const cote of ["avant", "apres"]) comparer.querySelector(`.${cote}`).src = `/api/apercu/${it.jobId}/${cote}`;
     lien.href = `/api/download/${it.jobId}`;
     lien.setAttribute("download", it.job.name);
+    comparer.hidden = panneau.querySelector(".legende").hidden = !page.apercu(it.job);
+    if (comparer.hidden) return;
+    comparer.classList.toggle("blanc", page.blanc(it));
+    for (const cote of ["avant", "apres"]) comparer.querySelector(`.${cote}`).src = `/api/apercu/${it.jobId}/${cote}`;
     separer(50);
   }
 
