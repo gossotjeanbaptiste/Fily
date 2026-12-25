@@ -3,6 +3,7 @@ from pathlib import Path
 
 import conversion
 import web
+from conversion import images
 
 
 def _executer(tache, source, cible, dossier):
@@ -14,9 +15,14 @@ def _executer(tache, source, cible, dossier):
 
     try:
         with web._tour(tache):
-            tache["out"] = conversion.convertir(source, cible, dossier, avancer, **tache.get("reglages", {}))
-        if cible == "auto":  # l'extension n'est connue qu'après l'export (asset Unreal)
-            tache["name"] = Path(tache["name"]).stem + tache["out"].suffix
+            if tache.get("page") == "alleger":
+                tache["out"], tache["bilan"] = images.alleger_image(source, dossier, avancer, **tache["reglages"])
+                if tache["bilan"]["intacte"]:   # rien n'a changé : son nom non plus
+                    tache["name"] = tache["name"].replace("-allegee.", ".")
+            else:
+                tache["out"] = conversion.convertir(source, cible, dossier, avancer, **tache.get("reglages", {}))
+        # vraie extension du résultat : un .zip pour un PDF de plusieurs pages, selon le contenu pour un asset Unreal
+        tache["name"] = Path(tache["name"]).stem + tache["out"].suffix
         tache.update(status="done", progress=1.0, size=tache["out"].stat().st_size)
     except Exception as e:  # même un bug inattendu : message lisible plutôt qu'une conversion figée
         if not tache.get("abandon"):

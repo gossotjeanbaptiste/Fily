@@ -23,10 +23,10 @@ def archive():
             for i in ids:
                 source, nom = web.TACHES[i]["out"], web.TACHES[i]["name"]
                 base, n = Path(nom), 1
-                while nom in pris:  # deux fichiers du même nom : photo.png, photo (2).png
+                while nom.casefold() in pris:  # deux fichiers du même nom (Windows ignore les majuscules) : photo.png, photo (2).png
                     n += 1
                     nom = f"{base.stem} ({n}){base.suffix}"
-                pris.add(nom)
+                pris.add(nom.casefold())
                 z.write(source, nom)
     except BaseException:   # disque plein, fichier retiré entre-temps : pas de .zip à moitié écrit qui reste
         chemin.unlink(missing_ok=True)

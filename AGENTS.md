@@ -18,6 +18,7 @@ python -m pytest -m reseau                             # vraies photos RAW, tél
 python installeur/recuperer_yt_dlp.py                   # yt-dlp.exe dans outils/ (requis par le build)
 dotnet publish outils-unreal -c Release -o build/fily-unreal  # fily-unreal.exe (assets Unreal, .NET 10 ; requis par le build)
 python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
+python installeur/essayer_exe.py                       # lance cet exe et convertit un fichier de chaque sorte (Fily fermé)
 ```
 
 ## Arborescence
@@ -34,8 +35,8 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et Deno (son moteur JavaScript, téléchargé au premier lien dans ce même dossier, empreinte vérifiée ; écarté : QuickJS, 10 s de plus par lien).
   - `fily/` : point d'entrée, et journal des erreurs (`%LOCALAPPDATA%\Fily\journal.txt`).
   - `version.py` : numéro de version, remplacé par le tag à la publication.
-- `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, fichiers, conversion, liens, unreal, effets, pages, parametres, actions, reprise).
-- `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py` et `generer_licences.py`.
+- `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, atelier (commun à detourer et alleger), fichiers, conversion, liens, unreal, detourer, alleger, effets, pages, parametres, actions, reprise).
+- `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py`, `essayer_exe.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
 - `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` y est téléchargé, non versionné.
@@ -47,7 +48,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 - Une fonction par fichier, ré-exportée dans le `__init__.py` du package. On l'appelle par l'attribut du package (`donnees.lire_csv(...)`) pour que les tests puissent la remplacer. Les aides privées commencent par `_`.
 - Ne jamais faire confiance à l'extension d'un fichier : on détecte le format par son contenu, et le serveur revérifie avant de convertir.
 - Textes de l'interface et messages d'erreur en français, sans tiret long (—) ni point médian (·).
-- Tout reste local : aucun appel réseau, sauf la recherche de mise à jour au lancement et la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp, Deno au premier lien).
+- Tout reste local : aucun appel réseau, sauf la recherche de mise à jour au lancement, la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp, Deno au premier lien) et le modèle IS-Net à la première image dont on enlève le fond.
 - Une nouvelle bibliothèque embarquée doit être ajoutée à `requirements.txt` et à `installeur/Fily.spec` (données et imports cachés). Vérifier ensuite l'exe, pas seulement les tests. Puis régénérer `licences/` (`python installeur/generer_licences.py`).
 - Toute logique nouvelle et non triviale s'accompagne d'un test dans `tests/`.
 

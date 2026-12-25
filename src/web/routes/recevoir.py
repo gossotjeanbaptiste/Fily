@@ -28,7 +28,7 @@ def recevoir():
     if info["error"] or info["family"] != "video":
         web._effacer_tache(dossier)
         return jsonify(error=info["error"] or "Seules les vidéos ont des pistes à choisir."), 422
-    source = entree.rename(dossier / f"{secure_filename(Path(f.filename).stem) or 'video'}.{info['ext']}")
+    source = entree.rename(dossier / f"{secure_filename(Path(f.filename).stem)[:80] or 'video'}.{info['ext']}")
     exe = media.ffmpeg_exe()
     pistes = media.pistes(exe, source) if exe else []
     web.TACHES[jid] = {"status": "recu", "name": f.filename, "page": "convertir", "out": source, "detected": info,

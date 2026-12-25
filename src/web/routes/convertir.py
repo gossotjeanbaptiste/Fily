@@ -10,6 +10,7 @@ from flask import jsonify, request
 from werkzeug.utils import secure_filename
 
 import detection
+import formats
 import web
 from web import routes
 
@@ -27,6 +28,11 @@ def convertir():
         nom = f.filename
     else:
         return jsonify(error="Aucun fichier reçu."), 400
+    exigences = None
+    if "exigences" in request.form:   # page Alléger : le format de sortie est choisi pendant le travail
+        exigences, cible = routes._lire_exigences(request.form["exigences"]), "alleger"
+        if not exigences:
+            return jsonify(error="Exigences invalides : vérifiez le poids, les formats et les pixels."), 400
     jid = uuid.uuid4().hex
     dossier = web.TRAVAIL / jid
     dossier.mkdir()
@@ -39,15 +45,23 @@ def convertir():
     else:
         web._poser(f, entree)
     info = web._decrire(detection.detecter_fichier(entree, nom), nom)
-    if info["error"] or cible not in info["targets"]:
+    fond = request.form.get("fond") == "1"   # page Détourer : une image sans son fond peut garder son format (PNG vers PNG)
+    if (fond or exigences) and info["family"] != "image":
+        info["error"] = info["error"] or f"Seule une image peut être {'détourée' if fond else 'allégée'}."
+    if info["error"] or not exigences and cible not in info["targets"] + (formats.SORTIES["image"] if fond else []):
         shutil.rmtree(dossier, ignore_errors=True)
         ext = (info["ext"] or "?").upper()
         return jsonify(error=info["error"] or f"Ce fichier est un {ext} : il ne peut pas devenir un {cible.upper() or '?'}."), 422
     base = Path(nom).stem
-    # le fichier prend sa vraie extension ; secure_filename retire les accents, le nom d'origine sert au téléchargement
-    source = entree.rename(dossier / f"{secure_filename(base) or 'fichier'}.{info['ext']}")
+    # le fichier prend sa vraie extension ; secure_filename retire les accents, le nom d'origine sert au téléchargement ;
+    # 80 caractères : Windows refuse par défaut un chemin de plus de 260
+    source = entree.rename(dossier / f"{secure_filename(base)[:80] or 'fichier'}.{info['ext']}")
     tache = {"status": "working", "progress": None, "name": f"{base}.{cible}", "page": "convertir",
              "source": nom, "taille": source.stat().st_size, "cible": cible, "debut": time.time()}
+    if fond:
+        tache.update(name=f"{base}-sans-fond.{cible}", page="detourer", reglages={"fond": True})
+    elif exigences:
+        tache.update(name=f"{base}-allegee.{info['ext']}", page="alleger", reglages=exigences)
     if info["family"] == "unreal":
         erreur = routes._preparer_unreal(source, tache)
         if erreur:

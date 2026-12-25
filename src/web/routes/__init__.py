@@ -8,6 +8,7 @@ from .detecter import detecter  # noqa: E402,F401
 from ._executer import _executer  # noqa: E402,F401
 from ._preparer_unreal import _preparer_unreal  # noqa: E402,F401
 from .licences import licences  # noqa: E402,F401
+from ._lire_exigences import _lire_exigences  # noqa: E402,F401
 from .convertir import convertir  # noqa: E402,F401
 from ._telecharger_lien import _telecharger_lien  # noqa: E402,F401
 from .lien_infos import lien_infos  # noqa: E402,F401
@@ -17,6 +18,7 @@ from .recevoir import recevoir  # noqa: E402,F401
 from .taches import taches  # noqa: E402,F401
 from .supprimer_tache import supprimer_tache  # noqa: E402,F401
 from .telecharger import telecharger  # noqa: E402,F401
+from .apercu import apercu  # noqa: E402,F401
 from .archive import archive  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
 from .parametres_route import parametres_route  # noqa: E402,F401

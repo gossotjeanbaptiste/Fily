@@ -1,0 +1,37 @@
+/* Pages Détourer et Alléger : liste des images à gauche, avant / après en grand à droite. */
+.detours { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 20px; }
+.detours .rows { max-height: 60vh; overflow-y: auto; }
+.row.detour-ligne { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; padding: 6px 8px; }
+.voir { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border: 0; border-radius: var(--r); font: inherit; text-align: left; color: inherit; background: none; cursor: pointer; }
+.voir:hover { background: var(--surface-2); }
+.voir[aria-pressed="true"] { background: var(--raise); }
+.voir > span:last-child { display: grid; min-width: 0; }
+.voir .label { font-size: 13px; font-weight: 400; color: var(--mute); }
+.row.detour-ligne { --fam: var(--image); }
+.detour-ligne .thumb:has(img), .comparer { background: repeating-conic-gradient(#3A3F4D 0 25%, #20232D 0 50%) 0 0 / 16px 16px; }
+.detour-ligne .thumb.blanc:has(img), .comparer.blanc { background: #fff; }
+.detours-pied, .detour-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
+.detours-pied { border-top: 1px solid var(--line); }
+.detours-pied .secondary { flex: 1; }
+.detour { padding: 16px; }
+.detour-tete { padding: 0 0 14px; }
+.detour-nom { flex: 1 1 160px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detour-tete select { width: auto; }
+.detour-etat { min-height: 280px; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; text-align: center; color: var(--mute); border-radius: var(--r); background: var(--surface-2); }
+.detour-etat.error p { color: var(--err); }
+.detour-etat .bar { width: 220px; max-width: 100%; height: 4px; border-radius: 2px; background: var(--raise); overflow: hidden; }
+.detour-etat .bar b { display: block; height: 100%; border-radius: 2px; background: var(--glow); background-size: 220px 100%; transition: width .3s var(--ease); }
+.detour-etat .sans-fin b { width: 35%; animation: slide 1.1s ease-in-out infinite; }
+.comparer { --part: 50%; position: relative; width: fit-content; margin: 0 auto; overflow: hidden; border-radius: var(--r); user-select: none; }
+.comparer img { display: block; max-width: 100%; max-height: max(260px, calc(100vh - 300px)); }
+.comparer .avant { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; clip-path: inset(0 calc(100% - var(--part)) 0 0); }
+.comparer .apres { clip-path: inset(0 0 0 var(--part)); }
+.comparer .trait { position: absolute; inset: 0 auto 0 var(--part); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); pointer-events: none; }
+.comparer .trait::after { content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 50%; font-size: 18px; font-weight: 700; color: #15171D; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.comparer input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; appearance: none; cursor: ew-resize; touch-action: none; }
+.comparer input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }   /* sans largeur : la séparation suit le pointeur au pixel */
+.comparer input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+.comparer:has(input:focus-visible) { outline: 2px solid var(--acc); outline-offset: 2px; }
+.legende { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; color: var(--mute); }
+@media (max-width: 860px) { .detours { grid-template-columns: minmax(0, 1fr); } .detour { order: -1; } .detours .rows { max-height: none; } }

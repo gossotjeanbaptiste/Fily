@@ -10,14 +10,16 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
     progression(f) reçoit l'avancement entre 0 et 1 (audio, vidéo, pages d'un PDF, G-code ; le reste est quasi instantané),
     ou None pendant un travail sans pourcentage (Unreal, LibreOffice).
     reglages : jeu et usmap pour un asset Unreal, dont la sortie (cible « auto ») dépend du contenu ;
-    pistes pour une vidéo (pistes vidéo, audio et sous-titres choisies, voir media._carte)."""
+    pistes pour une vidéo (pistes vidéo, audio et sous-titres choisies, voir media._carte) ;
+    fond pour enlever le fond d'une image, qui peut alors garder son format (PNG vers PNG)."""
     source, cible = Path(source), cible.lower()
     ext = formats.extension(source.name)
-    if cible == formats.SYNONYMES.get(ext, ext):  # extension corrigée : le fichier porte déjà la bonne, rien à convertir
+    fond = bool(reglages.get("fond")) and formats.famille(ext) == "image" and cible in formats.SORTIES["image"]
+    if cible == formats.SYNONYMES.get(ext, ext) and not fond:  # extension corrigée : le fichier porte déjà la bonne, rien à convertir
         return source
-    if cible not in formats.cibles(ext):
+    if cible not in formats.cibles(ext) and not fond:
         raise conversion.ErreurConversion(f"Conversion {ext.upper() or '?'} vers {cible.upper()} non prise en charge.")
-    sortie = Path(dossier) / f"{source.stem}.{cible}"
+    sortie = Path(dossier) / f"{source.stem}{'-sans-fond' if fond else ''}.{cible}"
     fam = formats.famille(ext)
     if fam == "unreal":
         sortie = unreal.convertir_unreal(source, dossier, progression, **reglages)
@@ -34,7 +36,7 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
     elif fam == "pdf":
         sortie = pdf.convertir_pdf(source, sortie, cible, progression)
     elif fam == "image":
-        images.convertir_image(source, sortie, cible)
+        images.convertir_image(source, sortie, cible, fond, progression)
     elif fam == "email":
         courriels.convertir_courriel(source, sortie, cible)
     elif fam == "document":
