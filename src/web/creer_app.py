@@ -53,6 +53,10 @@ def creer_app():
         ("/api/couper/lancer", routes.couper_lancer, ["POST"]),
         ("/api/infos/ajouter", routes.infos_ajouter, ["POST"]),
         ("/api/infos/retirer", routes.infos_retirer, ["POST"]),
+        ("/api/texte/langues", routes.texte_langues, ["GET"]),
+        ("/api/texte/lire", routes.texte_lire, ["POST"]),
+        ("/api/texte/lu/<jid>", routes.texte_lu, ["GET"]),
+        ("/api/texte/creer", routes.texte_creer, ["POST"]),
         ("/licences/", routes.licences, ["GET"]),
         ("/licences/<path:nom>", routes.licences, ["GET"]),
     ):

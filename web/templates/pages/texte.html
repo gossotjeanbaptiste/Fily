@@ -1,0 +1,32 @@
+<main class="layout seule" data-page="texte" hidden>
+  <section class="work" aria-labelledby="titre-texte">
+    <h1 id="titre-texte">Lire le texte d'une image</h1>
+    <p class="lead">Une photo, un scan ou un PDF scanné devient du texte que vous pouvez corriger et copier. Tout se passe sur votre ordinateur, avec le lecteur de Windows.</p>
+
+    <label class="drop" id="drop-texte">
+      <input type="file" id="picker-texte" accept=".pdf,image/*" hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M12 9v7"/></svg></span>
+      <span class="drop-text"><b>Glissez une image ou un PDF ici</b><span>ou cliquez pour parcourir. Une page bien droite et nette se lit mieux.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+
+    <div class="panel lecture-tete" id="tete-texte" hidden>
+      <p><b id="nom-texte"></b><span id="note-texte" role="status"></span></p>
+      <div class="champ"><label for="langue-texte">Langue du texte</label><select id="langue-texte"></select></div>
+    </div>
+    <div class="panel creation" id="lecture-texte" hidden></div>
+
+    <div id="travail-texte" hidden>
+      <div class="lecture-aide">
+        <p>Relisez les chiffres et les noms : une photo floue donne des erreurs.</p>
+        <button class="btn secondary" id="copier-texte" type="button">Copier le texte</button>
+      </div>
+      <div class="pages-lues" id="pages-texte"></div>
+      <form class="panel creer cote" id="creer-texte">
+        <div class="champ"><label for="format-texte">Format</label><select id="format-texte"><option value="pdf">PDF avec texte sélectionnable</option><option value="docx">Word (.docx)</option><option value="txt">Texte (.txt)</option></select></div>
+        <button class="btn primary" type="submit">Créer le fichier</button>
+      </form>
+      <div class="panel creation" id="creation-texte" hidden></div>
+    </div>
+  </section>
+</main>

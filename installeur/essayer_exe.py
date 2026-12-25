@@ -145,6 +145,12 @@ def main():
         sortie, resultat = attendre(json.loads(demander("/api/infos/retirer", json.dumps({"id": recu["id"], "garder": []}).encode())))
         rates += not sortie or b"Camille" in resultat
         print("ok   " if sortie else "RATÉ ", "infos cachées", "" if sortie else f": {resultat}", flush=True)
+        langues = json.loads(demander("/api/texte/langues"))   # vide sur un Windows sans langue de lecture
+        if langues:
+            recu = convertir("photo.png", {f[0]: f[1] for f in fichiers()}["photo.png"], "", "/api/pdf/ajouter")
+            sortie, resultat = attendre(json.loads(demander("/api/texte/lire", json.dumps({"id": recu["id"], "langue": langues[0]["code"]}).encode())))
+            rates += not sortie
+            print("ok   " if sortie else "RATÉ ", "page Texte", "" if sortie else f": {resultat}", flush=True)
         demander("/api/quit", b"")
         fily.wait(30)
     finally:

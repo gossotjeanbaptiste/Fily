@@ -4,7 +4,7 @@ from pathlib import Path
 
 import conversion
 import web
-from conversion import allegement, infos, media, pdf
+from conversion import allegement, infos, lecture, media, pdf
 
 
 def _executer(tache, source, cible, dossier):
@@ -26,6 +26,10 @@ def _executer(tache, source, cible, dossier):
                 tache["out"] = media.couper_media(source, dossier, avancer, **tache["reglages"])
             elif tache.get("page") == "infos":
                 tache["out"] = infos.retirer_infos(source, dossier, avancer, **tache["reglages"])
+            elif tache.get("page") == "lecture":
+                tache["out"] = lecture.lire_texte(source, dossier, avancer, **tache["reglages"])
+            elif tache.get("page") == "texte":
+                tache["out"] = lecture.creer_texte(source, dossier, avancer, **tache["reglages"])
             else:
                 tache["out"] = conversion.convertir(source, cible, dossier, avancer, **tache.get("reglages", {}))
         # vraie extension du résultat : un .zip pour un PDF de plusieurs pages, selon le contenu pour un asset Unreal

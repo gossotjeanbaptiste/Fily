@@ -33,12 +33,13 @@ python installeur/essayer_exe.py                       # lance cet exe et conver
   - `parametres/` : réglages gardés dans `%LOCALAPPDATA%\Fily\parametres.json` (limite de 8 Go par fichier).
   - `conversion/allegement/` : page Alléger, une fonction par sorte de fichier (vidéo, son, PDF, Office, STL ; les images sont dans `conversion/images/`).
   - `conversion/infos/` : infos cachées d'une photo ou d'un PDF (page Identifier), retirées sans recompresser l'image.
+  - `conversion/lecture/` : lire le texte d'une image (page Texte) avec le moteur de Windows, appelé par `lire.ps1`.
   - `conversion/pdf/` : PDF en entrée, et la page PDF (`preparer_pdf`, `assembler_pdf`). Tout appel à pdfium se fait sous `pdf.VERROU`.
   - `conversion/unreal/` : assets Unreal (.uasset) avec `fily-unreal.exe`, programme C# à part (CUE4Parse).
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et Deno (son moteur JavaScript, téléchargé au premier lien dans ce même dossier, empreinte vérifiée ; écarté : QuickJS, 10 s de plus par lien).
   - `fily/` : point d'entrée, et journal des erreurs (`%LOCALAPPDATA%\Fily\journal.txt`).
   - `version.py` : numéro de version, remplacé par le tag à la publication.
-- `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, atelier (commun à detourer et alleger), creation (fichier créé depuis une page), fichiers, conversion, liens, unreal, detourer, alleger, pdf, couper, effets, pages, parametres, actions, reprise).
+- `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, atelier (commun à detourer et alleger), creation (fichier créé depuis une page), fichiers, conversion, liens, unreal, detourer, alleger, pdf, texte, couper, effets, pages, parametres, actions, reprise).
 - `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py`, `essayer_exe.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
