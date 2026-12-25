@@ -164,6 +164,9 @@ def test_csv_colonnes_sans_titre(tmp_path):
 def test_json_utf16(tmp_path):
     (tmp_path / "t.json").write_text('[{"a": "é"}]', encoding="utf-16")
     assert donnees.lire_json(tmp_path / "t.json") == [{"a": "é"}]
+    (tmp_path / "t.json").write_text("[" * 100_000, encoding="utf-8")
+    with pytest.raises(conversion.ErreurConversion, match="JSON invalide"):
+        donnees.lire_json(tmp_path / "t.json")
 
 
 @pytest.mark.skipif(os.name != "nt", reason="polices de Windows")
@@ -174,10 +177,11 @@ def test_pdf_garde_les_lettres_d_autres_alphabets(tmp_path):
         assert pdf[0].get_textpage().get_text_range().split() == ["Łódź", "Привет", "Αθήνα", "Код"]
 
 
-@pytest.mark.parametrize("ligne,attendu", [("[12/01/2024, 10:00] Marie: Bonjour\n", "txt"), ("{note} suite\n", "txt"), ('[{"a": 1},\n', "json")])
-def test_gros_texte_entre_crochets_pas_pris_pour_du_json(ligne, attendu):
+@pytest.mark.parametrize("tete,ligne,attendu", [("", "[12/01/2024, 10:00] Marie: Bonjour\n", "txt"), ("", "{note} suite\n", "txt"),
+                                                ("[", '{"a": 1},\n', "json"), ("", "[", "txt")])   # le dernier : trop imbriqué pour Python
+def test_gros_texte_entre_crochets_pas_pris_pour_du_json(tete, ligne, attendu):
     import detection
-    debut = (ligne * 20_000).encode()[:detection.TAILLE]
+    debut = (tete + ligne * 100_000).encode()[:detection.TAILLE]
     assert detection.detecter(debut, b"", "discussion.txt") == attendu
 
 

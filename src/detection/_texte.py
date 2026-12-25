@@ -35,7 +35,7 @@ def _texte(debut, nom, tronque=False):
         try:
             json.loads(texte)
             return "json"
-        except ValueError:
+        except (ValueError, RecursionError):   # RecursionError : des milliers de crochets ouverts
             if declare == "json" or tronque and DEBUT_JSON.match(texte):  # JSON coupé par l'échantillon
                 return "json"
     if declare != "txt" and detection._ressemble_csv(texte):

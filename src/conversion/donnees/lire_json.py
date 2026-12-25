@@ -7,7 +7,7 @@ def lire_json(source):
     """Lignes d'un JSON : une liste d'objets, un objet seul, ou {"clé": [ ... ]}."""
     try:
         data = json.loads(conversion._decoder(source.read_bytes()))
-    except ValueError as e:
+    except (ValueError, RecursionError) as e:
         raise conversion.ErreurConversion("JSON invalide.") from e
     if isinstance(data, dict):
         listes = [v for v in data.values() if isinstance(v, list)]
