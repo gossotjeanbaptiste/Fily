@@ -15,7 +15,7 @@ TAILLE = 64 * 1024   # octets lus au début et à la fin du fichier
 # formats reconnus mais que Fily ne convertit pas : nom affiché à l'utilisateur
 NON_PRIS_EN_CHARGE = {
     "zip": "archive ZIP", "7z": "archive 7-Zip", "rar": "archive RAR", "gz": "archive GZip",
-    "exe": "programme Windows", "docx": "document Word",
+    "exe": "programme Windows",
     "ppt": "ancienne présentation PowerPoint", "jar": "archive Java",
 }
 

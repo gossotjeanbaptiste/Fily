@@ -18,7 +18,6 @@
 .site { display: inline-flex; align-items: center; gap: 5px; }
 .site i { width: 6px; height: 6px; border-radius: 50%; background: var(--fam); }
 .meta .why { color: var(--err); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.meta .origin { color: var(--faint); }
 .row.error .name { color: var(--mute); }
 
 /* playlist : une en-tête, puis une ligne par élément */

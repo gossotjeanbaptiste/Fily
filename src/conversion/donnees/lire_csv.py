@@ -16,6 +16,4 @@ def lire_csv(source):
     except csv.Error:   # trop peu de lignes, ou lignes inégales : le séparateur le plus fréquent de l'en-tête
         options = {"delimiter": max(",;\t|", key=texte.split("\n", 1)[0].count)}
     f = io.StringIO(texte, newline="")   # newline="" : un retour à la ligne dans une cellule entre guillemets est gardé
-    rangees = [r for r in csv.reader(f, **options) if r]
-    largeur = max(map(len, rangees), default=0)
-    return donnees._en_lignes([*r, *[None] * (largeur - len(r))] for r in rangees)
+    return donnees._en_lignes(r for r in csv.reader(f, **options) if r)

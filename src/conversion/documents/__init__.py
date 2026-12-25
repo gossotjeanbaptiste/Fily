@@ -39,6 +39,7 @@ from ._lire_docx import _lire_docx  # noqa: E402,F401
 from .ecrire_markdown import ecrire_markdown  # noqa: E402,F401
 from .ecrire_texte import ecrire_texte  # noqa: E402,F401
 from .ecrire_html import ecrire_html  # noqa: E402,F401
+from ._polices_pdf import _polices_pdf  # noqa: E402,F401
 from .ecrire_pdf import ecrire_pdf  # noqa: E402,F401
 from .ecrire_docx import ecrire_docx  # noqa: E402,F401
 from .convertir_document import convertir_document  # noqa: E402,F401

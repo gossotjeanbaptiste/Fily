@@ -1,6 +1,6 @@
 """E-mails .eml et .msg : reconnus à leur contenu, convertis en HTML (sans script ni chargement), PDF et texte."""
 import struct
-from datetime import datetime
+from datetime import datetime, timezone
 
 import pypdfium2
 import pytest
@@ -30,6 +30,10 @@ JVBERi0xLjQK
 """
 
 
+# les deux e-mails partent au même instant (14:30 à Paris) : affichés à l'heure du PC, quelle qu'elle soit
+HEURE_ICI = datetime(2026, 12, 11, 13, 30, tzinfo=timezone.utc).astimezone().strftime("%d/%m/%Y %H:%M")
+
+
 def _msg(chemin):
     t = lambda s: s.encode("utf-16-le")
     temps = int((datetime(2026, 12, 11, 13, 30) - datetime(1601, 1, 1)).total_seconds() * 10_000_000)
@@ -57,7 +61,7 @@ def test_reconnus_a_leur_contenu(eml, tmp_path):
 def test_eml_en_html_sans_script_ni_chargement(eml, tmp_path):
     page = convertir(eml, "html", tmp_path).read_text(encoding="utf-8")
     assert "<h1>Compte rendu de réunion</h1>" in page and "Ada Lovelace &lt;ada@exemple.fr&gt;" in page
-    assert "11/12/2026 14:30" in page and "devis.pdf" in page and "Budget <b>validé</b>" in page
+    assert HEURE_ICI in page and "devis.pdf" in page and "Budget <b>validé</b>" in page
     assert "<script" not in page and "default-src 'none'" in page   # l'image espionne ne se chargera pas
 
 
@@ -82,7 +86,7 @@ def test_eml_en_texte_et_pdf(eml, tmp_path):
 def test_msg_outlook(tmp_path):
     msg = _msg(tmp_path / "commande.msg")
     texte = convertir(msg, "txt", tmp_path).read_text(encoding="utf-8")
-    for attendu in ("Commande Outlook", "Ada Lovelace <ada@exemple.fr>", "Charles Babbage", "11/12/2026 13:30",
+    for attendu in ("Commande Outlook", "Ada Lovelace <ada@exemple.fr>", "Charles Babbage", HEURE_ICI,
                     "bon.xlsx", "Voici la commande."):
         assert attendu in texte, attendu
     page = convertir(msg, "html", tmp_path).read_text(encoding="utf-8")

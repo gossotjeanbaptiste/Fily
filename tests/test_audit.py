@@ -1,6 +1,11 @@
 """Défauts trouvés par l'audit : tableaux, Word, photos."""
 import gc
+import io
 import os
+import subprocess
+import threading
+import time
+import zipfile
 
 import pytest
 from PIL import Image, ImageCms
@@ -100,3 +105,132 @@ def test_photo_raw_garde_sa_date(tmp_path):
         (tmp_path / "p.dng").write_bytes(fichiers_essai.dng(date=date))
         exif = Image.open(convertir(tmp_path / "p.dng", "jpg", tmp_path)).getexif()
         assert exif.get(0x0132) == exif.get_ifd(0x8769).get(0x9003) == attendu
+
+
+# --- audit du 25 décembre 2026 -----------------------------------------------------------------------------------
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    import web
+    client = web.creer_app().test_client()
+    monkeypatch.setattr(web, "TACHES", {})
+    return client
+
+
+def _par_le_serveur(client, nom, contenu, cible):
+    jid = client.post("/api/convert", data={"file": (io.BytesIO(contenu), nom), "target": cible}).json["id"]
+    fin = time.time() + 60
+    while (tache := client.get(f"/api/job/{jid}").json)["status"] == "working" and time.time() < fin:
+        time.sleep(0.02)
+    assert tache["status"] == "done", tache
+    return jid, tache["name"]
+
+
+@pytest.mark.parametrize("pages,attendu", [(1, "doc.v2.png"), (2, "doc.v2.zip")])
+def test_nom_telecharge_suit_le_vrai_resultat(client, pages, attendu):
+    page, brut = Image.new("RGB", (20, 20)), io.BytesIO()
+    page.save(brut, "PDF", save_all=True, append_images=[page] * (pages - 1))
+    assert _par_le_serveur(client, "doc.v2.pdf", brut.getvalue(), "png")[1] == attendu
+
+
+def test_nom_tres_long_raccourci_sur_le_disque_seulement(client):
+    import web
+    jid, nom = _par_le_serveur(client, "a" * 200 + ".csv", b"a;b\n1;2\n", "json")
+    assert nom == "a" * 200 + ".json" and len(web.TACHES[jid]["out"].name) == 85
+
+
+def test_zip_noms_qui_ne_different_que_par_une_majuscule(client):
+    ids = [_par_le_serveur(client, nom, b"a;b\n1;2\n", "json")[0] for nom in ("Photo.csv", "photo.csv")]
+    with zipfile.ZipFile(io.BytesIO(client.post("/api/zip", json={"ids": ids}).data)) as z:
+        assert z.namelist() == ["Photo.json", "photo (2).json"]
+
+
+def test_classeur_dont_la_taille_notee_est_fausse(tmp_path):
+    donnees.ecrire_xlsx([{"Nom": "Ana", "Age": 3}, {"Nom": "Bob"}], tmp_path / "bon.xlsx")
+    with zipfile.ZipFile(tmp_path / "bon.xlsx") as bon, zipfile.ZipFile(tmp_path / "faux.xlsx", "w") as faux:
+        for nom in bon.namelist():
+            contenu = bon.read(nom)
+            if nom.endswith("sheet1.xml"):
+                assert b'ref="A1:B3"' in contenu
+                contenu = contenu.replace(b'ref="A1:B3"', b'ref="A1"')
+            faux.writestr(nom, contenu)
+    assert donnees.lire_xlsx(tmp_path / "faux.xlsx") == [{"Nom": "Ana", "Age": 3}, {"Nom": "Bob", "Age": None}]
+
+
+def test_csv_colonnes_sans_titre(tmp_path):
+    (tmp_path / "t.csv").write_text("Nom;;\nAna;1;2\n", encoding="utf-8")
+    assert donnees.lire_csv(tmp_path / "t.csv") == [{"Nom": "Ana", "colonne_2": "1", "colonne_3": "2"}]
+
+
+def test_json_utf16(tmp_path):
+    (tmp_path / "t.json").write_text('[{"a": "é"}]', encoding="utf-16")
+    assert donnees.lire_json(tmp_path / "t.json") == [{"a": "é"}]
+
+
+@pytest.mark.skipif(os.name != "nt", reason="polices de Windows")
+def test_pdf_garde_les_lettres_d_autres_alphabets(tmp_path):
+    import pypdfium2
+    (tmp_path / "t.md").write_text("Łódź **Привет** *Αθήνα* `Код`", encoding="utf-8")
+    with pypdfium2.PdfDocument(convertir(tmp_path / "t.md", "pdf", tmp_path)) as pdf:
+        assert pdf[0].get_textpage().get_text_range().split() == ["Łódź", "Привет", "Αθήνα", "Код"]
+
+
+@pytest.mark.parametrize("ligne,attendu", [("[12/01/2024, 10:00] Marie: Bonjour\n", "txt"), ("{note} suite\n", "txt"), ('[{"a": 1},\n', "json")])
+def test_gros_texte_entre_crochets_pas_pris_pour_du_json(ligne, attendu):
+    import detection
+    debut = (ligne * 20_000).encode()[:detection.TAILLE]
+    assert detection.detecter(debut, b"", "discussion.txt") == attendu
+
+
+def test_tableau_dans_un_tableau_garde_tout_son_texte(tmp_path):
+    from docx import Document
+    (tmp_path / "t.html").write_text("<table><tr><td>AAA<table><tr><td>BBB<td>CCC</table></td><td>DDD</td></tr></table>"
+                                     "<table><td>EEE</td></table><p>FFF</p>", encoding="utf-8")
+    doc = Document(convertir(tmp_path / "t.html", "docx", tmp_path))
+    assert [[c.text for c in r.cells] for t in doc.tables for r in t.rows] == [["AAA\nBBB\tCCC", "DDD"], ["EEE"]]
+    assert doc.paragraphs[-1].text == "FFF"
+
+
+@pytest.mark.parametrize("chemin", [("gif", "webp"), ("webp", "gif")])
+def test_animation_garde_son_rythme(tmp_path, chemin):
+    de, vers = chemin
+    images = [Image.new("RGB", (20, 20), c) for c in ("red", "green", "blue")]
+    images[0].save(tmp_path / f"a.{de}", save_all=True, append_images=images[1:], duration=[100, 200, 300])
+    durees = []
+    with Image.open(convertir(tmp_path / f"a.{de}", vers, tmp_path)) as im:
+        for i in range(im.n_frames):
+            im.seek(i)
+            im.load()
+            durees.append(im.info["duration"])
+    assert durees == [100, 200, 300]
+
+
+def test_video_sans_duree_s_arrete_quand_on_la_retire(tmp_path):
+    from conversion import media
+    exe = media.ffmpeg_exe()
+    video = subprocess.run([exe, "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=320x240:duration=2", "-c:v", "libvpx",
+                            "-f", "webm", "-"], capture_output=True).stdout   # écrite dans un tuyau : durée inconnue
+    (tmp_path / "v.webm").write_bytes(video)
+    assert media.duree(exe, tmp_path / "v.webm") is None
+
+    def retiree(fraction):
+        raise conversion.ErreurConversion("Retiré de la liste.")
+    with pytest.raises(conversion.ErreurConversion, match="Retiré"):
+        convertir(tmp_path / "v.webm", "mp4", tmp_path, retiree)
+    assert convertir(tmp_path / "v.webm", "mp4", tmp_path).stat().st_size
+
+
+def test_reglages_ecrits_en_meme_temps(tmp_path, monkeypatch):
+    import parametres
+    monkeypatch.setattr(parametres, "FICHIER", tmp_path / "parametres.json")
+    for _ in range(50):
+        parametres.ecrire_parametres({"video_codec": "av1", "sans_limite": False, "video_carte": False})
+        fils = [threading.Thread(target=parametres.ecrire_parametres, args=({cle: True},)) for cle in ("sans_limite", "video_carte")]
+        [f.start() for f in fils]
+        [f.join() for f in fils]
+        lus = parametres.lire_parametres()
+        assert (lus["video_codec"], lus["sans_limite"], lus["video_carte"]) == ("av1", True, True)
+
+
+def test_lien_mal_ecrit():
+    import telechargement
+    assert telechargement.valider_lien("http://[abc").startswith("Lien invalide")

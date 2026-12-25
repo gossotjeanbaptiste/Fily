@@ -1,0 +1,116 @@
+"""Lance dist/Fily/Fily.exe et lui fait convertir un petit fichier de chaque sorte : une bibliothèque oubliée par
+PyInstaller ne se voit que là, les tests tournant sur le code. Sort en erreur au premier échec.
+
+    python installeur/essayer_exe.py
+
+Lancé par publier.yml avant l'installeur. Fily doit être fermé (un seul à la fois sur ce PC).
+"""
+import io
+import json
+import subprocess
+import sys
+import time
+import urllib.request
+import uuid
+import wave
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+URL = "http://127.0.0.1:47815"
+sys.path.insert(0, str(RACINE / "tests"))
+
+
+def demander(chemin, corps=None, genre="application/json"):
+    requete = urllib.request.Request(URL + chemin, data=corps, headers={"Content-Type": genre} if corps is not None else {})
+    with urllib.request.urlopen(requete, timeout=60) as r:
+        return r.read()
+
+
+def convertir(nom, contenu, cible, **champs):
+    """(nom du résultat, ses octets), ou (None, message d'erreur)."""
+    limite = uuid.uuid4().hex
+    corps = b"".join(f'--{limite}\r\nContent-Disposition: form-data; name="{c}"\r\n\r\n{v}\r\n'.encode() for c, v in {"target": cible, **champs}.items())
+    corps += f'--{limite}\r\nContent-Disposition: form-data; name="file"; filename="{nom}"\r\n\r\n'.encode() + contenu + f"\r\n--{limite}--\r\n".encode()
+    jid = json.loads(demander("/api/convert", corps, f"multipart/form-data; boundary={limite}"))["id"]
+    fin = time.monotonic() + 300   # le modèle qui enlève le fond (178 Mo) se télécharge pendant l'essai
+    while time.monotonic() < fin:
+        tache = json.loads(demander(f"/api/job/{jid}"))
+        if tache["status"] == "error":
+            return None, tache["error"]
+        if tache["status"] == "done":
+            return tache["name"], demander(f"/api/download/{jid}")
+        time.sleep(0.2)
+    return None, "trop long"
+
+
+def fichiers():
+    """(nom, contenu, sortie, champs en plus, début attendu du résultat)."""
+    import fichiers_essai
+    import imagecodecs
+    import numpy
+    import pillow_heif
+    import trimesh
+    from PIL import Image
+    pillow_heif.register_heif_opener()
+    image = Image.linear_gradient("L").convert("RGB")
+
+    def en(format, **options):
+        f = io.BytesIO()
+        image.save(f, format, **options)
+        return f.getvalue()
+    son = io.BytesIO()
+    with wave.open(son, "wb") as w:
+        w.setparams((1, 2, 8000, 0, "NONE", ""))
+        w.writeframes(b"\x00\x10" * 8000)
+    svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9" fill="red"/></svg>'
+    pdf, jpg = b"%PDF", b"\xff\xd8\xff"
+    yield "photo.png", en("PNG"), "jpg", {}, jpg
+    yield "photo.png", en("PNG"), "avif", {}, b""
+    yield "photo.heic", en("HEIF"), "png", {}, b"\x89PNG"
+    yield "photo.jxl", imagecodecs.jpegxl_encode(numpy.asarray(image)), "png", {}, b"\x89PNG"
+    yield "photo.dng", fichiers_essai.dng(), "jpg", {}, jpg
+    yield "dessin.svg", svg, "png", {}, b"\x89PNG"
+    yield "pages.pdf", en("PDF", save_all=True, append_images=[image]), "png", {}, b"PK"
+    yield "note.md", "# Été\n\nŁódź, **Привет**\n".encode(), "pdf", {}, pdf
+    yield "note.md", b"# Titre\n\nTexte\n", "docx", {}, b"PK"
+    yield "table.csv", b"a;b\n1;2\n3;4\n", "xlsx", {}, b"PK"
+    yield "cube.stl", trimesh.creation.box().export(file_type="stl"), "3mf", {}, b"PK"
+    yield "son.wav", son.getvalue(), "mp3", {}, b"ID3"
+    yield "piece.bgcode", fichiers_essai.bgcode(), "gcode", {}, b"; generated"
+    yield "sujet.png", en("PNG"), "png", {"fond": "1"}, b"\x89PNG"
+
+
+def main():
+    try:
+        demander("/api/info")
+        sys.exit("Fily tourne déjà : quittez-le d'abord.")
+    except OSError:
+        pass
+    fily = subprocess.Popen([str(RACINE / "dist" / "Fily" / "Fily.exe")])
+    rates = 0
+    try:
+        for _ in range(120):
+            try:
+                demander("/api/info")
+                break
+            except OSError:
+                time.sleep(0.5)
+        else:
+            sys.exit("Fily.exe ne répond pas.")
+        for nom, contenu, cible, champs, debut in fichiers():
+            sortie, resultat = convertir(nom, contenu, cible, **champs)
+            # un dégradé n'a pas forcément de sujet : ce message prouve que le modèle a tourné
+            bon = resultat.startswith(debut) if sortie else resultat.startswith("Aucun sujet")
+            rates += not bon
+            print("ok   " if bon else "RATÉ ", nom, "vers", cible, "" if sortie else f": {resultat}", flush=True)
+        demander("/api/quit", b"")
+        fily.wait(30)
+    finally:
+        fily.kill()
+    if rates:
+        sys.exit(f"{rates} conversion(s) ratée(s) dans Fily.exe.")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

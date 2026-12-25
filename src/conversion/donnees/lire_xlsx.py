@@ -10,6 +10,8 @@ def lire_xlsx(source):
     except Exception as e:
         raise conversion.ErreurConversion("Classeur Excel illisible.") from e
     try:
-        return donnees._en_lignes(classeur.worksheets[0].iter_rows(values_only=True))
+        feuille = classeur.worksheets[0]
+        feuille.reset_dimensions()   # taille notée dans le fichier, parfois fausse (« A1 ») : la croire perdrait des lignes
+        return donnees._en_lignes(feuille.iter_rows(values_only=True))
     finally:
         classeur.close()   # resté ouvert, Windows refuserait d'effacer la copie temporaire
