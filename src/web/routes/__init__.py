@@ -38,3 +38,6 @@ from .texte_langues import texte_langues  # noqa: E402,F401
 from .texte_lire import texte_lire  # noqa: E402,F401
 from .texte_lu import texte_lu  # noqa: E402,F401
 from .texte_creer import texte_creer  # noqa: E402,F401
+from .sous_titres_ecouter import sous_titres_ecouter  # noqa: E402,F401
+from .sous_titres_lus import sous_titres_lus  # noqa: E402,F401
+from .sous_titres_creer import sous_titres_creer  # noqa: E402,F401

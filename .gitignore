@@ -14,9 +14,10 @@ dist/
 # --- Secrets
 .env
 
-# --- Outils téléchargés au build (installeur/recuperer_yt_dlp.py)
+# --- Outils téléchargés au build (installeur/recuperer_*.py)
 outils/yt-dlp.exe
 outils/deno.exe
+outils/whisper/
 
 # --- Programme C# fily-unreal (publié dans build/fily-unreal) : sorties de compilation et fichiers locaux des éditeurs
 outils-unreal/bin/

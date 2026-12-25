@@ -10,6 +10,7 @@ import json
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 import uuid
 import wave
@@ -145,12 +146,21 @@ def main():
         sortie, resultat = attendre(json.loads(demander("/api/infos/retirer", json.dumps({"id": recu["id"], "garder": []}).encode())))
         rates += not sortie or b"Camille" in resultat
         print("ok   " if sortie else "RATÉ ", "infos cachées", "" if sortie else f": {resultat}", flush=True)
-        langues = json.loads(demander("/api/texte/langues"))   # vide sur un Windows sans langue de lecture
+        try:
+            langues = json.loads(demander("/api/texte/langues"))
+        except urllib.error.HTTPError as e:   # Windows sans moteur de lecture, comme certains serveurs
+            langues = []
+            print("       page Texte, moteur absent :", json.loads(e.read())["error"], flush=True)
         if langues:
             recu = convertir("photo.png", {f[0]: f[1] for f in fichiers()}["photo.png"], "", "/api/pdf/ajouter")
             sortie, resultat = attendre(json.loads(demander("/api/texte/lire", json.dumps({"id": recu["id"], "langue": langues[0]["code"]}).encode())))
             rates += not sortie
             print("ok   " if sortie else "RATÉ ", "page Texte", "" if sortie else f": {resultat}", flush=True)
+        # une seconde de silence : whisper démarre, charge son modèle (190 Mo, téléchargé pendant l'essai) et n'entend rien
+        recu = convertir("son.wav", {f[0]: f[1] for f in fichiers()}["son.wav"], "", "/api/couper/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/sous-titres/ecouter", json.dumps({"id": recu["id"], "langue": "fr", "modele": "rapide"}).encode())))
+        rates += not sortie
+        print("ok   " if sortie else "RATÉ ", "page Sous-titres", "" if sortie else f": {resultat}", flush=True)
         demander("/api/quit", b"")
         fily.wait(30)
     finally:

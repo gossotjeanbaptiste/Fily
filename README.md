@@ -50,6 +50,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 - **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
   nulle part
 - **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
+- **Créer des sous-titres** : Fily écoute une vidéo ou un son, vous corrigez, et il écrit un SRT, un VTT, un texte ou la
+  vidéo avec ses sous-titres.
 - **Lire le texte d'une image** : une photo ou un PDF scanné devient du texte à corriger, un Word ou un PDF dont le
   texte se sélectionne.
 - **Couper une vidéo ou un son** : ne garder qu'un passage, à l'endroit exact ou sans toucher à la qualité.
@@ -199,6 +201,21 @@ devenait trop basse. Un fichier déjà conforme est laissé tel quel.
 
 Les images animées, les textes, les e-mails, les anciens formats Office et les autres modèles 3D ne sont pas allégés.
 
+### Sous-titres
+
+Page **Sous-titres** : déposez une vidéo ou un son, choisissez la langue parlée (ou laissez Fily la trouver) et lancez
+l'écoute. Relisez ensuite ligne par ligne, puis créez un fichier SRT, VTT ou texte, ou la vidéo avec une piste de
+sous-titres à activer dans le lecteur : l'image et le son sont copiés sans perte (MP4, MOV, WEBM et MKV gardent leur
+format, les autres passent en MKV).
+
+La voix ne quitte pas le PC : c'est [whisper.cpp](https://github.com/ggml-org/whisper.cpp) qui écoute. Son modèle est
+récupéré une seule fois. Pour 3 minutes de voix sur un PC portable récent (Core Ultra 5 125H) :
+
+| Écoute | Modèle | Temps mesuré |
+| ------ | ------ | ------------ |
+| Rapide | 190 Mo | 42 s         |
+| Précis | 570 Mo | 3 min 33     |
+
 ### Identifier
 
 Déposez un fichier au nom douteux ou sans extension : Fily dit son vrai format, lu dans son contenu, si son
@@ -214,8 +231,8 @@ copie avant de la donner. Les noms des auteurs de commentaires écrits dans un P
 1. Télécharger `Fily-<version>.msi` dans les [**versions**](https://github.com/gossotjeanbaptiste/Fily/releases) et
    le lancer. L'installation se fait pour votre compte, sans droits administrateur (Windows peut afficher « éditeur
    inconnu » : l'installeur n'est pas signé).
-2. L'écran **Installation personnalisée** permet de décocher **Assets Unreal** (environ 50 Mo) : la page Unreal est
-   alors masquée. Pour l'ajouter plus tard, relancer l'installeur, ou Paramètres > Applications > Fily > Modifier.
+2. L'écran **Installation personnalisée** permet de décocher **Assets Unreal** (environ 50 Mo) et **Sous-titres
+   automatiques** (environ 11 Mo) : leur page est alors masquée. Pour les ajouter plus tard, relancer l'installeur, ou Paramètres > Applications > Fily > Modifier.
 3. Ouvrir **Fily** depuis le menu Démarrer ou le Bureau : l'interface s'ouvre dans le navigateur. Le bouton
    **Quitter** arrête Fily.
 
@@ -226,10 +243,11 @@ il marche normalement.
 ## Confidentialité
 
 Le serveur de Fily écoute sur `127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites. Les
-fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans trois cas : la recherche de mise à
+fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans quatre cas : la recherche de mise à
 jour au lancement (GitHub), la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
-par jour, et l'outil Deno récupéré au premier lien), et la première image dont on enlève le fond (le modèle IS-Net,
-178 Mo, sur GitHub ; l'image reste sur le PC).
+par jour, et l'outil Deno récupéré au premier lien), la première image dont on enlève le fond (le modèle IS-Net,
+178 Mo, sur GitHub ; l'image reste sur le PC) et les premiers sous-titres (le modèle Whisper, 190 ou 570 Mo, sur
+Hugging Face ; la voix reste sur le PC).
 
 Les erreurs sont notées dans `%LOCALAPPDATA%\Fily\journal.txt`, sur votre PC (1 Mo au plus) : ce fichier aide à comprendre une
 conversion ratée. Il peut contenir des noms de fichiers et n'est jamais envoyé.
@@ -265,7 +283,7 @@ src/mise_a_jour/     mise à jour automatique depuis les versions GitHub
 src/web/             serveur Flask : creer_app, routes/ (une route par fichier)
 web/                 templates/ (HTML) et static/ (CSS, JavaScript, polices)
 outils-unreal/       programme C# fily-unreal (CUE4Parse)
-installeur/          Fily.spec (PyInstaller), Fily.wxs (WiX), yt-dlp et licences
+installeur/          Fily.spec (PyInstaller), Fily.wxs (WiX), yt-dlp, whisper et licences
 licences/            licences des composants embarqués
 tests/
 ```

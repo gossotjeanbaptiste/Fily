@@ -10,6 +10,8 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Programmes à part | yt-dlp |  | Unlicense | `programmes/yt-dlp-LICENSE.txt`, `programmes/yt-dlp-THIRD_PARTY_LICENSES.txt` |
 | Programmes à part | Deno | 2.9.9 | MIT | `programmes/deno-LICENSE.md` |
 | Programmes à part | IS-Net (isnet-general-use) |  | Apache-2.0 | `programmes/isnet-LICENSE.md` |
+| Programmes à part | whisper.cpp | 1.9.2 | MIT | `programmes/whisper.cpp-LICENSE.txt` |
+| Programmes à part | Whisper (small et large-v3-turbo) |  | MIT | `programmes/whisper-LICENSE.txt` |
 | Programmes à part | CUE4Parse |  | Apache-2.0 | `fily-unreal/CUE4Parse-LICENSE.txt`, `fily-unreal/CUE4Parse-NOTICE.txt` |
 | Police | Geist |  | OFL-1.1 | `polices/Geist-OFL.txt` |
 | Bibliothèques Python | arabic-reshaper | 3.1.0 | MIT | `python/arabic-reshaper-3.1.0.txt` |
