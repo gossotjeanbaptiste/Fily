@@ -13,7 +13,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "licences"
-PYTHON = ["flask", "pillow", "pillow-heif", "openpyxl", "imageio-ffmpeg", "markdown", "xhtml2pdf", "python-docx", "pypdfium2", "resvg-py", "imagecodecs", "rawpy", "xlrd", "olefile", "trimesh", "networkx", "pystray"]
+PYTHON = ["flask", "pillow", "pillow-heif", "openpyxl", "imageio-ffmpeg", "markdown", "xhtml2pdf", "python-docx", "pypdfium2", "resvg-py", "imagecodecs", "rawpy", "xlrd", "olefile", "trimesh", "networkx", "pystray", "opencv-python-headless"]
 NUGET = Path.home() / ".nuget" / "packages"
 DOTNET = Path(r"C:\Program Files\dotnet")
 TEXTES = {   # textes qui ne sont pas sur le PC
@@ -21,6 +21,7 @@ TEXTES = {   # textes qui ne sont pas sur le PC
     "programmes/yt-dlp-LICENSE.txt": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/LICENSE",
     "programmes/yt-dlp-THIRD_PARTY_LICENSES.txt": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/THIRD_PARTY_LICENSES.txt",
     "programmes/deno-LICENSE.md": "https://raw.githubusercontent.com/denoland/deno/v2.9.9/LICENSE.md",
+    "programmes/isnet-LICENSE.md": "https://raw.githubusercontent.com/xuebinqin/DIS/main/LICENSE.md",
     "fily-unreal/CUE4Parse-LICENSE.txt": "https://raw.githubusercontent.com/FabianFG/CUE4Parse/master/LICENSE",
     "fily-unreal/CUE4Parse-NOTICE.txt": "https://raw.githubusercontent.com/FabianFG/CUE4Parse/master/NOTICE",
     "polices/Geist-OFL.txt": "https://raw.githubusercontent.com/vercel/geist-font/main/OFL.txt",
@@ -138,6 +139,10 @@ def main():
         dict(groupe="Programmes à part", nom="Deno", version="2.9.9", licence="MIT",
              role="Moteur JavaScript de yt-dlp (YouTube)", projet="https://github.com/denoland/deno",
              fichiers=["programmes/deno-LICENSE.md"]),
+        dict(groupe="Programmes à part", nom="IS-Net (isnet-general-use)", version="", licence="Apache-2.0",
+             role="Modèle qui enlève le fond d'une image, téléchargé à la première. Apache 2.0 : licence du projet ; "
+                  "ses images d'entraînement (DIS5K) sont réservées à un usage non commercial.",
+             projet="https://github.com/xuebinqin/DIS", fichiers=["programmes/isnet-LICENSE.md"]),
         dict(groupe="Programmes à part", nom="CUE4Parse", version="", licence="Apache-2.0",
              role="Page Unreal (programme fily-unreal)", projet="https://github.com/FabianFG/CUE4Parse",
              fichiers=["fily-unreal/CUE4Parse-LICENSE.txt", "fily-unreal/CUE4Parse-NOTICE.txt"]),

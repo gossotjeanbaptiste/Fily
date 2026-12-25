@@ -70,7 +70,7 @@
 <footer class="pied">
   <div class="privacy">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-    <p><b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), qui demande une connexion, et la recherche de mises à jour au lancement passent par Internet.</p>
+    <p><b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls passent par Internet le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), la recherche de mises à jour au lancement et, la première fois que vous enlevez le fond d'une image, la récupération du modèle qui s'en charge.</p>
   </div>
   <a class="lien-licences" href="/licences/" target="_blank" rel="noopener">Licences des composants</a>
 </footer>
@@ -100,7 +100,8 @@
 <template id="row">
   <li class="row">
     <span class="thumb"></span>
-    <div class="file"><span class="name"></span><span class="meta"></span></div>
+    <div class="file"><span class="name"></span><span class="meta"></span>
+      <label class="fond" hidden><input type="checkbox"> Enlever le fond</label></div>
     <label class="to"><span class="sr">Convertir vers</span><select></select></label>
     <div class="state"><span class="label"></span><span class="bar"><b></b></span></div>
     <div class="act">

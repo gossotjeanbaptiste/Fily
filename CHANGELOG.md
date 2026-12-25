@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Une case « Enlever le fond » sur chaque image de la page Convertir : fond transparent en PNG, WEBP, AVIF, TIFF, GIF et ICO, blanc en JPG, BMP et PDF. Tout se fait sur le PC ; seul le modèle (IS-Net, 178 Mo) est récupéré sur Internet, à la première image.
+
 ## [1.6.0] - 2026-12-25
 
 ### Ajouté

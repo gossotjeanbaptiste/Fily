@@ -43,6 +43,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   d'un coup le format de toutes les images, de toutes les vidéos…
 - **Le vrai format, pas l'extension** : Fily reconnaît chaque fichier à ses premiers octets (`‰PNG`, `%PDF`,
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
+- **Enlever le fond d'une image** : une case sur sa ligne, fond transparent (blanc en JPG, BMP et PDF), sans envoyer
+  l'image nulle part
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
   tableau. Le serveur refuse le reste.
 - **Télécharger une vidéo ou un son** : un lien YouTube, TikTok, Instagram, SoundCloud, Vimeo… (plus de mille
@@ -157,9 +159,10 @@ il marche normalement.
 ## Confidentialité
 
 Le serveur de Fily écoute sur `127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites. Les
-fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans deux cas : la recherche de mise à
-jour au lancement (GitHub), et la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
-par jour, et l'outil Deno récupéré au premier lien).
+fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans trois cas : la recherche de mise à
+jour au lancement (GitHub), la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
+par jour, et l'outil Deno récupéré au premier lien), et la première image dont on enlève le fond (le modèle IS-Net,
+178 Mo, sur GitHub ; l'image reste sur le PC).
 
 Les erreurs sont notées dans `%LOCALAPPDATA%\Fily\journal.txt`, sur votre PC (1 Mo au plus) : ce fichier aide à comprendre une
 conversion ratée. Il peut contenir des noms de fichiers et n'est jamais envoyé.
@@ -213,7 +216,7 @@ Pousser un tag `vX.Y.Z` déclenche GitHub Actions, qui teste, compile `fily-unre
   **Jean-Baptiste GOSSOT** ([portfolio](https://gossotjeanbaptiste.github.io)).
 - Il embarque [ffmpeg](https://ffmpeg.org/) (GPL 3, par [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg)),
   [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), [CUE4Parse](https://github.com/FabianFG/CUE4Parse)
-  (Apache 2.0) et, récupéré au premier lien, [Deno](https://github.com/denoland/deno) (MIT), ainsi que [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
+  (Apache 2.0) et, récupéré au premier lien, [Deno](https://github.com/denoland/deno) (MIT) et, à la première image détourée, [IS-Net](https://github.com/xuebinqin/DIS) (Apache 2.0 ; images d'entraînement réservées au non commercial), ainsi que [OpenCV](https://opencv.org/), [Flask](https://flask.palletsprojects.com/), [Pillow](https://python-pillow.org/),
   [pillow-heif](https://github.com/bigcat88/pillow_heif), [openpyxl](https://openpyxl.readthedocs.io/),
   [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf), [python-docx](https://github.com/python-openxml/python-docx),
   [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (le moteur PDF de Chrome), [resvg-py](https://github.com/baseplate-admin/resvg-py) (SVG),

@@ -35,6 +35,7 @@ function newRow(file) {
     choisir(it, e.target.value);
     refresh();
   };
+  el.querySelector(".fond input").onchange = (e) => enleverFond(it, e.target.checked);
   rows.append(el);
   setState(it, "idle", "Analyse…");
   return it;
@@ -45,12 +46,39 @@ function choisir(it, cible) {
   const refaire = it.state !== "idle" || !it.target || !cible;
   it.target = it.el.querySelector("select").value = cible;
   it.choix = null;   // autre sortie : ses propres possibilités, on repart de ses choix par défaut
-  if (it.notes) {   // une sortie qui perd la mise en page (PDF en Word, Word en PDF sans LibreOffice) : le dire
-    it.resume = it.notes[it.target] || "";
+  if (it.notes || it.family === "image") {   // une sortie qui perd la mise en page (PDF en Word, Word en PDF sans LibreOffice) : le dire
+    it.resume = it.notes?.[it.target] || (it.fond && ["jpg", "bmp", "pdf"].includes(it.target) ? "fond blanc" : "");
     it.el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note, it.resume].filter(Boolean).join(", ");
   }
   if (refaire) reset(it);
   if (it.pistes && !it.el.querySelector(".panneau-pistes").hidden) dessinerPistes(it);
+}
+
+// Case « Enlever le fond » : la sortie passe en PNG (fond transparent), même pour une image déjà en PNG ; décochée,
+// elle revient au format d'avant, sauf si un autre a été choisi entre-temps.
+function enleverFond(it, oui) {
+  const menu = it.el.querySelector("select");
+  communs[it.family] = "";   // cette ligne sort du format commun
+  it.fond = oui;
+  let cible = it.target;
+  if (oui) {
+    it.avant = it.target;
+    if (!it.cibles.includes("png")) {   // PNG vers PNG : proposé seulement sans le fond
+      menu.append(new Option("PNG", "png"));
+      it.cibles = [...it.cibles, "png"];
+      it.pngAjoute = true;
+    }
+    cible = "png";
+  } else {
+    if (cible === "png") cible = it.avant;
+    if (it.pngAjoute) {
+      menu.querySelector('[value="png"]').remove();
+      it.cibles = it.cibles.filter((c) => c !== "png");
+      it.pngAjoute = false;
+    }
+  }
+  choisir(it, cible);
+  refresh();
 }
 
 // Le serveur lit le début et la fin du fichier pour trouver son vrai format, quelle que soit l'extension.
@@ -85,6 +113,7 @@ function showDetection(it, t) {
   it.cibles = t.targets;
   it.ext = t.ext;
   it.target = t.targets[0];
+  el.querySelector(".fond").hidden = t.family !== "image";
   if (t.family === "image" && APERCU.includes(t.ext) && it.file instanceof Blob && it.file.size < 30e6) {
     const img = new Image();
     img.alt = "";
@@ -126,6 +155,7 @@ function setState(it, state, label, pct) {
   el.querySelector(".bar b").style.width = pct != null ? `${pct * 100}%` : "";
   const busy = state === "uploading" || state === "working";
   el.querySelector(".to select").disabled = busy || !it.cibles;
+  el.querySelector(".fond input").disabled = busy;
   el.querySelector(".dl").hidden = state !== "done";
   el.querySelector(".retry").hidden = state !== "error" || !it.target;
   el.querySelector(".go").hidden = state !== "idle" || !it.target;

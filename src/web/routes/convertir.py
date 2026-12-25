@@ -10,6 +10,7 @@ from flask import jsonify, request
 from werkzeug.utils import secure_filename
 
 import detection
+import formats
 import web
 from web import routes
 
@@ -39,7 +40,9 @@ def convertir():
     else:
         web._poser(f, entree)
     info = web._decrire(detection.detecter_fichier(entree, nom), nom)
-    if info["error"] or cible not in info["targets"]:
+    # sans son fond, une image peut garder son format (PNG vers PNG)
+    fond = info["family"] == "image" and request.form.get("fond") == "1"
+    if info["error"] or cible not in info["targets"] + (formats.SORTIES["image"] if fond else []):
         shutil.rmtree(dossier, ignore_errors=True)
         ext = (info["ext"] or "?").upper()
         return jsonify(error=info["error"] or f"Ce fichier est un {ext} : il ne peut pas devenir un {cible.upper() or '?'}."), 422
@@ -48,6 +51,8 @@ def convertir():
     source = entree.rename(dossier / f"{secure_filename(base) or 'fichier'}.{info['ext']}")
     tache = {"status": "working", "progress": None, "name": f"{base}.{cible}", "page": "convertir",
              "source": nom, "taille": source.stat().st_size, "cible": cible, "debut": time.time()}
+    if fond:
+        tache.update(name=f"{base}-sans-fond.{cible}", fond=True, reglages={"fond": True})   # fond : lu par la page
     if info["family"] == "unreal":
         erreur = routes._preparer_unreal(source, tache)
         if erreur:

@@ -71,3 +71,33 @@ def test_format_commun():
                                  ["png", "working", ""], ["png", "idle", ""]]
     assert [cible for cible, *_ in resultat["enPng"]] == ["png"] * 6
     assert resultat["enPng"][1][2] == "En attente"   # le JPG redevient à convertir
+
+
+FOND = r"""
+const vm = require("vm"), fs = require("fs");
+const menu = { options: ["jpg", "webp"], value: "jpg", append(o) { this.options.push(o.valeur); },
+  querySelector: () => ({ remove() { menu.options = menu.options.filter((o) => o !== "png"); } }) };
+const ctx = { communs: { image: "webp" }, fmtSize: String, refresh() {}, oublier() {},
+  Option: class { constructor(texte, valeur) { this.valeur = valeur; } } };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+const it = { ext: "png", family: "image", cibles: ["jpg", "webp"], target: "jpg", state: "done", file: { size: 1 },
+  el: { querySelector: (s) => (s === "select" ? menu : { style: {} }) } };
+ctx.setState = (i, etat) => { i.state = etat; };
+const etats = [], noter = () => etats.push([it.target, it.state, menu.options.join(), it.resume, ctx.communs.image]);
+ctx.enleverFond(it, true); noter();
+it.state = "done"; ctx.choisir(it, "jpg"); noter();
+ctx.enleverFond(it, false); noter();
+ctx.enleverFond(it, true); ctx.enleverFond(it, false); noter();
+console.log(JSON.stringify(etats));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+def test_case_enlever_le_fond():
+    """Cochée sur un PNG : sortie PNG ajoutée et choisie. Décochée : elle disparaît, retour au format d'avant."""
+    r = subprocess.run(["node", "-e", FOND, str(CONVERSION.with_name("fichiers.js"))], capture_output=True, text=True,
+                       encoding="utf-8", timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == [["png", "idle", "jpg,webp,png", "", ""], ["jpg", "idle", "jpg,webp,png", "fond blanc", ""],
+                                    ["jpg", "idle", "jpg,webp", "", ""], ["jpg", "idle", "jpg,webp", "", ""]]

@@ -47,7 +47,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 - Une fonction par fichier, ré-exportée dans le `__init__.py` du package. On l'appelle par l'attribut du package (`donnees.lire_csv(...)`) pour que les tests puissent la remplacer. Les aides privées commencent par `_`.
 - Ne jamais faire confiance à l'extension d'un fichier : on détecte le format par son contenu, et le serveur revérifie avant de convertir.
 - Textes de l'interface et messages d'erreur en français, sans tiret long (—) ni point médian (·).
-- Tout reste local : aucun appel réseau, sauf la recherche de mise à jour au lancement et la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp, Deno au premier lien).
+- Tout reste local : aucun appel réseau, sauf la recherche de mise à jour au lancement, la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp, Deno au premier lien) et le modèle IS-Net à la première image dont on enlève le fond.
 - Une nouvelle bibliothèque embarquée doit être ajoutée à `requirements.txt` et à `installeur/Fily.spec` (données et imports cachés). Vérifier ensuite l'exe, pas seulement les tests. Puis régénérer `licences/` (`python installeur/generer_licences.py`).
 - Toute logique nouvelle et non triviale s'accompagne d'un test dans `tests/`.
 
