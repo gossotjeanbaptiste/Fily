@@ -21,8 +21,7 @@ def preparer_pdf(source, famille, mot_de_passe=None):
         raise conversion.ErreurConversion("Ce PDF n'a aucune page.")
     try:
         with PdfReader(str(source), password=mot_de_passe or None) as lu:
-            formulaire = lu.trailer["/Root"].get("/AcroForm")
-            signe = formulaire is not None and bool(int(formulaire.get_object().get("/SigFlags", 0)) & 1)
+            signe = pdf._signe(lu)
             echelles = [min(1, pdf.A4 / max(t)) if famille == "image" else 1 for t in tailles]
             if lu.is_encrypted or min(echelles) < 1:
                 ecrit = PdfWriter(clone_from=lu)

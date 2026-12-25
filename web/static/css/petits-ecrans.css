@@ -16,6 +16,7 @@
   .row .to { grid-column: 2; } .row .state { grid-column: 2 / 4; grid-row: 3; } .row .act { grid-column: 3; grid-row: 1; }
   .row.from-link { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.from-link .to { grid-column: 2 / 4; }
   .row.ident { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.ident .verdict { grid-column: 2 / 4; grid-row: 2; }
+  .infos { grid-column: 1 / -1; } .info { grid-template-columns: 18px minmax(0, 1fr); } .info span:last-child { grid-column: 2; }
   .pages { margin-left: 8px; } .pages a { padding: 0 9px; } .pages .long { display: none; }
   .group { flex-wrap: wrap; } .row.in-group { padding-left: 20px; }
   .panel.jeu { grid-template-columns: 1fr; }

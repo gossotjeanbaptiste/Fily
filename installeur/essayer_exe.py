@@ -105,6 +105,7 @@ def fichiers():
 
 
 def main():
+    from PIL import Image
     try:
         demander("/api/info")
         sys.exit("Fily tourne déjà : quittez-le d'abord.")
@@ -136,6 +137,14 @@ def main():
         sortie, resultat = attendre(json.loads(demander("/api/couper/lancer", json.dumps({"id": recu["id"], "debut": 0.2, "fin": 0.7}).encode())))
         rates += not sortie or not resultat.startswith(b"RIFF")
         print("ok   " if sortie else "RATÉ ", "page Couper", "" if sortie else f": {resultat}", flush=True)
+        auteur = io.BytesIO()
+        exif = Image.Exif()
+        exif[0x013B] = "Camille"
+        Image.new("RGB", (9, 9)).save(auteur, "JPEG", exif=exif)
+        recu = convertir("photo.jpg", auteur.getvalue(), "", "/api/infos/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/infos/retirer", json.dumps({"id": recu["id"], "garder": []}).encode())))
+        rates += not sortie or b"Camille" in resultat
+        print("ok   " if sortie else "RATÉ ", "infos cachées", "" if sortie else f": {resultat}", flush=True)
         demander("/api/quit", b"")
         fily.wait(30)
     finally:
