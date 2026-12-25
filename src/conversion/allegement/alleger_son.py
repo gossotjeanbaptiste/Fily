@@ -36,6 +36,7 @@ def alleger_son(source, dossier, progression, poids, acceptes, cote=None, reduir
         if detail and not avec:
             raise media._echec(detail)
         if not detail and sortie.stat().st_size <= poids:
-            bilan.update(format=cible, debit=debit, intacte=False, pochette_retiree=bool(pochette) and not avec)
+            # ffmpeg baisse de lui-même un débit trop haut pour un son de basse qualité
+            bilan.update(format=cible, debit=min(debit, round(sortie.stat().st_size * 8 / total / 1000)), intacte=False, pochette_retiree=bool(pochette) and not avec)
             return sortie, bilan
     raise allegement._impossible(poids, "le son", "Augmentez le poids maximum.")

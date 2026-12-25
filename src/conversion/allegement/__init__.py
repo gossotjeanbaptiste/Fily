@@ -19,6 +19,7 @@ from ._bilan import _bilan  # noqa: E402,F401
 from ._impossible import _impossible  # noqa: E402,F401
 from ._duree import _duree  # noqa: E402,F401
 from ._vue_video import _vue_video  # noqa: E402,F401
+from ._en_parallele import _en_parallele  # noqa: E402,F401
 from ._recompresser import _recompresser  # noqa: E402,F401
 from ._premier_niveau import _premier_niveau  # noqa: E402,F401
 from ._pdf_allege import _pdf_allege  # noqa: E402,F401

@@ -1,3 +1,4 @@
+import conversion
 import formats
 import parametres
 from conversion import allegement, images, media
@@ -7,15 +8,19 @@ H264 = ["-c:v", "libx264", "-preset", media.PRESET_H264]
 COPIABLES = {"webm": {"vp8", "vp9", "av1"}}   # sans réencodage ; ailleurs, le H.264 en 8 bits, que tout lit
 
 
-def alleger_video(source, dossier, progression, poids, acceptes, cote=None, reduire=True):
+def alleger_video(source, dossier, progression, poids, acceptes, cote=None, reduire=True, sons=()):
     """(fichier, bilan) : le débit est calculé pour tenir dans poids, et l'encodage se fait en deux passes pour viser juste.
-    reduire : droit de baisser les dimensions quand le débit serait trop faible pour elles."""
+    reduire : droit de baisser les dimensions quand le débit serait trop faible pour elles. sons : formats de son acceptés, pour un MP4 qui ne
+    contient que du son."""
     exe, ext = media.ffmpeg_exe(), formats.extension(source.name)
     entete = media._entete(exe, source)
     pistes, total = media.pistes(exe, source, entete), allegement._duree(exe, source, entete)
     piste = next((p for p in pistes if p["index"] == media._meilleure(pistes, "video")), None)
-    if not piste:   # un MP4 qui ne contient que du son
-        return allegement.alleger_son(source, dossier, progression, poids, allegement.ACCEPTES["audio"])
+    if not piste:
+        conforme = ext in acceptes and source.stat().st_size <= poids
+        if not conforme and not sons:
+            raise conversion.ErreurConversion("Cette vidéo ne contient que du son : cochez au moins un format de son.")
+        return allegement.alleger_son(source, dossier, progression, poids, [ext] if conforme else sons)
     avant, octets = allegement._vue_video(exe, source, total / 3), source.stat().st_size
     bilan = allegement._bilan("video", ext, apercu=True, avant=avant.size, apres=avant.size, debit=None)
     if ext in acceptes and octets <= poids and max(avant.size) <= (cote or max(avant.size)):
@@ -63,8 +68,9 @@ def alleger_video(source, dossier, progression, poids, acceptes, cote=None, redu
             debit *= poids / sortie.stat().st_size * 0.96
         else:
             raise allegement._impossible(poids, "la vidéo", "Augmentez le poids maximum, ou raccourcissez-la.")
-        for reste in source.parent.glob("passe*"):
-            reste.unlink(missing_ok=True)
+        for fin in ("log", "log.mbtree"):   # les mesures de ffmpeg, jamais une vidéo nommée « passeport »
+            for reste in source.parent.glob(f"passe-*.{fin}"):
+                reste.unlink(missing_ok=True)
         bilan["debit"] = round(debit / 1000)
     apres = allegement._vue_video(exe, sortie, total / 3)
     images._poser_apercus(dossier, avant, apres)

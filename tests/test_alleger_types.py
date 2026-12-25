@@ -86,6 +86,36 @@ def test_video_sans_duree(tmp_path):
     _alleger(tmp_path / "sans.webm", tmp_path, 200_000)
 
 
+@pytest.mark.parametrize("nom", ["Passeport.mp4", "passe-0.log.mp4"])
+def test_video_nommee_comme_les_mesures_de_ffmpeg(tmp_path, nom):
+    source = _video(tmp_path / nom)
+    _alleger(source, tmp_path, 200_000)
+    assert source.exists() and not list(tmp_path.glob("passe-0.log")) and not list(tmp_path.glob("*.mbtree"))
+    allegement.alleger(source, tmp_path, lambda p: None, 200_000, TOUS)   # comme dans Fily : résultat à côté de la source
+    assert (tmp_path / f"{source.stem}-allege.mp4").exists()
+
+
+def test_image_plus_courte_que_le_son(tmp_path):
+    _ff("-f", "lavfi", "-i", "testsrc2=s=640x360:d=2", "-f", "lavfi", "-i", "anoisesrc=d=20:a=0.2", "-pix_fmt", "yuv420p", tmp_path / "v.mp4")
+    assert _alleger(tmp_path / "v.mp4", tmp_path, 10_000_000)[1]["intacte"]
+    assert not _alleger(tmp_path / "v.mp4", tmp_path, 150_000)[1]["intacte"]
+
+
+def test_mp4_sans_image(tmp_path):
+    source = tmp_path / "voix.mp4"
+    _ff("-f", "lavfi", "-i", "anoisesrc=d=10", source)
+    assert _alleger(source, tmp_path, 10_000_000, ["mp4", "mp3"])[0] == source
+    assert _alleger(source, tmp_path, 70_000, ["mp4", "ogg"])[0].suffix == ".ogg"
+    with pytest.raises(conversion.ErreurConversion, match="que du son"):
+        _alleger(source, tmp_path, 50_000, ["mp4"])
+
+
+def test_debit_affiche_est_le_vrai(tmp_path):
+    _ff("-f", "lavfi", "-i", "anoisesrc=d=20:r=8000", tmp_path / "s.wav")
+    sortie, bilan = _alleger(tmp_path / "s.wav", tmp_path, 250_000, ["m4a"])
+    assert bilan["debit"] == round(sortie.stat().st_size * 8 / 20 / 1000) < 60
+
+
 @pytest.mark.parametrize("cible", allegement.ACCEPTES["audio"])
 def test_son_tient_dans_le_poids(tmp_path, cible):
     _ff("-f", "lavfi", "-i", "anoisesrc=d=10:a=0.3", "-ac", 2, tmp_path / "s.wav")
@@ -131,6 +161,34 @@ def test_pdf_images_allegees_texte_intact(tmp_path):
     assert taille(_alleger(tmp_path / "d.pdf", tmp_path, poids // 4, reduire=False)[0]) == 1400
     with pytest.raises(conversion.ErreurConversion, match="Impossible"):
         _alleger(tmp_path / "d.pdf", tmp_path, 2_000)
+
+
+def test_pdf_transparence_allegee(tmp_path):
+    """Le masque porte « /Decode [0 1] », la valeur normale : il s'allège comme une image."""
+    from reportlab.pdfgen import canvas
+    im = _photo(1000)
+    im.putalpha(Image.effect_noise(im.size, 80))
+    im.save(tmp_path / "l.png")
+    c = canvas.Canvas(str(tmp_path / "d.pdf"))
+    c.drawImage(str(tmp_path / "l.png"), 0, 0, 400, 400, mask="auto")
+    c.save()
+    assert _alleger(tmp_path / "d.pdf", tmp_path, 400_000)[1]["images"] == 2
+
+
+def test_pdf_d_imprimerie_message_juste(tmp_path):
+    _photo(600, "CMYK").save(tmp_path / "d.pdf", quality=95)
+    with pytest.raises(conversion.ErreurConversion, match="imprimerie"):
+        _alleger(tmp_path / "d.pdf", tmp_path, 20_000)
+
+
+def test_croix_arrete_les_images_d_un_document():
+    faits = []
+
+    def retiree(p):
+        raise conversion.ErreurConversion("Retiré de la liste.")
+    with pytest.raises(conversion.ErreurConversion, match="Retiré"):
+        allegement._en_parallele(lambda n: (time.sleep(0.01), faits.append(n)), range(500), retiree)
+    assert len(faits) < 50
 
 
 def test_document_pas_plus_abime_que_necessaire(tmp_path):

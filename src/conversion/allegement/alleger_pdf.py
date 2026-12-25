@@ -28,7 +28,7 @@ def alleger_pdf(source, dossier, progression, poids, acceptes=None, cote=None, r
     except Exception as e:   # pypdf lève de tout sur un PDF bancal que pdfium, plus souple, sait montrer
         raise conversion.ErreurConversion("Ce PDF est abîmé : il se lit, mais Fily ne peut pas le réécrire.") from e
     if not trouve:
-        raise allegement._impossible(poids, "le PDF", "Ce qui pèse n'est peut-être pas une image. Augmentez le poids maximum." if reduire
+        raise allegement._impossible(poids, "le PDF", "Ce qui pèse n'est pas une image, ou est une image que Fily ne touche pas (couleurs d'imprimerie, scan en noir et blanc). Augmentez le poids maximum." if reduire
                                      else "Autorisez la réduction des dimensions des images.")
     sortie = dossier / f"{source.stem}-allege.pdf"
     sortie.write_bytes(trouve[0])

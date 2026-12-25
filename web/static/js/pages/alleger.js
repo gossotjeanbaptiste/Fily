@@ -20,6 +20,9 @@ function demande(e, famille) {
   return JSON.stringify([e.poids, e.formats.filter((f) => (FORMATS[famille] || []).includes(f)), visuel && e.cote, famille !== "audio" && e.reduire]);
 }
 
+// Un MP4 sans image dépend aussi des formats de son : il est refait à chaque changement.
+const sonSeul = (i) => i.famille === "video" && i.job?.bilan.genre === "son";
+
 // Lignes du bilan : [tout va bien, texte]. Seul le serveur sait ce qu'il a fait.
 function bilanAllege(job) {
   const b = job.bilan, dim = ([l, h]) => `${l} × ${h}`, format = b.format.toUpperCase(), garde = b.format === b.format_avant ? ", comme l'original" : "";
@@ -65,6 +68,6 @@ formulaire.oninput = () => {
   try { voulu = exigences(); } catch (e) { erreur = e.message; }
   $("#erreur-exigences").textContent = erreur;
   clearTimeout(attenteExigences);
-  if (!erreur) attenteExigences = setTimeout(() => allegement.images.filter((i) => i.file instanceof Blob && !(i.famille && i.demande === demande(voulu, i.famille))).forEach(allegement.lancer), 700);   // frappe finie
+  if (!erreur) attenteExigences = setTimeout(() => allegement.images.filter((i) => i.file instanceof Blob && !(i.famille && !sonSeul(i) && i.demande === demande(voulu, i.famille))).forEach(allegement.lancer), 700);   // frappe finie
 };
 formulaire.onsubmit = (e) => e.preventDefault();
