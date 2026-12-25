@@ -12,7 +12,8 @@ def lire_csv(source):
     Une ligne plus longue que l'en-tête garde ses valeurs (colonne_N), une plus courte est complétée par des vides."""
     texte = conversion._decoder(source.read_bytes())
     try:
-        options = {"dialect": csv.Sniffer().sniff(texte[:8192], delimiters=",;\t|")}
+        # doublequote : le module y renonce s'il ne voit aucun "" au début, et couperait mal une cellule plus loin
+        options = {"dialect": csv.Sniffer().sniff(texte[:8192], delimiters=",;\t|"), "doublequote": True}
     except csv.Error:   # trop peu de lignes, ou lignes inégales : le séparateur le plus fréquent de l'en-tête
         options = {"delimiter": max(",;\t|", key=texte.split("\n", 1)[0].count)}
     f = io.StringIO(texte, newline="")   # newline="" : un retour à la ligne dans une cellule entre guillemets est gardé

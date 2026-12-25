@@ -1,6 +1,3 @@
-import threading
-import time
-import uuid
 from pathlib import Path
 
 from flask import jsonify, request
@@ -21,15 +18,5 @@ def couper_lancer():
         return jsonify(error="Demande illisible."), 400
     if not (0 <= debut and debut + 0.1 <= fin + 1e-6 and fin <= recu["duree"] + 1):   # faux aussi pour NaN
         return jsonify(error="Passage impossible : la fin doit venir après le début, dans la durée du fichier."), 400
-    nouveau = uuid.uuid4().hex
-    dossier = web.TRAVAIL / nouveau
-    dossier.mkdir()
-    source = dossier / recu["out"].name
-    web._relier(recu["out"], source)
-    ext = source.suffix[1:]
-    tache = {"status": "working", "progress": None, "name": f"{Path(recu['name']).stem}-coupe.{ext}", "page": "couper",
-             "source": recu["name"], "taille": recu["taille"], "cible": ext, "debut": time.time(),
-             "reglages": {"debut": debut, "fin": fin, "precis": precis}}
-    web.TACHES[nouveau] = tache
-    threading.Thread(target=routes._executer, args=(tache, source, ext, dossier), daemon=True).start()
-    return jsonify(id=nouveau)
+    ext = recu["out"].suffix[1:]
+    return routes._lancer_tache(recu, "couper", f"{Path(recu['name']).stem}-coupe.{ext}", ext, debut=debut, fin=fin, precis=precis)

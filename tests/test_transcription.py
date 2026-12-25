@@ -50,6 +50,15 @@ def test_video_avec_piste(film, tmp_path, vers, ext):
         source = sortie.replace(tmp_path / f"encore.{ext}")
 
 
+def test_langue_gardee_en_mov(film, tmp_path):
+    """Le MOV ne connaît pas « deu » : l'allemand s'y écrit « ger »."""
+    source = tmp_path / "film.mov"
+    subprocess.run([media.ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(film), "-c", "copy", str(source)], check=True)
+    for langue, code in (("de", "ger"), ("nl", "dut"), ("zh", "chi"), ("fr", "fra")):
+        sortie = transcription.creer_sous_titres(source, tmp_path, lambda p: None, LIGNES[:1], "video", langue)
+        assert [p["langue"] for p in media.pistes(media.ffmpeg_exe(), sortie) if p["genre"] == "sous_titre"] == [code]
+
+
 @pytest.mark.parametrize("ext", ["mp4", "mov"])
 def test_long_silence_ne_decale_rien(tmp_path, ext):
     """Après 35 min sans parole, ffmpeg seul remet le sous-titre suivant juste après le précédent."""

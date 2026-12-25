@@ -28,9 +28,9 @@ api("/api/jobs").then((liste) => {
   if (liste.length) { refresh(); majLiens(); }
 }).catch(() => {});
 
-// Fichiers pas encore envoyés : eux seuls sont perdus si l'onglet se ferme (le navigateur les tient encore).
+// Perdus si l'onglet se ferme : les fichiers pas encore envoyés (le navigateur les tient encore) et les textes corrigés à la main.
 addEventListener("beforeunload", (e) => {
-  if (items.some((i) => ["queued", "uploading"].includes(i.state)) || assets.some((a) => a.state === "queued") || ateliers.some((a) => a.images.some((i) => i.state === "attente"))) e.preventDefault();
+  if (ficheTexte.corrige || ficheSt.corrige || items.some((i) => ["queued", "uploading"].includes(i.state)) || assets.some((a) => a.state === "queued") || ateliers.some((a) => a.images.some((i) => i.state === "attente"))) e.preventDefault();
 });
 
 // Onglet fermé ou rechargé : les vidéos reçues pour lire leurs pistes ne seront pas reprises (la liste revient sans

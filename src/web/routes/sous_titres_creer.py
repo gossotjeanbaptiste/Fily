@@ -1,6 +1,3 @@
-import threading
-import time
-import uuid
 from pathlib import Path
 
 from flask import jsonify, request
@@ -34,14 +31,6 @@ def sous_titres_creer():
     lignes = [ligne for ligne in lignes if ligne["texte"].strip()]
     if not lignes:
         return jsonify(error="Il n'y a aucun sous-titre à enregistrer."), 400
-    nouveau = uuid.uuid4().hex
-    dossier = web.TRAVAIL / nouveau
-    dossier.mkdir()
-    source, nom = dossier / recu["out"].name, Path(recu["name"]).stem
-    web._relier(recu["out"], source)
-    tache = {"status": "working", "progress": None, "name": f"{nom}-sous-titres.mkv" if cible == "video" else f"{nom}.{cible}",
-             "page": "sous-titres", "source": recu["name"], "taille": recu["taille"], "cible": cible, "debut": time.time(),
-             "reglages": {"lignes": lignes, "cible": cible, "langue": langue}}
-    web.TACHES[nouveau] = tache
-    threading.Thread(target=routes._executer, args=(tache, source, cible, dossier), daemon=True).start()
-    return jsonify(id=nouveau)
+    nom = Path(recu["name"]).stem
+    return routes._lancer_tache(recu, "sous-titres", f"{nom}-sous-titres.mkv" if cible == "video" else f"{nom}.{cible}", cible,
+                                lignes=lignes, cible=cible, langue=langue)

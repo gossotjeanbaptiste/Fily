@@ -6,6 +6,7 @@ from .fichier_statique import fichier_statique  # noqa: E402,F401
 from .info import info  # noqa: E402,F401
 from .detecter import detecter  # noqa: E402,F401
 from ._executer import _executer  # noqa: E402,F401
+from ._lancer_tache import _lancer_tache  # noqa: E402,F401
 from ._preparer_unreal import _preparer_unreal  # noqa: E402,F401
 from .licences import licences  # noqa: E402,F401
 from ._lire_exigences import _lire_exigences  # noqa: E402,F401

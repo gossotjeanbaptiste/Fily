@@ -1,6 +1,4 @@
-import threading
-import time
-import uuid
+import json
 from pathlib import Path
 
 from flask import jsonify, request
@@ -23,15 +21,6 @@ def texte_creer():
         return jsonify(error="Demande illisible."), 400
     if not any(t.strip() for t in textes):
         return jsonify(error="Il n'y a aucun texte à enregistrer."), 400
-    nouveau = uuid.uuid4().hex
-    dossier = web.TRAVAIL / nouveau
-    dossier.mkdir()
-    source, copie, nom = dossier / "source.pdf", dossier / "lecture.json", Path(recu["name"]).stem
-    web._relier(recu["out"], source)
-    web._relier(lu["out"], copie)
-    tache = {"status": "working", "progress": None, "name": f"{nom}{'-texte' if cible == 'pdf' else ''}.{cible}", "page": "texte",
-             "source": recu["name"], "taille": recu["taille"], "cible": cible, "debut": time.time(),
-             "reglages": {"lu": copie, "textes": textes, "cible": cible, "titre": nom}}
-    web.TACHES[nouveau] = tache
-    threading.Thread(target=routes._executer, args=(tache, source, cible, dossier), daemon=True).start()
-    return jsonify(id=nouveau)
+    nom = Path(recu["name"]).stem
+    return routes._lancer_tache(recu, "texte", f"{nom}{'-texte' if cible == 'pdf' else ''}.{cible}", cible,
+                                pages=json.loads(lu["out"].read_text(encoding="utf-8")), textes=textes, cible=cible, titre=nom)
