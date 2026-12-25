@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.7.0] - 2026-12-25
+
 ### Ajouté
 - Page Détourer : déposez des images, Fily enlève leur fond tout seul et montre l'avant / après, dont la séparation se fait glisser sur l'image. Fond transparent en PNG, WEBP, AVIF, TIFF, GIF et ICO, blanc en JPG, BMP et PDF. Tout se fait sur le PC ; seul le modèle (IS-Net, 178 Mo) est récupéré sur Internet, à la première image.
 - Page Alléger : indiquez ce qu'un site demande (un poids maximum, les formats acceptés, un plus grand côté en pixels), et Fily trouve la meilleure qualité qui respecte tout parmi JPG, PNG, WEBP, AVIF et PDF, avec l'avant / après. Une image déjà conforme n'est pas touchée, et Fily le dit quand c'est impossible.
@@ -304,6 +306,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.7.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.7.0
 [1.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.6.0
 [1.5.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.5.0
 [1.4.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.4.0
