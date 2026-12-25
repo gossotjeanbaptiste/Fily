@@ -50,7 +50,7 @@ function atelier(nom, page) {
   async function suivre(it, id, debut) {
     it.jobId = id;
     try {
-      for (;;) {
+      while (it.jobId === id) {   // retirée ou relancée entre-temps : plus rien à demander
         const job = await api(`/api/job/${id}`);
         if (it.jobId !== id) return;
         if (job.status === "done") { prevenir(page.titre, job.name, debut); return terminer(it, job); }
