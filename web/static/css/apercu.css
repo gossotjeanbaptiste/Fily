@@ -1,0 +1,24 @@
+/* Aperçu d'une image sans son fond : vignette sur damier, et fenêtre avant / après. */
+.thumb button, .comparer { background: repeating-conic-gradient(#3A3F4D 0 25%, #20232D 0 50%) 0 0 / 16px 16px; }
+.thumb button.blanc, .comparer.blanc { background: #fff; }
+.thumb button { width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; cursor: zoom-in; }
+.thumb:has(button:focus-visible) { outline: 2px solid var(--acc); outline-offset: 2px; }
+.thumb:has(button:hover) { box-shadow: 0 0 0 2px var(--acc); }
+.apercu { width: fit-content; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); padding: 16px; color: var(--ink); background: #15171D;
+  border: 1px solid var(--line-2); border-radius: var(--r-lg); }
+.apercu::backdrop { background: rgba(5, 6, 9, .72); }
+.apercu-tete { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.apercu-tete h2 { flex: 1; min-width: 0; width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comparer { --part: 50%; position: relative; width: fit-content; margin: 0 auto; overflow: hidden; border-radius: var(--r); user-select: none; }
+.comparer img { display: block; max-width: calc(100vw - 66px); max-height: calc(100vh - 150px); }
+.comparer .avant { position: absolute; inset: 0; width: 100%; height: 100%; }
+.comparer .apres { clip-path: inset(0 0 0 var(--part)); }
+.comparer .avant { clip-path: inset(0 calc(100% - var(--part)) 0 0); }
+.comparer .trait { position: absolute; inset: 0 auto 0 var(--part); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); pointer-events: none; }
+.comparer .trait::after { content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 50%; font-size: 18px; font-weight: 700; color: #15171D; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.comparer input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; appearance: none; cursor: ew-resize; touch-action: none; }
+.comparer input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }   /* sans largeur : la séparation suit le pointeur au pixel */
+.comparer input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+.comparer:has(input:focus-visible) { outline: 2px solid var(--acc); outline-offset: 2px; }
+.apercu-pied { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; color: var(--mute); }

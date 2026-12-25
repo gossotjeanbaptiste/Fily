@@ -34,7 +34,7 @@ def convertir_image(source, sortie, cible, fond=False, progression=lambda fracti
             pass
     profil, date = images._profil_et_date(im)
     if fond:
-        im = images._enlever_fond(im, progression)
+        im = images._enlever_fond(im, progression, sortie.parent)
     im = images._adapter(im, cible)
     if cible == "ico" and im.size[0] != im.size[1]:
         # une icône est carrée : Pillow écarte toute taille plus grande que le petit côté (48x32 donnait 32x21) ;

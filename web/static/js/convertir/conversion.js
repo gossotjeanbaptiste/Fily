@@ -86,7 +86,10 @@ function done(it, job) {
     g.textContent = `−${Math.round((diff / it.file.size) * 100)} %`;
     meta.append(" ", g);
   }
-  if (job.fond) meta.append(", fond enlevé");
+  if (job.fond) {
+    meta.append(", fond enlevé");
+    montrerVignette(it, job.id || it.jobId, ["jpg", "bmp", "pdf"].includes(job.cible));
+  }
   stats.n++;
   stats.saved += Math.max(diff, 0);
   chiffre($("#stat-n"), String(stats.n));

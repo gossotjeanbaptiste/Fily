@@ -128,12 +128,14 @@ function remove(it) {
   oublier(it.jobId);
   oublier(it.recu);   // vidéo reçue pour lire ses pistes
   items.splice(items.indexOf(it), 1);
+  rendreVignette(it);
   it.el.remove();
   it.el.querySelector("img") && URL.revokeObjectURL(it.el.querySelector("img").src);
   refresh();
 }
 
 function reset(it) {
+  rendreVignette(it);
   oublier(it.jobId);   // autre format choisi : l'ancien résultat ne sert plus
   it.jobId = null;
   it.el.querySelector(".meta").textContent = [fmtSize(it.file.size), it.note, it.resume].filter(Boolean).join(", ");

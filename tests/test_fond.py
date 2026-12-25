@@ -126,3 +126,6 @@ def test_route_meme_format_seulement_sans_le_fond(modele, monkeypatch, tmp_path)
         time.sleep(0.05)
     assert tache["status"] == "done" and tache["name"] == "été-sans-fond.png" and tache["fond"] is True
     assert _pixels(io.BytesIO(client.get(f"/api/download/{jid}").data))[1][3] == 0
+    avant, apres = (_pixels(io.BytesIO(client.get(f"/api/apercu/{jid}/{vue}").data)) for vue in ("avant", "apres"))
+    assert avant[1][3] == 255 and apres[0][3] == 255 and apres[1][3] == 0
+    assert client.get(f"/api/apercu/{jid}/entree").status_code == client.get("/api/apercu/x/avant").status_code == 404

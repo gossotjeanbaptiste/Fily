@@ -40,7 +40,7 @@ const vm = require("vm"), fs = require("fs");
 const element = () => ({ parts: {}, options: [], querySelector(s) {
   return s === '[value=""]' ? this.options.find((o) => o.valeur === "") : (this.parts[s] ||= element()); },
   append(o) { this.options.push(o); }, style: {} });
-const ctx = { items: [], fmtSize: String, oublier() {}, refresh() {}, Option: class { constructor(texte, valeur) { Object.assign(this, { texte, valeur }); } } };
+const ctx = { items: [], fmtSize: String, oublier() {}, refresh() {}, rendreVignette() {}, Option: class { constructor(texte, valeur) { Object.assign(this, { texte, valeur }); } } };
 vm.createContext(ctx);
 for (const f of process.argv.slice(1)) vm.runInContext(fs.readFileSync(f, "utf8"), ctx);
 const ligne = (ext, cibles, state = "idle") => {
@@ -77,7 +77,7 @@ FOND = r"""
 const vm = require("vm"), fs = require("fs");
 const menu = { options: ["jpg", "webp"], value: "jpg", append(o) { this.options.push(o.valeur); },
   querySelector: () => ({ remove() { menu.options = menu.options.filter((o) => o !== "png"); } }) };
-const ctx = { communs: { image: "webp" }, fmtSize: String, refresh() {}, oublier() {},
+const ctx = { communs: { image: "webp" }, fmtSize: String, refresh() {}, oublier() {}, rendreVignette() {},
   Option: class { constructor(texte, valeur) { this.valeur = valeur; } } };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);

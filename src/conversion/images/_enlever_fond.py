@@ -11,10 +11,11 @@ COTE = 1024                 # taille d'image attendue par le modèle
 VERROU = threading.Lock()   # une image à la fois : un seul téléchargement du modèle, et 1,2 Go de mémoire et non 2,4
 
 
-def _enlever_fond(im, progression):
+def _enlever_fond(im, progression, dossier):
     """L'image en RGBA, fond transparent : IS-Net note chaque pixel de 0 (fond) à 1 (sujet).
     progression reçoit un nombre pendant la récupération du modèle, puis None pendant le détourage : la page s'en sert
-    pour dire ce qui se passe."""
+    pour dire ce qui se passe. dossier reçoit deux petites images pour l'aperçu, avant.apercu et apres.apercu (WEBP)
+    que tout navigateur affiche, même quand la photo est un HEIC ou un RAW."""
     im = images._adapter(im, "png").convert("RGBA")
     # shortcut: masque calculé en 1024 x 1024 puis agrandi, contours un peu doux sur une très grande photo ; un modèle plus fin si ça gêne
     vue = numpy.asarray(images._aplatir(im).resize((COTE, COTE), Image.Resampling.LANCZOS), numpy.float32)
@@ -31,5 +32,9 @@ def _enlever_fond(im, progression):
     if masque.max() < 0.5:
         raise conversion.ErreurConversion("Aucun sujet trouvé sur cette image : le fond n'a pas été enlevé.")
     masque = Image.fromarray((masque * 255).astype("uint8")).resize(im.size, Image.Resampling.BICUBIC)
+    avant = im.copy()
     im.putalpha(ImageChops.multiply(im.getchannel("A"), masque))   # ce qui était déjà transparent le reste
+    for nom, vue in ("avant", avant), ("apres", im.copy()):
+        vue.thumbnail((1600, 1600))
+        vue.save(dossier / f"{nom}.apercu", "WEBP", quality=85)
     return im
