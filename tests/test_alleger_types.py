@@ -238,6 +238,49 @@ def test_opendocument_garde_son_premier_fichier(tmp_path):
         assert premier.filename == "mimetype" and premier.compress_type == zipfile.ZIP_STORED and not premier.extra
 
 
+def test_excel_images_allegees_cellules_intactes(tmp_path):
+    import openpyxl
+    from openpyxl.drawing.image import Image as Dessin
+    classeur = openpyxl.Workbook()
+    classeur.active.append(["été", 12.5, "=B1*2"])
+    _photo().save(tmp_path / "a.png")
+    classeur.active.add_image(Dessin(str(tmp_path / "a.png")), "D4")
+    classeur.save(tmp_path / "c.xlsx")
+    sortie, bilan = _alleger(tmp_path / "c.xlsx", tmp_path, (tmp_path / "c.xlsx").stat().st_size // 5)
+    feuille = openpyxl.load_workbook(sortie).active
+    assert bilan["images"] == 1 and [c.value for c in feuille[1]][:3] == ["été", 12.5, "=B1*2"] and len(feuille._images) == 1
+
+
+@pytest.mark.parametrize("ext, images, texte", [("pptx", "ppt/media/", "ppt/slides/slide1.xml"), ("odp", "Pictures/", "content.xml"),
+                                                ("odt", "Pictures/", "content.xml"), ("ods", "Pictures/", "content.xml")])
+def test_document_seules_les_images_changent(tmp_path, ext, images, texte):
+    """Le JPEG et le PNG transparent sont refaits ; le texte, une image abîmée et une vidéo restent à l'octet près."""
+    jpg, png, logo = io.BytesIO(), io.BytesIO(), _photo(900)
+    _photo().save(jpg, "JPEG", quality=95)
+    logo.putalpha(Image.linear_gradient("L").resize(logo.size))
+    logo.save(png, "PNG")
+    contenu = {texte: "<a>Diapo n° 1, été</a>".encode() * 50, f"{images}a.jpg": jpg.getvalue(), f"{images}b.png": png.getvalue(),
+               f"{images}abimee.jpg": b"\xff\xd8" + b"z" * 20_000, f"{images}film.mp4": bytes(range(256)) * 100}
+    with zipfile.ZipFile(tmp_path / f"d.{ext}", "w") as z:
+        for nom, octets in contenu.items():
+            z.writestr(nom, octets)
+    sortie, bilan = _alleger(tmp_path / f"d.{ext}", tmp_path, (tmp_path / f"d.{ext}").stat().st_size // 4)
+    with zipfile.ZipFile(sortie) as z:
+        assert bilan["images"] == 2 and z.namelist() == list(contenu)
+        assert [n for n in contenu if z.read(n) != contenu[n]] == [f"{images}a.jpg", f"{images}b.png"]
+        with Image.open(z.open(f"{images}a.jpg")) as a, Image.open(z.open(f"{images}b.png")) as b:
+            assert (a.format, b.format) == ("JPEG", "PNG") and b.convert("RGBA").getchannel("A").getextrema()[0] < 20   # encore transparent
+
+
+@pytest.mark.parametrize("ext, signature", [("docx", "_xmlsignatures/sig1.xml"), ("odt", "META-INF/documentsignatures.xml")])
+def test_document_signe_refuse(tmp_path, ext, signature):
+    with zipfile.ZipFile(tmp_path / f"d.{ext}", "w") as z:
+        z.writestr("a.xml", "a" * 50_000)
+        z.writestr(signature, "<s/>")
+    with pytest.raises(conversion.ErreurConversion, match="signé"):
+        _alleger(tmp_path / f"d.{ext}", tmp_path, 10_000)
+
+
 def test_stl_texte_devient_binaire(tmp_path):
     import trimesh
     boule = trimesh.creation.icosphere(subdivisions=3)
