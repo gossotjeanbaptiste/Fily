@@ -6,4 +6,5 @@ DISQUE_PLEIN = "Le disque est plein : libérez de la place, puis recommencez."
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par conversion.nom
 from .erreur import ErreurConversion  # noqa: E402,F401
 from ._decoder import _decoder  # noqa: E402,F401
+from ._recuperer_modele import _recuperer_modele  # noqa: E402,F401
 from .convertir import convertir  # noqa: E402,F401

@@ -151,6 +151,11 @@ def main():
             sortie, resultat = attendre(json.loads(demander("/api/texte/lire", json.dumps({"id": recu["id"], "langue": langues[0]["code"]}).encode())))
             rates += not sortie
             print("ok   " if sortie else "RATÉ ", "page Texte", "" if sortie else f": {resultat}", flush=True)
+        # une seconde de silence : whisper démarre, charge son modèle (190 Mo, téléchargé pendant l'essai) et n'entend rien
+        recu = convertir("son.wav", {f[0]: f[1] for f in fichiers()}["son.wav"], "", "/api/couper/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/sous-titres/ecouter", json.dumps({"id": recu["id"], "langue": "fr", "modele": "rapide"}).encode())))
+        rates += not sortie
+        print("ok   " if sortie else "RATÉ ", "page Sous-titres", "" if sortie else f": {resultat}", flush=True)
         demander("/api/quit", b"")
         fily.wait(30)
     finally:

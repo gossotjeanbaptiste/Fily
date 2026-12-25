@@ -38,6 +38,12 @@ a = Analysis(
     noarchive=False,
 )
 a.binaries = [b for b in a.binaries if "opencv_videoio_ffmpeg" not in b[0]]   # vidéos d'OpenCV, inutiles : 41 Mo
+# page Sous-titres (python installeur/recuperer_whisper.py), rangée à part : une partie facultative de l'installeur. Ajoutée après
+# l'analyse, sinon PyInstaller recopie ses DLL à côté des autres
+whisper = list((RACINE / "outils" / "whisper").glob("*"))
+if not whisper:
+    raise SystemExit("outils/whisper est vide : lancez d'abord python installeur/recuperer_whisper.py")
+a.datas += [(f"whisper/{p.name}", str(p), "DATA") for p in whisper]
 pyz = PYZ(a.pure)
 exe = EXE(
     pyz, a.scripts, [],

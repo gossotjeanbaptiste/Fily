@@ -1,4 +1,4 @@
-// Création d'un fichier (pages PDF, Texte, Couper et Identifier) : la demande part, son avancement s'affiche dans un bloc, puis le lien
+// Création d'un fichier (pages PDF, Texte, Couper, Sous-titres et Identifier) : la demande part, son avancement s'affiche dans un bloc, puis le lien
 // pour le télécharger. Une seule à la fois par page : la suivante remplace la précédente.
 // fini(id) : appelé à la place du lien, quand le résultat s'affiche dans la page ; vider() l'oublie.
 function creation(bloc, titre, { verbe = "Création", fini } = {}) {

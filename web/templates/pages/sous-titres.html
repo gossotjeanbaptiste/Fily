@@ -1,0 +1,38 @@
+<main class="layout seule" data-page="sous-titres" hidden>
+  <section class="work" aria-labelledby="titre-st">
+    <h1 id="titre-st">Créer des sous-titres</h1>
+    <p class="lead">Fily écoute une vidéo ou un son et écrit ce qui est dit. Vous relisez, puis vous créez le fichier. La voix ne quitte pas votre ordinateur.</p>
+
+    <label class="drop" id="drop-st">
+      <input type="file" id="picker-st" accept="video/*,audio/*,.mkv,.flac" hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 12h4M14 12h3M7 15.5h7"/></svg></span>
+      <span class="drop-text"><b>Glissez une vidéo ou un son ici</b><span>ou cliquez pour parcourir.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+
+    <form class="panel options-st" id="options-st" hidden>
+      <p><b id="nom-st"></b><span id="note-st" role="status"></span></p>
+      <div class="champ"><label for="langue-st">Langue parlée</label><select id="langue-st"><option value="auto">Détecter</option><option value="fr">Français</option><option value="en">Anglais</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="it">Italien</option><option value="pt">Portugais</option><option value="nl">Néerlandais</option><option value="pl">Polonais</option><option value="ru">Russe</option><option value="uk">Ukrainien</option><option value="tr">Turc</option><option value="ar">Arabe</option><option value="zh">Chinois</option><option value="ja">Japonais</option><option value="ko">Coréen</option></select></div>
+      <fieldset>
+        <legend>Écoute</legend>
+        <label><input type="radio" name="modele-st" value="rapide" checked><span><b>Rapide</b><span>Bon résultat, souvent plus court que l'enregistrement</span><span class="a-telecharger">190 Mo, téléchargé une seule fois</span></span></label>
+        <label><input type="radio" name="modele-st" value="precis"><span><b>Précis</b><span>Pour un son difficile, environ cinq fois plus long</span><span class="a-telecharger">570 Mo, téléchargé une seule fois</span></span></label>
+      </fieldset>
+      <button class="btn primary" type="submit" disabled>Créer les sous-titres</button>
+    </form>
+    <div class="panel creation" id="ecoute-st" hidden></div>
+
+    <div id="travail-st" hidden>
+      <div class="panel relecture">
+        <h2>Relire et corriger</h2>
+        <p>Vérifiez les noms propres et les chiffres. Videz une ligne pour la retirer.</p>
+        <ol id="lignes-st"></ol>
+      </div>
+      <form class="panel creer cote" id="creer-st">
+        <div class="champ"><label for="format-st">Format</label><select id="format-st"><option value="srt">Fichier SRT</option><option value="vtt">Fichier VTT (web)</option><option value="txt">Texte simple (.txt)</option><option value="video">Vidéo avec sous-titres activables</option></select></div>
+        <button class="btn primary" type="submit">Créer le fichier</button>
+      </form>
+      <div class="panel creation" id="creation-st" hidden></div>
+    </div>
+  </section>
+</main>

@@ -58,6 +58,28 @@
  },
  {
   "groupe": "Programmes à part",
+  "nom": "whisper.cpp",
+  "version": "1.9.2",
+  "licence": "MIT",
+  "role": "Page Sous-titres",
+  "projet": "https://github.com/ggml-org/whisper.cpp",
+  "fichiers": [
+   "programmes/whisper.cpp-LICENSE.txt"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
+  "nom": "Whisper (small et large-v3-turbo)",
+  "version": "",
+  "licence": "MIT",
+  "role": "Modèles qui écoutent la voix, téléchargés au premier usage",
+  "projet": "https://github.com/openai/whisper",
+  "fichiers": [
+   "programmes/whisper-LICENSE.txt"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
   "nom": "CUE4Parse",
   "version": "",
   "licence": "Apache-2.0",
