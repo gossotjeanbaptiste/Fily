@@ -50,6 +50,18 @@ def test_video_avec_piste(film, tmp_path, vers, ext):
         source = sortie.replace(tmp_path / f"encore.{ext}")
 
 
+@pytest.mark.parametrize("ext", ["mp4", "mov"])
+def test_long_silence_ne_decale_rien(tmp_path, ext):
+    """Après 35 min sans parole, ffmpeg seul remet le sous-titre suivant juste après le précédent."""
+    source = tmp_path / f"long.{ext}"
+    subprocess.run([media.ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=s=16x16:r=1:d=9100", "-c:v", "mpeg4", str(source)], check=True)
+    lignes = [{"debut": d, "fin": d + 1, "texte": f"à {d}"} for d in (2400, 9000, 9010)]
+    sortie = transcription.creer_sous_titres(source, tmp_path, lambda p: None, lignes, "video", "fr")
+    relu = subprocess.run([media.ffmpeg_exe(), "-loglevel", "error", "-i", str(sortie), "-map", "0:s", "-f", "srt", "-"], capture_output=True, text=True, encoding="utf-8").stdout
+    assert [t for bloc in relu.split("\n\n") if "à " in bloc for t in bloc.splitlines() if "-->" in t] == [
+        "00:40:00,000 --> 00:40:01,000", "02:30:00,000 --> 02:30:01,000", "02:30:10,000 --> 02:30:11,000"]
+
+
 def _faux_whisper(monkeypatch, corps):
     """Remplace whisper-cli.exe par un script Python."""
     vrai = subprocess.Popen

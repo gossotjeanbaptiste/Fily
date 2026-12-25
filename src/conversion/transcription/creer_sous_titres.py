@@ -15,7 +15,16 @@ def creer_sous_titres(source, dossier, progression, lignes, cible, langue):
         raise conversion.ErreurConversion("ffmpeg est introuvable : impossible de créer cette vidéo.")
     ext = formats.extension(source.name)
     ext = ext if ext in transcription.AVEC_PISTE else "mkv"
-    (dossier / "ajout.srt").write_text(transcription._ecrire(lignes, "srt"), encoding="utf-8")
+    # ffmpeg perd le compte après 35 min sans sous-titre dans un MP4 ou un MOV, et décale tous les suivants : un sous-titre
+    # invisible (espace sans largeur) coupe les longs silences
+    reperes, fin = [], 0
+    for ligne in lignes:
+        while ligne["debut"] - fin > 1800:
+            fin += 1800
+            reperes.append({"debut": fin - 0.01, "fin": fin, "texte": "\u200b"})
+        reperes.append(ligne)
+        fin = max(fin, ligne["fin"])
+    (dossier / "ajout.srt").write_text(transcription._ecrire(reperes, "srt"), encoding="utf-8")
     entete = media._entete(exe, source)
     rang = sum(p["genre"] == "sous_titre" for p in media.pistes(exe, source, entete))   # la nouvelle se range après celles d'origine
     sortie = dossier / f"resultat.{ext}"
