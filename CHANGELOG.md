@@ -5,8 +5,13 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.8.0] - 2026-12-25
+
 ### Ajouté
 - Page Alléger : elle accepte aussi les vidéos (MP4, WEBM, MOV, MKV), les sons (MP3, M4A, OGG), les PDF, les documents Word, PowerPoint, Excel et OpenDocument, et les STL. Le débit d'une vidéo ou d'un son est calculé pour tenir dans le poids ; dans un document, seules les images sont recompressées, le texte ne change pas. Changer une exigence ne refait que les fichiers qu'elle concerne.
+
+### Modifié
+- Page Alléger : le fichier obtenu finit par « -allege » au lieu de « -allegee ».
 
 ## [1.7.0] - 2026-12-25
 
@@ -309,6 +314,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.8.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.8.0
 [1.7.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.7.0
 [1.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.6.0
 [1.5.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.5.0
