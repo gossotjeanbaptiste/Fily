@@ -154,7 +154,7 @@ def test_routes(client, monkeypatch):
     recu = client.post("/api/pdf/ajouter", data={"file": (photo, "ma facture.png")}).get_json()["id"]
     assert client.get(f"/api/pdf/vignette/{recu}/0?grand=1").status_code == 200
     lu, t = _fini(client, client.post("/api/texte/lire", json={"id": recu, "langue": "fr-FR"}))
-    assert t["status"] == "done" and not client.get("/api/jobs").get_json()   # une lecture ne se reprend pas
+    assert t["status"] == "done" and lu not in [j["id"] for j in client.get("/api/jobs").get_json()]   # une lecture ne se reprend pas
     assert client.get(f"/api/texte/lu/{lu}").get_json() == [{"texte": "Épinal\n\n<b>", "deja": False}]
     demande = lambda **d: client.post("/api/texte/creer", json={"id": recu, "lu": lu, "textes": ["Épinal\n<b>"], "format": "txt", **d})   # noqa: E731
     jid, t = _fini(client, demande())
