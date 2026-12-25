@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Page Identifier : une photo coupée ou abîmée donne un message clair au lieu d'une erreur interne.
+
 ## [1.9.0] - 2026-12-25
 
 ### Ajouté

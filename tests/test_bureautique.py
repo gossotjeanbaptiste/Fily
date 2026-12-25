@@ -144,7 +144,7 @@ def test_reconnus_et_dans_la_famille(contenu, ext):
     assert detection.detecter(contenu, contenu, "sans_nom") == ext and formats.famille(ext) == "bureautique"
 
 
-# Le vrai LibreOffice, s'il est installé (absent de la CI). Il fabrique d'abord les documents, de deux pages chacun.
+# Le vrai LibreOffice, s'il est installé (il l'est sur GitHub). Il fabrique d'abord les documents, de deux pages chacun.
 TEXTE = ('<html><body><h1>Rapport</h1><p>Réunion du <b>11 décembre</b>.</p>'
          '<p style="page-break-before: always">Annexe</p></body></html>')
 DIAPOS = ('<?xml version="1.0" encoding="UTF-8"?><office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"'

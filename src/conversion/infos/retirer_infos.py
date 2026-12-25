@@ -1,5 +1,3 @@
-from PIL import UnidentifiedImageError
-
 import conversion
 import formats
 from conversion import infos
@@ -22,11 +20,11 @@ def retirer_infos(source, dossier, progression, garder):
             sortie.write_bytes(infos._jpeg_sans(octets, neuf)[0] if ext in ("jpg", "jpeg") else
                                {"png": infos._png_sans, "webp": infos._webp_sans}.get(ext, infos._heif_sans)(octets, neuf))
         reste = {i["cle"] for i in infos.lire_infos(sortie)[0]} - set(garder)
-    except UnidentifiedImageError as e:   # une OSError, mais pas un souci de disque
-        raise conversion.ErreurConversion("Ce fichier est abîmé : Fily ne peut pas en faire une copie sûre.") from e
-    except (conversion.ErreurConversion, MemoryError, OSError):
+    except (conversion.ErreurConversion, MemoryError):
         raise
     except Exception as e:
+        if isinstance(e, OSError) and e.errno:   # souci de disque, voir lire_infos
+            raise
         raise conversion.ErreurConversion("Ce fichier est abîmé : Fily ne peut pas en faire une copie sûre.") from e
     if reste:
         sortie.unlink()
