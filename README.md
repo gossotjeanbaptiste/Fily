@@ -146,7 +146,14 @@ le temps de récupérer le modèle (178 Mo) ; ensuite tout se fait hors ligne, e
 
 Indiquez ce qu'un site demande : un poids maximum, les formats acceptés et, au besoin, un plus grand côté en pixels.
 Fily choisit le format et la meilleure qualité qui respectent tout, et ne réduit les dimensions que si la qualité
-devenait trop basse. Une image déjà conforme est laissée telle quelle. Les animations ne sont pas allégées.
+devenait trop basse. Un fichier déjà conforme est laissé tel quel.
+
+- **Images, vidéos et sons** : dans un des formats cochés. Une vidéo est encodée deux fois, pour viser le poids juste.
+- **PDF, Word, PowerPoint, Excel, OpenDocument** : ils gardent leur format et leur texte, seules leurs images sont
+  recompressées. Un document signé est refusé, l'alléger annulerait sa signature.
+- **STL** : écrit en texte, il devient binaire, avec les mêmes triangles.
+
+Les images animées, les textes, les e-mails, les anciens formats Office et les autres modèles 3D ne sont pas allégés.
 
 ### Identifier
 

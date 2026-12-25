@@ -124,7 +124,7 @@ def _envoyer(client, contenu, nom="été.png", **exigences):
 
 def test_par_le_serveur(client, tmp_path):
     contenu = _photo(tmp_path / "p.png").read_bytes()
-    for poids, nom in (50_000, "été-allegee.jpg"), (10_000_000, "été.png"):
+    for poids, nom in (50_000, "été-allege.jpg"), (10_000_000, "été.png"):
         jid = _envoyer(client, contenu, poids=poids, formats=["jpg", "png"], cote=None).json["id"]
         fin = time.time() + 60
         while (tache := client.get(f"/api/job/{jid}").json)["status"] == "working" and time.time() < fin:
@@ -142,8 +142,8 @@ def test_exigences_invalides(client, change):
     assert r.status_code == 400 and "Exigences" in r.json["error"]
 
 
-def test_exigences_illisibles_ou_pas_une_image(client):
+def test_exigences_illisibles_ou_texte(client):
     for texte in ("[", "[]", "null", "3"):
         assert client.post("/api/convert", data={"file": (io.BytesIO(b"x"), "a.png"), "exigences": texte}).status_code == 400
     r = _envoyer(client, b"bonjour", "note.txt", poids=1000, formats=["jpg"])
-    assert r.status_code == 422 and "allégée" in r.json["error"]
+    assert r.status_code == 422 and "texte" in r.json["error"]

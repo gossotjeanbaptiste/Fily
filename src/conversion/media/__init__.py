@@ -77,5 +77,7 @@ from ._possible import _possible  # noqa: E402,F401
 from ._defaut import _defaut  # noqa: E402,F401
 from ._carte import _carte  # noqa: E402,F401
 from ._essais import _essais  # noqa: E402,F401
+from ._lancer import _lancer  # noqa: E402,F401
+from ._echec import _echec  # noqa: E402,F401
 from .codecs_carte import codecs_carte  # noqa: E402,F401
 from .convertir_media import convertir_media  # noqa: E402,F401

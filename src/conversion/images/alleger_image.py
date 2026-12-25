@@ -5,9 +5,7 @@ from PIL import Image
 
 import conversion
 import formats
-from conversion import images
-
-PREFERES = ["jpg", "webp", "avif", "png", "pdf"]   # à qualité égale : le mieux accepté d'abord, le PDF en dernier recours
+from conversion import allegement, images
 
 
 def alleger_image(source, dossier, progression, poids, acceptes, cote=None, reduire=True):
@@ -16,7 +14,8 @@ def alleger_image(source, dossier, progression, poids, acceptes, cote=None, redu
     reduire : droit de baisser les dimensions quand la qualité deviendrait trop basse."""
     im, animee = images._charger(source)
     ext = formats.SYNONYMES.get(formats.extension(source.name), formats.extension(source.name))
-    bilan = {"format": ext, "format_avant": ext, "avant": im.size, "apres": im.size, "qualite": None, "intacte": True, "blanc": False}
+    bilan = {"format": ext, "format_avant": ext, "avant": im.size, "apres": im.size, "qualite": None, "intacte": True, "blanc": False,
+             "genre": "image", "apercu": True}
     if ext in acceptes and source.stat().st_size <= poids and max(im.size) <= (cote or max(im.size)):
         images._poser_apercus(dossier, im, im)
         return source, bilan
@@ -40,7 +39,7 @@ def alleger_image(source, dossier, progression, poids, acceptes, cote=None, redu
     def estimer(cible, qualite):
         return len(encoder(cible, qualite, echantillon) or b"") * surface or float("inf")   # trop grande pour ce format
 
-    choix = sorted(acceptes, key=lambda f: (f != ext, PREFERES.index(f)))   # le format d'origine d'abord
+    choix = sorted(acceptes, key=lambda f: (f != ext, allegement.ACCEPTES["image"].index(f)))   # le format d'origine d'abord
     garde_transparence = [f for f in choix if f in ("webp", "avif", "png")] if transparente else choix
     trouve = None
     for groupe in filter(None, (garde_transparence, [f for f in choix if f not in garde_transparence])):   # fond blanc : en dernier
@@ -48,11 +47,10 @@ def alleger_image(source, dossier, progression, poids, acceptes, cote=None, redu
         if trouve:
             break
     if not trouve:
-        limite = f"{poids / 1e6:.3g} Mo".replace(".", ",") if poids >= 1e6 else f"{poids / 1e3:.3g} Ko".replace(".", ",")
         conseil = "Augmentez le poids maximum." if reduire else "Autorisez la réduction des dimensions, ou acceptez un format plus léger."
-        raise conversion.ErreurConversion(f"Impossible de descendre sous {limite} sans trop abîmer l'image. {conseil}")
+        raise allegement._impossible(poids, "l'image", conseil)
     cible, qualite, octets = trouve
-    sortie = dossier / f"{source.stem}-allegee.{cible}"
+    sortie = dossier / f"{source.stem}-allege.{cible}"
     sortie.write_bytes(octets)
     if cible == "pdf":   # un PDF contient ce même JPEG : c'est lui qu'on relit pour l'aperçu et les dimensions
         import pypdfium2

@@ -7,7 +7,7 @@
 .voir[aria-pressed="true"] { background: var(--raise); }
 .voir > span:last-child { display: grid; min-width: 0; }
 .voir .label { font-size: 13px; font-weight: 400; color: var(--mute); }
-.row.detour-ligne { --fam: var(--image); }
+.row.detour-ligne:not([data-family]) { --fam: var(--image); }
 .detour-ligne .thumb:has(img), .comparer { background: repeating-conic-gradient(#3A3F4D 0 25%, #20232D 0 50%) 0 0 / 16px 16px; }
 .detour-ligne .thumb.blanc:has(img), .comparer.blanc { background: #fff; }
 .detours-pied, .detour-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }

@@ -1,6 +1,6 @@
 import detection
 import formats
-from conversion import bureautique
+from conversion import allegement, bureautique
 
 
 def _decrire(ext, nom):
@@ -24,4 +24,5 @@ def _decrire(ext, nom):
     if not libreoffice:
         notes["docx"] = {"pdf": "PDF sans la mise en page : installez LibreOffice pour la garder"}
     return {"ext": ext, "family": formats.famille(ext) if ext else None, "targets": cibles, "declared": declare,
-            "mismatch": mauvaise, "error": erreur, "notes": notes.get(ext)}
+            "mismatch": mauvaise, "error": erreur, "notes": notes.get(ext),
+            "refus_alleger": allegement.refus(ext) if ext and formats.famille(ext) else erreur}
