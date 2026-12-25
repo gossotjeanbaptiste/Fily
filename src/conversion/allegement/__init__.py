@@ -6,7 +6,7 @@ import formats
 ACCEPTES = {"image": [f for f in ("jpg", "webp", "avif", "png", "pdf") if f in formats.SORTIES["image"]],
             "video": ["mp4", "webm", "mov", "mkv"], "audio": ["mp3", "m4a", "ogg"]}
 OFFICE = {"docx", "pptx", "xlsx", "xlsm", "odt", "ods", "odp"}   # des ZIP, dont les images se recompressent
-TEXTES = {"csv", "tsv", "json", "md", "txt", "html"}
+TEXTES = {"csv", "tsv", "json", "yaml", "toml", "xml", "md", "txt", "html", "srt", "vtt", "ass", "ssa"}
 # images rangées dans un document, du moins au plus abîmé : (plus grand côté en pixels, qualité JPEG)
 NIVEAUX = [(3000, 88), (2400, 82), (2000, 75), (1600, 68), (1200, 60), (900, 50), (640, 42)]
 # bits par pixel d'une vidéo en deux passes : correct, et le minimum avant que l'image ne se défasse

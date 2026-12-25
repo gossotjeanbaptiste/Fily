@@ -13,6 +13,9 @@ cryptography>=42       # PDF protégés par un mot de passe (utilisé par pypdf,
 resvg-py>=0.5          # SVG en entrée
 imagecodecs>=2024.1    # JPEG XL en entrée (libjxl)
 rawpy>=0.27            # photos RAW en entrée (LibRaw)
+pyyaml>=6.0            # YAML en entrée
+py7zr>=1.1 ; python_version < "3.15"     # archives 7Z en entrée
+py7zr==0.11.3 ; python_version >= "3.15"  # versions récentes : dépendances à compiler, pas encore prêtes pour Python 3.15
 xlrd>=2.0              # anciens classeurs Excel (.xls)
 olefile>=0.46          # e-mails Outlook (.msg)
 trimesh>=4.0           # modèles 3D

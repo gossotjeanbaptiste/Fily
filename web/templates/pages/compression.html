@@ -103,7 +103,7 @@
         <li><span class="fmts"><span class="chip">PDF</span></span><span class="jauge" role="img" style="--n: 2" aria-label="Compression : variable"></span><span class="perte sans">mise en page figée</span>
           <p>S'affiche pareil partout, prêt à imprimer. <span class="cout">En échange : son poids dépend surtout des images, et il se modifie mal.</span></p></li>
       </ul>
-      <p class="compr-note">En entrée, Fily lit aussi les tableaux TSV, XLSM (sans les macros), XLS et ODS. Avec LibreOffice installé, un classeur devient aussi un PDF, et un Word garde ses images, ses couleurs et ses colonnes en PDF. Sans lui, le PDF d'un Word n'en reprend que le texte et les tableaux.</p>
+      <p class="compr-note">En entrée, Fily lit aussi les tableaux TSV, XLSM (sans les macros), XLS et ODS, les fichiers YAML, TOML et XML, et les livres EPUB (leur texte, sans les images). En JSON, tout le contenu d'un YAML, d'un TOML ou d'un XML est gardé ; en CSV ou en XLSX, il faut que le fichier contienne une liste. Avec LibreOffice installé, un classeur devient aussi un PDF, et un Word garde ses images, ses couleurs et ses colonnes en PDF. Sans lui, le PDF d'un Word n'en reprend que le texte et les tableaux.</p>
     </section>
 
     <section class="panel compr-famille" style="--fam: var(--pdf)" aria-labelledby="compr-pdf">

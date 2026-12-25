@@ -121,7 +121,7 @@ def test_garde_fous_du_serveur():
     r = _poster(client, b"nom;prix\nCafe;3\nThe;2\n", "faux.png", "xlsx")       # « .png » qui est un CSV
     assert r.status_code == 200 and _attendre(client, r.json["id"])["status"] == "done"
     r = _poster(client, b"PK\x05\x06" + b"\x00" * 18, "archive.zip", "pdf")     # format reconnu mais non pris en charge
-    assert r.status_code == 422 and "archive ZIP" in r.json["error"]
+    assert r.status_code == 422 and "est un ZIP" in r.json["error"]
     r = _poster(client, png.getvalue(), "IMG_2041", "jpg")                      # sans extension : détecté PNG
     t = _attendre(client, r.json["id"])
     assert t["status"] == "done" and t["name"] == "IMG_2041.jpg"

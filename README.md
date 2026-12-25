@@ -70,13 +70,15 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS, SVG, PSD, JXL, RAW (DNG, CR2, CR3, NEF, ARW) | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
 | Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA                     | MP3, WAV, FLAC, OGG, M4A                       |
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
-| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS                         | CSV, JSON, XLSX, et PDF pour un classeur (avec LibreOffice) |
-| Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
+| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS, YAML, TOML, XML        | CSV, JSON, XLSX, et PDF pour un classeur (avec LibreOffice) |
+| Documents | Word, HTML, Markdown, texte brut, EPUB (sans ses images)     | Word, PDF, HTML (avec son style), Markdown, texte brut |
 | E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
 | Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page), et Word récent pour DOC, ODT et RTF |
 | 3D        | STL, 3MF, OBJ, PLY, GLB, OFF                                 | STL, 3MF, OBJ, GLB, PLY                        |
 | Impression 3D | BGCODE (Prusa)                                           | GCODE, PNG (image d'aperçu)                    |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
+| Sous-titres | SRT, VTT, ASS, SSA                                         | SRT, VTT, ASS                                  |
+| Archives  | ZIP, 7Z, TAR, TAR.GZ                                         | ZIP, TAR.GZ                                    |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
 Jusqu'à **8 Go par fichier**. La limite se désactive dans les **Paramètres** (roue dentée en haut à droite), qui

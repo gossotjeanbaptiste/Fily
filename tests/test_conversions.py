@@ -18,7 +18,8 @@ from conversion import bureautique, convertir, media
 from detection import detecter_fichier
 
 FAMILLES = ("image", "audio", "video", "data", "document")
-SANS_ECHANTILLON = {"cr2", "cr3", "nef", "arw"}   # RAW d'appareils : impossibles à fabriquer (vraies photos : test_raw)
+SANS_ECHANTILLON = {"cr2", "cr3", "nef", "arw",   # RAW d'appareils : impossibles à fabriquer (vraies photos : test_raw)
+                    "yaml", "yml", "toml", "xml", "epub"}   # essayés à part (test_formats_en_plus)
 ENTREES = {fam: sorted(e for e in formats.catalogue()[fam]["in"] if e not in SANS_ECHANTILLON) for fam in FAMILLES}
 PAIRES = [(fam, e, c) for fam in FAMILLES for e in ENTREES[fam] for c in formats.cibles(e) if c not in formats.PAR_LIBREOFFICE.get(e, [])]
 LIGNES = [{"ville": "Nancy", "habitants": "104000"}, {"ville": "Metz", "habitants": "118000"}, {"ville": "Épinal", "habitants": "32000"}]
