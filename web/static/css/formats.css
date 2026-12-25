@@ -1,7 +1,7 @@
 /* Page Formats (« Quel format choisir ? »). */
 /* Page « Quel format choisir ? » : avec ou sans perte, l'essentiel, puis chaque famille rangée du plus léger au plus lourd */
 .vers-guide { display: inline-block; margin: -6px 0 14px; font-size: 13px; color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
-.layout[data-page="compression"] .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.layout[data-page="compression"] .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .layout[data-page="compression"] .work > :not(.compr-famille) { grid-column: 1 / -1; }
 @media (max-width: 1080px) { .layout[data-page="compression"] .work { grid-template-columns: minmax(0, 1fr); } }
 .layout[data-page="compression"] .lead { margin-bottom: 8px; }
@@ -14,10 +14,11 @@
 .compr-bref { padding: 20px 22px; }
 .compr-bref ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--mute); }
 .compr-bref b { color: var(--ink); }
-.compr-famille { padding: 18px 22px 20px; }
+.compr-famille { display: flex; flex-direction: column; padding: 18px 22px 20px; }   /* cartes de même hauteur : la note reste en bas */
 .compr-famille h2 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin-bottom: 8px; }
 .compr-famille h2 i { width: 9px; height: 9px; border-radius: 2px; background: var(--fam); }
-.compr-famille .compr-note { margin-top: 12px; }
+.compr-liste + .compr-note { margin-top: auto; }
+.compr-famille .compr-liste { margin-bottom: 12px; }
 .compr-intro { color: var(--mute); font-size: 13px; margin: -2px 0 6px; }
 .compr-liste { list-style: none; margin: 0; padding: 0; }
 .compr-liste li { display: grid; grid-template-columns: 112px 92px minmax(0, 1fr); grid-template-areas: "fmt jauge texte" "perte perte texte";

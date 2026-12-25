@@ -24,6 +24,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 - CSV : une cellule avec des guillemets doublés loin dans le fichier n'est plus coupée en deux colonnes.
 - JSON, YAML, TOML et XML vers CSV ou XLSX : un objet dont la seule liste est vide, ou ne contient que des valeurs, donne une ligne au lieu d'un tableau vide ou d'un refus.
 - Enlever le fond : deux images lancées ensemble à la première utilisation ne se gênent plus pendant le téléchargement du modèle.
+- Page Unreal : la liste des versions ne passe plus sur le champ du fichier .usmap.
+- Page Formats : deux cartes côte à côte ont la même hauteur.
 
 ## [1.8.0] - 2026-12-25
 
