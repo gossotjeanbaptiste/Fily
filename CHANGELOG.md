@@ -5,6 +5,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Page PDF : déposez des PDF et des images, toutes leurs pages arrivent dans une grille. Glissez-les pour les réordonner, tournez-les, retirez-les ou ne gardez que certaines, puis créez un seul PDF ou un PDF par page. Fily ouvre un PDF protégé avec son mot de passe, et peut en mettre un au nouveau. Rien du contenu des pages retirées ne reste dans le fichier créé.
+
+### Corrigé
+- Deux PDF convertis en même temps ne risquent plus de fermer Fily.
+
 ## [1.8.0] - 2026-12-25
 
 ### Ajouté

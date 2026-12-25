@@ -1,5 +1,4 @@
 import json
-import os
 import shutil
 import threading
 import time
@@ -39,10 +38,7 @@ def convertir():
     dossier.mkdir()
     entree = dossier / "entree"
     if deja_la:
-        try:
-            os.link(deja_la, entree)   # même fichier sous un second nom : instantané, sans place en plus
-        except OSError:
-            shutil.copyfile(deja_la, entree)
+        web._relier(deja_la, entree)
     else:
         web._poser(f, entree)
     info = web._decrire(detection.detecter_fichier(entree, nom), nom)

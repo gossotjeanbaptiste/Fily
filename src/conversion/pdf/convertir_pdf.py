@@ -11,7 +11,7 @@ def convertir_pdf(source, sortie, cible, progression):
             return pdf._pages_en_images(doc, sortie, cible, progression)
         textes = pdf._texte_des_pages(doc, progression)
     finally:
-        doc.close()
+        pdf._fermer(doc)
     if not any(textes):
         raise conversion.ErreurConversion("Ce PDF ne contient pas de texte (sans doute un scan) : convertissez-le en image.")
     if cible == "txt":

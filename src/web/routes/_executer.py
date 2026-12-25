@@ -1,9 +1,10 @@
 import logging
+import shutil
 from pathlib import Path
 
 import conversion
 import web
-from conversion import allegement
+from conversion import allegement, pdf
 
 
 def _executer(tache, source, cible, dossier):
@@ -19,6 +20,8 @@ def _executer(tache, source, cible, dossier):
                 tache["out"], tache["bilan"] = allegement.alleger(source, dossier, avancer, **tache["reglages"])
                 if tache["bilan"]["intacte"]:   # rien n'a changé : son nom non plus
                     tache["name"] = tache["name"].replace("-allege.", ".")
+            elif tache.get("page") == "pdf":   # source : le dossier des PDF à assembler
+                tache["out"] = pdf.assembler_pdf(dossier, avancer, **tache["reglages"])
             else:
                 tache["out"] = conversion.convertir(source, cible, dossier, avancer, **tache.get("reglages", {}))
         # vraie extension du résultat : un .zip pour un PDF de plusieurs pages, selon le contenu pour un asset Unreal
@@ -30,7 +33,7 @@ def _executer(tache, source, cible, dossier):
         tache.update(status="error", error=web._message_erreur(e, "Erreur inattendue pendant la conversion."))
     finally:
         if tache.get("out") != source:  # extension corrigée : la source est le résultat
-            source.unlink(missing_ok=True)
+            shutil.rmtree(source, ignore_errors=True) if source.is_dir() else source.unlink(missing_ok=True)
         web._prevenir_fin(tache)
         if tache.get("abandon"):   # retiré de la liste pendant le travail
             web._effacer_tache(dossier)
