@@ -36,7 +36,7 @@ function zipper(bouton, ids) {
     cadre.onload = null;
     zipEnCours = false;
     bouton.textContent = libelle;
-    refresh(); majLiens(); majUe(); dessinerDetours();
+    refresh(); majLiens(); majUe(); ateliers.forEach((a) => a.dessiner());
   };
   // le navigateur ne signale pas le début d'un enregistrement : le serveur renvoie le jeton en cookie avec le .zip
   const attente = setInterval(() => document.cookie.includes(`fily-zip=${jeton}`) && fini(), 300);
@@ -47,7 +47,7 @@ function zipper(bouton, ids) {
   };
   form.submit();
   form.remove();
-  refresh(); majLiens(); majUe(); dessinerDetours();
+  refresh(); majLiens(); majUe(); ateliers.forEach((a) => a.dessiner());
 }
 
 // Fin d'un travail long (plus de 30 s) pendant que Fily n'est pas sous les yeux : notification de Windows.

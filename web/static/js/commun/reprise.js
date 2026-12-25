@@ -23,18 +23,14 @@ function reprendreLien(t) {
   else { etat(it, "working", "Reprise…"); suivreLien(it, t.id, t.debut * 1000); }
 }
 
-function reprendreDetour(t) {
-  suivreDetour(ligneDetour({ name: t.source }, t.cible), t.id, t.debut * 1000);
-}
-
 api("/api/jobs").then((liste) => {
-  for (const t of liste) ({ lien: reprendreLien, detourer: reprendreDetour }[t.page] || reprendreFichier)(t);
+  for (const t of liste) ({ lien: reprendreLien, detourer: (t) => detourage.reprendre(t, { target: t.cible }), alleger: (t) => allegement.reprendre(t) }[t.page] || reprendreFichier)(t);
   if (liste.length) { refresh(); majLiens(); }
 }).catch(() => {});
 
 // Fichiers pas encore envoyés : eux seuls sont perdus si l'onglet se ferme (le navigateur les tient encore).
 addEventListener("beforeunload", (e) => {
-  if (items.some((i) => ["queued", "uploading"].includes(i.state)) || assets.some((a) => a.state === "queued") || detours.some((i) => i.state === "attente")) e.preventDefault();
+  if (items.some((i) => ["queued", "uploading"].includes(i.state)) || assets.some((a) => a.state === "queued") || ateliers.some((a) => a.images.some((i) => i.state === "attente"))) e.preventDefault();
 });
 
 // Onglet fermé ou rechargé : les vidéos reçues pour lire leurs pistes ne seront pas reprises (la liste revient sans

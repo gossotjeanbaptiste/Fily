@@ -7,6 +7,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ### Ajouté
 - Page Détourer : déposez des images, Fily enlève leur fond tout seul et montre l'avant / après, dont la séparation se fait glisser sur l'image. Fond transparent en PNG, WEBP, AVIF, TIFF, GIF et ICO, blanc en JPG, BMP et PDF. Tout se fait sur le PC ; seul le modèle (IS-Net, 178 Mo) est récupéré sur Internet, à la première image.
+- Page Alléger : indiquez ce qu'un site demande (un poids maximum, les formats acceptés, un plus grand côté en pixels), et Fily trouve la meilleure qualité qui respecte tout parmi JPG, PNG, WEBP, AVIF et PDF, avec l'avant / après. Une image déjà conforme n'est pas touchée, et Fily le dit quand c'est impossible.
 
 ### Corrigé
 - Un PDF de plusieurs pages converti en images se télécharge bien en .zip : il portait l'extension de l'image, et Windows ne pouvait pas l'ouvrir.

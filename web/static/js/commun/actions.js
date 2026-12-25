@@ -26,14 +26,14 @@ api("/api/file").then((r) => montrerPause(r.pause)).catch(() => {});
 
 $("#quit").onclick = async () => {
   const occupe = items.some((i) => ["uploading", "working"].includes(i.state)) || liens.some((i) => i.state === "working")
-    || [...assets, ...detours].some((a) => ["attente", "working"].includes(a.state));
+    || [...assets, ...ateliers.flatMap((a) => a.images)].some((a) => ["attente", "working"].includes(a.state));
   if (occupe && !confirm("Des conversions ou des téléchargements sont en cours. Fermer Fily quand même ?")) return;
   await fetch("/api/quit", { method: "POST" }).catch(() => {});
   $("#bye").hidden = false;
 };
 
 // --- glisser-déposer sur toute la fenêtre ----------------------------------------------------------------------
-const zone = () => ({ "#detourer": $("#drop-detour"), "#unreal": $("#drop-ue"), "#identifier": $("#drop-id") }[location.hash] || $("#drop"));   // pages qui ont la leur
+const zone = () => ({ "#detourer": $("#drop-detour"), "#alleger": $("#drop-allege"), "#unreal": $("#drop-ue"), "#identifier": $("#drop-id") }[location.hash] || $("#drop"));   // pages qui ont la leur
 $("#picker").onchange = (e) => { add([...e.target.files]); e.target.value = ""; };
 let depth = 0;
 addEventListener("dragenter", (e) => { if (e.dataTransfer.types.includes("Files")) { depth++; zone().classList.add("over"); } });
@@ -45,7 +45,8 @@ addEventListener("drop", (e) => {
   zone().classList.remove("over");
   if (!e.dataTransfer.files.length) return;
   if (location.hash === "#unreal") return ajouterUe([...e.dataTransfer.files]);
-  if (location.hash === "#detourer") return detourer([...e.dataTransfer.files]);
+  if (location.hash === "#detourer") return detourage.deposer([...e.dataTransfer.files]);
+  if (location.hash === "#alleger") return allegement.deposer([...e.dataTransfer.files]);
   if (location.hash === "#identifier") return identifier([...e.dataTransfer.files]);
   add([...e.dataTransfer.files]);
   if (["#telecharger", "#parametres", "#faq"].includes(location.hash)) location.hash = "#convertir";   // déposés ailleurs : vers la conversion

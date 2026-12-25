@@ -1,0 +1,50 @@
+<main class="layout seule" data-page="alleger" hidden>
+  <section class="work" aria-labelledby="titre-allege">
+    <h1 id="titre-allege">Alléger des images</h1>
+    <p class="lead">Dites ce que le site demande : Fily trouve la meilleure qualité qui passe. Tout se passe sur votre ordinateur.</p>
+
+    <form class="panel exigences" id="exigences" autocomplete="off">
+      <h2>Ce que le site demande</h2>
+      <div class="demandes">
+        <div class="demande"><label for="poids-allege">Poids maximum</label>
+          <div><input id="poids-allege" name="poids" type="number" min="0" step="any" value="2"><select name="unite" aria-label="Unité du poids"><option>Mo</option><option>Ko</option></select></div></div>
+        <fieldset class="demande"><legend>Formats acceptés</legend><div><label class="coche"><input type="checkbox" name="format" value="jpg" checked><span>JPG</span></label><label class="coche"><input type="checkbox" name="format" value="png" checked><span>PNG</span></label><label class="coche"><input type="checkbox" name="format" value="webp" checked><span>WEBP</span></label><label class="coche"><input type="checkbox" name="format" value="avif"><span>AVIF</span></label><label class="coche"><input type="checkbox" name="format" value="pdf" checked><span>PDF</span></label></div></fieldset>
+        <div class="demande"><label for="cote-allege">Plus grand côté (facultatif)</label>
+          <div><input id="cote-allege" name="cote" type="number" min="1" step="1" placeholder="1920"><span>pixels</span></div></div>
+      </div>
+      <label class="reduire"><input type="checkbox" name="reduire" checked> Réduire les dimensions si la qualité devenait trop basse</label>
+      <p class="erreur-exigences" id="erreur-exigences" role="alert"></p>
+    </form>
+
+    <label class="drop" id="drop-allege">
+      <input type="file" id="picker-allege" multiple hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></span>
+      <span class="drop-text"><b>Glissez vos images ici</b><span>ou cliquez pour parcourir. Fily cherche tout seul, sur plusieurs images à la fois si vous voulez.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+
+    <div class="detours" id="liste-allege" hidden>
+      <div class="panel">
+        <div class="list-head"><h2>Images <span class="count" id="count-allege">0</span></h2></div>
+        <ul class="rows" id="rows-allege"></ul>
+        <div class="detours-pied">
+          <button class="btn secondary" id="zip-allege" type="button" disabled>Tout télécharger (.zip)</button>
+          <button class="btn ghost" id="clear-allege" type="button">Vider</button>
+        </div>
+      </div>
+      <div class="panel detour" id="allege">
+        <div class="detour-tete">
+          <h2 class="detour-nom"></h2>
+          <a class="btn primary" hidden>Télécharger</a>
+        </div>
+        <div class="detour-etat" aria-live="polite"><p></p><span class="bar"><b></b></span><button class="btn secondary" type="button">Réessayer</button></div>
+        <div class="detour-vue" hidden>
+          <div class="comparer"><img class="apres" alt=""><img class="avant" alt=""><span class="trait"></span>
+            <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Séparation entre avant et après"></div>
+          <div class="legende" aria-hidden="true"><span>Avant</span><span>Après</span></div>
+          <ul class="bilan"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

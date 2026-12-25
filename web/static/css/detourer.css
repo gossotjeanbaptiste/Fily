@@ -1,4 +1,4 @@
-/* Page Détourer : liste des images à gauche, avant / après en grand à droite. */
+/* Pages Détourer et Alléger : liste des images à gauche, avant / après en grand à droite. */
 .detours { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 20px; }
 .detours .rows { max-height: 60vh; overflow-y: auto; }
 .row.detour-ligne { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; padding: 6px 8px; }

@@ -78,6 +78,7 @@ def fichiers():
     yield "son.wav", son.getvalue(), "mp3", {}, b"ID3"
     yield "piece.bgcode", fichiers_essai.bgcode(), "gcode", {}, b"; generated"
     yield "sujet.png", en("PNG"), "png", {"fond": "1"}, b"\x89PNG"
+    yield "lourde.png", en("PNG"), "alleger", {"exigences": '{"poids": 1500, "formats": ["avif", "webp"]}'}, b""
 
 
 def main():

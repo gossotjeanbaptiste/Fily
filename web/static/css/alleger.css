@@ -1,0 +1,21 @@
+/* Page Alléger : le formulaire et le bilan ; la liste et l'avant / après viennent de detourer.css. */
+.exigences { padding: 18px 20px; margin-bottom: 16px; }
+.demandes { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 12px; }
+.demande { border: 0; margin: 0; padding: 0; min-width: 0; }
+.demande > label, .demande legend { display: block; padding: 0; margin-bottom: 6px; font-size: 13px; color: var(--mute); }
+.demande > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--mute); }
+.demande input[type="number"] { width: 100px; height: 36px; padding: 0 12px; font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: var(--r); }
+.demande input::placeholder { color: var(--faint); }
+.demande select { width: auto; }
+.coche { position: relative; cursor: pointer; }
+.coche input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.coche span { display: grid; place-items: center; height: 36px; padding: 0 14px; font-weight: 600; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--surface-2); }
+.coche:hover span { border-color: var(--mute); }
+.coche input:checked + span { color: var(--ink); border-color: var(--acc); background: var(--acc-soft); }
+.coche input:focus-visible + span { outline: 2px solid var(--acc); outline-offset: 2px; }
+.reduire { display: flex; align-items: center; gap: 8px; width: fit-content; margin-top: 16px; cursor: pointer; }
+.reduire input { margin: 0; accent-color: var(--acc); }
+.erreur-exigences { margin: 10px 0 0; color: var(--err); } .erreur-exigences:empty { display: none; }
+.bilan { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; }
+.bilan li::before { content: "\2713"; display: inline-block; width: 20px; font-weight: 700; color: var(--ok); }
+.bilan li.attention::before { content: "!"; color: var(--warn); }
