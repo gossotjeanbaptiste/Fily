@@ -54,7 +54,8 @@ def alleger_image(source, dossier, progression, poids, acceptes, cote=None, redu
     sortie.write_bytes(octets)
     if cible == "pdf":   # un PDF contient ce même JPEG : c'est lui qu'on relit pour l'aperçu et les dimensions
         import pypdfium2
-        with pypdfium2.PdfDocument(octets) as pdf:
+        from conversion import pdf as pdfs
+        with pdfs.VERROU, pypdfium2.PdfDocument(octets) as pdf:
             taille = [round(c) for c in pdf[0].get_size()]   # 72 points par pouce : un point vaut un pixel
             apres = pdf[0].render(scale=min(1, 1600 / max(taille))).to_pil()
     else:

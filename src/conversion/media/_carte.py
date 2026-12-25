@@ -1,10 +1,6 @@
 import re
 
 import conversion
-
-# MOV n'écrit que les codes de langue de l'ancienne table Mac : « fra » oui, « fre » non ; « ger » oui, « deu » non
-# shortcut: seules les langues courantes sont traduites, compléter si une autre langue se perd en MOV
-LANGUE_MOV = {"fre": "fra", "deu": "ger", "nld": "dut", "ell": "gre", "isl": "ice", "zho": "chi"}
 from conversion import media
 
 
@@ -39,8 +35,8 @@ def _carte(pistes, choix, cible, nom_source):
         args += ["-map", f"0:{piste(i, 'audio')['index']}"]
     for j, i in enumerate(audio):
         args += [f"-disposition:a:{j}", "default" if j == 0 else "0"]   # la première choisie se lit d'abord
-        if cible == "mov" and par_index[i].get("langue") in LANGUE_MOV:
-            args += [f"-metadata:s:a:{j}", f"language={LANGUE_MOV[par_index[i]['langue']]}"]
+        if cible == "mov" and par_index[i].get("langue") in media.LANGUE_MOV:
+            args += [f"-metadata:s:a:{j}", f"language={media.LANGUE_MOV[par_index[i]['langue']]}"]
     for j, i in enumerate(sous_titres):
         p = piste(i, "sous_titre")
         if i not in possible["sous_titres"]:
@@ -55,8 +51,8 @@ def _carte(pistes, choix, cible, nom_source):
         else:   # MKV : ASS et sous-titres dessinés tels quels, le reste en SRT
             args += [f"-c:s:{j}", "copy" if p["image"] or p["codec"] in ("ass", "ssa", "subrip") else "srt"]
         args += [f"-disposition:s:{j}", "forced" if p["forcee"] else "0"]
-        if cible == "mov" and p.get("langue") in LANGUE_MOV:
-            args += [f"-metadata:s:s:{j}", f"language={LANGUE_MOV[p['langue']]}"]
+        if cible == "mov" and p.get("langue") in media.LANGUE_MOV:
+            args += [f"-metadata:s:s:{j}", f"language={media.LANGUE_MOV[p['langue']]}"]
     if incruster is not None:
         piste(incruster, "sous_titre")
         if incruster not in possible["incruster"]:

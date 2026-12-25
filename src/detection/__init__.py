@@ -6,15 +6,16 @@ archives ZIP dont la liste des fichiers est à la fin) disent ce qu'il est. Exem
     ZIP  « PK\x03\x04 »             (XLSX, DOCX : des ZIP qui contiennent xl/ ou word/)
     OGG  « OggS »                    FLAC « fLaC »            MP3  « ID3 » ou FF FB  WAV/AVI/WEBP « RIFF »
     MP4, MOV, M4A, HEIC, AVIF, CR3 : « ftyp » à l'octet 4, suivi d'une marque (isom, qt, M4A, heic, avif, crx…)
+    GZIP 1F 8B (TGZ s'il contient un TAR)             TAR  « ustar » à l'octet 257
     PSD  « 8BPS »                    JXL  FF 0A ou « JXL »    TIFF « II*\0 » (et les RAW DNG, CR2, NEF, ARW qui en ont la forme)
-Le texte (CSV, JSON, Markdown) n'a pas de signature : il est reconnu à sa forme, l'extension ne servant qu'à
+Le texte (CSV, JSON, YAML, Markdown) n'a pas de signature : il est reconnu à sa forme, l'extension ne servant qu'à
 départager (un CSV et un texte brut peuvent se ressembler).
 """
 TAILLE = 64 * 1024   # octets lus au début et à la fin du fichier
 
 # formats reconnus mais que Fily ne convertit pas : nom affiché à l'utilisateur
 NON_PRIS_EN_CHARGE = {
-    "zip": "archive ZIP", "7z": "archive 7-Zip", "rar": "archive RAR", "gz": "archive GZip",
+    "rar": "archive RAR", "gzip": "fichier compressé GZip",
     "exe": "programme Windows",
     "ppt": "ancienne présentation PowerPoint", "jar": "archive Java",
 }
@@ -27,6 +28,7 @@ from ._ebml import _ebml  # noqa: E402,F401
 from ._ogg import _ogg  # noqa: E402,F401
 from ._asf import _asf  # noqa: E402,F401
 from ._zip import _zip  # noqa: E402,F401
+from ._gz import _gz  # noqa: E402,F401
 from ._ole import _ole  # noqa: E402,F401
 from ._mpeg import _mpeg  # noqa: E402,F401
 from ._binaire import _binaire  # noqa: E402,F401

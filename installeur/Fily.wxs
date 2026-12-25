@@ -6,7 +6,8 @@
   (Dist doit être un chemin ABSOLU : un chemin relatif est cherché depuis installeur/ et rien n'est inclus.)
   - installation par utilisateur dans %LOCALAPPDATA%\Programs\Fily : aucune demande de droits administrateur ;
   - une nouvelle version remplace l'ancienne (MajorUpgrade, même UpgradeCode pour toujours) et garde les parties choisies ;
-  - deux parties : Fily (obligatoire) et Assets Unreal (fily-unreal.exe, facultative, cochée par défaut).
+  - trois parties : Fily (obligatoire), Assets Unreal (fily-unreal.exe) et Sous-titres automatiques (dossier whisper), ces deux-là
+    facultatives et cochées par défaut.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <Package Name="Fily" Manufacturer="Fily" Version="$(var.Version)" Language="1036" Codepage="1252"
@@ -28,21 +29,28 @@
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="DossierPrograms" Name="Programs">
         <Directory Id="INSTALLFOLDER" Name="Fily">
-          <Directory Id="DossierInterne" Name="_internal" />
+          <Directory Id="DossierInterne" Name="_internal">
+            <Directory Id="DossierWhisper" Name="whisper" />
+          </Directory>
         </Directory>
       </Directory>
     </StandardDirectory>
 
-    <!-- tout le dossier produit par PyInstaller, sauf la partie Unreal -->
+    <!-- tout le dossier produit par PyInstaller, sauf les parties facultatives -->
     <ComponentGroup Id="Fichiers" Directory="INSTALLFOLDER">
       <Files Include="$(var.Dist)\**">
         <Exclude Files="$(var.Dist)\_internal\fily-unreal.exe" />
+        <Exclude Files="$(var.Dist)\_internal\whisper\**" />
       </Files>
     </ComponentGroup>
 
     <Component Id="FilyUnreal" Directory="DossierInterne">
       <File Id="FilyUnrealExe" Source="$(var.Dist)\_internal\fily-unreal.exe" KeyPath="yes" />
     </Component>
+
+    <ComponentGroup Id="Whisper" Directory="DossierWhisper">
+      <Files Include="$(var.Dist)\_internal\whisper\**" />
+    </ComponentGroup>
 
     <!-- nettoyage des dossiers à la désinstallation (installation par utilisateur) -->
     <Component Id="Dossiers" Directory="INSTALLFOLDER">
@@ -76,6 +84,10 @@
     <Feature Id="Unreal" Title="Assets Unreal" Level="1" AllowAbsent="yes"
              Description="Page Unreal : textures, modèles 3D et sons des jeux Unreal Engine (environ 50 Mo). Sans elle, la page est masquée.">
       <ComponentRef Id="FilyUnreal" />
+    </Feature>
+    <Feature Id="SousTitres" Title="Sous-titres automatiques" Level="1" AllowAbsent="yes"
+             Description="Page Sous-titres : écoute une vidéo ou un son et écrit ce qui est dit (environ 11 Mo, puis 190 Mo ou plus au premier usage). Sans elle, la page est masquée.">
+      <ComponentGroupRef Id="Whisper" />
     </Feature>
   </Package>
 </Wix>

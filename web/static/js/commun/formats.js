@@ -1,10 +1,17 @@
 // Colonne latérale : version, formats pris en charge par famille.
-api("/api/info").then(({ version, formats, unreal, travail }) => {
+api("/api/info").then(async ({ version, formats, unreal, sous_titres, travail }) => {
+  if (document.readyState === "loading") await new Promise((r) => addEventListener("DOMContentLoaded", r));   // les scripts d'après servent ici
   document.querySelectorAll(".dossier-temp").forEach((d) => { d.textContent = `Dossier : ${travail}`; });
   if (unreal === false) {   // partie Unreal non installée : sa page disparaît
     unrealInstalle = false;
     $('.pages a[href="#unreal"]').hidden = true;
     if (location.hash === "#unreal") location.hash = "#convertir";
+    placerOnglet();
+  }
+  if (sous_titres) modelesSt(sous_titres);
+  else {   // partie Sous-titres automatiques non installée
+    $('.pages a[href="#sous-titres"]').hidden = true;
+    if (location.hash === "#sous-titres") location.hash = "#convertir";
     placerOnglet();
   }
   $("#version").textContent = `v${version}`;

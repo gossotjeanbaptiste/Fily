@@ -6,6 +6,7 @@ from .fichier_statique import fichier_statique  # noqa: E402,F401
 from .info import info  # noqa: E402,F401
 from .detecter import detecter  # noqa: E402,F401
 from ._executer import _executer  # noqa: E402,F401
+from ._lancer_tache import _lancer_tache  # noqa: E402,F401
 from ._preparer_unreal import _preparer_unreal  # noqa: E402,F401
 from .licences import licences  # noqa: E402,F401
 from ._lire_exigences import _lire_exigences  # noqa: E402,F401
@@ -26,3 +27,18 @@ from .encodeurs import encodeurs  # noqa: E402,F401
 from .erreur_interne import erreur_interne  # noqa: E402,F401
 from .trop_gros import trop_gros  # noqa: E402,F401
 from .file_attente import file_attente  # noqa: E402,F401
+from .pdf_ajouter import pdf_ajouter  # noqa: E402,F401
+from .pdf_vignette import pdf_vignette  # noqa: E402,F401
+from .pdf_creer import pdf_creer  # noqa: E402,F401
+from .couper_ajouter import couper_ajouter  # noqa: E402,F401
+from .couper_image import couper_image  # noqa: E402,F401
+from .couper_lancer import couper_lancer  # noqa: E402,F401
+from .infos_ajouter import infos_ajouter  # noqa: E402,F401
+from .infos_retirer import infos_retirer  # noqa: E402,F401
+from .texte_langues import texte_langues  # noqa: E402,F401
+from .texte_lire import texte_lire  # noqa: E402,F401
+from .texte_lu import texte_lu  # noqa: E402,F401
+from .texte_creer import texte_creer  # noqa: E402,F401
+from .sous_titres_ecouter import sous_titres_ecouter  # noqa: E402,F401
+from .sous_titres_lus import sous_titres_lus  # noqa: E402,F401
+from .sous_titres_creer import sous_titres_creer  # noqa: E402,F401

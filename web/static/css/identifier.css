@@ -1,0 +1,8 @@
+/* Page Identifier : infos cachées d'une photo ou d'un PDF, sous la ligne du fichier. */
+.infos { grid-column: 2 / -1; min-width: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.infos fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .infos legend { padding: 0; margin-bottom: 6px; font-weight: 600; color: var(--warn); }
+.info { display: grid; grid-template-columns: 18px 170px minmax(0, 1fr); gap: 4px 10px; align-items: baseline; padding: 6px 0; cursor: pointer; }
+.info input { margin: 0; accent-color: var(--acc); align-self: center; } .info span:last-child { color: var(--mute); overflow-wrap: anywhere; }
+.infos-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 8px; }
+.infos-pied p { flex: 1 1 260px; font-size: 13px; color: var(--mute); }
+.infos .creation { margin-top: 12px; background: var(--surface-2); }

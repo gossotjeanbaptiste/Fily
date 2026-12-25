@@ -10,10 +10,14 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Programmes à part | yt-dlp |  | Unlicense | `programmes/yt-dlp-LICENSE.txt`, `programmes/yt-dlp-THIRD_PARTY_LICENSES.txt` |
 | Programmes à part | Deno | 2.9.9 | MIT | `programmes/deno-LICENSE.md` |
 | Programmes à part | IS-Net (isnet-general-use) |  | Apache-2.0 | `programmes/isnet-LICENSE.md` |
+| Programmes à part | whisper.cpp | 1.9.2 | MIT | `programmes/whisper.cpp-LICENSE.txt` |
+| Programmes à part | Whisper (small et large-v3-turbo) |  | MIT | `programmes/whisper-LICENSE.txt` |
 | Programmes à part | CUE4Parse |  | Apache-2.0 | `fily-unreal/CUE4Parse-LICENSE.txt`, `fily-unreal/CUE4Parse-NOTICE.txt` |
 | Police | Geist |  | OFL-1.1 | `polices/Geist-OFL.txt` |
 | Bibliothèques Python | arabic-reshaper | 3.1.0 | MIT | `python/arabic-reshaper-3.1.0.txt` |
+| Bibliothèques Python | backports.zstd | 1.9.0 | PSF-2.0 | `python/backports.zstd-1.9.0.txt` |
 | Bibliothèques Python | blinker | 1.9.0 | MIT | `python/blinker-1.9.0.txt` |
+| Bibliothèques Python | brotli | 1.2.1 | MIT | `python/brotli-1.2.1.txt` |
 | Bibliothèques Python | charset-normalizer | 3.5.2 | MIT | `python/charset-normalizer-3.5.2.txt` |
 | Bibliothèques Python | click | 8.5.0 | BSD-3-Clause | `python/click-8.5.0.txt` |
 | Bibliothèques Python | cssselect2 | 0.10.1 | BSD | `python/cssselect2-0.10.1.txt` |
@@ -22,11 +26,13 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | html5lib | 1.1 | MIT | `python/html5lib-1.1.txt` |
 | Bibliothèques Python | imagecodecs | 2026.11.11 | BSD-3-Clause | `python/imagecodecs-2026.11.11.txt` |
 | Bibliothèques Python | imageio-ffmpeg | 0.8.2 | BSD-2-Clause | `python/imageio-ffmpeg-0.8.2.txt` |
+| Bibliothèques Python | inflate64 | 1.0.4 | LGPL-2.1-or-later | `python/inflate64-1.0.4.txt` |
 | Bibliothèques Python | itsdangerous | 2.2.0 | BSD | `python/itsdangerous-2.2.0.txt` |
 | Bibliothèques Python | Jinja2 | 3.1.6 | BSD | `python/Jinja2-3.1.6.txt` |
 | Bibliothèques Python | lxml | 6.2.1 | BSD-3-Clause | `python/lxml-6.2.1.txt` |
 | Bibliothèques Python | Markdown | 3.11.4 | BSD-3-Clause | `python/Markdown-3.11.4.txt` |
 | Bibliothèques Python | MarkupSafe | 3.0.4 | BSD-3-Clause | `python/MarkupSafe-3.0.4.txt` |
+| Bibliothèques Python | multivolumefile | 0.2.3 | LGPL-2.1+ | `python/multivolumefile-0.2.3.txt` |
 | Bibliothèques Python | networkx | 3.7 | BSD-3-Clause | `python/networkx-3.7.txt` |
 | Bibliothèques Python | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | `python/numpy-2.5.5.txt` |
 | Bibliothèques Python | olefile | 0.47 | BSD | `python/olefile-0.47.txt` |
@@ -34,15 +40,22 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | openpyxl | 3.1.5 | MIT | `python/openpyxl-3.1.5.txt` |
 | Bibliothèques Python | pillow | 13.0.0 | MIT-CMU | `python/pillow-13.0.0.txt` |
 | Bibliothèques Python | pillow_heif | 1.9.0 | BSD-3-Clause | `python/pillow_heif-1.9.0.txt` |
+| Bibliothèques Python | psutil | 7.2.2 | BSD-3-Clause | `python/psutil-7.2.2.txt` |
+| Bibliothèques Python | py7zr | 1.1.5 | LGPL-2.1-or-later | `python/py7zr-1.1.5.txt` |
+| Bibliothèques Python | pybcj | 1.0.8 | LGPL-2.1-or-later | `python/pybcj-1.0.8.txt` |
+| Bibliothèques Python | pycryptodome | 4.8.0 | BSD-2-Clause AND Unlicense AND MIT | `python/pycryptodome-4.8.0.txt` |
 | Bibliothèques Python | pypdf | 6.21.1 | BSD-3-Clause | `python/pypdf-6.21.1.txt` |
 | Bibliothèques Python | pypdfium2 | 5.15.2 | BSD-3-Clause, Apache-2.0, dependency licenses | `python/pypdfium2-5.15.2.txt` |
+| Bibliothèques Python | pyppmd | 1.3.3 | LGPL-2.1-or-later | `python/pyppmd-1.3.3.txt` |
 | Bibliothèques Python | pystray | 0.19.5 | LGPLv3 | `python/pystray-0.19.5.txt` |
 | Bibliothèques Python | python-docx | 1.2.0 | MIT | `python/python-docx-1.2.0.txt` |
+| Bibliothèques Python | PyYAML | 6.0.5 | MIT | `python/PyYAML-6.0.5.txt` |
 | Bibliothèques Python | rawpy | 0.28.0 | MIT | `python/rawpy-0.28.0.txt` |
 | Bibliothèques Python | reportlab | 5.1.3 | BSD | `python/reportlab-5.1.3.txt` |
 | Bibliothèques Python | resvg_py | 0.5.0 | voir le texte | `python/resvg_py-0.5.0.txt` |
 | Bibliothèques Python | six | 1.17.0 | MIT | `python/six-1.17.0.txt` |
 | Bibliothèques Python | svglib | 2.5.0 | LGPL-3.0-or-later | `python/svglib-2.5.0.txt` |
+| Bibliothèques Python | texttable | 1.7.6 | MIT | `python/texttable-1.7.6.txt` |
 | Bibliothèques Python | tinycss2 | 1.5.1 | BSD | `python/tinycss2-1.5.1.txt` |
 | Bibliothèques Python | trimesh | 5.2.5 | The MIT License (MIT) | `python/trimesh-5.2.5.txt` |
 | Bibliothèques Python | typing_extensions | 4.16.0 | PSF-2.0 | `python/typing_extensions-4.16.0.txt` |

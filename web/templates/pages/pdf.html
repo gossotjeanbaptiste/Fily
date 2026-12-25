@@ -1,0 +1,40 @@
+<main class="layout seule" data-page="pdf" hidden>
+  <section class="work" aria-labelledby="titre-pdf">
+    <h1 id="titre-pdf">Organiser des PDF</h1>
+    <p class="lead">Fusionnez, triez, tournez ou retirez des pages. Tout se passe sur votre ordinateur.</p>
+
+    <label class="drop" id="drop-pdf">
+      <input type="file" id="picker-pdf" accept=".pdf,image/*" multiple hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l4 4v10H8z"/><path d="M5 7v14h10"/></svg></span>
+      <span class="drop-text"><b>Glissez vos PDF ou vos images ici</b><span>ou cliquez pour parcourir. Leurs pages s'ajoutent à la suite.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+
+    <ul class="sources" id="sources-pdf" aria-label="Fichiers déposés"></ul>
+
+    <div id="travail-pdf" hidden>
+      <div class="panel feuillets">
+        <div class="feuillets-tete">
+          <p id="compte-pdf" aria-live="polite"></p>
+          <div class="tools">
+            <button class="btn secondary" id="tourner-pdf" type="button">Tourner</button>
+            <button class="btn secondary" id="garder-pdf" type="button">Garder seulement</button>
+            <button class="btn secondary" id="retirer-pdf" type="button">Retirer</button>
+            <button class="btn ghost" id="annuler-pdf" type="button">Annuler</button>
+          </div>
+        </div>
+        <p class="aide-pdf">Glissez une page pour la déplacer, ou Ctrl + flèches. Cliquez pour la choisir, Maj + clic pour en choisir plusieurs d'un coup.</p>
+        <div class="grille" id="grille-pdf" role="group" aria-label="Pages du nouveau PDF"></div>
+      </div>
+
+      <form class="panel creer" id="creer-pdf" autocomplete="off">
+        <div class="champ"><label for="nom-pdf">Nom</label><input id="nom-pdf" type="text" maxlength="150"></div>
+        <div class="champ"><label for="resultat-pdf">Résultat</label><select id="resultat-pdf"><option value="">Un seul PDF</option><option value="1">Un PDF par page (.zip)</option></select></div>
+        <label class="case"><input type="checkbox" id="proteger-pdf"> Protéger par un mot de passe</label>
+        <div class="champ" id="champ-secret-pdf" hidden><label for="secret-pdf">Mot de passe</label><input id="secret-pdf" type="password" autocomplete="new-password"></div>
+        <button class="btn primary" type="submit">Créer le PDF</button>
+      </form>
+      <div class="panel creation" id="creation-pdf" hidden></div>
+    </div>
+  </section>
+</main>

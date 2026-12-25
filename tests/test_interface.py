@@ -165,3 +165,88 @@ def test_page_alleger_exigences():
         {"poids": 500, "formats": ["jpg", "webp"], "cote": 1920, "reduire": True},
         "Indiquez un nombre entier de pixels.", "Indiquez un poids supérieur à zéro.", "Choisissez au moins un format.",
         [True, False, True], False, ["voix", "chanson"]]
+
+
+PAGE_PDF = r"""
+const vm = require("vm"), fs = require("fs");
+const element = () => ({ parts: {}, dataset: {}, style: { setProperty() {} }, classList: { toggle() {}, remove() {}, add() {} }, append() {}, replaceChildren() {},
+  setAttribute() {}, contains: () => false, focus() {}, cloneNode: () => element(), querySelectorAll: () => [],
+  querySelector(s) { return (this.parts[s] ||= element()); }, get content() { return this.querySelector("content"); } });
+const racine = element(), demandes = [];
+const ctx = { $: (s) => racine.querySelector(s), document: { createElement: element }, Image: class { constructor() { return element(); } }, addEventListener() {}, oublier() {},
+  creation: () => ({ vider() {}, erreur: (m) => demandes.push(m), lancer: (url, d) => demandes.push(d.pages.map((p) => p.id + p.page + ":" + p.tour).join(" ")) }) };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+const lire = (code) => vm.runInContext(code, ctx), clic = (nom) => ctx.$(`#${nom}-pdf`).onclick();
+const ordre = () => { ctx.$("#creer-pdf").onsubmit({ preventDefault() {} }); return demandes.pop(); };
+lire(`pagesPdf = [0, 1, 2, 3, 4].map((r) => pagePdf({ id: "a", nom: "a.pdf" }, r))`);
+const sortie = [ordre()];
+lire(`choisirPdf(pagesPdf[1]); choisirPdf(pagesPdf[3], true)`);      // plage : 1, 2 et 3
+lire(`deplacerPdf(pagesPdf[2], 5)`); sortie.push(ordre());          // les trois suivent
+clic("tourner"); clic("garder"); sortie.push(ordre());
+lire(`choisirPdf(pagesPdf[0])`); clic("retirer"); sortie.push(ordre());
+clic("annuler"); clic("annuler"); sortie.push(ordre());
+clic("annuler"); clic("annuler"); sortie.push(ordre(), lire("passePdf.length"));
+lire(`deplacerPdf(pagesPdf[0], 1)`); sortie.push(lire("passePdf.length"));   // posée au même endroit : rien à annuler
+ctx.$("#proteger-pdf").checked = true; ctx.$("#secret-pdf").value = ""; sortie.push(ordre());
+console.log(JSON.stringify(sortie));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+def test_page_pdf_trier_et_annuler():
+    r = subprocess.run(["node", "-e", PAGE_PDF, str(CONVERSION.parent.parent / "pages" / "pdf.js")], capture_output=True, text=True,
+                       encoding="utf-8", timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == [
+        "a0:0 a1:0 a2:0 a3:0 a4:0", "a0:0 a4:0 a1:0 a2:0 a3:0", "a1:90 a2:90 a3:90", "a2:90 a3:90",
+        "a0:0 a4:0 a1:90 a2:90 a3:90", "a0:0 a1:0 a2:0 a3:0 a4:0", 0, 0,
+        "Écrivez le mot de passe, ou décochez la protection."]
+
+
+COUPER = r"""
+const vm = require("vm"), fs = require("fs");
+const element = () => ({ parts: {}, style: {}, setAttribute() {}, querySelector(s) { return (this.parts[s] ||= element()); } });
+const racine = element();
+const ctx = { $: (s) => racine.querySelector(s), document: {}, addEventListener() {}, creation: () => ({ vider() {} }), setTimeout() {}, clearTimeout() {} };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+const lire = (code) => vm.runInContext(code, ctx), bornes = () => lire("[coupe.debut, coupe.fin]");
+const sortie = [lire(`[0, 59.99, 62.5, 600, 3723.46].map(ecrireTemps)`), lire(`["1:02,5", "62.5", "1:02:03", " 7 ", "", "abc", "1:-2", "1:2:3:4"].map(lireTemps)`)];
+lire(`coupe = { duree: 60.04, debut: 0, fin: 60.04, video: false, lecteur: null }`);
+for (const code of [`reglerCoupe("debut", 10)`, `reglerCoupe("fin", 5)`, `reglerCoupe("fin", 99)`, `reglerCoupe("debut", 80)`, `reglerCoupe("debut", NaN)`, `reglerCoupe("debut", -3)`]) { lire(code); sortie.push(bornes()); }
+console.log(JSON.stringify(sortie));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+def test_page_couper_temps_et_bornes():
+    """Les temps écrits à la main, et un début qui reste toujours avant la fin."""
+    r = subprocess.run(["node", "-e", COUPER, str(CONVERSION.parent.parent / "pages" / "couper.js")], capture_output=True, text=True,
+                       encoding="utf-8", timeout=30)
+    assert r.returncode == 0, r.stderr
+    temps, lus, *bornes = json.loads(r.stdout)
+    assert temps == ["0:00,0", "0:59,9", "1:02,5", "10:00,0", "1:02:03,4"]
+    assert lus == [62.5, 62.5, 3723, 7, None, None, None, None]
+    attendu = [[10, 60.04], [10, 10.1], [10, 60.04], [59.94, 60.04], [59.94, 60.04], [0, 60.04]]
+    assert [[round(v, 2) for v in b] for b in bornes] == attendu
+
+
+FERMETURE = r"""
+const vm = require("vm"), fs = require("fs");
+const ecoute = {}, ctx = { items: [], assets: [], ateliers: [], ficheTexte: {}, ficheSt: {}, api: () => Promise.resolve([]), addEventListener(nom, f) { ecoute[nom] = f; } };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+const previent = () => { let oui = false; ecoute.beforeunload({ preventDefault() { oui = true; } }); return oui; };
+const sorties = [previent()];
+ctx.ficheTexte.corrige = true; sorties.push(previent());
+ctx.ficheTexte.corrige = false; ctx.ficheSt.corrige = true; sorties.push(previent());
+console.log(JSON.stringify(sorties));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+def test_fermer_l_onglet_previent_si_un_texte_est_corrige():
+    r = subprocess.run(["node", "-e", FERMETURE, str(CONVERSION.parent.parent / "commun" / "reprise.js")], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == [False, True, True]

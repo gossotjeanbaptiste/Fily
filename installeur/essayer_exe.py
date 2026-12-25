@@ -10,6 +10,7 @@ import json
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 import uuid
 import wave
@@ -27,12 +28,19 @@ def demander(chemin, corps=None, genre="application/json"):
         return r.read()
 
 
-def convertir(nom, contenu, cible, **champs):
+def convertir(nom, contenu, cible, chemin="/api/convert", **champs):
     """(nom du résultat, ses octets), ou (None, message d'erreur)."""
     limite = uuid.uuid4().hex
     corps = b"".join(f'--{limite}\r\nContent-Disposition: form-data; name="{c}"\r\n\r\n{v}\r\n'.encode() for c, v in {"target": cible, **champs}.items())
     corps += f'--{limite}\r\nContent-Disposition: form-data; name="file"; filename="{nom}"\r\n\r\n'.encode() + contenu + f"\r\n--{limite}--\r\n".encode()
-    jid = json.loads(demander("/api/convert", corps, f"multipart/form-data; boundary={limite}"))["id"]
+    return attendre(json.loads(demander(chemin, corps, f"multipart/form-data; boundary={limite}")))
+
+
+def attendre(reponse):
+    """Résultat de la tâche lancée ; la réponse elle-même si elle n'en a pas lancé (fichier reçu)."""
+    jid = reponse["id"]
+    if len(reponse) > 1:
+        return reponse
     fin = time.monotonic() + 300   # le modèle qui enlève le fond (178 Mo) se télécharge pendant l'essai
     while time.monotonic() < fin:
         tache = json.loads(demander(f"/api/job/{jid}"))
@@ -66,6 +74,13 @@ def fichiers():
     svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9" fill="red"/></svg>'
     pdf, jpg = b"%PDF", b"\xff\xd8\xff"
     yield "photo.png", en("PNG"), "jpg", {}, jpg
+    import py7zr
+    septz = io.BytesIO()
+    with py7zr.SevenZipFile(septz, "w") as z:
+        z.write(Path(__file__), "note.txt")
+    yield "notes.7z", septz.getvalue(), "zip", {}, b"PK"
+    yield "config.yaml", b"nom: Fily", "json", {}, b"{"
+    yield "film.srt", b"1\n00:00:01,000 --> 00:00:02,000\nBonjour\n", "vtt", {}, b"WEBVTT"
     yield "photo.png", en("PNG"), "avif", {}, b""
     yield "photo.heic", en("HEIF"), "png", {}, b"\x89PNG"
     yield "photo.jxl", imagecodecs.jpegxl_encode(numpy.asarray(image)), "png", {}, b"\x89PNG"
@@ -91,6 +106,7 @@ def fichiers():
 
 
 def main():
+    from PIL import Image
     try:
         demander("/api/info")
         sys.exit("Fily tourne déjà : quittez-le d'abord.")
@@ -113,6 +129,38 @@ def main():
             bon = resultat.startswith(debut) if sortie else resultat.startswith("Aucun sujet")
             rates += not bon
             print("ok   " if bon else "RATÉ ", nom, "vers", cible, "" if sortie else f": {resultat}", flush=True)
+        recu = convertir("photo.png", next(fichiers())[1], "", "/api/pdf/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/pdf/creer", json.dumps(
+            {"pages": [{"id": recu["id"], "page": 0, "tour": 90}], "mot_de_passe": "essai"}).encode())))
+        rates += not sortie or b"/Encrypt" not in resultat
+        print("ok   " if sortie else "RATÉ ", "page PDF, avec mot de passe", "" if sortie else f": {resultat}", flush=True)
+        recu = convertir("son.wav", {f[0]: f[1] for f in fichiers()}["son.wav"], "", "/api/couper/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/couper/lancer", json.dumps({"id": recu["id"], "debut": 0.2, "fin": 0.7}).encode())))
+        rates += not sortie or not resultat.startswith(b"RIFF")
+        print("ok   " if sortie else "RATÉ ", "page Couper", "" if sortie else f": {resultat}", flush=True)
+        auteur = io.BytesIO()
+        exif = Image.Exif()
+        exif[0x013B] = "Camille"
+        Image.new("RGB", (9, 9)).save(auteur, "JPEG", exif=exif)
+        recu = convertir("photo.jpg", auteur.getvalue(), "", "/api/infos/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/infos/retirer", json.dumps({"id": recu["id"], "garder": []}).encode())))
+        rates += not sortie or b"Camille" in resultat
+        print("ok   " if sortie else "RATÉ ", "infos cachées", "" if sortie else f": {resultat}", flush=True)
+        try:
+            langues = json.loads(demander("/api/texte/langues"))
+        except urllib.error.HTTPError as e:   # Windows sans moteur de lecture, comme certains serveurs
+            langues = []
+            print("       page Texte, moteur absent :", json.loads(e.read())["error"], flush=True)
+        if langues:
+            recu = convertir("photo.png", {f[0]: f[1] for f in fichiers()}["photo.png"], "", "/api/pdf/ajouter")
+            sortie, resultat = attendre(json.loads(demander("/api/texte/lire", json.dumps({"id": recu["id"], "langue": langues[0]["code"]}).encode())))
+            rates += not sortie
+            print("ok   " if sortie else "RATÉ ", "page Texte", "" if sortie else f": {resultat}", flush=True)
+        # une seconde de silence : whisper démarre, charge son modèle (190 Mo, téléchargé pendant l'essai) et n'entend rien
+        recu = convertir("son.wav", {f[0]: f[1] for f in fichiers()}["son.wav"], "", "/api/couper/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/sous-titres/ecouter", json.dumps({"id": recu["id"], "langue": "fr", "modele": "rapide"}).encode())))
+        rates += not sortie
+        print("ok   " if sortie else "RATÉ ", "page Sous-titres", "" if sortie else f": {resultat}", flush=True)
         demander("/api/quit", b"")
         fily.wait(30)
     finally:

@@ -1,0 +1,20 @@
+/* Page Couper : lecteur, frise aux deux poignées et temps du passage. La barre de création est dans pdf.css. */
+.etat-coupe { margin-top: 12px; color: var(--mute); } .etat-coupe:empty { display: none; } .etat-coupe.error { color: var(--err); }
+.decoupe { margin-top: 16px; padding: 16px; }
+.ecran video, .ecran img { display: block; max-width: 100%; max-height: max(220px, calc(100vh - 480px)); margin: 0 auto; border-radius: var(--r); background: #000; }
+.ecran audio { display: block; width: 100%; }
+.frise { position: relative; height: 48px; margin-top: 16px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface-2); }
+.frise .garde { position: absolute; top: 0; bottom: 0; background: var(--acc-soft); border-block: 2px solid var(--acc); }
+.tete-lecture { position: absolute; top: 0; bottom: 0; left: 6px; width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+/* deux curseurs superposés : seules leurs poignées prennent la souris */
+.frise input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; pointer-events: none; outline: none; }
+.frise input::-webkit-slider-runnable-track { height: 100%; }
+.frise input::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: 12px; height: 100%; border: 0; border-radius: 4px; background: var(--acc); cursor: ew-resize; }
+.frise input::-moz-range-thumb { pointer-events: auto; width: 12px; height: 100%; border: 0; border-radius: 4px; background: var(--acc); cursor: ew-resize; }
+.frise input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ink); outline-offset: 1px; }
+.frise input:focus-visible::-moz-range-thumb { outline: 2px solid var(--ink); outline-offset: 1px; }
+.bornes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.bornes > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.bornes input { width: 96px; height: 36px; padding: 0 10px; font: inherit; text-align: center; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; }
+#facon-coupe { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.case small { color: var(--mute); font-size: 13px; }

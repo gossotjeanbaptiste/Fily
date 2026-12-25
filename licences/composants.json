@@ -58,6 +58,28 @@
  },
  {
   "groupe": "Programmes à part",
+  "nom": "whisper.cpp",
+  "version": "1.9.2",
+  "licence": "MIT",
+  "role": "Page Sous-titres",
+  "projet": "https://github.com/ggml-org/whisper.cpp",
+  "fichiers": [
+   "programmes/whisper.cpp-LICENSE.txt"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
+  "nom": "Whisper (small et large-v3-turbo)",
+  "version": "",
+  "licence": "MIT",
+  "role": "Modèles qui écoutent la voix, téléchargés au premier usage",
+  "projet": "https://github.com/openai/whisper",
+  "fichiers": [
+   "programmes/whisper-LICENSE.txt"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
   "nom": "CUE4Parse",
   "version": "",
   "licence": "Apache-2.0",
@@ -91,12 +113,32 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "backports.zstd",
+  "version": "1.9.0",
+  "licence": "PSF-2.0",
+  "projet": "https://github.com/rogdham/backports.zstd",
+  "fichiers": [
+   "python/backports.zstd-1.9.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "blinker",
   "version": "1.9.0",
   "licence": "MIT",
   "projet": "https://github.com/pallets-eco/blinker/",
   "fichiers": [
    "python/blinker-1.9.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "brotli",
+  "version": "1.2.1",
+  "licence": "MIT",
+  "projet": "https://github.com/google/brotli",
+  "fichiers": [
+   "python/brotli-1.2.1.txt"
   ]
  },
  {
@@ -181,6 +223,16 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "inflate64",
+  "version": "1.0.4",
+  "licence": "LGPL-2.1-or-later",
+  "projet": "https://inflate64.readthedocs.io/",
+  "fichiers": [
+   "python/inflate64-1.0.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "itsdangerous",
   "version": "2.2.0",
   "licence": "BSD",
@@ -227,6 +279,16 @@
   "projet": "https://github.com/pallets/markupsafe/",
   "fichiers": [
    "python/MarkupSafe-3.0.4.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "multivolumefile",
+  "version": "0.2.3",
+  "licence": "LGPL-2.1+",
+  "projet": "https://github.com/miurahr/multivolume",
+  "fichiers": [
+   "python/multivolumefile-0.2.3.txt"
   ]
  },
  {
@@ -301,6 +363,46 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "psutil",
+  "version": "7.2.2",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/giampaolo/psutil",
+  "fichiers": [
+   "python/psutil-7.2.2.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "py7zr",
+  "version": "1.1.5",
+  "licence": "LGPL-2.1-or-later",
+  "projet": "https://py7zr.readthedocs.io/",
+  "fichiers": [
+   "python/py7zr-1.1.5.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "pybcj",
+  "version": "1.0.8",
+  "licence": "LGPL-2.1-or-later",
+  "projet": "https://pypi.org/project/pybcj",
+  "fichiers": [
+   "python/pybcj-1.0.8.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "pycryptodome",
+  "version": "4.8.0",
+  "licence": "BSD-2-Clause AND Unlicense AND MIT",
+  "projet": "https://www.pycryptodome.org",
+  "fichiers": [
+   "python/pycryptodome-4.8.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "pypdf",
   "version": "6.21.1",
   "licence": "BSD-3-Clause",
@@ -321,6 +423,16 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "pyppmd",
+  "version": "1.3.3",
+  "licence": "LGPL-2.1-or-later",
+  "projet": "https://pyppmd.readthedocs.io/",
+  "fichiers": [
+   "python/pyppmd-1.3.3.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "pystray",
   "version": "0.19.5",
   "licence": "LGPLv3",
@@ -337,6 +449,16 @@
   "projet": "https://github.com/python-openxml/python-docx",
   "fichiers": [
    "python/python-docx-1.2.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "PyYAML",
+  "version": "6.0.5",
+  "licence": "MIT",
+  "projet": "https://github.com/yaml/pyyaml",
+  "fichiers": [
+   "python/PyYAML-6.0.5.txt"
   ]
  },
  {
@@ -387,6 +509,16 @@
   "projet": "https://github.com/deeplook/svglib",
   "fichiers": [
    "python/svglib-2.5.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "texttable",
+  "version": "1.7.6",
+  "licence": "MIT",
+  "projet": "https://github.com/foutaise/texttable/",
+  "fichiers": [
+   "python/texttable-1.7.6.txt"
   ]
  },
  {

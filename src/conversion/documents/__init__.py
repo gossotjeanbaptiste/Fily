@@ -1,4 +1,4 @@
-"""Conversions de documents (Markdown, texte brut, page HTML, Word) en page HTML avec son style, PDF, Word,
+"""Conversions de documents (Markdown, texte brut, page HTML, Word, livre EPUB) en page HTML avec son style, PDF, Word,
 Markdown ou texte brut."""
 
 # style de la page HTML produite (une seule page autonome, rien à télécharger)
@@ -34,6 +34,7 @@ from ._HtmlVersDocx import _HtmlVersDocx  # noqa: E402,F401
 from ._HtmlVersMarkdown import _HtmlVersMarkdown  # noqa: E402,F401
 from ._nettoyer_html import _nettoyer_html  # noqa: E402,F401
 from ._lire_html import _lire_html  # noqa: E402,F401
+from ._lire_epub import _lire_epub  # noqa: E402,F401
 from ._genre_liste import _genre_liste  # noqa: E402,F401
 from ._lire_docx import _lire_docx  # noqa: E402,F401
 from .ecrire_markdown import ecrire_markdown  # noqa: E402,F401

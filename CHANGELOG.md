@@ -5,6 +5,28 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.9.0] - 2026-12-25
+
+### Ajouté
+- Page PDF : déposez des PDF et des images, toutes leurs pages arrivent dans une grille. Glissez-les pour les réordonner, tournez-les, retirez-les ou ne gardez que certaines, puis créez un seul PDF ou un PDF par page. Fily ouvre un PDF protégé avec son mot de passe, et peut en mettre un au nouveau. Rien du contenu des pages retirées ne reste dans le fichier créé.
+- Page Couper : choisissez le début et la fin du passage à garder dans une vidéo ou un son, avec la lecture sous les yeux. Une vidéo se coupe à l'endroit exact (réencodée) ou rapidement (qualité d'origine, elle peut commencer quelques secondes plus tôt). Un son garde toujours sa qualité d'origine, son titre et sa pochette.
+- Nouveaux formats sur la page Convertir :
+  - YAML, TOML et XML vers JSON (toute la structure est gardée), CSV et XLSX (quand le fichier contient une liste) ;
+  - livres EPUB vers PDF, Word, HTML, Markdown et texte, sans leurs images ;
+  - sous-titres SRT, VTT, ASS et SSA entre eux ;
+  - archives 7Z, TAR et TAR.GZ vers ZIP, et ZIP vers TAR.GZ, avec leurs dossiers et leurs dates.
+- Page Identifier : elle montre les infos cachées d'une photo ou d'un PDF (lieu GPS, auteur, appareil, dates, logiciel, titre) et crée une copie sans celles que vous cochez. La photo n'est pas recompressée : l'image reste la même au pixel près. JPG, PNG, WEBP, HEIC, AVIF et PDF, auteurs et dates des commentaires compris.
+- Page Texte : une photo, un scan ou un PDF scanné devient du texte. Corrigez-le à côté de l'image, copiez-le, ou créez un PDF dont le texte se sélectionne, un Word ou un fichier texte. La lecture est faite par Windows, sans connexion, dans les langues installées sur le PC.
+- Page Sous-titres : Fily écoute une vidéo ou un son, sur votre PC, et écrit ce qui est dit. Corrigez les lignes, puis créez un fichier SRT, VTT ou texte, ou la vidéo avec des sous-titres à activer dans le lecteur. Deux écoutes au choix, Rapide (190 Mo) et Précis (570 Mo), téléchargées une seule fois. L'installeur permet de ne pas installer cette partie.
+
+### Corrigé
+- Deux PDF convertis en même temps ne risquent plus de fermer Fily.
+- CSV : une cellule avec des guillemets doublés loin dans le fichier n'est plus coupée en deux colonnes.
+- JSON, YAML, TOML et XML vers CSV ou XLSX : un objet dont la seule liste est vide, ou ne contient que des valeurs, donne une ligne au lieu d'un tableau vide ou d'un refus.
+- Enlever le fond : deux images lancées ensemble à la première utilisation ne se gênent plus pendant le téléchargement du modèle.
+- Page Unreal : la liste des versions ne passe plus sur le champ du fichier .usmap.
+- Page Formats : deux cartes côte à côte ont la même hauteur.
+
 ## [1.8.0] - 2026-12-25
 
 ### Ajouté
@@ -314,6 +336,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.9.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.9.0
 [1.8.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.8.0
 [1.7.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.7.0
 [1.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.6.0

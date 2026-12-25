@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/static/css/telecharger.css">
 <link rel="stylesheet" href="/static/css/pied.css">
 <link rel="stylesheet" href="/static/css/unreal.css">
+<link rel="stylesheet" href="/static/css/identifier.css">
 <link rel="stylesheet" href="/static/css/petits-ecrans.css">
 <link rel="stylesheet" href="/static/css/parametres.css">
 <link rel="stylesheet" href="/static/css/faq.css">
@@ -22,6 +23,10 @@
 <link rel="stylesheet" href="/static/css/formats.css">
 <link rel="stylesheet" href="/static/css/detourer.css">
 <link rel="stylesheet" href="/static/css/alleger.css">
+<link rel="stylesheet" href="/static/css/pdf.css">
+<link rel="stylesheet" href="/static/css/couper.css">
+<link rel="stylesheet" href="/static/css/texte.css">
+<link rel="stylesheet" href="/static/css/sous-titres.css">
 </head>
 <body>
 <!-- ouverture de Fily, plein écran, une fois par onglet (effets.js) ; un clic ou une touche la passe -->
@@ -37,6 +42,10 @@
   </a>
   <nav class="pages" aria-label="Pages">
     <a href="#convertir" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span>Convertir</span></a>
+    <a href="#pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l4 4v10H8z"/><path d="M5 7v14h10"/></svg><span>PDF</span></a>
+    <a href="#texte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M12 9v7"/></svg><span>Texte</span></a>
+    <a href="#couper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h4M17 8h4M3 16h4M17 16h4M10.5 9.5v5l4-2.5z"/></svg><span>Couper</span></a>
+    <a href="#sous-titres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM7 12h4M14 12h3M7 15.5h7"/></svg><span>Sous-titres</span></a>
     <a href="#detourer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg><span>Détourer</span></a>
     <a href="#alleger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Alléger</span></a>
     <a href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Télécharger<span class="long"> une vidéo</span></span></a>
@@ -59,6 +68,14 @@
 
 {% include "pages/convertir.html" %}
 
+{% include "pages/pdf.html" %}
+
+{% include "pages/texte.html" %}
+
+{% include "pages/couper.html" %}
+
+{% include "pages/sous-titres.html" %}
+
 {% include "pages/detourer.html" %}
 
 {% include "pages/alleger.html" %}
@@ -78,7 +95,7 @@
 <footer class="pied">
   <div class="privacy">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-    <p><b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls passent par Internet le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), la recherche de mises à jour au lancement et, la première fois que vous enlevez le fond d'une image, la récupération du modèle qui s'en charge.</p>
+    <p><b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls passent par Internet le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), la recherche de mises à jour au lancement et, la première fois que vous enlevez le fond d'une image, la récupération du modèle qui s'en charge, comme pour vos premiers sous-titres.</p>
   </div>
   <a class="lien-licences" href="/licences/" target="_blank" rel="noopener">Licences des composants</a>
 </footer>
@@ -103,6 +120,11 @@
     <div class="file"><span class="name"></span><span class="meta"></span></div>
     <div class="verdict"><b>Analyse…</b><span></span></div>
     <div class="act"><button class="btn ghost icon-btn rm" type="button" title="Retirer de la liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer</span></button></div>
+    <form class="infos" hidden>
+      <fieldset><legend></legend></fieldset>
+      <div class="infos-pied"><p></p><button class="btn primary" type="submit"></button></div>
+      <div class="panel creation" hidden></div>
+    </form>
   </li>
 </template>
 <template id="row-detour">
@@ -172,6 +194,11 @@
 <script src="/static/js/commun/atelier.js"></script>
 <script src="/static/js/pages/detourer.js"></script>
 <script src="/static/js/pages/alleger.js"></script>
+<script src="/static/js/commun/creation.js"></script>
+<script src="/static/js/pages/pdf.js"></script>
+<script src="/static/js/pages/texte.js"></script>
+<script src="/static/js/pages/couper.js"></script>
+<script src="/static/js/pages/sous-titres.js"></script>
 <script src="/static/js/pages/identifier.js"></script>
 <script src="/static/js/commun/effets.js"></script>
 <script src="/static/js/commun/pages.js"></script>

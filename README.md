@@ -49,6 +49,12 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
 - **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
   nulle part
+- **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
+- **Créer des sous-titres** : Fily écoute une vidéo ou un son, vous corrigez, et il écrit un SRT, un VTT, un texte ou la
+  vidéo avec ses sous-titres.
+- **Lire le texte d'une image** : une photo ou un PDF scanné devient du texte à corriger, un Word ou un PDF dont le
+  texte se sélectionne.
+- **Couper une vidéo ou un son** : ne garder qu'un passage, à l'endroit exact ou sans toucher à la qualité.
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
   tableau. Le serveur refuse le reste.
 - **Télécharger une vidéo ou un son** : un lien YouTube, TikTok, Instagram, SoundCloud, Vimeo… (plus de mille
@@ -57,6 +63,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   [FModel](https://github.com/4sval/FModel). Partie facultative à l'installation.
 - **Identifier un fichier** : son vrai format, si son extension est juste, et en quoi il peut devenir, sans le
   convertir.
+- **Retirer les infos cachées** : le lieu, l'auteur ou l'appareil notés dans une photo ou un PDF, sans recompresser
+  l'image.
 - **Textures de jeux DDS** : DXT1 à BC7, converties en PNG, JPG, WEBP…
 - **Une application de bureau** : un installeur `.msi` sans droits administrateur, raccourcis dans le menu Démarrer
   et sur le Bureau, et des **mises à jour automatiques** vérifiées par leur empreinte SHA-256.
@@ -68,13 +76,15 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 | Images    | PNG, JPG, WEBP, HEIC, AVIF, GIF, BMP, TIFF, ICO, DDS, SVG, PSD, JXL, RAW (DNG, CR2, CR3, NEF, ARW) | PNG, JPG, WEBP, AVIF, GIF, BMP, TIFF, ICO, PDF |
 | Audio     | MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, WMA                     | MP3, WAV, FLAC, OGG, M4A                       |
 | Vidéo     | MP4, WEBM, MKV, MOV, AVI, WMV, FLV, M4V, OGV                 | MP4, WEBM, MKV, MOV, AVI, GIF, et le son seul  |
-| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS                         | CSV, JSON, XLSX, et PDF pour un classeur (avec LibreOffice) |
-| Documents | Word, HTML, Markdown, texte brut                             | Word, PDF, HTML (avec son style), Markdown, texte brut |
+| Données   | CSV, TSV, JSON, XLSX, XLSM, XLS, ODS, YAML, TOML, XML        | CSV, JSON, XLSX, et PDF pour un classeur (avec LibreOffice) |
+| Documents | Word, HTML, Markdown, texte brut, EPUB (sans ses images)     | Word, PDF, HTML (avec son style), Markdown, texte brut |
 | E-mails   | EML, MSG (Outlook)                                           | HTML, PDF, texte brut (pièces jointes listées) |
 | Bureautique | DOC, ODT, RTF, PPTX, ODP (avec LibreOffice installé)       | PDF, PNG, JPG, WEBP (une image par page), et Word récent pour DOC, ODT et RTF |
 | 3D        | STL, 3MF, OBJ, PLY, GLB, OFF                                 | STL, 3MF, OBJ, GLB, PLY                        |
 | Impression 3D | BGCODE (Prusa)                                           | GCODE, PNG (image d'aperçu)                    |
 | PDF       | PDF                                                          | PNG, JPG, WEBP (une image par page), texte brut, Word |
+| Sous-titres | SRT, VTT, ASS, SSA                                         | SRT, VTT, ASS                                  |
+| Archives  | ZIP, 7Z, TAR, TAR.GZ                                         | ZIP, TAR.GZ                                    |
 | Unreal    | `.uasset`, `.umap` (avec leurs `.uexp`, `.ubulk`)            | selon le contenu : PNG, GLB, WAV ou JSON       |
 
 Jusqu'à **8 Go par fichier**. La limite se désactive dans les **Paramètres** (roue dentée en haut à droite), qui
@@ -107,7 +117,7 @@ en page : Fily le signale sous le nom du fichier.
 Pour une vidéo qui a plusieurs pistes, le bouton **Pistes** de sa ligne permet de choisir la piste vidéo, les pistes
 audio et les sous-titres à garder (ou à incruster dans l'image). La meilleure qualité vidéo et audio y est signalée.
 
-## Les trois pages
+## Les pages
 
 ### Convertir
 
@@ -146,6 +156,38 @@ Déposez une ou plusieurs images : le fond est enlevé tout de suite, et la sép
 glisser sur l'image. Le résultat est transparent (blanc en JPG, BMP et PDF). La première image demande une connexion,
 le temps de récupérer le modèle (178 Mo) ; ensuite tout se fait hors ligne, en une seconde environ par image.
 
+### PDF
+
+Déposez des PDF et des images : toutes leurs pages arrivent dans une grille. Glissez une page pour la déplacer, choisissez-en
+une ou plusieurs pour les tourner, les retirer ou ne garder qu'elles, puis créez un seul PDF ou un PDF par page (`.zip`).
+
+- Un PDF protégé demande son mot de passe ; recréé sans protection, il n'en a plus. Fily ne devine pas un mot de passe perdu.
+- Le nouveau PDF peut être protégé à son tour (AES-256).
+- Une image plus grande qu'une page A4 est ramenée à cette taille, sans perdre de pixels.
+- Réorganiser un PDF signé annule sa signature : Fily le signale.
+
+### Texte
+
+Page **Texte** : déposez une photo, un scan ou un PDF scanné. Fily montre chaque page à côté du texte lu, que vous
+corrigez avant de le copier ou de créer un fichier : PDF avec texte sélectionnable, Word ou texte simple. Dans le PDF,
+l'image ne change pas : le texte est posé dessus, invisible, corrections comprises. Une page de PDF qui a déjà son texte
+n'est pas relue.
+
+La lecture est faite par Windows, sans connexion, dans les langues installées sur votre PC (Paramètres de Windows, Heure
+et langue, Langue et région). Elle ne lit pas l'écriture à la main, et une photo floue donne des erreurs.
+
+### Couper
+
+Déposez une vidéo ou un son, puis réglez le début et la fin du passage : avec les poignées de la frise, en écrivant les temps,
+ou avec « Début ici » et « Fin ici » pendant la lecture. Le fichier garde son format (WMV, FLV, M4V et OGV deviennent un MP4 en
+coupe précise).
+
+- **Précis** : la vidéo est réencodée et commence à l'image exacte.
+- **Rapide** : la qualité d'origine, en peu de temps, mais la vidéo peut commencer quelques secondes plus tôt.
+- **Un son** est coupé à l'endroit choisi sans perdre en qualité.
+
+Une vidéo que le navigateur ne sait pas lire (AVI, WMV…) est montrée par des images fixes. Un seul passage, d'un seul fichier à la fois.
+
 ### Alléger
 
 Indiquez ce qu'un site demande : un poids maximum, les formats acceptés et, au besoin, un plus grand côté en pixels.
@@ -159,19 +201,38 @@ devenait trop basse. Un fichier déjà conforme est laissé tel quel.
 
 Les images animées, les textes, les e-mails, les anciens formats Office et les autres modèles 3D ne sont pas allégés.
 
+### Sous-titres
+
+Page **Sous-titres** : déposez une vidéo ou un son, choisissez la langue parlée (ou laissez Fily la trouver) et lancez
+l'écoute. Relisez ensuite ligne par ligne, puis créez un fichier SRT, VTT ou texte, ou la vidéo avec une piste de
+sous-titres à activer dans le lecteur : l'image et le son sont copiés sans perte (MP4, MOV, WEBM et MKV gardent leur
+format, les autres passent en MKV).
+
+La voix ne quitte pas le PC : c'est [whisper.cpp](https://github.com/ggml-org/whisper.cpp) qui écoute. Son modèle est
+récupéré une seule fois. Pour 3 minutes de voix sur un PC portable récent (Core Ultra 5 125H) :
+
+| Écoute | Modèle | Temps mesuré |
+| ------ | ------ | ------------ |
+| Rapide | 190 Mo | 42 s         |
+| Précis | 570 Mo | 3 min 33     |
+
 ### Identifier
 
 Déposez un fichier au nom douteux ou sans extension : Fily dit son vrai format, lu dans son contenu, si son
-extension est juste (« C'est un PNG, nommé .jpg ») et vers quels formats il peut le convertir. Seuls le début et la
-fin du fichier sont lus, et rien n'est gardé.
+extension est juste (« C'est un PNG, nommé .jpg ») et vers quels formats il peut le convertir.
+
+Pour une photo (JPG, PNG, WEBP, HEIC, AVIF) ou un PDF, Fily montre aussi les infos cachées : lieu GPS, auteur, appareil
+et numéro de série, dates, logiciel, titre et commentaires. Décochez celles à garder, et Fily crée une copie sans les
+autres. L'image n'est pas recompressée, son sens et ses couleurs sont gardés, et l'original ne change pas. Fily relit la
+copie avant de la donner. Les noms des auteurs de commentaires écrits dans un PDF ne sont pas retirés.
 
 ## Installation
 
 1. Télécharger `Fily-<version>.msi` dans les [**versions**](https://github.com/gossotjeanbaptiste/Fily/releases) et
    le lancer. L'installation se fait pour votre compte, sans droits administrateur (Windows peut afficher « éditeur
    inconnu » : l'installeur n'est pas signé).
-2. L'écran **Installation personnalisée** permet de décocher **Assets Unreal** (environ 50 Mo) : la page Unreal est
-   alors masquée. Pour l'ajouter plus tard, relancer l'installeur, ou Paramètres > Applications > Fily > Modifier.
+2. L'écran **Installation personnalisée** permet de décocher **Assets Unreal** (environ 50 Mo) et **Sous-titres
+   automatiques** (environ 11 Mo) : leur page est alors masquée. Pour les ajouter plus tard, relancer l'installeur, ou Paramètres > Applications > Fily > Modifier.
 3. Ouvrir **Fily** depuis le menu Démarrer ou le Bureau : l'interface s'ouvre dans le navigateur. Le bouton
    **Quitter** arrête Fily.
 
@@ -182,10 +243,11 @@ il marche normalement.
 ## Confidentialité
 
 Le serveur de Fily écoute sur `127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites. Les
-fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans trois cas : la recherche de mise à
+fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans quatre cas : la recherche de mise à
 jour au lancement (GitHub), la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
-par jour, et l'outil Deno récupéré au premier lien), et la première image dont on enlève le fond (le modèle IS-Net,
-178 Mo, sur GitHub ; l'image reste sur le PC).
+par jour, et l'outil Deno récupéré au premier lien), la première image dont on enlève le fond (le modèle IS-Net,
+178 Mo, sur GitHub ; l'image reste sur le PC) et les premiers sous-titres (le modèle Whisper, 190 ou 570 Mo, sur
+Hugging Face ; la voix reste sur le PC).
 
 Les erreurs sont notées dans `%LOCALAPPDATA%\Fily\journal.txt`, sur votre PC (1 Mo au plus) : ce fichier aide à comprendre une
 conversion ratée. Il peut contenir des noms de fichiers et n'est jamais envoyé.
@@ -221,7 +283,7 @@ src/mise_a_jour/     mise à jour automatique depuis les versions GitHub
 src/web/             serveur Flask : creer_app, routes/ (une route par fichier)
 web/                 templates/ (HTML) et static/ (CSS, JavaScript, polices)
 outils-unreal/       programme C# fily-unreal (CUE4Parse)
-installeur/          Fily.spec (PyInstaller), Fily.wxs (WiX), yt-dlp et licences
+installeur/          Fily.spec (PyInstaller), Fily.wxs (WiX), yt-dlp, whisper et licences
 licences/            licences des composants embarqués
 tests/
 ```
