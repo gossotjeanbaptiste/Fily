@@ -42,12 +42,21 @@ PROCESSEUR = {
 }
 # -maxrate très haut : sans lui, NVENC plafonne le débit et les scènes rapides se dégradent
 _NVENC = ["-preset", "p5", "-rc", "vbr", "-b:v", "0", "-maxrate", "400M", "-bufsize", "800M", "-cq"]
-# shortcut: cartes NVIDIA seulement, ajouter AMD (amf) et Intel (qsv) quand on pourra les essayer et les calibrer
-CARTE = {
+NVIDIA = {
     "h264": (["-c:v", "h264_nvenc", *_NVENC], {"legere": 32, "equilibree": 26, "haute": 22, "maximale": 18}),
     "h265": (["-c:v", "hevc_nvenc", *_NVENC], {"legere": 32, "equilibree": 26, "haute": 22, "maximale": 18}),
     "av1": (["-c:v", "av1_nvenc", *_NVENC], {"legere": 41, "equilibree": 33, "haute": 27, "maximale": 21}),
 }
+# global_quality seul (mode ICQ) : avec -maxrate, Quick Sync passe en CQP et ignore le réglage. Niveaux alignés par VMAF
+# sur ceux du processeur, sur une puce Arc intégrée (Core Ultra 5 125H) et deux extraits filmés (1080p et 1920x800).
+_QSV = ["-preset", "medium", "-global_quality"]
+INTEL = {
+    "h264": (["-c:v", "h264_qsv", *_QSV], {"legere": 27, "equilibree": 22, "haute": 18, "maximale": 14}),
+    "h265": (["-c:v", "hevc_qsv", *_QSV], {"legere": 28, "equilibree": 23, "haute": 20, "maximale": 16}),
+    "av1": (["-c:v", "av1_qsv", *_QSV], {"legere": 33, "equilibree": 28, "haute": 24, "maximale": 20}),
+}
+# shortcut: ni carte ni puce AMD, ajouter amf quand on pourra l'essayer et le calibrer sur un PC AMD
+CARTES = [NVIDIA, INTEL]   # essayées dans cet ordre ; celle qui manque échoue aussitôt
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par media.nom
 from .ffmpeg_exe import ffmpeg_exe  # noqa: E402,F401

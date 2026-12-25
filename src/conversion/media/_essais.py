@@ -3,7 +3,7 @@ from conversion import media
 
 def _essais(codec_source, cible, reglages, incrustation=None, pochette=None):
     """Options vidéo à essayer l'une après l'autre, selon les Paramètres : la copie sans réencodage si elle est voulue
-    et possible, puis la carte graphique si elle est choisie, et toujours le processeur en dernier recours.
+    et possible, puis chaque carte graphique si elle est choisie, et toujours le processeur en dernier recours.
     Pour un son : avec la pochette de l'album (pochette : index de son image), puis sans, si la sortie la refuse.
     [[]] pour une sortie dont l'image ne se règle pas (GIF, AVI)."""
     if pochette is not None and cible in media.AVEC_POCHETTE:
@@ -15,7 +15,7 @@ def _essais(codec_source, cible, reglages, incrustation=None, pochette=None):
     if voulu == "origine" and not incrustation and codec_source in media.COPIABLES[cible]:
         essais.append(["-c:v", "copy", *(apple if codec_source == "hevc" else [])])
     codec = voulu if voulu in media.CODECS[cible] else media.CODECS[cible][0]
-    for encodeurs in ([media.CARTE] if reglages["video_carte"] else []) + [media.PROCESSEUR]:
+    for encodeurs in (media.CARTES if reglages["video_carte"] else []) + [media.PROCESSEUR]:
         if codec in encodeurs:
             options, niveaux = encodeurs[codec]
             essais.append([*options, str(niveaux[reglages["video_qualite"]]),
