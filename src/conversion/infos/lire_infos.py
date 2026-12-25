@@ -1,5 +1,3 @@
-from PIL import UnidentifiedImageError
-
 import conversion
 import formats
 from conversion import infos, pdf
@@ -24,11 +22,11 @@ def lire_infos(source):
                 trouve.setdefault(sorte, []).extend(valeurs)
             if formats.extension(source.name) in ("jpg", "jpeg") and infos._jpeg_sans(source.read_bytes(), None)[1] > 1000:
                 remarque = "Une vidéo ou une image HDR est cachée à la suite de cette photo : la copie ne l'aura pas."
-    except UnidentifiedImageError as e:   # une OSError, mais pas un souci de disque
-        raise conversion.ErreurConversion("Les infos de ce fichier sont illisibles.") from e
-    except (conversion.ErreurConversion, MemoryError, OSError):
+    except (conversion.ErreurConversion, MemoryError):
         raise
     except Exception as e:   # Pillow et pypdf lèvent de tout sur un fichier bancal
+        if isinstance(e, OSError) and e.errno:   # souci de disque ; celles de Pillow (image coupée ou inconnue) n'ont pas de numéro
+            raise
         raise conversion.ErreurConversion("Les infos de ce fichier sont illisibles.") from e
     liste = []
     for cle, nom in infos.NOMS.items():
