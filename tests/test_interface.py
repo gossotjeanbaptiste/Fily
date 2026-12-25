@@ -76,7 +76,7 @@ def test_format_commun():
 DETOURER = r"""
 const vm = require("vm"), fs = require("fs");
 const element = () => ({ parts: {}, dataset: {}, style: { setProperty() {} }, classList: { toggle() {} }, append() {}, replaceChildren() {},
-  remove() {}, setAttribute() {}, querySelector(s) { return (this.parts[s] ||= element()); },
+  remove() {}, setAttribute() {}, querySelector(s) { return (this.parts[s] ||= element()); }, get firstElementChild() { return this.querySelector("premier"); },
   content: { firstElementChild: { cloneNode: () => element() } } });
 const page = element(), envoyes = [], oublies = [];
 let pendantEnvoi = () => {};
@@ -92,21 +92,21 @@ const ctx = { $: (s) => page.querySelector(s), Option: class {}, Image: class {}
     return { id };
   } };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
-ctx.dessinerDetours = () => {};
-const detours = vm.runInContext("detours", ctx), attendre = () => new Promise((r) => setTimeout(r, 30));
+ctx.Blob = class {};
+for (const script of process.argv.slice(1)) vm.runInContext(fs.readFileSync(script, "utf8"), ctx);
+const atelier = vm.runInContext("detourage", ctx), detours = atelier.images, attendre = () => new Promise((r) => setTimeout(r, 30));
 (async () => {
   const sortie = {};
-  ctx.detourer([{ name: "a.png" }, { name: "notes.txt" }]);
+  atelier.deposer([{ name: "a.png" }, { name: "notes.txt" }]);
   await attendre();
   sortie.depot = detours.map((i) => [i.state, i.jobId]);
   const a = detours[0];
-  pendantEnvoi = () => { pendantEnvoi = () => {}; a.target = "jpg"; ctx.lancerDetour(a); };   // autre format pendant l'envoi
-  a.target = "webp"; ctx.lancerDetour(a);
+  pendantEnvoi = () => { pendantEnvoi = () => {}; a.target = "jpg"; atelier.lancer(a); };   // autre format pendant l'envoi
+  a.target = "webp"; atelier.lancer(a);
   await attendre();
   sortie.format = [a.state, a.target, a.jobId, [...oublies]];
-  ctx.detourer([{ name: "b.png" }]);
-  pendantEnvoi = () => ctx.retirerDetour(detours[2]);   // retirée pendant l'envoi
+  atelier.deposer([{ name: "b.png" }]);
+  pendantEnvoi = () => atelier.retirer(detours[2]);   // retirée pendant l'envoi
   await attendre();
   sortie.retiree = [detours.length, oublies.at(-1)];
   console.log(JSON.stringify({ ...sortie, envoyes }));
@@ -118,7 +118,8 @@ const detours = vm.runInContext("detours", ctx), attendre = () => new Promise((r
 def test_page_detourer():
     """Départ dès le dépôt, fichier qui n'est pas une image jamais envoyé, et résultat périmé (autre format choisi ou
     image retirée pendant l'envoi) oublié par le serveur au lieu de remplacer le bon."""
-    r = subprocess.run(["node", "-e", DETOURER, str(CONVERSION.parent.parent / "pages" / "detourer.js")], capture_output=True,
+    r = subprocess.run(["node", "-e", DETOURER, str(CONVERSION.parent.parent / "commun" / "atelier.js"),
+                        str(CONVERSION.parent.parent / "pages" / "detourer.js")], capture_output=True,
                        text=True, encoding="utf-8", timeout=30)
     assert r.returncode == 0, r.stderr
     assert json.loads(r.stdout) == {
@@ -126,3 +127,31 @@ def test_page_detourer():
         "format": ["done", "jpg", "t3", ["t1", "t2"]],
         "retiree": [2, "t4"],
         "envoyes": ["a.png png 1", "a.png webp 1", "a.png jpg 1", "b.png png 1"]}
+
+
+ALLEGER = r"""
+const vm = require("vm"), fs = require("fs");
+const champs = { poids: { value: "2" }, unite: { value: "Mo" }, cote: { value: "", validity: {} }, reduire: { checked: true } };
+let coches = ["jpg", "webp"];
+const formulaire = { elements: champs, querySelectorAll: () => coches.map((value) => ({ value })) }, texte = {};
+const ctx = { $: (s) => s === "#exigences" ? formulaire : texte, atelier: () => ({ images: [] }), setTimeout, clearTimeout, fmtSize: String };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+const lire = () => { try { return ctx.exigences(); } catch (e) { return e.message; } }, sortie = [lire()];
+champs.unite.value = "Ko"; champs.poids.value = "0.5"; champs.cote.value = "1920"; sortie.push(lire());
+champs.cote.value = "12.5"; sortie.push(lire());
+champs.cote.value = ""; champs.poids.value = ""; sortie.push(lire());
+champs.poids.value = "1"; coches = []; sortie.push(lire());
+console.log(JSON.stringify(sortie));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+def test_page_alleger_exigences():
+    r = subprocess.run(["node", "-e", ALLEGER, str(CONVERSION.parent.parent / "pages" / "alleger.js")], capture_output=True, text=True,
+                       encoding="utf-8", timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == [
+        {"poids": 2_000_000, "formats": ["jpg", "webp"], "cote": None, "reduire": True},
+        {"poids": 500, "formats": ["jpg", "webp"], "cote": 1920, "reduire": True},
+        "Indiquez un nombre entier de pixels.", "Indiquez un poids supérieur à zéro.", "Choisissez au moins un format."]

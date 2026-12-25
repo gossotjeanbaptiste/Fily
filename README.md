@@ -142,6 +142,12 @@ Déposez une ou plusieurs images : le fond est enlevé tout de suite, et la sép
 glisser sur l'image. Le résultat est transparent (blanc en JPG, BMP et PDF). La première image demande une connexion,
 le temps de récupérer le modèle (178 Mo) ; ensuite tout se fait hors ligne, en une seconde environ par image.
 
+### Alléger
+
+Indiquez ce qu'un site demande : un poids maximum, les formats acceptés et, au besoin, un plus grand côté en pixels.
+Fily choisit le format et la meilleure qualité qui respectent tout, et ne réduit les dimensions que si la qualité
+devenait trop basse. Une image déjà conforme est laissée telle quelle. Les animations ne sont pas allégées.
+
 ### Identifier
 
 Déposez un fichier au nom douteux ou sans extension : Fily dit son vrai format, lu dans son contenu, si son
