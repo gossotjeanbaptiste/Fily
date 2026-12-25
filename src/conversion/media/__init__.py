@@ -30,24 +30,42 @@ COPIABLES = {"mp4": {"h264", "hevc", "av1"}, "mov": {"h264", "hevc"}, "webm": {"
              "mkv": {"h264", "hevc", "av1", "vp8", "vp9", "mpeg4", "mpeg2video"}}
 # petit PC (4 cœurs logiques au plus) : deux fois plus rapide, pour environ 3 points de VMAF en moins
 PRESET_H264 = "veryfast" if (os.cpu_count() or 2) <= 4 else "fast"
-# encodeur : options, puis la qualité de chaque niveau. Niveaux alignés par mesure VMAF (environ 75, 86, 91 et 94) sur
+# encodeur : options ({} : la qualité), puis la qualité de chaque niveau. Niveaux alignés par mesure VMAF (environ 75, 86, 91 et 94) sur
 # une scène animée en 1080p ; VP9 garde son réglage d'origine en « équilibrée ».
 PROCESSEUR = {
-    "h264": (["-c:v", "libx264", "-preset", PRESET_H264, "-crf"], {"legere": 28, "equilibree": 23, "haute": 19, "maximale": 15}),
-    "h265": (["-c:v", "libx265", "-preset", "fast", "-crf"], {"legere": 29, "equilibree": 23, "haute": 19, "maximale": 15}),
-    "av1": (["-c:v", "libaom-av1", "-usage", "realtime", "-cpu-used", "8", "-row-mt", "1", "-b:v", "0", "-crf"],
+    "h264": (["-c:v", "libx264", "-preset", PRESET_H264, "-crf", "{}"], {"legere": 28, "equilibree": 23, "haute": 19, "maximale": 15}),
+    "h265": (["-c:v", "libx265", "-preset", "fast", "-crf", "{}"], {"legere": 29, "equilibree": 23, "haute": 19, "maximale": 15}),
+    "av1": (["-c:v", "libaom-av1", "-usage", "realtime", "-cpu-used", "8", "-row-mt", "1", "-b:v", "0", "-crf", "{}"],
             {"legere": 45, "equilibree": 36, "haute": 28, "maximale": 18}),
-    "vp9": (["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1", "-tile-columns", "2", "-b:v", "0", "-crf"],
+    "vp9": (["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1", "-tile-columns", "2", "-b:v", "0", "-crf", "{}"],
             {"legere": 42, "equilibree": 32, "haute": 25, "maximale": 16}),
 }
 # -maxrate très haut : sans lui, NVENC plafonne le débit et les scènes rapides se dégradent
-_NVENC = ["-preset", "p5", "-rc", "vbr", "-b:v", "0", "-maxrate", "400M", "-bufsize", "800M", "-cq"]
-# shortcut: cartes NVIDIA seulement, ajouter AMD (amf) et Intel (qsv) quand on pourra les essayer et les calibrer
-CARTE = {
+_NVENC = ["-preset", "p5", "-rc", "vbr", "-b:v", "0", "-maxrate", "400M", "-bufsize", "800M", "-cq", "{}"]
+NVIDIA = {
     "h264": (["-c:v", "h264_nvenc", *_NVENC], {"legere": 32, "equilibree": 26, "haute": 22, "maximale": 18}),
     "h265": (["-c:v", "hevc_nvenc", *_NVENC], {"legere": 32, "equilibree": 26, "haute": 22, "maximale": 18}),
     "av1": (["-c:v", "av1_nvenc", *_NVENC], {"legere": 41, "equilibree": 33, "haute": 27, "maximale": 21}),
 }
+# global_quality seul (mode ICQ) : avec -maxrate, Quick Sync passe en CQP et ignore le réglage. Niveaux alignés par VMAF
+# sur ceux du processeur, sur une puce Arc intégrée (Core Ultra 5 125H) et deux extraits filmés (1080p et 1920x800).
+_QSV = ["-preset", "medium", "-global_quality", "{}"]
+INTEL = {
+    "h264": (["-c:v", "h264_qsv", *_QSV], {"legere": 27, "equilibree": 22, "haute": 18, "maximale": 14}),
+    "h265": (["-c:v", "hevc_qsv", *_QSV], {"legere": 28, "equilibree": 23, "haute": 20, "maximale": 16}),
+    "av1": (["-c:v", "av1_qsv", *_QSV], {"legere": 33, "equilibree": 28, "haute": 24, "maximale": 20}),
+}
+# Quantification constante (CQP) : son échelle vient de la norme de chaque codec, pas du fabricant.
+# shortcut: jamais essayé sur un PC AMD, niveaux estimés avec le CQP d'une puce Intel ; à recalibrer sur un vrai PC AMD
+AMD = {
+    "h264": (["-c:v", "h264_amf", "-rc", "cqp", "-qp_i", "{}", "-qp_p", "{}", "-qp_b", "{}"],
+             {"legere": 28, "equilibree": 23, "haute": 19, "maximale": 16}),
+    "h265": (["-c:v", "hevc_amf", "-rc", "cqp", "-qp_i", "{}", "-qp_p", "{}"],
+             {"legere": 29, "equilibree": 24, "haute": 21, "maximale": 18}),
+    "av1": (["-c:v", "av1_amf", "-rc", "cqp", "-qp_i", "{}", "-qp_p", "{}", "-qp_b", "{}"],   # échelle de 0 à 255
+            {"legere": 142, "equilibree": 104, "haute": 66, "maximale": 35}),
+}
+CARTES = [NVIDIA, INTEL, AMD]   # essayées dans cet ordre ; celle qui manque échoue aussitôt
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par media.nom
 from .ffmpeg_exe import ffmpeg_exe  # noqa: E402,F401

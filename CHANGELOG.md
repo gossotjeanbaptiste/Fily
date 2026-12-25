@@ -5,6 +5,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.6.0] - 2026-12-25
+
+### Ajouté
+- Encodage des vidéos avec une puce graphique Intel (Quick Sync), en H.264, H.265 et AV1, comme avec une carte NVIDIA. Les quatre niveaux de qualité sont alignés sur ceux du processeur.
+- Encodage des vidéos avec une carte ou une puce AMD, pas encore essayé sur un vrai PC AMD : qualité estimée, et le processeur prend le relais si elle refuse.
+
 ## [1.5.0] - 2026-12-24
 
 ### Ajouté
@@ -276,6 +282,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.6.0
 [1.5.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.5.0
 [1.4.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.4.0
 [1.3.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.3.1
