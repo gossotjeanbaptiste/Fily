@@ -71,3 +71,58 @@ def test_format_commun():
                                  ["png", "working", ""], ["png", "idle", ""]]
     assert [cible for cible, *_ in resultat["enPng"]] == ["png"] * 6
     assert resultat["enPng"][1][2] == "En attente"   # le JPG redevient à convertir
+
+
+DETOURER = r"""
+const vm = require("vm"), fs = require("fs");
+const element = () => ({ parts: {}, dataset: {}, style: { setProperty() {} }, classList: { toggle() {} }, append() {}, replaceChildren() {},
+  remove() {}, setAttribute() {}, querySelector(s) { return (this.parts[s] ||= element()); },
+  content: { firstElementChild: { cloneNode: () => element() } } });
+const page = element(), envoyes = [], oublies = [];
+let pendantEnvoi = () => {};
+const ctx = { $: (s) => page.querySelector(s), Option: class {}, Image: class {}, fmtSize: String, prevenir() {}, zipEnCours: false, setTimeout, Date,
+  FormData: class { append(cle, valeur) { this[cle] = valeur; } },
+  oublier: (id) => id && oublies.push(id),
+  detect: async (f) => ({ family: f.name.endsWith(".txt") ? "document" : "image", ext: "png" }),
+  api: async (url, options) => {
+    if (!options) return { status: "done", name: `${url}.fini`, size: 1 };
+    envoyes.push(`${options.body.file.name} ${options.body.target} ${options.body.fond}`);
+    const id = `t${envoyes.length}`;
+    pendantEnvoi();
+    return { id };
+  } };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+ctx.dessinerDetours = () => {};
+const detours = vm.runInContext("detours", ctx), attendre = () => new Promise((r) => setTimeout(r, 30));
+(async () => {
+  const sortie = {};
+  ctx.detourer([{ name: "a.png" }, { name: "notes.txt" }]);
+  await attendre();
+  sortie.depot = detours.map((i) => [i.state, i.jobId]);
+  const a = detours[0];
+  pendantEnvoi = () => { pendantEnvoi = () => {}; a.target = "jpg"; ctx.lancerDetour(a); };   // autre format pendant l'envoi
+  a.target = "webp"; ctx.lancerDetour(a);
+  await attendre();
+  sortie.format = [a.state, a.target, a.jobId, [...oublies]];
+  ctx.detourer([{ name: "b.png" }]);
+  pendantEnvoi = () => ctx.retirerDetour(detours[2]);   // retirée pendant l'envoi
+  await attendre();
+  sortie.retiree = [detours.length, oublies.at(-1)];
+  console.log(JSON.stringify({ ...sortie, envoyes }));
+})();
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+def test_page_detourer():
+    """Départ dès le dépôt, fichier qui n'est pas une image jamais envoyé, et résultat périmé (autre format choisi ou
+    image retirée pendant l'envoi) oublié par le serveur au lieu de remplacer le bon."""
+    r = subprocess.run(["node", "-e", DETOURER, str(CONVERSION.parent.parent / "pages" / "detourer.js")], capture_output=True,
+                       text=True, encoding="utf-8", timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == {
+        "depot": [["done", "t1"], ["error", None]],
+        "format": ["done", "jpg", "t3", ["t1", "t2"]],
+        "retiree": [2, "t4"],
+        "envoyes": ["a.png png 1", "a.png webp 1", "a.png jpg 1", "b.png png 1"]}
