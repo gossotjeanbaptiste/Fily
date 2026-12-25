@@ -2,7 +2,7 @@ from pathlib import Path
 
 import conversion
 import formats
-from conversion import bureautique, courriels, documents, donnees, images, impression, media, modeles3d, pdf, unreal
+from conversion import archives, bureautique, courriels, documents, donnees, images, impression, media, modeles3d, pdf, sous_titres, unreal
 
 
 def convertir(source, cible, dossier, progression=lambda fraction: None, **reglages):
@@ -29,6 +29,10 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
         modeles3d.convertir_modele3d(source, sortie, cible)
     elif fam == "impression":
         impression.convertir_bgcode(source, sortie, cible, progression)
+    elif fam == "archive":
+        archives.convertir_archive(source, sortie, cible, progression)
+    elif fam == "soustitres":
+        sous_titres.convertir_sous_titres(source, sortie, progression)
     # un Word passe aussi par LibreOffice pour garder sa mise en page en PDF ; sans lui, convertir_document en garde le texte
     elif (fam == "bureautique" or cible in formats.PAR_LIBREOFFICE.get(ext, [])
           or (ext, cible) == ("docx", "pdf") and bureautique.soffice_exe()):

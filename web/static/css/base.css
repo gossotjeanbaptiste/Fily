@@ -12,7 +12,7 @@
   --acc: #8B83FF; --acc-ink: #0D0E12; --acc-soft: rgba(139, 131, 255, .14);
   --glow: linear-gradient(90deg, #8B83FF, #D946EF 45%, #FB923C 85%, #FACC15);
   --ok: #3DD68C; --err: #FF7272; --warn: #F5B547;
-  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C; --document: #F07AD8; --pdf: #4FD1C5; --email: #E8C468; --bureautique: #9BB0C9; --modele3d: #A3D977; --impression: #F2849E; --unreal: #B794F6;
+  --image: #FF8F66; --audio: #F5B547; --video: #7FA2FF; --data: #3DD68C; --document: #F07AD8; --pdf: #4FD1C5; --email: #E8C468; --bureautique: #9BB0C9; --modele3d: #A3D977; --impression: #F2849E; --soustitres: #8FD3FF; --archive: #C9A27E; --unreal: #B794F6;
   --r: 10px; --r-lg: 14px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }

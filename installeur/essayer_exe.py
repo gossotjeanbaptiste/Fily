@@ -73,6 +73,13 @@ def fichiers():
     svg = b'<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9" fill="red"/></svg>'
     pdf, jpg = b"%PDF", b"\xff\xd8\xff"
     yield "photo.png", en("PNG"), "jpg", {}, jpg
+    import py7zr
+    septz = io.BytesIO()
+    with py7zr.SevenZipFile(septz, "w") as z:
+        z.write(Path(__file__), "note.txt")
+    yield "notes.7z", septz.getvalue(), "zip", {}, b"PK"
+    yield "config.yaml", b"nom: Fily", "json", {}, b"{"
+    yield "film.srt", b"1\n00:00:01,000 --> 00:00:02,000\nBonjour\n", "vtt", {}, b"WEBVTT"
     yield "photo.png", en("PNG"), "avif", {}, b""
     yield "photo.heic", en("HEIF"), "png", {}, b"\x89PNG"
     yield "photo.jxl", imagecodecs.jpegxl_encode(numpy.asarray(image)), "png", {}, b"\x89PNG"

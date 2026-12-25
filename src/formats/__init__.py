@@ -15,13 +15,15 @@ ENTREES = {
              | ({"avif"} if features.check("avif") else set()),
     "audio": {"mp3", "wav", "flac", "ogg", "m4a", "aac", "opus", "wma"},
     "video": {"mp4", "webm", "mkv", "mov", "avi", "wmv", "flv", "m4v", "ogv"},
-    "data": {"csv", "tsv", "json", "xlsx", "xlsm", "xls", "ods"},
-    "document": {"md", "markdown", "txt", "html", "htm", "docx"},
+    "data": {"csv", "tsv", "json", "xlsx", "xlsm", "xls", "ods", "yaml", "yml", "toml", "xml"},
+    "document": {"md", "markdown", "txt", "html", "htm", "docx", "epub"},
     "pdf": {"pdf"},
     "email": {"eml", "msg"},
     "bureautique": {"doc", "odt", "rtf", "pptx", "odp"},   # par un LibreOffice installé
     "modele3d": {"stl", "3mf", "obj", "ply", "glb", "off"},
     "impression": {"bgcode"},   # G-code binaire de Prusa (imprimantes 3D)
+    "soustitres": {"srt", "vtt", "ass", "ssa"},
+    "archive": {"zip", "7z", "tar", "tgz", "gz"},   # gz : seulement un .tar.gz, voir detection._gz
     "unreal": {"uasset", "umap"},   # assets de jeux Unreal Engine (fily-unreal.exe)
 }
 _AUDIO = ["mp3", "wav", "flac", "ogg", "m4a"]
@@ -36,11 +38,13 @@ SORTIES = {
     "pdf": ["png", "jpg", "webp", "txt", "docx"],   # une image par page, son texte, un Word sans la mise en page
     "modele3d": ["stl", "3mf", "obj", "glb", "ply"],   # 3MF et GLB gardent les objets séparés
     "impression": ["gcode", "png"],   # G-code texte, ou l'image d'aperçu ; pas de modèle 3D : le fichier n'en contient pas
+    "soustitres": ["srt", "vtt", "ass"],
+    "archive": ["zip", "tgz"],
     "unreal": ["auto"],   # selon le contenu : texture en PNG, modèle en GLB, son en WAV, le reste en JSON
 }
 # sorties en plus pour ces seules extensions, faites par LibreOffice : absentes de l'interface s'il n'est pas installé
 PAR_LIBREOFFICE = {**dict.fromkeys(("doc", "odt", "rtf"), ["docx"]), **dict.fromkeys(("xlsx", "xlsm", "xls", "ods"), ["pdf"])}
-SYNONYMES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic", "markdown": "md", "htm": "html", "umap": "uasset"}   # même format, autre nom
+SYNONYMES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic", "markdown": "md", "htm": "html", "umap": "uasset", "yml": "yaml", "gz": "tgz"}   # même format, autre nom
 
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par formats.nom
 from .extension import extension  # noqa: E402,F401
