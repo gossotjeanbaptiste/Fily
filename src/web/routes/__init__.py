@@ -17,6 +17,7 @@ from .recevoir import recevoir  # noqa: E402,F401
 from .taches import taches  # noqa: E402,F401
 from .supprimer_tache import supprimer_tache  # noqa: E402,F401
 from .telecharger import telecharger  # noqa: E402,F401
+from .apercu import apercu  # noqa: E402,F401
 from .archive import archive  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
 from .parametres_route import parametres_route  # noqa: E402,F401

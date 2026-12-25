@@ -6,7 +6,8 @@ from conversion import images
 FORMATS_PIL = {"jpg": "JPEG", "tiff": "TIFF", "ico": "ICO", "avif": "AVIF"}
 
 
-def convertir_image(source, sortie, cible):
+def convertir_image(source, sortie, cible, fond=False, progression=lambda fraction: None):
+    """fond : enlever le fond (transparent, ou blanc en JPG, BMP et PDF)."""
     try:
         im = images._ouvrir(source)
         im.load()
@@ -19,6 +20,8 @@ def convertir_image(source, sortie, cible):
                                           "Choisissez le PNG ou le TIFF.")
     # MPO : photo de téléphone, suivie d'images de service (relief, HDR) ; ce n'est pas une animation
     animee = getattr(im, "n_frames", 1) > 1 and im.format != "MPO"
+    if fond and animee and cible in ("gif", "webp", "pdf"):   # les autres sorties ne gardent que la première image
+        raise conversion.ErreurConversion("Enlever le fond ne marche que sur une image fixe. Choisissez le PNG pour la première image.")
     if animee and cible == "pdf" and im.format == "TIFF":   # document scanné : toutes ses pages, une à la fois en mémoire
         for i in range(im.n_frames):
             im.seek(i)
@@ -30,6 +33,8 @@ def convertir_image(source, sortie, cible):
         except Exception:   # note abîmée : la photo se convertit quand même, telle quelle
             pass
     profil, date = images._profil_et_date(im)
+    if fond:
+        im = images._enlever_fond(im, progression, sortie.parent)
     im = images._adapter(im, cible)
     if cible == "ico" and im.size[0] != im.size[1]:
         # une icône est carrée : Pillow écarte toute taille plus grande que le petit côté (48x32 donnait 32x21) ;

@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Page Détourer : déposez des images, Fily enlève leur fond tout seul et montre l'avant / après, dont la séparation se fait glisser sur l'image. Fond transparent en PNG, WEBP, AVIF, TIFF, GIF et ICO, blanc en JPG, BMP et PDF. Tout se fait sur le PC ; seul le modèle (IS-Net, 178 Mo) est récupéré sur Internet, à la première image.
+
 ## [1.6.0] - 2026-12-25
 
 ### Ajouté

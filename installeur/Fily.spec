@@ -36,6 +36,7 @@ a = Analysis(
     excludes=["tkinter", "pytest", "IPython"],   # numpy : rawpy et imagecodecs en ont besoin
     noarchive=False,
 )
+a.binaries = [b for b in a.binaries if "opencv_videoio_ffmpeg" not in b[0]]   # vidéos d'OpenCV, inutiles : 41 Mo
 pyz = PYZ(a.pure)
 exe = EXE(
     pyz, a.scripts, [],

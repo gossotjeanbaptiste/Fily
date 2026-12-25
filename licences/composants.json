@@ -47,6 +47,17 @@
  },
  {
   "groupe": "Programmes à part",
+  "nom": "IS-Net (isnet-general-use)",
+  "version": "",
+  "licence": "Apache-2.0",
+  "role": "Modèle qui enlève le fond d'une image, téléchargé à la première. Apache 2.0 : licence du projet ; ses images d'entraînement (DIS5K) sont réservées à un usage non commercial.",
+  "projet": "https://github.com/xuebinqin/DIS",
+  "fichiers": [
+   "programmes/isnet-LICENSE.md"
+  ]
+ },
+ {
+  "groupe": "Programmes à part",
   "nom": "CUE4Parse",
   "version": "",
   "licence": "Apache-2.0",
@@ -246,6 +257,16 @@
   "projet": "https://www.decalage.info/python/olefileio",
   "fichiers": [
    "python/olefile-0.47.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "opencv-python-headless",
+  "version": "5.1.0.95",
+  "licence": "Apache 2.0",
+  "projet": "https://github.com/opencv/opencv-python",
+  "fichiers": [
+   "python/opencv-python-headless-5.1.0.95.txt"
   ]
  },
  {

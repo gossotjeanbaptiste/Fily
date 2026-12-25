@@ -20,6 +20,7 @@ Online converters upload your files to someone else's server. Fily never does: t
 
 ## Capabilities and Constraints
 - Images: PNG, JPG, WEBP, BMP, GIF, TIFF, ICO, DDS game textures as input (DXT1/3/5, BC4 to BC7, uncompressed), and image → PDF (Pillow). Input only: SVG (resvg-py), PSD flattened image (Pillow), JPEG XL (imagecodecs; pillow-jxl-plugin rejected, GPL-3.0), camera RAW DNG/CR2/CR3/NEF/ARW (rawpy + LibRaw, LGPL-2.1, kept as a replaceable DLL).
+- Background removal: its own page, "Détourer", which starts on drop and shows a draggable before/after (IS-Net run by OpenCV on the CPU, about 1 s). Transparent, or white for JPG, BMP and PDF. The model (178 MB) is downloaded on first use, SHA-256 checked; its training images (DIS5K) are for non-commercial use.
 - Audio / video: MP3, WAV, FLAC, OGG, M4A, MP4, WEBM, MKV, MOV, AVI; video → audio and video → GIF (ffmpeg, bundled). Music keeps its title, artist and album; its cover art follows to MP3, M4A and FLAC.
 - Data: CSV ↔ JSON ↔ XLSX (stdlib + openpyxl); also read: TSV, XLSM (macros ignored), XLS (xlrd), ODS (stdlib XML). Workbooks (XLSX, XLSM, XLS, ODS) → PDF through LibreOffice, only offered when it is installed.
 - 3D printing: Prusa binary G-code (BGCODE) → GCODE, or its largest preview image as PNG. No mesh output: the file only holds toolpaths.
@@ -30,7 +31,7 @@ Online converters upload your files to someone else's server. Fily never does: t
 - PDF as input (pypdfium2): each page as PNG/JPG/WEBP (a .zip past one page), its text, or Word with the text but not the layout (said in the row). PyMuPDF and pdf2docx were rejected: AGPL, incompatible with Fily's licence.
 - The real format is always detected from the file content (magic bytes), never trusted from the extension; each family only converts within itself (images also to PDF, PDF to images and text).
 - Local only: listens on 127.0.0.1, opens the browser at launch.
-- Second page, "Télécharger une vidéo": paste a link (YouTube, TikTok, Instagram, SoundCloud…), pick format, quality and fps among what is really available, then save the file or send it to the Convertir page. A downloaded sound carries its title, artist and cover art (no cover in WAV). Uses the bundled yt-dlp; this page (and the update checks) are the only network traffic. No accounts or cookies.
+- Second page, "Télécharger une vidéo": paste a link (YouTube, TikTok, Instagram, SoundCloud…), pick format, quality and fps among what is really available, then save the file or send it to the Convertir page. A downloaded sound carries its title, artist and cover art (no cover in WAV). Uses the bundled yt-dlp; this page, the update checks and the one-time IS-Net model download are the only network traffic. No accounts or cookies.
 - Installer: per-user `.msi`, no admin rights, upgrades replace the previous version.
 
 ## Brand Commitments

@@ -1,0 +1,37 @@
+<main class="layout seule" data-page="detourer" hidden>
+  <section class="work" aria-labelledby="titre-detour">
+    <h1 id="titre-detour">Détourer une image</h1>
+    <p class="lead">Déposez une photo, Fily enlève le fond et ne garde que le sujet. Tout se passe sur votre ordinateur.</p>
+
+    <label class="drop" id="drop-detour">
+      <input type="file" id="picker-detour" multiple hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg></span>
+      <span class="drop-text"><b>Glissez vos images ici</b><span>ou cliquez pour parcourir. Le détourage démarre tout seul, sur plusieurs images à la fois si vous voulez.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+
+    <div class="detours" id="detours" hidden>
+      <div class="panel">
+        <div class="list-head"><h2>Images <span class="count" id="count-detour">0</span></h2></div>
+        <ul class="rows" id="rows-detour"></ul>
+        <div class="detours-pied">
+          <button class="btn secondary" id="zip-detour" type="button" disabled>Tout télécharger (.zip)</button>
+          <button class="btn ghost" id="clear-detour" type="button">Vider</button>
+        </div>
+      </div>
+      <div class="panel detour" id="detour">
+        <div class="detour-tete">
+          <h2 class="detour-nom"></h2>
+          <label><span class="sr">Format de sortie</span><select></select></label>
+          <a class="btn primary" hidden>Télécharger</a>
+        </div>
+        <div class="detour-etat" aria-live="polite"><p></p><span class="bar"><b></b></span><button class="btn secondary" type="button">Réessayer</button></div>
+        <div class="detour-vue" hidden>
+          <div class="comparer"><img class="apres" alt=""><img class="avant" alt=""><span class="trait"></span>
+            <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Séparation entre avant et après"></div>
+          <div class="legende" aria-hidden="true"><span>Avant</span><span>Après</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

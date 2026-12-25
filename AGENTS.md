@@ -34,7 +34,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et Deno (son moteur JavaScript, téléchargé au premier lien dans ce même dossier, empreinte vérifiée ; écarté : QuickJS, 10 s de plus par lien).
   - `fily/` : point d'entrée, et journal des erreurs (`%LOCALAPPDATA%\Fily\journal.txt`).
   - `version.py` : numéro de version, remplacé par le tag à la publication.
-- `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, fichiers, conversion, liens, unreal, effets, pages, parametres, actions, reprise).
+- `web/` : `templates/` (`index.html` assemble `pages/`, une par onglet) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, fichiers, conversion, liens, unreal, detourer, effets, pages, parametres, actions, reprise).
 - `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
@@ -47,7 +47,7 @@ python -m PyInstaller installeur/Fily.spec --noconfirm # exe dans dist/
 - Une fonction par fichier, ré-exportée dans le `__init__.py` du package. On l'appelle par l'attribut du package (`donnees.lire_csv(...)`) pour que les tests puissent la remplacer. Les aides privées commencent par `_`.
 - Ne jamais faire confiance à l'extension d'un fichier : on détecte le format par son contenu, et le serveur revérifie avant de convertir.
 - Textes de l'interface et messages d'erreur en français, sans tiret long (—) ni point médian (·).
-- Tout reste local : aucun appel réseau, sauf la recherche de mise à jour au lancement et la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp, Deno au premier lien).
+- Tout reste local : aucun appel réseau, sauf la recherche de mise à jour au lancement, la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp, Deno au premier lien) et le modèle IS-Net à la première image dont on enlève le fond.
 - Une nouvelle bibliothèque embarquée doit être ajoutée à `requirements.txt` et à `installeur/Fily.spec` (données et imports cachés). Vérifier ensuite l'exe, pas seulement les tests. Puis régénérer `licences/` (`python installeur/generer_licences.py`).
 - Toute logique nouvelle et non triviale s'accompagne d'un test dans `tests/`.
 

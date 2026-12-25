@@ -9,6 +9,7 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Programmes à part | ffmpeg | 9.0.2 | GPL-3.0 | `programmes/ffmpeg-GPL-3.0.txt`, `programmes/ffmpeg-LISEZMOI.txt` |
 | Programmes à part | yt-dlp |  | Unlicense | `programmes/yt-dlp-LICENSE.txt`, `programmes/yt-dlp-THIRD_PARTY_LICENSES.txt` |
 | Programmes à part | Deno | 2.9.9 | MIT | `programmes/deno-LICENSE.md` |
+| Programmes à part | IS-Net (isnet-general-use) |  | Apache-2.0 | `programmes/isnet-LICENSE.md` |
 | Programmes à part | CUE4Parse |  | Apache-2.0 | `fily-unreal/CUE4Parse-LICENSE.txt`, `fily-unreal/CUE4Parse-NOTICE.txt` |
 | Police | Geist |  | OFL-1.1 | `polices/Geist-OFL.txt` |
 | Bibliothèques Python | arabic-reshaper | 3.1.0 | MIT | `python/arabic-reshaper-3.1.0.txt` |
@@ -29,6 +30,7 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | networkx | 3.7 | BSD-3-Clause | `python/networkx-3.7.txt` |
 | Bibliothèques Python | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | `python/numpy-2.5.5.txt` |
 | Bibliothèques Python | olefile | 0.47 | BSD | `python/olefile-0.47.txt` |
+| Bibliothèques Python | opencv-python-headless | 5.1.0.95 | Apache 2.0 | `python/opencv-python-headless-5.1.0.95.txt` |
 | Bibliothèques Python | openpyxl | 3.1.5 | MIT | `python/openpyxl-3.1.5.txt` |
 | Bibliothèques Python | pillow | 13.0.0 | MIT-CMU | `python/pillow-13.0.0.txt` |
 | Bibliothèques Python | pillow_heif | 1.9.0 | BSD-3-Clause | `python/pillow_heif-1.9.0.txt` |

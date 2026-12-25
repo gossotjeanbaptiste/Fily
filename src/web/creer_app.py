@@ -39,6 +39,7 @@ def creer_app():
         ("/api/job/<jid>", routes.tache, ["GET"]),
         ("/api/job/<jid>", routes.supprimer_tache, ["DELETE"]),
         ("/api/download/<jid>", routes.telecharger, ["GET"]),
+        ("/api/apercu/<jid>/<vue>", routes.apercu, ["GET"]),
         ("/api/zip", routes.archive, ["POST"]),
         ("/api/quit", routes.quitter, ["POST"]),
         ("/api/parametres", routes.parametres_route, ["GET", "POST"]),

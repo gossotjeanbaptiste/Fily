@@ -10,6 +10,7 @@ from flask import jsonify, request
 from werkzeug.utils import secure_filename
 
 import detection
+import formats
 import web
 from web import routes
 
@@ -39,7 +40,10 @@ def convertir():
     else:
         web._poser(f, entree)
     info = web._decrire(detection.detecter_fichier(entree, nom), nom)
-    if info["error"] or cible not in info["targets"]:
+    fond = request.form.get("fond") == "1"   # page Détourer : une image sans son fond peut garder son format (PNG vers PNG)
+    if fond and info["family"] != "image":
+        info["error"] = info["error"] or "Seule une image peut être détourée."
+    if info["error"] or cible not in info["targets"] + (formats.SORTIES["image"] if fond else []):
         shutil.rmtree(dossier, ignore_errors=True)
         ext = (info["ext"] or "?").upper()
         return jsonify(error=info["error"] or f"Ce fichier est un {ext} : il ne peut pas devenir un {cible.upper() or '?'}."), 422
@@ -48,6 +52,8 @@ def convertir():
     source = entree.rename(dossier / f"{secure_filename(base) or 'fichier'}.{info['ext']}")
     tache = {"status": "working", "progress": None, "name": f"{base}.{cible}", "page": "convertir",
              "source": nom, "taille": source.stat().st_size, "cible": cible, "debut": time.time()}
+    if fond:
+        tache.update(name=f"{base}-sans-fond.{cible}", page="detourer", reglages={"fond": True})
     if info["family"] == "unreal":
         erreur = routes._preparer_unreal(source, tache)
         if erreur:
