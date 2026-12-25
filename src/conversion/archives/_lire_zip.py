@@ -11,10 +11,7 @@ def _lire_zip(source, dossier):
         for i in z.infolist():
             if i.flag_bits & 1:
                 raise conversion.ErreurConversion(archives.PROTEGEE)
-            try:
-                date = time.mktime((*i.date_time, 0, 0, -1))
-            except (ValueError, OverflowError):   # date absente (mois 0)
-                date = 0
+            date = time.mktime((*i.date_time, 0, 0, -1))   # date absente (mois 0) : fin 1979
             if i.is_dir():
                 yield i.filename, date, 0, None
             else:

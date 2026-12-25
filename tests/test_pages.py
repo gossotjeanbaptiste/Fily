@@ -1,0 +1,310 @@
+"""Pages Texte, Sous-titres, Identifier, PDF et Couper, et leur suivi commun : leurs vrais scripts, lancés avec Node dans un
+faux navigateur (éléments, serveur et questions imités)."""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+JS = Path(__file__).resolve().parent.parent / "web" / "static" / "js"
+pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="Node absent")
+
+NAVIGATEUR = r"""
+const vm = require("vm"), fs = require("fs");
+class El {   // querySelector rend toujours le même élément pour un même sélecteur : pas besoin du HTML
+  constructor(tag = "div") {
+    const noms = new Set();
+    Object.assign(this, { tag, children: [], parts: {}, attrs: {}, dataset: {}, texte: "", isConnected: true, style: { setProperty() {} } });
+    this.classList = { add: (c) => noms.add(c), remove: (...c) => c.forEach((n) => noms.delete(n)), contains: (c) => noms.has(c), toggle: (c, oui) => (oui ? noms.add(c) : noms.delete(c)) };
+  }
+  get textContent() { return this.texte + this.children.map((c) => c.textContent).join(""); }
+  set textContent(v) { this.texte = String(v); this.children = []; }
+  set innerHTML(v) { throw new Error("innerHTML interdit ici"); }
+  get content() { return this; }
+  get firstElementChild() { return this; }
+  cloneNode() { return new El(this.tag); }
+  append(...els) { for (const e of els) { e.parent = this; this.children.push(e); } }
+  replaceChildren(...els) { this.texte = ""; this.children = []; this.append(...els); }
+  remove() { this.isConnected = false; if (this.parent) this.parent.children = this.parent.children.filter((e) => e !== this); }
+  setAttribute(nom, v) { this.attrs[nom] = v; }
+  contains() { return false; }
+  focus() {}
+  closest(s) { return this.querySelector(`closest ${s}`); }
+  querySelector(s) { return (this.parts[s] ||= new El()); }
+  querySelectorAll(tag) { return [...this.children, ...Object.values(this.parts)].flatMap((e) => [...(e.tag === tag ? [e] : []), ...e.querySelectorAll(tag)]); }
+  pause() { this.joue = false; }
+  play() { this.joue = true; return Promise.resolve(); }
+}
+const page = new El(), $ = (s) => page.querySelector(s);
+const demandes = [], oublies = [], questions = [], attentes = [], ecoute = {};
+const serveur = {}, travaux = {};   // adresse : réponse, ou fonction qui la donne ; travaux : états successifs de /api/job
+let oui = true, numero = 0, copie = null;
+async function repondre(url, opts = {}) {
+  const corps = opts.body?.champs || (opts.body && JSON.parse(opts.body));
+  if (opts.method === "POST") demandes.push([url, corps]);
+  if (url.startsWith("/api/job/")) { const suite = travaux[url.slice(9)] || [{ status: "done", name: "resultat", size: 5, source: "s" }]; return suite.length > 1 ? suite.shift() : suite[0]; }
+  const r = serveur[url];
+  return typeof r === "function" ? r(corps) : r ?? { id: `j${++numero}` };
+}
+const ctx = { $, page, console, ateliers: [], SYNONYMES: ["jpeg"], navigator: { language: "fr-FR", clipboard: { writeText: async (t) => { copie = t; } } },
+  document: { createElement: (t) => new El(t), activeElement: null, querySelectorAll: (s) => (s.includes(" ") ? $(s.split(" ")[0]).querySelectorAll(s.split(" ")[1]) : []) },
+  Image: class extends El { constructor() { super("img"); } }, Option: class extends El { constructor(texte, value) { super("option"); Object.assign(this, { texte, value }); } },
+  FormData: class { constructor() { this.champs = {}; } append(cle, v) { this.champs[cle] = v.name || v; } },
+  api: async (url, opts) => { const r = await repondre(url, opts); if (r.error && !r.status) throw new Error(r.error); return r; },
+  fetch: async (url, opts) => { const r = await repondre(url, opts); return { ok: !r.error, json: async () => r }; },
+  oublier: (id) => { if (id) oublies.push(id); }, prevenir() {}, fmtSize: (n) => `${n} o`, placeFile: (n) => `En attente, ${n} devant`,
+  confirm: (q) => { questions.push(q); return oui; }, URL: { createObjectURL: () => "blob:x", revokeObjectURL() {} },
+  setTimeout: (f, ms) => { if (ms === 300) attentes.push(ctx.voir?.()); return ms <= 300 ? setImmediate(f) : 0; }, clearTimeout: clearImmediate,
+  addEventListener: (nom, f) => { ecoute[nom] = f; }, detect: async (f) => f.lu };
+vm.createContext(ctx);
+const lire = (code) => vm.runInContext(code, ctx);
+const fini = async () => { for (let i = 0; i < 60; i++) await new Promise(setImmediate); };
+const envoyer = (s) => $(s).onsubmit({ preventDefault() {} });
+const suivi = (s) => ({ texte: $(s).children[0].textContent, visible: !$(s).hidden, lien: $(s).children[2].hidden ? null : $(s).children[2].href, erreur: $(s).classList.contains("error") });
+const charger = (...noms) => noms.forEach((nom) => vm.runInContext(fs.readFileSync(process.argv[1] + "/" + nom, "utf8"), ctx, { filename: nom }));
+const rendre = (v) => console.log(JSON.stringify(v));
+"""
+
+
+def _node(essai):
+    r = subprocess.run(["node", "-e", f"{NAVIGATEUR}\n(async () => {{ {essai} }})().catch((e) => {{ console.error(e); process.exit(1); }});", str(JS)],
+                       capture_output=True, text=True, encoding="utf-8", timeout=30)
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout)
+
+
+def test_suivi_d_une_creation():
+    """File d'attente, avancement, lien ; puis « Arrêter », une erreur, et une demande qui remplace la précédente."""
+    r = _node(r"""
+    charger("commun/creation.js");
+    ctx.voir = () => [$("#b").children[0].textContent, $("#b").children[1].children[0].style.width, $("#b").children[3].hidden];
+    const c = lire(`const c = creation($("#b"), "Fily : essai"); c`), sortie = { depart: $("#b").hidden };
+    travaux.j1 = [{ status: "working", attente: 2 }, { status: "working", progress: null }, { status: "working", progress: 0.42 }, { status: "done", name: "a.pdf", size: 9 }];
+    await c.lancer("/api/x", { a: 1 });
+    Object.assign(sortie, { attentes: [...attentes], fin: suivi("#b"), nom: $("#b").children[2].attrs.download, demande: demandes[0] });
+    travaux.j2 = [{ status: "error", error: "Disque plein." }];
+    await c.lancer("/api/x", {});
+    sortie.erreur = suivi("#b"); sortie.oublie = [...oublies];
+    travaux.j3 = [{ status: "working", progress: 0.1 }];   // ne finit jamais
+    const jamais = c.lancer("/api/x", {});
+    await fini(); sortie.occupe = lire("ateliers[0].images[0].state"); $("#b").children[3].onclick(); await jamais;
+    sortie.arret = suivi("#b"); sortie.arrete = oublies.at(-1);
+    serveur["/api/lent"] = () => new Promise((r) => { ctx.repondLent = r; });
+    const lent = c.lancer("/api/lent", {}); await fini(); $("#b").children[3].onclick(); ctx.repondLent({ id: "tard" }); await lent;
+    sortie.tard = oublies.at(-1);
+    serveur["/api/non"] = { error: "Demande illisible." };
+    await c.lancer("/api/non", {}); sortie.refus = suivi("#b");
+    rendre(sortie);""")
+    assert r["depart"] and r["demande"] == ["/api/x", {"a": 1}] and r["nom"] == "a.pdf"
+    assert r["attentes"] == [["En attente, 2 devant", "", False], ["Création… ", "", False], ["Création… 42 %", "42%", False]]
+    assert r["fin"] == {"texte": "a.pdf est prêt, 9 o", "visible": True, "lien": "/api/download/j1", "erreur": False}
+    assert r["erreur"] == {"texte": "Disque plein.", "visible": True, "lien": None, "erreur": True}
+    assert r["oublie"] == ["j1"] and r["occupe"] == "working"
+    assert not r["arret"]["visible"] and r["arrete"] == "j3" and r["tard"] == "tard"   # arrêté pendant l'envoi : le serveur l'oublie
+    assert r["refus"]["texte"] == "Demande illisible." and r["refus"]["erreur"]
+
+
+TEXTE = r"""
+charger("commun/creation.js", "pages/texte.js");
+serveur["/api/texte/langues"] = [{ code: "en-US", nom: "Anglais" }, { code: "fr-FR", nom: "Français" }];
+let recus = 0;
+serveur["/api/pdf/ajouter"] = () => ({ id: `f${++recus}`, pages: [[1, 1], [1, 1]] });
+for (const j of ["j1", "j2", "j3", "j4", "j5"]) serveur[`/api/texte/lu/${j}`] = [{ texte: "Un <b>", deja: false }, { texte: "Deux", deja: true }];
+const zones = () => $("#pages-texte").querySelectorAll("textarea"), ouvrir = async (nom) => { lire("ouvrirTexte")({ name: nom }); await fini(); };
+const corriger = (i, v) => { zones()[i].value = v; zones()[i].oninput(); };
+"""
+
+
+def test_page_texte_lire_corriger_creer():
+    r = _node(TEXTE + r"""
+    await ouvrir("scan.pdf");
+    const sortie = { lues: zones().map((z) => z.value), langue: $("#langue-texte").value, notes: $("#pages-texte").children.map((b) => b.children[1].textContent), visible: !$("#travail-texte").hidden };
+    corriger(1, " Deux corrigé ");
+    $("#format-texte").value = "docx"; envoyer("#creer-texte"); await fini();
+    sortie.demandes = [...demandes]; sortie.fin = suivi("#creation-texte");
+    await $("#copier-texte").onclick({ currentTarget: $("#copier-texte") }); sortie.copie = copie; sortie.bouton = $("#copier-texte").textContent;
+    corriger(0, "Un"); sortie.apresCorrection = suivi("#creation-texte").visible;   // le fichier créé n'est plus à jour
+    rendre(sortie);""")
+    assert r["lues"] == ["Un <b>", "Deux"] and r["langue"] == "fr-FR" and r["visible"]
+    assert r["notes"][0] == "" and "pas dans le PDF" in r["notes"][1]
+    assert r["demandes"] == [["/api/pdf/ajouter", {"file": "scan.pdf"}], ["/api/texte/lire", {"id": "f1", "langue": "fr-FR"}],
+                             ["/api/texte/creer", {"id": "f1", "lu": "j1", "textes": ["Un <b>", " Deux corrigé "], "format": "docx"}]]
+    assert r["fin"]["lien"] == "/api/download/j2" and not r["apresCorrection"]
+    assert r["copie"] == "Un <b>\n\nDeux corrigé" and r["bouton"] == "Texte copié"
+
+
+def test_page_texte_ne_perd_pas_les_corrections():
+    r = _node(TEXTE + r"""
+    const langue = async (code) => { $("#langue-texte").onfocus({ target: $("#langue-texte") }); $("#langue-texte").value = code; $("#langue-texte").onchange({ target: $("#langue-texte") }); await fini(); };
+    await ouvrir("a.pdf"); corriger(0, "Corrigé"); oui = false;
+    await langue("en-US"); await ouvrir("b.pdf");
+    const sortie = { refus: [$("#langue-texte").value, zones()[0].value, demandes.length, questions.length, oublies.length] };
+    oui = true; await langue("en-US");
+    sortie.relu = [demandes.at(-1), zones()[0].value, lire("ficheTexte.corrige")];
+    await ouvrir("b.pdf"); sortie.autre = [questions.length, lire("ficheTexte.id"), oublies.includes("f1"), $("#nom-texte").textContent];
+    rendre(sortie);""")
+    assert r["refus"] == ["fr-FR", "Corrigé", 2, 2, 0]
+    assert r["relu"] == [["/api/texte/lire", {"id": "f1", "langue": "en-US"}], "Un <b>", False]
+    assert r["autre"] == [3, "f2", True, "b.pdf"]
+
+
+def test_page_texte_refus_et_fichier_remplace():
+    r = _node(TEXTE + r"""
+    const sortie = {}, note = () => [$("#note-texte").textContent, $("#tete-texte").classList.contains("error")];
+    const normal = serveur["/api/pdf/ajouter"], langues = serveur["/api/texte/langues"];
+    serveur["/api/texte/langues"] = []; await ouvrir("a.pdf"); sortie.sansLangue = note();
+    serveur["/api/texte/langues"] = langues;   // installée depuis : nouvel essai sans recharger la page
+    serveur["/api/pdf/ajouter"] = { error: "Ce PDF est protégé.", protege: true }; await ouvrir("a.pdf"); sortie.protege = note();
+    serveur["/api/pdf/ajouter"] = { error: "Fichier abîmé." }; await ouvrir("a.pdf"); sortie.abime = note();
+    let lent; serveur["/api/pdf/ajouter"] = () => new Promise((r) => { lent = r; }); await ouvrir("lent.pdf");
+    serveur["/api/pdf/ajouter"] = normal; await ouvrir("vite.pdf"); lent({ id: "vieux", pages: [[1, 1]] }); await fini();
+    sortie.garde = [lire("ficheTexte.id"), $("#nom-texte").textContent, oublies.includes("vieux"), note()];
+    ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.includes("f1");
+    rendre(sortie);""")
+    assert "aucune langue" in r["sansLangue"][0] and "mot de passe" in r["protege"][0]
+    assert r["sansLangue"][1] and r["protege"][1] and r["abime"] == ["Fichier abîmé.", True]
+    assert r["garde"] == ["f1", "vite.pdf", True, ["2 pages", False]] and r["ferme"]
+
+
+SOUS_TITRES = r"""
+charger("commun/creation.js", "pages/sous-titres.js");
+serveur["/api/couper/ajouter"] = { id: "f1", duree: 3725, definition: [64, 64] };
+serveur["/api/sous-titres/lus/j1"] = { langue: "de", lignes: [{ debut: 0, fin: 1.5, texte: "Un" }, { debut: 3600, fin: 3661.9, texte: "Deux" }] };
+const modele = $("#options-st [name=modele-st]:checked"); modele.value = "rapide";
+$("#langue-st").value = "auto"; $("#format-st").value = "video";
+const champs = () => $("#lignes-st").querySelectorAll("input"), ouvrir = async (nom) => { lire("ouvrirSt")({ name: nom }); await fini(); };
+"""
+
+
+def test_page_sous_titres_ecouter_corriger_creer():
+    r = _node(SOUS_TITRES + r"""
+    await ouvrir("film.mp4");
+    const sortie = { note: $("#note-st").textContent, video: $("#format-st option[value=video]").disabled, pret: !$("#options-st button").disabled };
+    envoyer("#options-st"); await fini();
+    sortie.temps = $("#lignes-st").children.map((li) => li.children[0].textContent);
+    champs()[1].value = "Deux corrigé"; champs()[1].oninput();
+    envoyer("#creer-st"); await fini(); sortie.demandes = demandes.slice(1); sortie.fin = suivi("#creation-st").lien;
+    oui = false; envoyer("#options-st"); await ouvrir("autre.mp4"); sortie.garde = [champs()[1].value, demandes.length, questions.length, lire("ficheSt.id")];
+    sortie.telecharge = $("#options-st [value=rapide]").closest("label").querySelector(".a-telecharger").hidden;
+    rendre(sortie);""")
+    assert r["note"] == "Durée : 1:02:05" and not r["video"] and r["pret"] and r["telecharge"]
+    assert r["temps"] == ["00:00 à 00:01", "1:00:00 à 1:01:01"]
+    lignes = [{"debut": 0, "fin": 1.5, "texte": "Un"}, {"debut": 3600, "fin": 3661.9, "texte": "Deux corrigé"}]
+    assert r["demandes"] == [["/api/sous-titres/ecouter", {"id": "f1", "langue": "auto", "modele": "rapide"}],
+                             ["/api/sous-titres/creer", {"id": "f1", "lignes": lignes, "langue": "de", "format": "video"}]]
+    assert r["fin"] == "/api/download/j2" and r["garde"] == ["Deux corrigé", 3, 2, "f1"]
+
+
+def test_page_sous_titres_son_silence_et_refus():
+    r = _node(SOUS_TITRES + r"""
+    const option = $("#format-st option[value=video]"), sortie = {}; option.selected = true;
+    serveur["/api/couper/ajouter"] = { id: "f1", duree: 60, definition: null }; await ouvrir("voix.mp3");
+    sortie.son = [option.disabled, option.hidden, $("#format-st").value];
+    serveur["/api/sous-titres/lus/j1"] = { langue: "fr", lignes: [] }; envoyer("#options-st"); await fini();
+    sortie.silence = [suivi("#ecoute-st").texte, suivi("#ecoute-st").erreur, $("#travail-st").hidden];
+    serveur["/api/couper/ajouter"] = { error: "Déposez une vidéo ou un son." }; await ouvrir("a.pdf");
+    sortie.refus = [$("#note-st").textContent, $("#options-st").classList.contains("error"), $("#options-st button").disabled, oublies.includes("f1")];
+    let lent; serveur["/api/couper/ajouter"] = () => new Promise((r) => { lent = r; }); await ouvrir("lent.mp4");
+    serveur["/api/couper/ajouter"] = { id: "f3", duree: 1, definition: [1, 1] }; await ouvrir("vite.mp4"); lent({ id: "vieux" }); await fini();
+    sortie.garde = [lire("ficheSt.id"), oublies.includes("vieux"), option.disabled];
+    ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.at(-1);
+    rendre(sortie);""")
+    assert r["son"] == [True, True, "srt"]
+    assert r["silence"] == ["Aucune parole trouvée dans ce fichier.", True, True]
+    assert r["refus"] == ["Déposez une vidéo ou un son.", True, True, True]
+    assert r["garde"] == ["f3", True, False] and r["ferme"] == "f3"
+
+
+def test_page_identifier_garde_seulement_ce_qui_est_decoche():
+    r = _node(r"""
+    charger("commun/creation.js", "pages/identifier.js");
+    const photo = { ext: "jpg", declared: "jpg", family: "image", targets: ["png", "jpeg", "jpg"], mismatch: false };
+    const infos = ["lieu", "auteur", "date"].map((cle) => ({ cle, nom: cle, valeur: `<b>${cle}</b>` }));
+    serveur["/api/infos/ajouter"] = { id: "f1", infos, remarque: "" };
+    const poser = async (nom, lu) => { lire("identifier")([{ name: nom, size: 3, lu }]); await fini(); return $("#rows-id").children.at(-1); };
+    const el = await poser("a.jpg", photo), bloc = el.querySelector(".infos"), cases = bloc.querySelectorAll("input"), bouton = bloc.querySelector("button");
+    const cocher = (...oui) => { cases.forEach((c, i) => { c.checked = oui.includes(i); }); bloc.oninput(); return [bouton.textContent, bouton.disabled]; };
+    const creer = async () => { bloc.onsubmit({ preventDefault() {} }); await fini(); return demandes.at(-1); };
+    const sortie = { verdict: el.querySelector(".verdict b").textContent, detail: el.querySelector(".verdict span").textContent, titre: bloc.querySelector("legend").textContent,
+      note: bloc.querySelector("p").textContent, depart: [bouton.textContent, cases.map((c) => c.checked)], tout: await creer() };
+    sortie.deux = [cocher(0, 1), await creer()]; sortie.rien = cocher(); sortie.une = cocher(2);
+    el.querySelector(".rm").onclick(); sortie.retire = [oublies.includes("f1"), $("#rows-id").children.length, $("#clear-id").disabled];
+    demandes.length = 0; sortie.csv = (await poser("t.csv", { ext: "csv", declared: "txt", family: "data", targets: [], mismatch: true })).querySelector(".verdict b").textContent;
+    sortie.inconnu = (await poser("x", { ext: null, targets: [] })).querySelector(".verdict b").textContent; sortie.sansEnvoi = demandes.length;
+    serveur["/api/infos/ajouter"] = { id: null, infos: [], remarque: "" }; sortie.vide = (await poser("b.jpg", photo)).querySelector(".verdict span").textContent;
+    serveur["/api/infos/ajouter"] = { id: "f2", infos, remarque: "Ce PDF est signé." }; sortie.signe = (await poser("c.jpg", photo)).querySelector(".infos").querySelector("p").textContent;
+    let lent; serveur["/api/infos/ajouter"] = () => new Promise((r) => { lent = r; }); const parti = await poser("d.jpg", photo);
+    parti.querySelector(".rm").onclick(); lent({ id: "vieux", infos, remarque: "" }); await fini(); sortie.vieux = oublies.includes("vieux");
+    $("#clear-id").onclick(); sortie.vider = [$("#rows-id").children.length, oublies.includes("f2")];
+    rendre(sortie);""")
+    assert r["verdict"] == "C'est bien un JPG." and r["detail"] == "Peut devenir : PNG" and r["titre"] == "3 infos cachées"
+    assert r["depart"] == ["Tout retirer", [True, True, True]] and "d'origine ne change pas" in r["note"]
+    assert r["tout"] == ["/api/infos/retirer", {"id": "f1", "garder": []}]
+    assert r["deux"] == [["Retirer 2 infos", False], ["/api/infos/retirer", {"id": "f1", "garder": ["date"]}]]
+    assert r["rien"] == ["Rien à retirer", True] and r["une"] == ["Retirer 1 info", False]
+    assert r["retire"] == [True, 0, True] and r["csv"] == "C'est un CSV, nommé .txt." and "non reconnu" in r["inconnu"] and r["sansEnvoi"] == 0
+    assert r["vide"] == "Peut devenir : PNG. Aucune info cachée trouvée." and r["signe"] == "Ce PDF est signé."
+    assert r["vieux"] and r["vider"] == [0, True]
+
+
+def test_page_pdf_depot_mot_de_passe_et_retrait():
+    r = _node(r"""
+    charger("commun/creation.js", "pages/pdf.js");
+    let recus = 0;
+    serveur["/api/pdf/ajouter"] = ({ file, mot_de_passe }) => (file === "secret.pdf" && mot_de_passe !== "abc" ? { error: mot_de_passe ? "Mot de passe incorrect." : "Ce PDF est protégé.", protege: true }
+      : file === "casse.pdf" ? { error: "Ce PDF est abîmé." } : { id: `f${++recus}`, pages: file === "a.pdf" ? [[1, 1], [1, 1]] : [[1, 1]], signe: file === "c.pdf" });
+    const ordre = () => lire("pagesPdf.map((p) => p.source.nom + p.rang)"), ligne = (i) => $("#sources-pdf").children[i], note = (i) => ligne(i).children[1];
+    lire("ajouterPdf")(["a.pdf", "secret.pdf", "c.pdf", "casse.pdf"].map((name) => ({ name }))); await fini();
+    const sortie = { ordre: ordre(), nom: $("#nom-pdf").value, notes: [0, 1, 2, 3].map((i) => note(i).textContent) };
+    const essayer = async (mdp) => { const f = note(1).children[0]; f.children[0].value = mdp; f.onsubmit({ preventDefault() {} }); await fini(); return note(1).textContent; };
+    sortie.faux = await essayer("non"); sortie.bon = await essayer("abc"); sortie.apres = ordre();
+    $("#nom-pdf").value = "tout"; $("#resultat-pdf").value = "1"; $("#proteger-pdf").checked = true; $("#secret-pdf").value = "xyz"; envoyer("#creer-pdf"); await fini(); sortie.demande = demandes.at(-1);
+    ligne(0).children[2].onclick(); sortie.retire = [ordre(), oublies.includes("f1"), suivi("#creation-pdf").visible];
+    ecoute.pagehide({ persisted: false }); sortie.ferme = ["f2", "f3"].every((id) => oublies.includes(id));
+    rendre(sortie);""")
+    assert r["ordre"] == ["a.pdf0", "a.pdf1", "c.pdf0"] and r["nom"] == "a"
+    assert r["notes"][0] == "2 pages" and "protégé" in r["notes"][1] and "signature" in r["notes"][2] and r["notes"][3] == "Ce PDF est abîmé."
+    assert "incorrect" in r["faux"] and r["bon"] == "1 page" and r["apres"] == ["a.pdf0", "a.pdf1", "c.pdf0", "secret.pdf0"]
+    pages = [{"id": i, "page": p, "tour": 0} for i, p in (("f1", 0), ("f1", 1), ("f2", 0), ("f3", 0))]
+    assert r["demande"] == ["/api/pdf/creer", {"pages": pages, "nom": "tout", "separes": True, "mot_de_passe": "xyz"}]
+    assert r["retire"] == [["c.pdf0", "secret.pdf0"], True, False] and r["ferme"]
+
+
+def test_page_couper_ouvrir_lire_et_couper():
+    r = _node(r"""
+    charger("commun/creation.js", "pages/couper.js");
+    serveur["/api/couper/ajouter"] = { id: "f1", duree: 60, definition: [640, 360] };
+    const ouvrir = async (nom) => { lire("ouvrirCoupe")({ name: nom }); await fini(); }, lecteur = () => lire("coupe.lecteur");
+    $("#creer-coupe").elements = { facon: { value: "precis" } };
+    await ouvrir("film.mp4");
+    const sortie = { infos: $("#infos-coupe").textContent, sorte: lecteur().tag, facon: $("#facon-coupe").hidden };
+    $("#temps-debut").onchange({ target: { value: "0:10" } }); lecteur().currentTime = 20; $("#ici-fin").onclick(); sortie.garde = $("#longueur-coupe").textContent;
+    $("#lire-coupe").onclick(); const l = lecteur(); sortie.lecture = [l.joue, l.currentTime]; l.currentTime = 20.1; l.ontimeupdate(); sortie.arret = l.joue;   // s'arrête à la fin du passage
+    envoyer("#creer-coupe"); await fini(); sortie.demande = demandes.at(-1); sortie.fin = suivi("#creation-coupe").lien;
+    l.onerror(); await fini(); sortie.illisible = [lire("coupe.lecteur"), $("#ecran-coupe").children[0].src ?? $("#ecran-coupe img").src, $("#note-coupe").hidden];
+    serveur["/api/couper/ajouter"] = { id: "f2", duree: 5, definition: null }; await ouvrir("son.mp3"); sortie.son = [lecteur().tag, $("#facon-coupe").hidden, $("#son-coupe").hidden, oublies.includes("f1")];
+    serveur["/api/couper/ajouter"] = { error: "Déposez une vidéo ou un son." }; await ouvrir("a.pdf"); sortie.refus = [$("#etat-coupe").textContent, $("#etat-coupe").classList.contains("error"), $("#travail-couper").hidden, oublies.includes("f2")];
+    let lent; serveur["/api/couper/ajouter"] = () => new Promise((r) => { lent = r; }); await ouvrir("lent.mp4");
+    serveur["/api/couper/ajouter"] = { id: "f3", duree: 5, definition: null }; await ouvrir("vite.mp3"); lent({ id: "vieux" }); await fini(); sortie.vieux = [lire("coupe.id"), oublies.includes("vieux")];
+    ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.at(-1);
+    rendre(sortie);""")
+    assert r["infos"] == "640 × 360, 1:00,0" and r["sorte"] == "video" and not r["facon"]
+    assert r["garde"] == "Gardé : 0:10,0" and r["lecture"] == [True, 10] and r["arret"] is False
+    assert r["demande"] == ["/api/couper/lancer", {"id": "f1", "debut": 10, "fin": 20, "precis": True}] and r["fin"] == "/api/download/j1"
+    assert r["illisible"] == [None, "/api/couper/image/f1/10.0", False]
+    assert r["son"] == ["audio", True, False, True] and r["refus"] == ["Déposez une vidéo ou un son.", True, True, True]
+    assert r["vieux"] == ["f3", True] and r["ferme"] == "f3"
+
+
+@pytest.mark.parametrize("onglet, recoit", [("#pdf", "pdf 2"), ("#texte", "texte a"), ("#couper", "couper a"), ("#sous-titres", "st a"),
+                                             ("#identifier", "identifier 2"), ("", "convertir 2")])
+def test_fichier_glisse_va_a_la_page_ouverte(onglet, recoit):
+    r = _node(r"""
+    const vus = [], liste = (nom) => (f) => vus.push(`${nom} ${f.length}`), un = (nom) => (f) => vus.push(`${nom} ${f.name}`);
+    Object.assign(ctx, { location: { hash: "%s" }, ajouterPdf: liste("pdf"), ouvrirTexte: un("texte"), ouvrirCoupe: un("couper"), ouvrirSt: un("st"), identifier: liste("identifier"), add: liste("convertir"),
+      ajouterUe: liste("unreal"), items: [], zipEnCours: false, list: $("#list"), dessinerCommuns() {}, detourage: { deposer: liste("detourer") }, allegement: { deposer: liste("alleger") } });
+    charger("commun/actions.js");
+    ecoute.drop({ preventDefault() {}, dataTransfer: { types: ["Files"], files: [{ name: "a" }, { name: "b" }] } });
+    rendre(vus);""" % onglet)
+    assert r == [recoit]
