@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.9.0] - 2026-12-25
+
 ### Ajouté
 - Page PDF : déposez des PDF et des images, toutes leurs pages arrivent dans une grille. Glissez-les pour les réordonner, tournez-les, retirez-les ou ne gardez que certaines, puis créez un seul PDF ou un PDF par page. Fily ouvre un PDF protégé avec son mot de passe, et peut en mettre un au nouveau. Rien du contenu des pages retirées ne reste dans le fichier créé.
 - Page Couper : choisissez le début et la fin du passage à garder dans une vidéo ou un son, avec la lecture sous les yeux. Une vidéo se coupe à l'endroit exact (réencodée) ou rapidement (qualité d'origine, elle peut commencer quelques secondes plus tôt). Un son garde toujours sa qualité d'origine, son titre et sa pochette.
@@ -332,6 +334,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.9.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.9.0
 [1.8.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.8.0
 [1.7.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.7.0
 [1.6.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.6.0
