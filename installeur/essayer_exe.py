@@ -13,6 +13,7 @@ import time
 import urllib.request
 import uuid
 import wave
+import zipfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -79,6 +80,14 @@ def fichiers():
     yield "piece.bgcode", fichiers_essai.bgcode(), "gcode", {}, b"; generated"
     yield "sujet.png", en("PNG"), "png", {"fond": "1"}, b"\x89PNG"
     yield "lourde.png", en("PNG"), "alleger", {"exigences": '{"poids": 1500, "formats": ["avif", "webp"]}'}, b""
+    bruit = Image.effect_noise((900, 900), 80).convert("RGB")
+    lourd, word = io.BytesIO(), io.BytesIO()
+    bruit.save(lourd, "PDF", quality=95)
+    with zipfile.ZipFile(word, "w") as z:
+        z.writestr("word/document.xml", "a" * 90_000)
+    yield "lourd.pdf", lourd.getvalue(), "alleger", {"exigences": '{"poids": 200000, "formats": ["jpg"]}'}, pdf
+    yield "lourd.docx", word.getvalue(), "alleger", {"exigences": '{"poids": 5000, "formats": ["jpg"]}'}, b"PK"
+    yield "lourd.wav", son.getvalue(), "alleger", {"exigences": '{"poids": 9000, "formats": ["mp3"]}'}, b"ID3"
 
 
 def main():

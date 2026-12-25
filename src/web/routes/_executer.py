@@ -3,7 +3,7 @@ from pathlib import Path
 
 import conversion
 import web
-from conversion import images
+from conversion import allegement
 
 
 def _executer(tache, source, cible, dossier):
@@ -16,9 +16,9 @@ def _executer(tache, source, cible, dossier):
     try:
         with web._tour(tache):
             if tache.get("page") == "alleger":
-                tache["out"], tache["bilan"] = images.alleger_image(source, dossier, avancer, **tache["reglages"])
+                tache["out"], tache["bilan"] = allegement.alleger(source, dossier, avancer, **tache["reglages"])
                 if tache["bilan"]["intacte"]:   # rien n'a changé : son nom non plus
-                    tache["name"] = tache["name"].replace("-allegee.", ".")
+                    tache["name"] = tache["name"].replace("-allege.", ".")
             else:
                 tache["out"] = conversion.convertir(source, cible, dossier, avancer, **tache.get("reglages", {}))
         # vraie extension du résultat : un .zip pour un PDF de plusieurs pages, selon le contenu pour un asset Unreal

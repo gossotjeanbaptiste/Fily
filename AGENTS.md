@@ -31,6 +31,7 @@ python installeur/essayer_exe.py                       # lance cet exe et conver
   - `mise_a_jour/` : mise à jour automatique depuis les versions GitHub (téléchargée pendant que Fily tourne, installée au lancement suivant).
   - `icone_tache/` : icône de Fily près de l'horloge (pystray) : Ouvrir et Quitter.
   - `parametres/` : réglages gardés dans `%LOCALAPPDATA%\Fily\parametres.json` (limite de 8 Go par fichier).
+  - `conversion/allegement/` : page Alléger, une fonction par sorte de fichier (vidéo, son, PDF, Office, STL ; les images sont dans `conversion/images/`).
   - `conversion/unreal/` : assets Unreal (.uasset) avec `fily-unreal.exe`, programme C# à part (CUE4Parse).
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et Deno (son moteur JavaScript, téléchargé au premier lien dans ce même dossier, empreinte vérifiée ; écarté : QuickJS, 10 s de plus par lien).
   - `fily/` : point d'entrée, et journal des erreurs (`%LOCALAPPDATA%\Fily\journal.txt`).

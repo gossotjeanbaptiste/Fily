@@ -142,6 +142,9 @@ champs.unite.value = "Ko"; champs.poids.value = "0.5"; champs.cote.value = "1920
 champs.cote.value = "12.5"; sortie.push(lire());
 champs.cote.value = ""; champs.poids.value = ""; sortie.push(lire());
 champs.poids.value = "1"; coches = []; sortie.push(lire());
+// une vidéo n'est pas refaite quand un format d'image change, mais l'est quand le poids change
+const e = { poids: 1, formats: ["jpg", "mp4"], cote: null, reduire: true }, sansJpg = { ...e, formats: ["mp4"] };
+sortie.push(["video", "image", "pdf"].map((f) => ctx.demande(e, f) === ctx.demande(sansJpg, f)), ctx.demande(e, "video") === ctx.demande({ ...e, poids: 2 }, "video"));
 console.log(JSON.stringify(sortie));
 """
 
@@ -154,4 +157,5 @@ def test_page_alleger_exigences():
     assert json.loads(r.stdout) == [
         {"poids": 2_000_000, "formats": ["jpg", "webp"], "cote": None, "reduire": True},
         {"poids": 500, "formats": ["jpg", "webp"], "cote": 1920, "reduire": True},
-        "Indiquez un nombre entier de pixels.", "Indiquez un poids supérieur à zéro.", "Choisissez au moins un format."]
+        "Indiquez un nombre entier de pixels.", "Indiquez un poids supérieur à zéro.", "Choisissez au moins un format.",
+        [True, False, True], False]

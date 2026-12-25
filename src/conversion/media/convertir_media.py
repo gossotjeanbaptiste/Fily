@@ -1,7 +1,4 @@
-import logging
 import re
-import subprocess
-import tempfile
 from pathlib import Path
 
 import conversion
@@ -43,28 +40,10 @@ def convertir_media(source, sortie, cible, progression, pistes=None):
         # lancé dans le dossier du fichier : le filtre d'incrustation le désigne par son seul nom
         cmd = [exe, "-hide_banner", "-loglevel", "error", "-nostats", "-progress", "pipe:1", "-y", "-i", source.name,
                *carte, *essai, *options, *(["-threads", str(n)] if (n := parametres.coeurs()) else []), str(Path(sortie).resolve())]
-        # stderr dans un fichier : un tuyau non lu bloquerait ffmpeg une fois plein
-        with tempfile.TemporaryFile() as erreurs, subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=erreurs, text=True, errors="replace",
-                              creationflags=media.SANS_FENETRE | parametres.priorite(), cwd=source.parent) as proc:
-            parametres.brider(proc)   # plafond de la jauge Ménager le PC
-            try:
-                for ligne in proc.stdout:  # lignes « out_time_us=12345678 » envoyées par -progress
-                    if total and ligne.startswith("out_time_us=") and ligne[12:].strip().isdigit():
-                        progression(min(int(ligne[12:]) / 1e6 / total, 1.0))
-                    elif not total:   # durée inconnue (vidéo enregistrée par un navigateur) : pas de pourcentage, mais la croix arrête
-                        progression(None)
-            except BaseException:   # progression interrompue (fichier retiré de la liste) : ffmpeg s'arrête aussi
-                proc.kill()
-                raise
-            proc.wait()
-            erreurs.seek(0)
-            detail = erreurs.read(4000).decode("utf-8", errors="replace").strip()   # le début : la première erreur explique les autres
-        if proc.returncode == 0:
+        detail = media._lancer(cmd, source, total, progression)
+        if not detail:
             break
-        logging.getLogger("fily").warning("ffmpeg vers %s : %s", cible, detail)
     else:
         sortie.unlink(missing_ok=True)
-        if "No space left" in detail:
-            raise conversion.ErreurConversion(conversion.DISQUE_PLEIN)
-        raise conversion.ErreurConversion("Fichier audio/vidéo illisible ou endommagé.")
+        raise media._echec(detail)
     progression(1.0)
