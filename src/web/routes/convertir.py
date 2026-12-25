@@ -40,8 +40,9 @@ def convertir():
     else:
         web._poser(f, entree)
     info = web._decrire(detection.detecter_fichier(entree, nom), nom)
-    # sans son fond, une image peut garder son format (PNG vers PNG)
-    fond = info["family"] == "image" and request.form.get("fond") == "1"
+    fond = request.form.get("fond") == "1"   # page Détourer : une image sans son fond peut garder son format (PNG vers PNG)
+    if fond and info["family"] != "image":
+        info["error"] = info["error"] or "Seule une image peut être détourée."
     if info["error"] or cible not in info["targets"] + (formats.SORTIES["image"] if fond else []):
         shutil.rmtree(dossier, ignore_errors=True)
         ext = (info["ext"] or "?").upper()
@@ -52,7 +53,7 @@ def convertir():
     tache = {"status": "working", "progress": None, "name": f"{base}.{cible}", "page": "convertir",
              "source": nom, "taille": source.stat().st_size, "cible": cible, "debut": time.time()}
     if fond:
-        tache.update(name=f"{base}-sans-fond.{cible}", fond=True, reglages={"fond": True})   # fond : lu par la page
+        tache.update(name=f"{base}-sans-fond.{cible}", page="detourer", reglages={"fond": True})
     if info["family"] == "unreal":
         erreur = routes._preparer_unreal(source, tache)
         if erreur:

@@ -43,8 +43,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   d'un coup le format de toutes les images, de toutes les vidéos…
 - **Le vrai format, pas l'extension** : Fily reconnaît chaque fichier à ses premiers octets (`‰PNG`, `%PDF`,
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
-- **Enlever le fond d'une image** : une case sur sa ligne, fond transparent (blanc en JPG, BMP et PDF), sans envoyer
-  l'image nulle part
+- **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
+  nulle part
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
   tableau. Le serveur refuse le reste.
 - **Télécharger une vidéo ou un son** : un lien YouTube, TikTok, Instagram, SoundCloud, Vimeo… (plus de mille
@@ -135,6 +135,12 @@ FModel, et sort chacun selon ce qu'il contient :
   Unreal 5 ont souvent besoin du `.usmap` pour que leurs assets cuits soient lisibles.
 - Jeu cuit (`Saved/Cooked/…`) : textures, modèles et sons. Fichiers de l'éditeur (`Content/`) : textures et sons ;
   les modèles s'exportent depuis Unreal. Les `.pak` chiffrés ne sont pas lisibles.
+
+### Détourer
+
+Déposez une ou plusieurs images : le fond est enlevé tout de suite, et la séparation entre avant et après se fait
+glisser sur l'image. Le résultat est transparent (blanc en JPG, BMP et PDF). La première image demande une connexion,
+le temps de récupérer le modèle (178 Mo) ; ensuite tout se fait hors ligne, en une seconde environ par image.
 
 ### Identifier
 

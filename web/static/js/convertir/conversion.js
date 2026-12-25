@@ -25,7 +25,6 @@ function upload(it) {
     const deja = it.job || it.recu;   // fichier venu d'un lien, ou vidéo déjà reçue au dépôt : déjà sur le PC
     deja ? fd.append("job", deja) : fd.append("file", it.file);
     if (it.recu && it.choix) fd.append("pistes", JSON.stringify(it.choix));
-    if (it.fond) fd.append("fond", "1");
     fd.append("target", it.target);
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/convert");
@@ -54,9 +53,6 @@ async function run(it) {
   }
 }
 
-// Fond à enlever : un pourcentage n'arrive que pendant la récupération du modèle, à la toute première image.
-const etape = (job) => !job.fond ? "Conversion…" : job.progress == null ? "Détourage…" : "Première fois : récupération du modèle";
-
 async function suivre(it, id, debut) {
   setState(it, "working", "Conversion…", 0);
   try {
@@ -65,7 +61,7 @@ async function suivre(it, id, debut) {
       const job = await api(`/api/job/${id}`);
       if (job.status === "done") { prevenir("Fily : conversion terminée", job.name, debut); return done(it, job); }
       if (job.status === "error") { prevenir("Fily : la conversion a échoué", it.file.name, debut); throw new Error(job.error); }
-      job.attente ? setState(it, "working", placeFile(job.attente)) : setState(it, "working", etape(job), job.progress);
+      job.attente ? setState(it, "working", placeFile(job.attente)) : setState(it, "working", "Conversion…", job.progress);
       await new Promise((r) => setTimeout(r, 300));
     }
   } catch (e) {
@@ -79,16 +75,12 @@ function done(it, job) {
   a.setAttribute("download", job.name);
   const diff = it.file.size - job.size;
   const meta = it.el.querySelector(".meta");
-  meta.textContent = `${fmtSize(it.file.size)} → ${fmtSize(job.size)}`;
+  meta.textContent = `${fmtSize(it.file.size)} → ${fmtSize(job.size)} `;
   if (diff > 0) {
     const g = document.createElement("span");
     g.className = "gain";
     g.textContent = `−${Math.round((diff / it.file.size) * 100)} %`;
-    meta.append(" ", g);
-  }
-  if (job.fond) {
-    meta.append(", fond enlevé");
-    montrerVignette(it, job.id || it.jobId, ["jpg", "bmp", "pdf"].includes(job.cible));
+    meta.append(g);
   }
   stats.n++;
   stats.saved += Math.max(diff, 0);

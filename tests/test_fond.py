@@ -118,13 +118,16 @@ def test_route_meme_format_seulement_sans_le_fond(modele, monkeypatch, tmp_path)
         return client.post("/api/convert", data={"file": (io.BytesIO(contenu), "été.png"), "target": cible, **champs})
     assert envoyer("png").status_code == 422
     assert envoyer("mp3", fond="1").status_code == 422
+    contenu, png = b"%PDF-1.4\n%%EOF", contenu
+    assert "Seule une image" in envoyer("png", fond="1").get_json()["error"]   # un PDF se convertit en PNG, sans être détouré
+    contenu = png
     jid = envoyer("png", fond="1").get_json()["id"]
     for _ in range(100):
         tache = client.get(f"/api/job/{jid}").get_json()
         if tache["status"] != "working":
             break
         time.sleep(0.05)
-    assert tache["status"] == "done" and tache["name"] == "été-sans-fond.png" and tache["fond"] is True
+    assert tache["status"] == "done" and tache["name"] == "été-sans-fond.png" and tache["page"] == "detourer"
     assert _pixels(io.BytesIO(client.get(f"/api/download/{jid}").data))[1][3] == 0
     avant, apres = (_pixels(io.BytesIO(client.get(f"/api/apercu/{jid}/{vue}").data)) for vue in ("avant", "apres"))
     assert avant[1][3] == 255 and apres[0][3] == 255 and apres[1][3] == 0

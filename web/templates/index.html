@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/static/css/effets.css">
 <link rel="stylesheet" href="/static/css/pistes.css">
 <link rel="stylesheet" href="/static/css/formats.css">
-<link rel="stylesheet" href="/static/css/apercu.css">
+<link rel="stylesheet" href="/static/css/detourer.css">
 </head>
 <body>
 <!-- ouverture de Fily, plein écran, une fois par onglet (effets.js) ; un clic ou une touche la passe -->
@@ -36,6 +36,7 @@
   </a>
   <nav class="pages" aria-label="Pages">
     <a href="#convertir" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span>Convertir</span></a>
+    <a href="#detourer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg><span>Détourer</span></a>
     <a href="#telecharger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Télécharger<span class="long"> une vidéo</span></span></a>
     <a href="#unreal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Unreal</span></a>
     <a href="#identifier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M18.7 18.7L21 21"/></svg><span>Identifier</span></a>
@@ -55,6 +56,8 @@
 </header>
 
 {% include "pages/convertir.html" %}
+
+{% include "pages/detourer.html" %}
 
 {% include "pages/telecharger.html" %}
 
@@ -98,19 +101,17 @@
     <div class="act"><button class="btn ghost icon-btn rm" type="button" title="Retirer de la liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer</span></button></div>
   </li>
 </template>
-<dialog id="apercu" class="apercu" aria-labelledby="apercu-titre">
-  <div class="apercu-tete"><h2 id="apercu-titre"></h2>
-    <button class="btn ghost icon-btn fermer" type="button" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Fermer</span></button></div>
-  <div class="comparer"><img class="apres" alt=""><img class="avant" alt=""><span class="trait"></span>
-    <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Séparation entre avant et après"></div>
-  <div class="apercu-pied" aria-hidden="true"><span>Avant</span><span>Après</span></div>
-</dialog>
+<template id="row-detour">
+  <li class="row detour-ligne">
+    <button class="voir" type="button"><span class="thumb">IMG</span><span><span class="name"></span><span class="label"></span></span></button>
+    <button class="btn ghost icon-btn rm" type="button" title="Retirer de la liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr">Retirer</span></button>
+  </li>
+</template>
 
 <template id="row">
   <li class="row">
     <span class="thumb"></span>
-    <div class="file"><span class="name"></span><span class="meta"></span>
-      <label class="fond" hidden><input type="checkbox"> Enlever le fond</label></div>
+    <div class="file"><span class="name"></span><span class="meta"></span></div>
     <label class="to"><span class="sr">Convertir vers</span><select></select></label>
     <div class="state"><span class="label"></span><span class="bar"><b></b></span></div>
     <div class="act">
@@ -159,12 +160,12 @@
 <script src="/static/js/commun/outils.js"></script>
 <script src="/static/js/commun/formats.js"></script>
 <script src="/static/js/convertir/fichiers.js"></script>
-<script src="/static/js/convertir/apercu.js"></script>
 <script src="/static/js/convertir/communs.js"></script>
 <script src="/static/js/convertir/conversion.js"></script>
 <script src="/static/js/convertir/pistes.js"></script>
 <script src="/static/js/pages/liens.js"></script>
 <script src="/static/js/pages/unreal.js"></script>
+<script src="/static/js/pages/detourer.js"></script>
 <script src="/static/js/pages/identifier.js"></script>
 <script src="/static/js/commun/effets.js"></script>
 <script src="/static/js/commun/pages.js"></script>
