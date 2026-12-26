@@ -3,7 +3,6 @@
 .layout.seule { grid-template-columns: minmax(0, 1fr); }
 .note-limite { margin: 10px 2px 0; font-size: 13px; color: var(--mute); }
 .note-limite a, .contreparties a { color: var(--acc); }
-.reglages[aria-current] { background: var(--surface-2); color: var(--ink); }
 .reglage { display: flex; align-items: center; gap: 24px; padding: 20px 22px; }
 .reglage-texte { display: grid; gap: 6px; }
 .reglage-texte h2 { font-size: 16px; }
@@ -49,4 +48,4 @@
 .contreparties ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; color: var(--mute); }
 .contreparties li b { color: var(--ink); }
 .contreparties .conseil { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; }
-@media (max-width: 720px) { .reglage { flex-direction: column; align-items: flex-start; } .reglages span { display: none; } }
+@media (max-width: 720px) { .reglage { flex-direction: column; align-items: flex-start; } }

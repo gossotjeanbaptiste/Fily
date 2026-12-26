@@ -1,15 +1,10 @@
 /* Adaptations aux fenêtres étroites (communes à toutes les pages). */
-/* barre du haut repliée par étapes, pour ne jamais dépasser la fenêtre : boutons de droite en icônes,
-   puis onglet Télécharger raccourci, puis onglets en icônes */
-@media (max-width: 1820px) { .icon-btn span:not(.sr) { display: none; } }
-@media (max-width: 1570px) { .pages .long { display: none; } }
-@media (max-width: 1080px) {
+@media (max-width: 1300px) {   /* menu ouvert compris : 233 px */
   .layout { grid-template-columns: minmax(0, 1fr); }   /* minmax : la colonne ne dépasse jamais la fenêtre */
   .side { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 }
 @media (max-width: 760px) {
   .top { padding: 0 16px; } .layout { padding: 24px 16px 48px; }
-  .icon-btn span:not(.sr) { display: none; }
   .drop { flex-wrap: wrap; } .drop .btn { margin-left: 0; }
   .list-head { flex-wrap: wrap; } .tools { margin-left: 0; width: 100%; flex-wrap: wrap; } .tools .btn { flex: 1; }
   .row { grid-template-columns: 44px minmax(0, 1fr) auto; row-gap: 10px; }
@@ -17,16 +12,6 @@
   .row.from-link { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.from-link .to { grid-column: 2 / 4; }
   .row.ident { grid-template-columns: 44px minmax(0, 1fr) auto; } .row.ident .verdict { grid-column: 2 / 4; grid-row: 2; }
   .infos { grid-column: 1 / -1; } .info { grid-template-columns: 18px minmax(0, 1fr); } .info span:last-child { grid-column: 2; }
-  .pages { margin-left: 8px; } .pages a { padding: 0 9px; } .pages .long { display: none; }
   .group { flex-wrap: wrap; } .row.in-group { padding-left: 20px; }
   .panel.jeu { grid-template-columns: 1fr; }
 }
-@media (max-width: 760px) { .top { gap: 8px; } }
-@media (max-width: 1460px) {   /* onglets en icônes seules ; le nom reste lu (clip, pas display: none) */
-  .pages a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .pages a { padding: 0 11px; }
-}
-@media (max-width: 800px) {   /* barre du haut serrée : sans numéro de version */
-  .brand small { display: none; } .top { gap: 6px; padding: 0 10px; } .pages { margin-left: 4px; } .icon-btn, .pages a { padding: 0 8px; }
-}
-@media (max-width: 660px) { .top { overflow-x: auto; scrollbar-width: thin; } }   /* dernier recours : la barre défile, pas la page */
