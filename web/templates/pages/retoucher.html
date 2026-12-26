@@ -1,0 +1,56 @@
+<main class="layout seule" data-page="retoucher" hidden>
+  <section class="work" aria-labelledby="titre-retoucher">
+    <h1 id="titre-retoucher">Retoucher une image</h1>
+    <p class="lead">Recadrez, tournez, redimensionnez ou cachez une zone. L'original ne change pas.</p>
+
+    <label class="drop" id="drop-retoucher">
+      <input type="file" id="picker-retoucher" hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v13a2 2 0 0 0 2 2h13M2 7h13a2 2 0 0 1 2 2v13"/></svg></span>
+      <span class="drop-text"><b>Glissez une image ici</b><span>ou cliquez pour parcourir</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+    <p class="etat-coupe" id="etat-retouche" role="status"></p>
+
+    <form class="filigrane" id="form-retouche" autocomplete="off" hidden>
+      <div class="panel">
+        <div class="scene-retouche" id="scene-retouche">
+          <canvas id="image-retouche" role="img" aria-label="Aperçu de l'image"></canvas>
+          <div id="zones-retouche"></div>
+          <div class="ombre-retouche"><i id="ombre-retouche"></i></div>
+          <div class="cadre-retouche" id="cadre-retouche" tabindex="0" role="group" aria-label="Partie gardée. Flèches pour la déplacer, Maj et flèches pour changer sa taille.">
+            <i data-prise="no"></i><i data-prise="n"></i><i data-prise="ne"></i><i data-prise="e"></i><i data-prise="se"></i><i data-prise="s"></i><i data-prise="so"></i><i data-prise="o"></i>
+          </div>
+        </div>
+        <div class="vue-pied">
+          <button class="btn secondary" id="annuler-retouche" type="button">Annuler</button>
+          <span id="taille-retouche" role="status"></span>
+          <button class="btn primary" type="submit">Enregistrer la copie</button>
+        </div>
+      </div>
+      <div class="panel reglages-filigrane">
+        <fieldset class="coches deux"><legend>Recadrer</legend>
+          <label class="coche"><input type="radio" name="ratio" value="0" checked><span>Libre</span></label>
+          <label class="coche"><input type="radio" name="ratio" value="1"><span>Carré</span></label>
+          <label class="coche"><input type="radio" name="ratio" value="1.7778"><span>16:9</span></label>
+          <label class="coche"><input type="radio" name="ratio" value="0.7778"><span title="35 × 45 mm">Identité</span></label>
+        </fieldset>
+        <div class="champ"><label id="dit-tourner">Tourner</label>
+          <div class="boutons-retouche" role="group" aria-labelledby="dit-tourner">
+            <button class="btn secondary" id="gauche-retouche" type="button">À gauche</button>
+            <button class="btn secondary" id="droite-retouche" type="button">À droite</button>
+            <button class="btn secondary" id="miroir-retouche" type="button">Miroir</button>
+          </div></div>
+        <div class="champ"><label for="largeur-retouche">Largeur, en pixels</label><input id="largeur-retouche" name="largeur" type="number" min="1" step="1"></div>
+        <fieldset class="coches deux"><legend>Cacher une zone</legend>
+          <label class="coche"><input type="radio" name="cache" value="noir" checked><span>En noir</span></label>
+          <label class="coche"><input type="radio" name="cache" value="flou"><span>Flouter</span></label>
+          <button class="btn secondary" id="dessiner-retouche" type="button" aria-pressed="false">Dessiner une zone</button>
+          <small>Le noir est le plus sûr : un flou se devine parfois.</small>
+        </fieldset>
+        <div class="champ"><label for="format-retouche">Format</label>
+          <select id="format-retouche" name="format"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WEBP</option></select></div>
+      </div>
+    </form>
+    <div class="panel creation" id="creation-retouche" hidden></div>
+  </section>
+</main>

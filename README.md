@@ -49,6 +49,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
 - **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
   nulle part
+- **Retoucher une image** : recadrer, tourner, redimensionner, ou cacher une zone en noir ou floutée.
 - **Ajouter un filigrane** : un texte ou un logo sur des copies de vos images et de vos PDF, avec un aperçu exact.
 - **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
 - **Créer des sous-titres** : Fily écoute une vidéo ou un son, vous corrigez, et il écrit un SRT, un VTT, un texte ou la
@@ -156,6 +157,13 @@ FModel, et sort chacun selon ce qu'il contient :
 Déposez une ou plusieurs images : le fond est enlevé tout de suite, et la séparation entre avant et après se fait
 glisser sur l'image. Le résultat est transparent (blanc en JPG, BMP et PDF). La première image demande une connexion,
 le temps de récupérer le modèle (178 Mo) ; ensuite tout se fait hors ligne, en une seconde environ par image.
+
+### Retoucher
+
+Déposez une image, puis tirez les coins ou les bords du cadre pour la recadrer, librement ou aux proportions d'un carré, d'un
+16:9 ou d'une photo d'identité. Tournez-la, retournez-la en miroir, donnez une largeur en pixels, et dessinez des rectangles
+sur ce qui doit être caché : ce qu'ils couvrent n'est plus dans la copie. « Annuler » revient en arrière, geste par geste.
+Le noir est le plus sûr : un flou se devine parfois.
 
 ### Filigrane
 

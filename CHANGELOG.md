@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Page Retoucher : recadrez une image (librement, en carré, en 16:9 ou aux proportions d'une photo d'identité), tournez-la, retournez-la en miroir, choisissez sa largeur en pixels et cachez des zones, en noir ou floutées. L'original ne change pas.
+
 ### Corrigé
 - Menu : les titres de groupe sont plus clairs, donc plus faciles à lire.
 

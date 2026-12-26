@@ -25,8 +25,8 @@
   .menu-reduit :is(.menu-btn, .pages a, .pages button) { justify-content: center; padding: 0; }
   .menu-reduit .groupe { padding-top: 13px; border-top: 1px solid var(--line); }
 }
-@media (max-height: 890px) { .menu { gap: 8px; padding-block: 8px; } .pages { gap: 8px; } .groupe { gap: 0; } .menu-reduit .groupe { padding-top: 8px; } }   /* écran bas : Quitter reste visible */
-@media (min-width: 1001px) and (max-height: 780px) { .avec-menu { --rang: 28px; } .groupe h2 { line-height: 18px; } }
+@media (max-height: 930px) { .menu { gap: 8px; padding-block: 8px; } .pages { gap: 8px; } .groupe { gap: 0; } .menu-reduit .groupe { padding-top: 8px; } }   /* écran bas : Quitter reste visible */
+@media (min-width: 1001px) and (max-height: 810px) { .avec-menu { --rang: 28px; } .groupe h2 { line-height: 18px; } }
 @media (max-width: 1000px) {   /* une barre en haut, les pages s'ouvrent par-dessus */
   .avec-menu, .menu-reduit .avec-menu { --menu: 100%; padding: 55px 0 0; }
   .menu { inset: 0 0 auto; max-height: 100dvh; border: 0; border-radius: 0; backdrop-filter: blur(14px); flex-flow: row wrap; justify-content: space-between; gap: 13px; padding: 10px 13px; background: rgba(13, 14, 18, .92); box-shadow: inset 0 -1px var(--line); }

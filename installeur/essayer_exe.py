@@ -139,6 +139,11 @@ def main():
             {"ids": [recu["id"]], "texte": "Copie", "position": "partout", "opacite": 30, "taille": 5}).encode())))
         rates += not sortie or not resultat.startswith(b"%PDF")
         print("ok   " if sortie else "RATÉ ", "page Filigrane", "" if sortie else f": {resultat}", flush=True)
+        recu = convertir("photo.png", next(fichiers())[1], "", "/api/retoucher/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/retoucher/creer", json.dumps(
+            {"id": recu["id"], "tours": 1, "miroir": True, "cadre": [0, 0, 50, 90], "zones": [[5, 5, 20, 20]], "flou": True, "largeur": 100, "format": "webp"}).encode())))
+        rates += not sortie or not resultat.startswith(b"RIFF")
+        print("ok   " if sortie else "RATÉ ", "page Retoucher", "" if sortie else f": {resultat}", flush=True)
         recu = convertir("son.wav", {f[0]: f[1] for f in fichiers()}["son.wav"], "", "/api/couper/ajouter")
         sortie, resultat = attendre(json.loads(demander("/api/couper/lancer", json.dumps({"id": recu["id"], "debut": 0.2, "fin": 0.7}).encode())))
         rates += not sortie or not resultat.startswith(b"RIFF")
