@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Modifié
+- Le menu des pages est entouré d'un cadre arrondi, comme l'était la barre du haut, et tient en entier sur un écran bas.
+
 ## [1.10.0] - 2026-12-26
 
 ### Ajouté
