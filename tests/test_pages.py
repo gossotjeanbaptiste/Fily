@@ -308,3 +308,117 @@ def test_fichier_glisse_va_a_la_page_ouverte(onglet, recoit):
     ecoute.drop({ preventDefault() {}, dataTransfer: { types: ["Files"], files: [{ name: "a" }, { name: "b" }] } });
     rendre(vus);""" % onglet)
     assert r == [recoit]
+
+
+def test_menu_reduit_et_fenetre_etroite():
+    """Un seul bouton : il réduit le menu et s'en souvient, ou l'ouvre sur une fenêtre étroite, où un clic ailleurs et Échap le ferment."""
+    r = _node(r"""
+      const racine = new El(), garde = {}, evenements = {};
+      ctx.document.documentElement = racine;
+      ctx.document.addEventListener = (nom, f) => { evenements[nom] = f; };
+      ctx.etroite = { matches: false };
+      Object.assign(ctx, { matchMedia: () => ctx.etroite, localStorage: { setItem: (c, v) => { garde[c] = v; } }, placerOnglet() {} });
+      racine.classList.toggle = function (c) { const oui = !this.contains(c); this[oui ? "add" : "remove"](c); return oui; };
+      $(".menu").classList.toggle = racine.classList.toggle;
+      charger("commun/menu.js");
+      const bouton = $("#plier"), vu = [], noter = () => vu.push([bouton.title, bouton.attrs["aria-expanded"]]);
+      noter(); bouton.onclick(); noter();
+      vu.push(garde["fily-menu"]);
+      ctx.etroite.matches = true; ctx.etroite.onchange(); noter();
+      bouton.onclick(); noter(); evenements.keydown({ key: "Escape" }); noter();
+      bouton.onclick(); evenements.click({ target: { closest: () => null } }); noter();
+      rendre(vu);
+    """)
+    ferme = ["Ouvrir le menu", False]
+    assert r == [["Réduire le menu", True], ["Agrandir le menu", False], "reduit", ferme, ["Fermer le menu", True], ferme, ferme]
+
+
+def test_favoris_de_la_page_alleger():
+    """Appliquer, garder, remplacer sous le même nom et supprimer ; un échec garde la liste à l'écran."""
+    r = _node(r"""
+      const coches = ["jpg", "png", "mp4"].map((value) => ({ value, checked: value !== "mp4" }));
+      const champs = { poids: { value: "2" }, unite: { value: "Mo" }, cote: { value: "", validity: {} }, reduire: { checked: true } }, refaits = [];
+      ctx.formulaire = { elements: champs, querySelectorAll: () => coches, oninput: () => refaits.push(champs.poids.value), addEventListener() {} };
+      ctx.exigences = () => { if (!(champs.poids.value > 0)) throw new Error("Indiquez un poids supérieur à zéro."); return { cote: champs.cote.value ? +champs.cote.value : null, formats: coches.filter((c) => c.checked).map((c) => c.value), reduire: champs.reduire.checked }; };
+      const discord = { nom: "Discord", poids: 10, unite: "Mo", cote: 1920, formats: ["mp4"], reduire: false };
+      serveur["/api/parametres"] = (corps) => corps || { favoris: [discord] };
+      charger("pages/favoris.js"); await fini();
+      const lignes = () => $("#favoris").children.map((b) => [b.children[0].textContent, b.children[0].attrs["aria-pressed"]]);
+      const vu = [lignes()];
+      $("#favoris").children[0].children[0].onclick();
+      vu.push(lignes(), [champs.poids.value, champs.cote.value, champs.reduire.checked, coches.map((c) => c.checked)], refaits);
+      const garder = async (nom, poids) => { champs.poids.value = poids; $("#nom-favori").value = nom; envoyer("#nouveau-favori"); await fini(); vu.push([lignes().map((l) => l[0]), $("#erreur-favori").textContent]); };
+      await garder("  ", "5"); await garder("Mail", "0"); await garder("Mail", "5"); await garder("MAIL", "7");
+      vu.push(demandes.at(-1)[1].favoris[1]);
+      const ok = serveur["/api/parametres"]; serveur["/api/parametres"] = { error: "Disque plein" };
+      $("#favoris").children[0].children[1].onclick(); await fini(); vu.push([lignes().length, $("#erreur-favori").textContent]);
+      serveur["/api/parametres"] = ok;
+      $("#favoris").children[0].children[1].onclick(); await fini(); vu.push([lignes().length, $("#erreur-favori").textContent]);
+      rendre(vu);
+    """)
+    assert r[0] == [["Discord", False]] and r[1] == [["Discord", True]]
+    assert r[2] == [10, 1920, False, [False, False, True]] and r[3] == [10]   # les fichiers déjà déposés sont refaits
+    assert r[4] == [["Discord"], "Donnez un nom à ce favori."] and r[5] == [["Discord"], "Indiquez un poids supérieur à zéro."]
+    assert r[6] == [["Discord", "Mail"], ""] and r[7] == [["Discord", "MAIL"], ""]
+    assert r[8] == {"nom": "MAIL", "poids": 7, "unite": "Mo", "cote": 1920, "formats": ["mp4"], "reduire": False}
+    assert r[9] == [2, "Disque plein"] and r[10] == [1, ""]
+
+
+FILIGRANE = r"""
+  const el = (value, type = "text") => ({ value, type }), form = $("#form-filigrane"), envoi = form.querySelector("[type=submit]");
+  form.hidden = true;   // comme dans la page
+  form.elements = { sorte: el("texte"), texte: el("Copie"), position: el("partout"), opacite: el("30"), taille: el("5") };
+  let recus = 0;
+  serveur["/api/filigrane/ajouter"] = (c) => c.file.startsWith("non") ? { error: "Déposez une image ou un PDF." } : { id: c.logo ? "logo" + ++recus : c.file, sorte: c.file.endsWith("pdf") ? "pdf" : "image", pages: c.file.endsWith("pdf") ? 3 : 1, signe: c.file.startsWith("signe") };
+  let refus = null;
+  ctx.fetch = async (url, o) => { demandes.push([url, JSON.parse(o.body)]); return refus ? { ok: false, json: async () => ({ error: refus }) } : { ok: true, blob: async () => ({}) }; };
+  charger("commun/creation.js", "pages/filigrane.js");
+  const deposer = async (...noms) => { $("#picker-filigrane").onchange({ target: { files: noms.map((name) => ({ name })) } }); await fini(); };
+  const logo = async (name) => { $("#picker-logo").onchange({ target: { files: [{ name }] } }); await fini(); };
+  const lignes = () => $("#sources-filigrane").children, apercus = () => demandes.filter((d) => d[0].endsWith("apercu")).map((d) => d[1]);
+"""
+
+
+def test_filigrane_apercu_pages_et_copies():
+    r = _node(FILIGRANE + r"""
+      await deposer("non.csv"); const refuse = [form.hidden, lignes()[0].children[1].textContent];
+      await deposer("bail.pdf", "signe.pdf");
+      const un = [form.hidden, envoi.textContent, $("#page-filigrane").textContent, $("#page-avant").disabled, lignes().map((l) => l.children[1].textContent)];
+      $("#page-apres").onclick(); $("#page-apres").onclick(); await fini();
+      const page = [apercus().at(-1).page, apercus().length, $("#page-apres").disabled];
+      envoyer("#form-filigrane"); await fini();
+      const cree = [demandes.at(-1), suivi("#creation-filigrane").lien !== null];
+      form.elements.opacite.value = "50"; form.oninput({ target: { type: "range" } }); await fini();
+      const change = [suivi("#creation-filigrane").visible, apercus().at(-1).opacite, $("#dit-opacite").textContent];
+      lignes()[1].children[2].onclick(); await fini();
+      const retire = [$("#page-filigrane").textContent, apercus().at(-1), oublies.includes("bail.pdf")];
+      lignes()[1].children[2].onclick(); await fini();
+      rendre({ refuse, un, page, cree, change, retire, vide: form.hidden });
+    """)
+    assert r["refuse"] == [True, "Déposez une image ou un PDF."]
+    assert r["un"] == [False, "Créer les 2 copies", "bail.pdf, page 1 sur 3", True, ["Déposez une image ou un PDF.", "3 pages", "signé : sa signature ne vaudra plus dans la copie"]]
+    assert r["page"] == [2, 2, True]   # deux clics rapides : un seul aperçu de plus
+    assert r["cree"] == [["/api/filigrane/creer", {"ids": ["bail.pdf", "signe.pdf"], "texte": "Copie", "position": "partout", "opacite": 30, "taille": 5}], True]
+    assert r["change"] == [False, 50, "50 %"]   # la copie déjà faite ne correspond plus aux réglages
+    assert r["retire"] == ["signe.pdf, page 1 sur 3", {"id": "signe.pdf", "page": 0, "texte": "Copie", "position": "partout", "opacite": 50, "taille": 5}, True]
+    assert r["vide"]
+
+
+def test_filigrane_logo_et_erreurs():
+    r = _node(FILIGRANE + r"""
+      await deposer("photo.png");
+      const erreur = () => $("#erreur-filigrane").textContent, changer = async () => { form.oninput({ target: { type: "radio" } }); await fini(); return erreur(); };
+      form.elements.texte.value = "  "; const vide = await changer();
+      envoyer("#form-filigrane"); await fini(); const rienCree = !demandes.some((d) => d[0].endsWith("creer"));
+      form.elements.sorte.value = "logo"; const sans = await changer();
+      await logo("a.png"); await logo("b.png");
+      const pose = [erreur(), apercus().at(-1), oublies, $("#nom-logo").textContent, $("#champ-texte").hidden];
+      await logo("non.pdf"); const mauvais = [erreur(), $("#nom-logo").textContent];
+      refus = "Le logo n'est plus là"; const perdu = await changer();
+      ecoute.pagehide({ persisted: false });
+      rendre({ vide, rienCree, sans, pose, mauvais, perdu, oublies: [...oublies] });
+    """)
+    assert r["vide"] == "Écrivez le texte du filigrane." and r["rienCree"] and r["sans"] == "Choisissez un logo."
+    assert r["pose"][0] == "" and r["pose"][1] == {"id": "photo.png", "page": 0, "logo": "logo2", "position": "partout", "opacite": 30, "taille": 5}
+    assert r["pose"][3:] == ["b.png", True] and r["mauvais"] == ["Déposez une image ou un PDF.", "b.png"]
+    assert r["perdu"] == "Le logo n'est plus là" and r["oublies"] == ["logo1", "logo2", "photo.png"]

@@ -49,6 +49,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
 - **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
   nulle part
+- **Ajouter un filigrane** : un texte ou un logo sur des copies de vos images et de vos PDF, avec un aperçu exact.
 - **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
 - **Créer des sous-titres** : Fily écoute une vidéo ou un son, vous corrigez, et il écrit un SRT, un VTT, un texte ou la
   vidéo avec ses sous-titres.
@@ -156,6 +157,12 @@ Déposez une ou plusieurs images : le fond est enlevé tout de suite, et la sép
 glisser sur l'image. Le résultat est transparent (blanc en JPG, BMP et PDF). La première image demande une connexion,
 le temps de récupérer le modèle (178 Mo) ; ensuite tout se fait hors ligne, en une seconde environ par image.
 
+### Filigrane
+
+Déposez des images et des PDF, écrivez un texte (« Copie pour location ») ou choisissez un logo, puis sa position, son
+opacité et sa taille. L'aperçu montre exactement le résultat, page par page. Fily crée des copies : les originaux ne
+changent pas, et le texte d'un PDF reste sélectionnable. Un logiciel spécialisé peut retirer un filigrane, surtout d'un PDF.
+
 ### PDF
 
 Déposez des PDF et des images : toutes leurs pages arrivent dans une grille. Glissez une page pour la déplacer, choisissez-en
@@ -192,7 +199,8 @@ Une vidéo que le navigateur ne sait pas lire (AVI, WMV…) est montrée par des
 
 Indiquez ce qu'un site demande : un poids maximum, les formats acceptés et, au besoin, un plus grand côté en pixels.
 Fily choisit le format et la meilleure qualité qui respectent tout, et ne réduit les dimensions que si la qualité
-devenait trop basse. Un fichier déjà conforme est laissé tel quel.
+devenait trop basse. Un fichier déjà conforme est laissé tel quel. Vos réglages se gardent sous un nom et se réappliquent
+d'un clic.
 
 - **Images, vidéos et sons** : dans un des formats cochés. Une vidéo est encodée deux fois, pour viser le poids juste.
 - **PDF, Word, PowerPoint, Excel, OpenDocument** : ils gardent leur format et leur texte, seules leurs images sont

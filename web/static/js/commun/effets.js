@@ -1,4 +1,4 @@
-// Effets de l'interface (présentation seulement, comme LMAgent) : entrée des blocs en cascade, onglet actif qui glisse,
+// Effets de l'interface (présentation seulement, comme LMAgent) : entrée des blocs en cascade, page active qui glisse dans le menu,
 // chiffres qui défilent jusqu'à leur valeur. Avec « mouvement réduit », tout s'affiche directement dans son état final.
 const CALME = matchMedia("(prefers-reduced-motion: reduce)");
 const RANG_MAX = 12;   // au-delà, les blocs arrivent ensemble : la cascade ne dure jamais plus d'un demi-seconde
@@ -14,21 +14,19 @@ function cascade(racine, selecteur) {
   });
 }
 
-// Fond de l'onglet actif : une pastille glisse de l'ancien onglet vers le nouveau.
+// Fond de la page active, dans le menu : une pastille glisse de l'ancienne vers la nouvelle.
 function placerOnglet() {
-  const nav = document.querySelector(".pages"), actif = nav && nav.querySelector('a[aria-current="page"]');
-  nav?.classList.toggle("sans-onglet", !actif);   // FAQ, Formats, Paramètres : aucun onglet de la barre n'est actif
-  if (!actif) return;
+  const nav = document.querySelector(".pages"), actif = nav.querySelector('a[aria-current="page"]');
   let pastille = nav.querySelector(".pastille");
   if (!pastille) {
     pastille = document.createElement("span");
     pastille.className = "pastille";
     pastille.setAttribute("aria-hidden", "true");
     nav.prepend(pastille);
-    new ResizeObserver(placerOnglet).observe(nav);   // onglet Unreal masqué, fenêtre plus étroite
+    new ResizeObserver(placerOnglet).observe(nav);   // menu réduit ou ouvert, page masquée
   }
-  pastille.style.width = `${actif.offsetWidth}px`;
-  pastille.style.transform = `translateX(${actif.offsetLeft - 3}px)`;   // 3 px : marge intérieure de la barre
+  if (!actif.offsetHeight) return;   // menu fermé sur une fenêtre étroite : rien à mesurer
+  pastille.style.transform = `translateY(${actif.offsetTop}px)`;
   requestAnimationFrame(() => nav.classList.add("pret"));   // pas de glissement au premier affichage
 }
 

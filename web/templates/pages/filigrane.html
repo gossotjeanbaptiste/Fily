@@ -1,0 +1,43 @@
+<main class="layout seule" data-page="filigrane" hidden>
+  <section class="work" aria-labelledby="titre-filigrane">
+    <h1 id="titre-filigrane">Ajouter un filigrane</h1>
+    <p class="lead">Un texte ou un logo posé sur des copies de vos images et de vos PDF. Les originaux ne changent pas.</p>
+
+    <label class="drop" id="drop-filigrane">
+      <input type="file" id="picker-filigrane" multiple hidden>
+      <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3z"/></svg></span>
+      <span class="drop-text"><b>Glissez vos images et vos PDF ici</b><span>ou cliquez pour parcourir. Le même filigrane est posé sur tous les fichiers.</span></span>
+      <span class="btn secondary" aria-hidden="true">Parcourir</span>
+    </label>
+    <ul class="sources" id="sources-filigrane" aria-label="Fichiers déposés"></ul>
+
+    <form class="filigrane" id="form-filigrane" autocomplete="off" hidden>
+      <div class="panel vue-filigrane">
+        <div class="ecran"><img id="vue-filigrane" alt="Aperçu du fichier avec son filigrane"></div>
+        <p class="erreur-exigences" id="erreur-filigrane" role="alert"></p>
+        <div class="vue-pied">
+          <button class="btn secondary" id="page-avant" type="button" aria-label="Page précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="btn secondary" id="page-apres" type="button" aria-label="Page suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span id="page-filigrane" role="status"></span>
+          <button class="btn primary" type="submit">Créer les copies</button>
+        </div>
+      </div>
+      <div class="panel reglages-filigrane">
+        <fieldset class="coches"><legend class="sr">Sorte de filigrane</legend>
+          <label class="coche"><input type="radio" name="sorte" value="texte" checked><span>Texte</span></label>
+          <label class="coche"><input type="radio" name="sorte" value="logo"><span>Logo</span></label>
+        </fieldset>
+        <div class="champ" id="champ-texte"><label for="texte-filigrane">Texte</label><input id="texte-filigrane" name="texte" type="text" maxlength="100" value="Copie pour location"></div>
+        <div class="champ" id="champ-logo" hidden>
+          <label class="btn secondary"><input class="sr" type="file" id="picker-logo" accept="image/*,.svg"><span id="nom-logo">Choisir un logo</span></label>
+        </div>
+        <div class="champ"><label for="position-filigrane">Position</label>
+          <select id="position-filigrane" name="position"><option value="partout">Répété partout</option><option value="centre">Au centre</option><option value="coin">En bas à droite</option></select></div>
+        <div class="champ"><label for="opacite-filigrane">Opacité : <output id="dit-opacite"></output></label><input id="opacite-filigrane" name="opacite" type="range" min="10" max="90" step="5" value="30"></div>
+        <div class="champ"><label for="taille-filigrane">Taille : <output id="dit-taille"></output></label><input id="taille-filigrane" name="taille" type="range" min="2" max="20" value="5"></div>
+      </div>
+    </form>
+    <div class="panel creation" id="creation-filigrane" hidden></div>
+    <p class="aide-pdf">Un filigrane décourage la réutilisation d'un document, mais un logiciel spécialisé peut le retirer, surtout d'un PDF.</p>
+  </section>
+</main>

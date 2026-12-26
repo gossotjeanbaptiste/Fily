@@ -1,10 +1,10 @@
 import os
 import uuid
 import zipfile
-from pathlib import Path
 
 from flask import jsonify, request, send_file
 
+import conversion
 import web
 
 
@@ -22,12 +22,7 @@ def archive():
         with zipfile.ZipFile(chemin, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
             for i in ids:
                 source, nom = web.TACHES[i]["out"], web.TACHES[i]["name"]
-                base, n = Path(nom), 1
-                while nom.casefold() in pris:  # deux fichiers du même nom (Windows ignore les majuscules) : photo.png, photo (2).png
-                    n += 1
-                    nom = f"{base.stem} ({n}){base.suffix}"
-                pris.add(nom.casefold())
-                z.write(source, nom)
+                z.write(source, conversion._nom_libre(nom, pris))
     except BaseException:   # disque plein, fichier retiré entre-temps : pas de .zip à moitié écrit qui reste
         chemin.unlink(missing_ok=True)
         raise

@@ -19,6 +19,10 @@
     <Property Id="ARPPRODUCTICON" Value="icone" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/gossotjeanbaptiste/fily" />
 
+    <!-- images des écrans : accueil (493 x 312, texte noir à droite de x = 180) et bandeau du haut (493 x 58) -->
+    <WixVariable Id="WixUIDialogBmp" Value="$(sys.SOURCEFILEDIR)accueil.bmp" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(sys.SOURCEFILEDIR)bandeau.bmp" />
+
     <!-- écran de choix des parties ; pas de licence à accepter : Bienvenue, puis Parties à installer -->
     <ui:WixUI Id="WixUI_FeatureTree" />
     <UI>

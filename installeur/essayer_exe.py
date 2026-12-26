@@ -134,6 +134,11 @@ def main():
             {"pages": [{"id": recu["id"], "page": 0, "tour": 90}], "mot_de_passe": "essai"}).encode())))
         rates += not sortie or b"/Encrypt" not in resultat
         print("ok   " if sortie else "RATÉ ", "page PDF, avec mot de passe", "" if sortie else f": {resultat}", flush=True)
+        recu = convertir("pages.pdf", {f[0]: f[1] for f in fichiers()}["pages.pdf"], "", "/api/filigrane/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/filigrane/creer", json.dumps(
+            {"ids": [recu["id"]], "texte": "Copie", "position": "partout", "opacite": 30, "taille": 5}).encode())))
+        rates += not sortie or not resultat.startswith(b"%PDF")
+        print("ok   " if sortie else "RATÉ ", "page Filigrane", "" if sortie else f": {resultat}", flush=True)
         recu = convertir("son.wav", {f[0]: f[1] for f in fichiers()}["son.wav"], "", "/api/couper/ajouter")
         sortie, resultat = attendre(json.loads(demander("/api/couper/lancer", json.dumps({"id": recu["id"], "debut": 0.2, "fin": 0.7}).encode())))
         rates += not sortie or not resultat.startswith(b"RIFF")

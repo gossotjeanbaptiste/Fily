@@ -1,0 +1,36 @@
+/* Menu des pages, à gauche : ouvert (233 px), réduit en icônes (55 px), ou caché derrière un bouton sur une fenêtre
+   étroite. Espacements et tailles : suite de Fibonacci (3, 5, 8, 13, 21, 34, 55, 233). */
+.avec-menu { --menu: 233px; padding-left: var(--menu); }
+.menu-reduit .avec-menu { --menu: 55px; }
+.menu { position: fixed; inset: 0 auto 0 0; z-index: 6; width: var(--menu); display: flex; flex-direction: column; gap: 13px; padding: 13px 8px;
+  overflow: hidden auto; scrollbar-width: thin; background: rgba(13, 14, 18, .6); backdrop-filter: blur(14px); box-shadow: inset -1px 0 var(--line); }
+.menu .brand { flex: none; height: 34px; padding: 0 5px; }
+.menu-btn, .pages a, .pages button { flex: none; position: relative; z-index: 1; display: flex; align-items: center; gap: 13px; width: 100%; height: 34px; padding: 0 9px;
+  border: 0; border-radius: 8px; background: none; font: inherit; font-weight: 600; line-height: 1; color: var(--mute); text-decoration: none; white-space: nowrap;
+  cursor: pointer; transition: color .15s, background-color .15s; }
+.menu-btn svg, .pages svg { width: 21px; height: 21px; }
+.menu-btn:hover, .pages a:hover, .pages button:hover { color: var(--ink); background: var(--surface-2); }
+.pages a[aria-current="page"] { color: var(--ink); background: none; }
+.menu :focus-visible { outline-offset: -2px; }   /* le bord du menu couperait le contour */
+.pages { position: relative; display: flex; flex-direction: column; gap: 13px; }
+.groupe { display: flex; flex-direction: column; gap: 5px; }
+.groupe:not(:has(a:not([hidden]))) { display: none; }   /* partie Unreal non installée */
+.groupe h2 { padding: 0 9px; font-size: 12px; font-weight: 600; line-height: 21px; color: var(--faint); }
+.pastille { position: absolute; top: 0; left: 0; width: 100%; height: 34px; border-radius: 8px; background: var(--raise); }
+.pages.pret .pastille { transition: transform .35s var(--ease); }
+@media (min-width: 1001px) {   /* réduit : les noms restent lus (clip, pas display: none) */
+  .menu-reduit .menu { scrollbar-width: none; }
+  .menu-reduit .menu .brand { justify-content: center; }
+  .menu-reduit :is(.menu-btn, .pages a, .pages button, .menu .brand) > :not(svg), .menu-reduit .groupe h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .menu-reduit :is(.menu-btn, .pages a, .pages button) { justify-content: center; padding: 0; }
+  .menu-reduit .groupe { padding-top: 13px; border-top: 1px solid var(--line); }
+}
+@media (max-height: 880px) { .menu { gap: 8px; padding-block: 8px; } .pages { gap: 8px; } .groupe { gap: 0; } .menu-reduit .groupe { padding-top: 8px; } }   /* écran bas : Quitter reste visible */
+@media (max-width: 1000px) {   /* une barre en haut, les pages s'ouvrent par-dessus */
+  .avec-menu, .menu-reduit .avec-menu { --menu: 100%; padding: 55px 0 0; }
+  .menu { inset: 0 0 auto; max-height: 100dvh; flex-flow: row wrap; justify-content: space-between; gap: 13px; padding: 10px 13px; background: rgba(13, 14, 18, .92); box-shadow: inset 0 -1px var(--line); }
+  .menu-btn { width: 34px; justify-content: center; padding: 0; }
+  .menu-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pages { display: none; width: 100%; padding-bottom: 8px; }
+  .menu.ouvert .pages { display: flex; }
+}
