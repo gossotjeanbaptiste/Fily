@@ -17,8 +17,8 @@
 .demande select { width: auto; }
 .familles { margin-top: 16px; }
 .demande.familles > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
-.familles > div + div { margin-top: 8px; }
-.familles .famille > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.familles > div + div { margin-top: 13px; }
+.familles .famille > div { display: flex; flex-wrap: wrap; gap: 13px; }
 .familles p { margin: 0; }
 .detour-vue audio { display: block; width: 100%; }
 .coche { position: relative; cursor: pointer; }
