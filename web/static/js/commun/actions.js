@@ -48,7 +48,7 @@ addEventListener("drop", (e) => {
   if (location.hash === "#pdf") return ajouterPdf([...e.dataTransfer.files]);
   if (location.hash === "#texte") return ouvrirTexte(e.dataTransfer.files[0]);
   if (location.hash === "#retoucher") return ouvrirRetouche(e.dataTransfer.files[0]);
-  if (location.hash === "#couper") return ouvrirCoupe(e.dataTransfer.files[0]);
+  if (location.hash === "#couper") return ajouterCoupe([...e.dataTransfer.files]);
   if (location.hash === "#sous-titres") return ouvrirSt(e.dataTransfer.files[0]);
   if (location.hash === "#detourer") return detourage.deposer([...e.dataTransfer.files]);
   if (location.hash === "#filigrane") return ajouterFiligrane([...e.dataTransfer.files]);

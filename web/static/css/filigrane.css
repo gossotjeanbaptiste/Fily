@@ -2,7 +2,7 @@
 .filigrane { display: grid; grid-template-columns: minmax(0, 1fr) 259px; gap: 21px; align-items: start; margin-top: 21px; }
 .filigrane > .panel { padding: 21px; }
 .vue-filigrane .ecran { display: grid; place-items: center; min-height: 233px; }
-.vue-filigrane .ecran img { max-height: max(377px, calc(100vh - 233px)); background: repeating-conic-gradient(var(--raise) 0 25%, var(--surface-2) 0 50%) 0 0 / 21px 21px; transition: opacity .15s; }
+.vue-filigrane .ecran img { display: block; max-width: 100%; border-radius: var(--r); max-height: max(377px, calc(100vh - 233px)); background: repeating-conic-gradient(var(--raise) 0 25%, var(--surface-2) 0 50%) 0 0 / 21px 21px; transition: opacity .15s; }
 .vue-filigrane .ecran img:not([src]) { visibility: hidden; }
 .vue-filigrane .attend { opacity: .55; }
 .vue-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 21px; }

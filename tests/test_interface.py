@@ -211,6 +211,7 @@ const racine = element();
 const ctx = { $: (s) => racine.querySelector(s), document: {}, addEventListener() {}, creation: () => ({ vider() {} }), setTimeout() {}, clearTimeout() {} };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+racine.querySelector("#creer-coupe").elements = {};
 const lire = (code) => vm.runInContext(code, ctx), bornes = () => lire("[coupe.debut, coupe.fin]");
 const sortie = [lire(`[0, 59.99, 62.5, 600, 3723.46].map(ecrireTemps)`), lire(`["1:02,5", "62.5", "1:02:03", " 7 ", "", "abc", "1:-2", "1:2:3:4"].map(lireTemps)`)];
 lire(`coupe = { duree: 60.04, debut: 0, fin: 60.04, video: false, lecteur: null }`);

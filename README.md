@@ -56,7 +56,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   vidéo avec ses sous-titres.
 - **Lire le texte d'une image** : une photo ou un PDF scanné devient du texte à corriger, un Word ou un PDF dont le
   texte se sélectionne.
-- **Couper une vidéo ou un son** : ne garder qu'un passage, à l'endroit exact ou sans toucher à la qualité.
+- **Couper et assembler** : ne garder qu'un passage d'une vidéo ou d'un son, ou mettre plusieurs vidéos bout à bout, en
+  vertical ou en carré si besoin.
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
   tableau. Le serveur refuse le reste.
 - **Télécharger une vidéo ou un son** : un lien YouTube, TikTok, Instagram, SoundCloud, Vimeo… (plus de mille
@@ -201,7 +202,12 @@ coupe précise).
 - **Rapide** : la qualité d'origine, en peu de temps, mais la vidéo peut commencer quelques secondes plus tôt.
 - **Un son** est coupé à l'endroit choisi sans perdre en qualité.
 
-Une vidéo que le navigateur ne sait pas lire (AVI, WMV…) est montrée par des images fixes. Un seul passage, d'un seul fichier à la fois.
+Déposez **plusieurs vidéos** pour les mettre bout à bout, chacune avec son passage et dans l'ordre de la liste. Leurs formats,
+tailles et sons peuvent être différents : Fily en fait un seul MP4, réencodé. L'image se recadre en vertical 9:16 ou en carré, en
+choisissant la partie gardée, ou reste entière, avec des bandes noires si une vidéo n'a pas les proportions de la première. Chaque
+vidéo peut être tournée, et le son gardé, remis à un niveau normal ou retiré. Ces réglages marchent aussi sur une seule vidéo.
+
+Une vidéo que le navigateur ne sait pas lire (AVI, WMV…) est montrée par des images fixes.
 
 ### Alléger
 

@@ -271,38 +271,72 @@ def test_page_pdf_depot_mot_de_passe_et_retrait():
     assert r["retire"] == [["c.pdf0", "secret.pdf0"], True, False] and r["ferme"]
 
 
-def test_page_couper_ouvrir_lire_et_couper():
-    r = _node(r"""
+COUPER = r"""
+    const choix = $("#creer-coupe"), reglage = (nom, value) => { choix.elements[nom].value = value; choix.oninput(); };
+    choix.elements = Object.fromEntries(Object.entries({ facon: "precis", cadrage: "origine", son: "garder", tour: "0", place: "50" }).map(([nom, value]) => [nom, { value }]));
     charger("commun/creation.js", "pages/couper.js");
     serveur["/api/couper/ajouter"] = { id: "f1", duree: 60, definition: [640, 360] };
-    const ouvrir = async (nom) => { lire("ouvrirCoupe")({ name: nom }); await fini(); }, lecteur = () => lire("coupe.lecteur");
-    $("#creer-coupe").elements = { facon: { value: "precis" } };
+    const ouvrir = async (...noms) => { lire("ajouterCoupe")(noms.map((name) => ({ name }))); await fini(); }, lecteur = () => lire("coupe.lecteur");
+    const noms = () => lire("clipsCoupe.map((c) => c.nom)"), lignes = () => $("#liste-coupe").children, etat = $("#etat-coupe");
+"""
+
+
+def test_page_couper_ouvrir_lire_et_couper():
+    r = _node(COUPER + r"""
     await ouvrir("film.mp4");
     const sortie = { infos: $("#infos-coupe").textContent, sorte: lecteur().tag, facon: $("#facon-coupe").hidden };
     $("#temps-debut").onchange({ target: { value: "0:10" } }); lecteur().currentTime = 20; $("#ici-fin").onclick(); sortie.garde = $("#longueur-coupe").textContent;
     $("#lire-coupe").onclick(); const l = lecteur(); sortie.lecture = [l.joue, l.currentTime]; l.currentTime = 20.1; l.ontimeupdate(); sortie.arret = l.joue;   // s'arrête à la fin du passage
     envoyer("#creer-coupe"); await fini(); sortie.demande = demandes.at(-1); sortie.fin = suivi("#creation-coupe").lien;
-    l.onerror(); await fini(); sortie.illisible = [lire("coupe.lecteur"), $("#ecran-coupe").children[0].src ?? $("#ecran-coupe img").src, $("#note-coupe").hidden];
-    serveur["/api/couper/ajouter"] = { id: "f2", duree: 5, definition: null }; await ouvrir("son.mp3"); sortie.son = [lecteur().tag, $("#facon-coupe").hidden, $("#son-coupe").hidden, oublies.includes("f1")];
-    serveur["/api/couper/ajouter"] = { error: "Déposez une vidéo ou un son." }; await ouvrir("a.pdf"); sortie.refus = [$("#etat-coupe").textContent, $("#etat-coupe").classList.contains("error"), $("#travail-couper").hidden, oublies.includes("f2")];
-    let lent; serveur["/api/couper/ajouter"] = () => new Promise((r) => { lent = r; }); await ouvrir("lent.mp4");
-    serveur["/api/couper/ajouter"] = { id: "f3", duree: 5, definition: null }; await ouvrir("vite.mp3"); lent({ id: "vieux" }); await fini(); sortie.vieux = [lire("coupe.id"), oublies.includes("vieux")];
+    l.onerror(); await fini(); sortie.illisible = [lire("coupe.lecteur"), $("#ecran-coupe").children[0].children[0].src ?? $("#ecran-coupe img").src, $("#note-coupe").hidden];
+    serveur["/api/couper/ajouter"] = { id: "f2", duree: 5, definition: null }; await ouvrir("son.mp3");   // un son se coupe seul : il remplace la vidéo
+    sortie.son = [lecteur().tag, $("#reglages-coupe").hidden, $("#son-coupe").hidden, oublies.includes("f1"), noms()];
+    envoyer("#creer-coupe"); await fini(); sortie.demandeSon = demandes.at(-1);
+    serveur["/api/couper/ajouter"] = { error: "Déposez une vidéo ou un son." }; await ouvrir("a.pdf"); sortie.refus = [etat.textContent, etat.classList.contains("error"), noms()];
+    serveur["/api/couper/ajouter"] = { id: "f3", duree: 5, definition: [1, 1] }; await ouvrir("b.mp4"); sortie.remplace = [noms(), oublies.includes("f2")];
     ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.at(-1);
     rendre(sortie);""")
     assert r["infos"] == "640 × 360, 1:00,0" and r["sorte"] == "video" and not r["facon"]
     assert r["garde"] == "Gardé : 0:10,0" and r["lecture"] == [True, 10] and r["arret"] is False
     assert r["demande"] == ["/api/couper/lancer", {"id": "f1", "debut": 10, "fin": 20, "precis": True}] and r["fin"] == "/api/download/j1"
     assert r["illisible"] == [None, "/api/couper/image/f1/10.0", False]
-    assert r["son"] == ["audio", True, False, True] and r["refus"] == ["Déposez une vidéo ou un son.", True, True, True]
-    assert r["vieux"] == ["f3", True] and r["ferme"] == "f3"
+    assert r["son"] == ["audio", True, False, True, ["son.mp3"]] and r["demandeSon"][0] == "/api/couper/lancer"
+    assert r["refus"] == ["a.pdf : Déposez une vidéo ou un son.", True, ["son.mp3"]] and r["remplace"] == [["b.mp4"], True] and r["ferme"] == "f3"
 
 
-@pytest.mark.parametrize("onglet, recoit", [("#pdf", "pdf 2"), ("#texte", "texte a"), ("#retoucher", "retoucher a"), ("#couper", "couper a"), ("#sous-titres", "st a"),
+def test_page_couper_assembler():
+    r = _node(COUPER + r"""
+    let n = 0; serveur["/api/couper/ajouter"] = ({ file }) => ({ id: `f${++n}`, duree: 10, definition: file.endsWith("mp3") ? null : [640, 360] });
+    await ouvrir("a.mp4", "b.mp4", "c.mp4");
+    const bouton = $("#lancer-coupe"), sortie = { depart: [noms(), $("#compte-coupe").textContent, bouton.textContent, lire("coupe.nom"), $("#facon-coupe").hidden] };
+    lignes()[1].children[2].onclick(); reglage("tour", "90"); $("#temps-fin").onchange({ target: { value: "4" } });
+    sortie.par_clip = [lire("clipsCoupe.map((c) => c.tour)"), lignes()[1].children[3].textContent, lecteur().controls];
+    reglage("cadrage", "vertical"); sortie.dejaVertical = $("#champ-place").hidden;   // 640 × 360 tournée : déjà en 9:16
+    lignes()[0].children[2].onclick(); reglage("place", "100");
+    const f = $("#ecran-coupe .fenetre").style; sortie.fenetre = [$("#champ-place").hidden, f.width, f.left].map((v) => (typeof v === "string" ? Math.round(parseFloat(v)) : v));
+    lignes()[2].children[0].onkeydown({ key: "ArrowUp", preventDefault() {} }); lignes()[0].ondragstart({ dataTransfer: { setData() {} } }); lignes()[1].ondragover();
+    sortie.ordre = noms(); lignes()[0].ondragend();
+    reglage("son", "normal"); envoyer("#creer-coupe"); await fini(); sortie.demande = demandes.at(-1); sortie.fin = suivi("#creation-coupe").lien;
+    await ouvrir("s.mp3"); sortie.son = [etat.textContent, noms().length, oublies];
+    lignes()[1].children[4].onclick(); lignes()[1].children[4].onclick(); sortie.reste = [noms(), lire("coupe.nom"), bouton.textContent, suivi("#creation-coupe").visible];
+    reglage("cadrage", "origine"); reglage("son", "garder"); sortie.simple = [bouton.textContent, $("#facon-coupe").hidden];
+    lignes()[0].children[4].onclick(); sortie.vide = [$("#travail-couper").hidden, lire("coupe")];
+    rendre(sortie);""")
+    assert r["depart"] == [["a.mp4", "b.mp4", "c.mp4"], "3 vidéos, 0:30,0 en tout", "Assembler les 3 vidéos", "a.mp4", True]
+    assert r["par_clip"] == [[0, 90, 0], "0:00,0 à 0:04,0", False] and r["dejaVertical"] and r["fenetre"] == [False, 32, 68]
+    assert r["ordre"] == ["c.mp4", "a.mp4", "b.mp4"]
+    attendu = [("f3", 10, 0, .5), ("f1", 10, 0, 1), ("f2", 4, 90, .5)]
+    assert r["demande"] == ["/api/couper/assembler", {"clips": [{"id": i, "debut": 0, "fin": f, "tour": t, "place": p} for i, f, t, p in attendu], "cadrage": "vertical", "son": "normal"}] and r["fin"]
+    assert "se coupe seul" in r["son"][0] and r["son"][1] == 3 and "f4" in r["son"][2]
+    assert r["reste"] == [["c.mp4"], "c.mp4", "Créer la vidéo", False] and r["simple"] == ["Couper", False] and r["vide"] == [True, None]
+
+
+@pytest.mark.parametrize("onglet, recoit", [("#pdf", "pdf 2"), ("#texte", "texte a"), ("#retoucher", "retoucher a"), ("#couper", "couper 2"), ("#sous-titres", "st a"),
                                              ("#identifier", "identifier 2"), ("", "convertir 2")])
 def test_fichier_glisse_va_a_la_page_ouverte(onglet, recoit):
     r = _node(r"""
     const vus = [], liste = (nom) => (f) => vus.push(`${nom} ${f.length}`), un = (nom) => (f) => vus.push(`${nom} ${f.name}`);
-    Object.assign(ctx, { location: { hash: "%s" }, ajouterPdf: liste("pdf"), ouvrirTexte: un("texte"), ouvrirRetouche: un("retoucher"), ouvrirCoupe: un("couper"), ouvrirSt: un("st"), identifier: liste("identifier"), add: liste("convertir"),
+    Object.assign(ctx, { location: { hash: "%s" }, ajouterPdf: liste("pdf"), ouvrirTexte: un("texte"), ouvrirRetouche: un("retoucher"), ajouterCoupe: liste("couper"), ouvrirSt: un("st"), identifier: liste("identifier"), add: liste("convertir"),
       ajouterUe: liste("unreal"), items: [], zipEnCours: false, list: $("#list"), dessinerCommuns() {}, detourage: { deposer: liste("detourer") }, allegement: { deposer: liste("alleger") } });
     charger("commun/actions.js");
     ecoute.drop({ preventDefault() {}, dataTransfer: { types: ["Files"], files: [{ name: "a" }, { name: "b" }] } });

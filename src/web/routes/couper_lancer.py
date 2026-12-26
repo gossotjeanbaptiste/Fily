@@ -14,9 +14,9 @@ def couper_lancer():
     recu = web.TACHES.get(jid) if isinstance(jid, str) else None
     if not recu or recu["status"] != "recu" or recu["page"] != "couper":
         return jsonify(error="Le fichier n'est plus là : déposez-le à nouveau."), 409
-    if type(debut) not in (int, float) or type(fin) not in (int, float) or type(precis) is not bool:
+    if type(precis) is not bool:
         return jsonify(error="Demande illisible."), 400
-    if not (0 <= debut and debut + 0.1 <= fin + 1e-6 and fin <= recu["duree"] + 1):   # faux aussi pour NaN
+    if not routes._passage_valide(recu, debut, fin):
         return jsonify(error="Passage impossible : la fin doit venir après le début, dans la durée du fichier."), 400
     ext = recu["out"].suffix[1:]
     return routes._lancer_tache(recu, "couper", f"{Path(recu['name']).stem}-coupe.{ext}", ext, debut=debut, fin=fin, precis=precis)
