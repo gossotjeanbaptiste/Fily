@@ -7,8 +7,10 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ### Ajouté
 - Page Retoucher : recadrez une image (librement, en carré, en 16:9 ou aux proportions d'une photo d'identité), tournez-la, retournez-la en miroir, choisissez sa largeur en pixels et cachez des zones, en noir ou floutées. L'original ne change pas.
+- Page Couper : mettez plusieurs vidéos bout à bout, chacune avec son passage, dans l'ordre que vous voulez. L'image se recadre en vertical 9:16 ou en carré, se tourne, et le son peut être gardé, remis à un niveau normal ou retiré.
 
 ### Corrigé
+- Page Couper : la taille affichée pour une vidéo filmée debout est la bonne.
 - Menu : les titres de groupe sont plus clairs, donc plus faciles à lire.
 
 ## [1.10.1] - 2026-12-26

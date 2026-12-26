@@ -57,6 +57,7 @@ def creer_app():
         ("/api/couper/ajouter", routes.couper_ajouter, ["POST"]),
         ("/api/couper/image/<jid>/<float:instant>", routes.couper_image, ["GET"]),
         ("/api/couper/lancer", routes.couper_lancer, ["POST"]),
+        ("/api/couper/assembler", routes.couper_assembler, ["POST"]),
         ("/api/infos/ajouter", routes.infos_ajouter, ["POST"]),
         ("/api/infos/retirer", routes.infos_retirer, ["POST"]),
         ("/api/texte/langues", routes.texte_langues, ["GET"]),

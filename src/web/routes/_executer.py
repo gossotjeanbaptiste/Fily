@@ -28,6 +28,8 @@ def _executer(tache, source, cible, dossier):
                 tache["out"] = retouche.retoucher(source, dossier, avancer, **tache["reglages"])
             elif tache.get("page") == "couper":
                 tache["out"] = media.couper_media(source, dossier, avancer, **tache["reglages"])
+            elif tache.get("page") == "assembler":   # source : le dossier des vidéos à assembler
+                tache["out"] = media.assembler_media(dossier, avancer, **tache["reglages"])
             elif tache.get("page") == "infos":
                 tache["out"] = infos.retirer_infos(source, dossier, avancer, **tache["reglages"])
             elif tache.get("page") == "lecture":

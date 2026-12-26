@@ -9,6 +9,7 @@ import io
 import json
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -16,6 +17,8 @@ import uuid
 import wave
 import zipfile
 from pathlib import Path
+
+import imageio_ffmpeg
 
 RACINE = Path(__file__).resolve().parent.parent
 URL = "http://127.0.0.1:47815"
@@ -148,6 +151,14 @@ def main():
         sortie, resultat = attendre(json.loads(demander("/api/couper/lancer", json.dumps({"id": recu["id"], "debut": 0.2, "fin": 0.7}).encode())))
         rates += not sortie or not resultat.startswith(b"RIFF")
         print("ok   " if sortie else "RATÉ ", "page Couper", "" if sortie else f": {resultat}", flush=True)
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-f", "lavfi", "-i", "color=red:s=320x240:d=1", f"{d}/film.mp4"], check=True)
+            film = Path(d, "film.mp4").read_bytes()
+        recu = convertir("film.mp4", film, "", "/api/couper/ajouter")
+        clip = {"id": recu["id"], "debut": 0, "fin": recu["duree"], "tour": 90, "place": 0.5}
+        sortie, resultat = attendre(json.loads(demander("/api/couper/assembler", json.dumps({"clips": [clip, clip], "cadrage": "vertical", "son": "normal"}).encode())))
+        rates += not sortie or resultat[4:8] != b"ftyp"
+        print("ok   " if sortie else "RATÉ ", "page Couper, assembler", "" if sortie else f": {resultat}", flush=True)
         auteur = io.BytesIO()
         exif = Image.Exif()
         exif[0x013B] = "Camille"

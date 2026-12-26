@@ -10,8 +10,8 @@ from conversion import allegement, media
 
 
 def couper_ajouter():
-    """Reçoit la vidéo ou le son déposé sur la page Couper. Renvoie son id, sa durée en secondes et la définition de
-    l'image (null pour un son)."""
+    """Reçoit la vidéo ou le son déposé sur la page Couper. Renvoie son id, sa durée en secondes et la taille de
+    l'image telle qu'on la voit (null pour un son)."""
     f = request.files.get("file")
     if not f or not f.filename:
         return jsonify(error="Aucun fichier reçu."), 400
@@ -39,4 +39,4 @@ def couper_ajouter():
     video = next((p for p in pistes if p["index"] == media._meilleure(pistes, "video")), None)
     web.TACHES[jid] = {"status": "recu", "name": f.filename, "page": "couper", "out": source, "duree": duree,
                        "source": f.filename, "taille": source.stat().st_size, "debut": time.time()}
-    return jsonify(id=jid, duree=duree, definition=video and [video["largeur"], video["hauteur"]])
+    return jsonify(id=jid, duree=duree, definition=video and media._taille_affichee(entete, video))
