@@ -3,6 +3,7 @@ from email.parser import BytesParser
 from email.utils import parsedate_to_datetime
 
 import conversion
+import langue
 
 
 def _lire_eml(source):
@@ -20,7 +21,7 @@ def _lire_eml(source):
         date = None
     return {"sujet": str(m["subject"] or ""), "de": str(m["from"] or ""), "a": str(m["to"] or ""), "cc": str(m["cc"] or ""),
             "date": date, "html": contenu.get("html"), "texte": contenu.get("plain"),
-            "pieces": [p.get_filename() or "sans nom" for p in m.iter_attachments()]}
+            "pieces": [p.get_filename() or langue.message("sans nom") for p in m.iter_attachments()]}
 
 
 def _contenu(partie):

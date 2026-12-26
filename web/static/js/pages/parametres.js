@@ -112,6 +112,18 @@ caseNotifier.onchange = async () => {
 };
 montrerNotifier();
 
+// Langue : le serveur traduit pages, scripts et messages ; il suffit de tout recharger.
+const choixLangue = $("#langue");
+choixLangue.onchange = async () => {
+  try {
+    await api("/api/parametres", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ langue: choixLangue.value }) });
+    location.reload();
+  } catch (e) {
+    $("#langue-statut").textContent = e.message;
+    $("#langue-statut").className = "enregistre erreur";
+  }
+};
+
 // chargé ici et non par formats.js : la réponse peut arriver avant que ce fichier soit lu
-api("/api/parametres").then((r) => { montrerLimite(r.limite); montrerMenager(r.coeurs, r.total); montrerVideo(r); }).catch(() => {});
+api("/api/parametres").then((r) => { choixLangue.value = r.langue; montrerLimite(r.limite); montrerMenager(r.coeurs, r.total); montrerVideo(r); }).catch(() => {});
 api("/api/encodeurs").then((r) => { codecsCarte = r.carte; }).catch(() => { codecsCarte = []; }).finally(majCarte);

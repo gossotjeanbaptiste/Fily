@@ -13,6 +13,7 @@ a = Analysis(
     [str(RACINE / "src" / "__main__.py")],      # python src (fily.py, à la racine, ne sert que depuis le code)
     pathex=[str(RACINE / "src")],               # les paquets du code (fily, formats, conversion, web) sont dans src/
     datas=[(str(RACINE / "web" / "templates"), "web/templates"),
+           (str(RACINE / "web" / "langues"), "web/langues"),
            (str(RACINE / "licences"), "licences"),          # licences des composants embarqués
            (str(RACINE / "src" / "conversion" / "lecture" / "lire.ps1"), "conversion/lecture"),   # page Texte
            (str(RACINE / "web" / "static"), "web/static")]

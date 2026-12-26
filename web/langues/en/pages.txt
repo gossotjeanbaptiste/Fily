@@ -1,0 +1,1682 @@
+Fily, convertisseur de fichiers local
+Fily, local file converter
+
+Fily
+Fily
+
+Fily, accueil
+Fily, home
+
+Réduire le menu
+Collapse menu
+
+Pages
+Pages
+
+Tous les fichiers
+All files
+
+Convertir
+Convert
+
+Alléger
+Shrink
+
+Identifier
+Identify
+
+Images et documents
+Images and documents
+
+Texte
+Text
+
+Retoucher
+Retouch
+
+Détourer
+Cut out
+
+Filigrane
+Watermark
+
+Vidéos et sons
+Video and audio
+
+Couper
+Trim
+
+Sous-titres
+Subtitles
+
+Télécharger une vidéo ou un son
+Download a video or audio
+
+Télécharger
+Download
+
+Jeux
+Games
+
+Assets Unreal Engine
+Unreal Engine assets
+
+Unreal
+Unreal
+
+Questions fréquentes
+Frequently asked questions
+
+Quel format choisir ?
+Which format to choose?
+
+Formats
+Formats
+
+Paramètres de Fily
+Fily settings
+
+Paramètres
+Settings
+
+Fermer Fily (arrête le serveur local)
+Close Fily (stops the local server)
+
+Quitter
+Quit
+
+Convertir des fichiers
+Convert files
+
+Tout se passe sur votre ordinateur. Aucun fichier n'est envoyé sur Internet.
+Everything happens on your computer. No file is sent over the Internet.
+
+Glissez vos fichiers ici
+Drop your files here
+
+ou cliquez pour parcourir. Plusieurs fichiers à la fois, tous types mélangés : Fily reconnaît chaque fichier à son contenu.
+or click to browse. Several files at once, all types mixed: Fily recognizes each file by its content.
+
+Parcourir
+Browse
+
+Jusqu'à 8 Go par fichier. Cette limite se désactive dans les <a href="#parametres">Paramètres</a>, avec ses contreparties.
+Up to 8 GB per file. You can turn this limit off in <a href="#parametres">Settings</a>, with a few trade-offs.
+
+Fichiers
+Files
+
+Mettre la file en pause
+Pause the queue
+
+Vider
+Clear
+
+Tout télécharger (.zip)
+Download all (.zip)
+
+Tout convertir
+Convert all
+
+<b>Aucun fichier pour l'instant.</b><br>Déposez une photo, une vidéo, un morceau, un tableau ou un document (Word, page web, Markdown) : Fily reconnaît son vrai format et propose les conversions possibles.
+<b>No files yet.</b><br>Drop a photo, a video, a song, a spreadsheet or a document (Word, web page, Markdown): Fily recognizes its real format and offers the possible conversions.
+
+Les fichiers de cette liste, reçus et convertis, sont gardés dans un <b>dossier temporaire de Windows</b> tant qu'ils y sont, pour que vous puissiez les télécharger. Ils sont effacés dès que vous les retirez de la liste (croix ou Vider), ou à la fermeture de Fily.
+The files in this list, received and converted, are kept in a <b>temporary Windows folder</b> as long as they are here, so you can download them. They are deleted as soon as you remove them from the list (cross or Clear), or when Fily closes.
+
+Formats pris en charge
+Supported formats
+
+Cette session
+This session
+
+fichiers convertis
+files converted
+
+0 o
+0 B
+
+gagnés sur le poids
+saved in size
+
+Organiser des PDF
+Organize PDFs
+
+Fusionnez, triez, tournez, retirez ou signez des pages. Tout se passe sur votre ordinateur.
+Merge, sort, rotate, remove or sign pages. Everything happens on your computer.
+
+Glissez vos PDF ou vos images ici
+Drop your PDFs or images here
+
+ou cliquez pour parcourir. Leurs pages s'ajoutent à la suite.
+or click to browse. Their pages are added at the end.
+
+Fichiers déposés
+Files added
+
+Tourner
+Rotate
+
+Garder seulement
+Keep only these
+
+Retirer
+Remove
+
+Signer
+Sign
+
+Annuler
+Undo
+
+Glissez une page pour la déplacer, ou Ctrl + flèches. Cliquez pour la choisir, Maj + clic pour en choisir plusieurs d'un coup.
+Drag a page to move it, or use Ctrl + arrows. Click to select it, Shift + click to select several at once.
+
+Pages du nouveau PDF
+Pages of the new PDF
+
+Nom
+Name
+
+Résultat
+Result
+
+Un seul PDF
+A single PDF
+
+Un PDF par page (.zip)
+One PDF per page (.zip)
+
+Protéger par un mot de passe
+Protect with a password
+
+Mot de passe
+Password
+
+Créer le PDF
+Create the PDF
+
+Votre signature. Flèches pour la déplacer, plus et moins pour changer sa taille.
+Your signature. Arrows to move it, plus and minus to change its size.
+
+Retour aux pages
+Back to pages
+
+Retirer la signature
+Remove the signature
+
+Poser la signature
+Place the signature
+
+Dessinez votre signature
+Draw your signature
+
+Effacer
+Erase
+
+Importer une photo
+Import a photo
+
+Taille
+Size
+
+Garder ma signature sur ce PC
+Keep my signature on this PC
+
+C'est l'image de votre signature, comme sur un papier scanné. Ce n'est pas une signature électronique certifiée.
+This is a picture of your signature, as on a scanned page. It is not a certified electronic signature.
+
+Lire le texte d'une image
+Read the text in an image
+
+Une photo, un scan ou un PDF scanné devient du texte que vous pouvez corriger et copier. Tout se passe sur votre ordinateur, avec le lecteur de Windows.
+A photo, a scan or a scanned PDF becomes text you can correct and copy. Everything happens on your computer, with the Windows reader.
+
+Glissez une image ou un PDF ici
+Drop an image or a PDF here
+
+ou cliquez pour parcourir. Une page bien droite et nette se lit mieux.
+or click to browse. A straight, sharp page reads better.
+
+Langue du texte
+Text language
+
+Relisez les chiffres et les noms : une photo floue donne des erreurs.
+Double-check numbers and names: a blurry photo leads to mistakes.
+
+Copier le texte
+Copy the text
+
+Format
+Format
+
+PDF avec texte sélectionnable
+PDF with selectable text
+
+Word (.docx)
+Word (.docx)
+
+Texte (.txt)
+Text (.txt)
+
+Créer le fichier
+Create the file
+
+Retoucher une image
+Retouch an image
+
+Recadrez, tournez, redimensionnez ou cachez une zone. L'original ne change pas.
+Crop, rotate, resize or hide an area. The original does not change.
+
+Glissez une image ici
+Drop an image here
+
+ou cliquez pour parcourir
+or click to browse
+
+Aperçu de l'image
+Image preview
+
+Partie gardée. Flèches pour la déplacer, Maj et flèches pour changer sa taille.
+Part to keep. Arrows to move it, Shift and arrows to change its size.
+
+Enregistrer la copie
+Save the copy
+
+Recadrer
+Crop
+
+Libre
+Free
+
+Carré
+Square
+
+35 × 45 mm
+35 × 45 mm
+
+Identité
+ID photo
+
+À gauche
+Left
+
+À droite
+Right
+
+Miroir
+Mirror
+
+Largeur, en pixels
+Width, in pixels
+
+Cacher une zone
+Hide an area
+
+En noir
+In black
+
+Flouter
+Blur
+
+Dessiner une zone
+Draw an area
+
+Le noir est le plus sûr : un flou se devine parfois.
+Black is the safest: a blur can sometimes be guessed.
+
+Ajouter un filigrane
+Add a watermark
+
+Un texte ou un logo posé sur des copies de vos images et de vos PDF. Les originaux ne changent pas.
+A text or a logo placed on copies of your images and PDFs. The originals do not change.
+
+Glissez vos images et vos PDF ici
+Drop your images and PDFs here
+
+ou cliquez pour parcourir. Le même filigrane est posé sur tous les fichiers.
+or click to browse. The same watermark is placed on every file.
+
+Aperçu du fichier avec son filigrane
+Preview of the file with its watermark
+
+Page précédente
+Previous page
+
+Page suivante
+Next page
+
+Créer les copies
+Create the copies
+
+Sorte de filigrane
+Watermark type
+
+Logo
+Logo
+
+Copie pour location
+Copy for rental
+
+Choisir un logo
+Choose a logo
+
+Position
+Position
+
+Répété partout
+Repeated everywhere
+
+Au centre
+Centered
+
+En bas à droite
+Bottom right
+
+Opacité :
+Opacity:
+
+Taille :
+Size:
+
+Un filigrane décourage la réutilisation d'un document, mais un logiciel spécialisé peut le retirer, surtout d'un PDF.
+A watermark discourages the reuse of a document, but specialized software can remove it, especially from a PDF.
+
+Couper et assembler
+Trim and join
+
+Gardez un passage d'une vidéo ou d'un son, ou mettez plusieurs vidéos bout à bout. Tout se passe sur votre ordinateur.
+Keep one part of a video or audio file, or join several videos end to end. Everything happens on your computer.
+
+Glissez vos vidéos ici, ou un son
+Drop your videos here, or an audio file
+
+ou cliquez pour parcourir. Plusieurs vidéos se mettent bout à bout.
+or click to browse. Several videos are joined end to end.
+
+Ajouter une vidéo
+Add a video
+
+Début du passage
+Start of the part
+
+Fin du passage
+End of the part
+
+Début ici
+Start here
+
+Début, en minutes et secondes
+Start, in minutes and seconds
+
+Lire le passage
+Play this part
+
+Fin, en minutes et secondes
+End, in minutes and seconds
+
+Fin ici
+End here
+
+Cadrage
+Framing
+
+D'origine
+Original
+
+Vertical
+Vertical
+
+Vertical 9:16, pour TikTok, Shorts et Reels.
+Vertical 9:16, for TikTok, Shorts and Reels.
+
+Partie gardée
+Part to keep
+
+Ne pas tourner
+Do not rotate
+
+90° à droite
+90° right
+
+90° à gauche
+90° left
+
+Son
+Audio
+
+Garder tel quel
+Keep as is
+
+Remettre à un niveau normal
+Bring back to a normal level
+
+Façon de couper
+Trimming method
+
+Précis
+Precise
+
+Rapide
+Fast
+
+Le son garde sa qualité d'origine.
+The audio keeps its original quality.
+
+Créer des sous-titres
+Create subtitles
+
+Fily écoute une vidéo ou un son et écrit ce qui est dit. Vous relisez, puis vous créez le fichier. La voix ne quitte pas votre ordinateur.
+Fily listens to a video or audio file and writes down what is said. You check it, then create the file. The voice never leaves your computer.
+
+Glissez une vidéo ou un son ici
+Drop a video or audio file here
+
+ou cliquez pour parcourir.
+or click to browse.
+
+Langue parlée
+Spoken language
+
+Détecter
+Detect
+
+Français
+French
+
+Anglais
+English
+
+Espagnol
+Spanish
+
+Allemand
+German
+
+Italien
+Italian
+
+Portugais
+Portuguese
+
+Néerlandais
+Dutch
+
+Polonais
+Polish
+
+Russe
+Russian
+
+Ukrainien
+Ukrainian
+
+Turc
+Turkish
+
+Arabe
+Arabic
+
+Chinois
+Chinese
+
+Japonais
+Japanese
+
+Coréen
+Korean
+
+Écoute
+Listening
+
+Bon résultat, souvent plus court que l'enregistrement
+Good result, often faster than the recording itself
+
+190 Mo, téléchargé une seule fois
+190 MB, downloaded only once
+
+Pour un son difficile, environ cinq fois plus long
+For difficult audio, about five times longer
+
+570 Mo, téléchargé une seule fois
+570 MB, downloaded only once
+
+Créer les sous-titres
+Create the subtitles
+
+Relire et corriger
+Check and correct
+
+Vérifiez les noms propres et les chiffres. Videz une ligne pour la retirer.
+Check proper names and numbers. Empty a line to remove it.
+
+Aperçu de la vidéo avec ses sous-titres
+Preview of the video with its subtitles
+
+Fichier SRT
+SRT file
+
+Fichier VTT (web)
+VTT file (web)
+
+Texte simple (.txt)
+Plain text (.txt)
+
+Vidéo, texte activable
+Video, text you can turn on
+
+Vidéo, texte incrusté
+Video, text burned in
+
+Couleur
+Color
+
+Blanc
+White
+
+Jaune
+Yellow
+
+Fond
+Background
+
+Contour
+Outline
+
+Bande noire
+Black band
+
+En bas
+Bottom
+
+Au milieu
+Middle
+
+En haut
+Top
+
+Détourer une image
+Cut out an image
+
+Déposez une photo, Fily enlève le fond et ne garde que le sujet. Tout se passe sur votre ordinateur.
+Drop a photo, Fily removes the background and keeps only the subject. Everything happens on your computer.
+
+Glissez vos images ici
+Drop your images here
+
+ou cliquez pour parcourir. Le détourage démarre tout seul, sur plusieurs images à la fois si vous voulez.
+or click to browse. Cutting out starts by itself, on several images at once if you like.
+
+Images
+Images
+
+Format de sortie
+Output format
+
+Réessayer
+Try again
+
+Séparation entre avant et après
+Divider between before and after
+
+Avant
+Before
+
+Après
+After
+
+Alléger des fichiers
+Shrink files
+
+Dites ce que le site demande : Fily trouve la meilleure qualité qui passe. Tout se passe sur votre ordinateur.
+Enter what the site asks for: Fily finds the best quality that fits. Everything happens on your computer.
+
+Réglages favoris
+Favorite settings
+
+Garder ces réglages
+Keep these settings
+
+Photo pour Vinted
+Photo for Vinted
+
+Nom du favori
+Favorite name
+
+Enregistrer
+Save
+
+Ce que le site demande
+What the site asks for
+
+Poids maximum
+Maximum size
+
+Unité du poids
+Size unit
+
+Mo
+MB
+
+Ko
+KB
+
+Plus grand côté, images et vidéos (facultatif)
+Longest side, images and videos (optional)
+
+pixels
+pixels
+
+Formats acceptés
+Accepted formats
+
+Vidéos
+Videos
+
+Sons
+Audio
+
+Documents
+Documents
+
+Gardent leur format : seules leurs images sont allégées, le texte ne change pas.
+They keep their format: only their images are made smaller, the text does not change.
+
+Réduire les dimensions si la qualité devenait trop basse
+Reduce the dimensions if quality would drop too low
+
+ou cliquez pour parcourir. Images, vidéos, sons, PDF, Word, PowerPoint, Excel, OpenDocument et STL.
+or click to browse. Images, videos, audio, PDF, Word, PowerPoint, Excel, OpenDocument and STL.
+
+Collez le lien d'une vidéo, d'un son ou d'une playlist : Fily le récupère dans le format, la qualité et le nombre de fps de votre choix.
+Paste the link of a video, an audio track or a playlist: Fily gets it in the format, quality and frame rate you choose.
+
+Lien d'une vidéo, d'un son ou d'une playlist
+Link of a video, an audio track or a playlist
+
+Collez un lien YouTube, TikTok, Instagram, SoundCloud…
+Paste a YouTube, TikTok, Instagram, SoundCloud link…
+
+Ajouter
+Add
+
+Pour vos propres vidéos ou du contenu libre de droits.
+For your own videos or royalty-free content.
+
+Téléchargements
+Downloads
+
+Tout enregistrer (.zip)
+Save all (.zip)
+
+Tout lancer
+Start all
+
+<b>Aucun lien pour l'instant.</b><br>Collez le lien d'une vidéo, d'un son ou d'une playlist : Fily affiche les qualités disponibles avant de télécharger.
+<b>No links yet.</b><br>Paste the link of a video, an audio track or a playlist: Fily shows the available qualities before downloading.
+
+Les vidéos et sons récupérés sont gardés dans un <b>dossier temporaire de Windows</b>, pas encore dans vos Téléchargements : cliquez sur <b>Enregistrer</b> pour les garder. Ils sont effacés dès que vous les retirez de la liste (croix ou Vider), ou à la fermeture de Fily.
+Downloaded videos and audio are kept in a <b>temporary Windows folder</b>, not yet in your Downloads: click <b>Save</b> to keep them. They are deleted as soon as you remove them from the list (cross or Clear), or when Fily closes.
+
+Sites pris en charge
+Supported sites
+
+YouTube
+YouTube
+
+TikTok
+TikTok
+
+Instagram
+Instagram
+
+Facebook
+Facebook
+
+SoundCloud
+SoundCloud
+
+Vimeo
+Vimeo
+
+Twitch
+Twitch
+
+Dailymotion
+Dailymotion
+
+Reddit
+Reddit
+
+Et plus de mille autres, grâce à yt-dlp. Les contenus qui demandent une connexion au site ne sont pas récupérables.
+And over a thousand more, thanks to yt-dlp. Content that requires signing in to the site cannot be downloaded.
+
+liens récupérés
+links downloaded
+
+récupérés au total
+downloaded in total
+
+<b>Ce que fait cette page.</b> Fily contacte le site du lien et récupère le fichier sur votre ordinateur, où il est effacé à la fermeture. Rien d'autre n'est envoyé. yt-dlp se met à jour depuis GitHub une fois par jour.
+<b>What this page does.</b> Fily contacts the site of the link and downloads the file to your computer, where it is deleted on closing. Nothing else is sent. yt-dlp updates itself from GitHub once a day.
+
+Déposez les fichiers d'un jeu Unreal : Fily sort les textures en PNG, les modèles 3D en GLB et les sons en WAV, comme FModel.
+Drop the files of an Unreal game: Fily outputs textures as PNG, 3D models as GLB and sounds as WAV, like FModel.
+
+Version d'Unreal du jeu
+Unreal version of the game
+
+Fichier .usmap du jeu
+.usmap file of the game
+
+Aucun
+None
+
+Joindre
+Attach
+
+Retirer le .usmap
+Remove the .usmap
+
+Souvent nécessaire en Unreal 5 : sans lui, les propriétés des assets cuits sont illisibles. Gardé pour toute la session.
+Often needed in Unreal 5: without it, the properties of cooked assets cannot be read. Kept for the whole session.
+
+Glissez les .uasset et leurs .uexp, .ubulk
+Drop the .uasset files and their .uexp, .ubulk
+
+Les morceaux d'un même asset se regroupent tout seuls. Un .usmap déposé ici devient celui du jeu.
+The pieces of one asset group themselves. A .usmap dropped here becomes the one for the game.
+
+Assets
+Assets
+
+<b>Aucun asset pour l'instant.</b><br>Déposez un .uasset avec ses .uexp et .ubulk : Fily reconnaît une texture, un modèle 3D ou un son et le sort dans un format courant.
+<b>No assets yet.</b><br>Drop a .uasset with its .uexp and .ubulk: Fily recognizes a texture, a 3D model or a sound and outputs it in a common format.
+
+Les assets envoyés et leurs exports sont gardés dans un <b>dossier temporaire de Windows</b> tant qu'ils sont dans la liste. Ils sont effacés dès que vous les retirez de la liste, ou à la fermeture de Fily.
+The assets sent and their exports are kept in a <b>temporary Windows folder</b> as long as they are in the list. They are deleted as soon as you remove them from the list, or when Fily closes.
+
+Ce que Fily en sort
+What Fily outputs
+
+Texture
+Texture
+
+Modèle 3D
+3D model
+
+GLB, pour Blender
+GLB, for Blender
+
+Le reste
+Everything else
+
+JSON lisible
+Readable JSON
+
+Quels fichiers déposer
+Which files to drop
+
+<b>Jeu cuit</b> : le dossier <code>Saved/Cooked/Windows/…/Content</code> du projet. Chaque asset va avec son .uexp, parfois un .ubulk.
+<b>Cooked game</b>: the <code>Saved/Cooked/Windows/…/Content</code> folder of the project. Each asset goes with its .uexp, sometimes a .ubulk.
+
+<b>Éditeur</b> : le dossier <code>Content/</code>. Textures et sons seulement ; les modèles s'exportent depuis Unreal.
+<b>Editor</b>: the <code>Content/</code> folder. Textures and sounds only; models are exported from Unreal.
+
+Les .pak chiffrés ne sont pas lisibles.
+Encrypted .pak files cannot be read.
+
+<b>Vos assets restent ici.</b> La lecture se fait sur votre ordinateur avec CUE4Parse, la bibliothèque de FModel.
+<b>Your assets stay here.</b> They are read on your computer with CUE4Parse, the library behind FModel.
+
+Identifier un fichier
+Identify a file
+
+Fily lit le contenu du fichier, pas son nom, pour trouver son vrai format. Il montre aussi les infos cachées d'une photo ou d'un PDF, et peut les retirer.
+Fily reads the content of the file, not its name, to find its real format. It also shows the hidden info of a photo or a PDF, and can remove it.
+
+Glissez un ou plusieurs fichiers ici
+Drop one or more files here
+
+ou cliquez pour parcourir. Tous les fichiers sont acceptés, même une vidéo de plusieurs Go.
+or click to browse. All files are accepted, even a video of several GB.
+
+<b>Aucun fichier pour l'instant.</b><br>Déposez un fichier au nom douteux ou sans extension : Fily dit ce qu'il est vraiment et en quoi il peut le convertir. Avec une photo ou un PDF, il montre aussi le lieu, l'auteur ou l'appareil notés dedans.
+<b>No files yet.</b><br>Drop a file with a doubtful name or no extension: Fily tells you what it really is and what it can convert it to. For a photo or a PDF, it also shows the location, author or device recorded inside.
+
+Comment Fily le reconnaît
+How Fily recognizes it
+
+Chaque format commence par une signature : <code>%PDF</code> pour un PDF, <code>PK</code> pour un fichier Word ou Excel, quelques octets précis pour une image ou une vidéo. Fily la cherche au début et à la fin du fichier, quel que soit son nom.
+Each format starts with a signature: <code>%PDF</code> for a PDF, <code>PK</code> for a Word or Excel file, a few specific bytes for an image or a video. Fily looks for it at the start and end of the file, whatever its name.
+
+Une extension fausse arrive souvent : une image enregistrée en PNG mais nommée .jpg, un fichier téléchargé sans extension.
+A wrong extension is common: an image saved as PNG but named .jpg, a file downloaded without an extension.
+
+Les infos cachées
+Hidden info
+
+Un téléphone note dans chaque photo le lieu, la date et son modèle. Un PDF garde souvent le nom de son auteur. Ces infos partent avec le fichier quand vous l'envoyez.
+A phone records the location, the date and its model in every photo. A PDF often keeps the name of its author. This info goes along with the file when you send it.
+
+Fily en crée une copie sans elles. La photo n'est pas recompressée, et l'original ne change pas. Lues dans les JPG, PNG, WEBP, HEIC, AVIF et PDF.
+Fily makes a copy without it. The photo is not recompressed, and the original does not change. Read from JPG, PNG, WEBP, HEIC, AVIF and PDF.
+
+<b>Vos fichiers restent ici.</b> La lecture se fait sur votre ordinateur, et les copies sont effacées quand vous retirez le fichier ou fermez Fily.
+<b>Your files stay here.</b> They are read on your computer, and the copies are deleted when you remove the file or close Fily.
+
+Les réglages de Fily, gardés sur cet ordinateur. Ils restent en place après une mise à jour.
+Fily settings, kept on this computer. They stay in place after an update.
+
+Langue
+Language
+
+Toute l'application change : pages, aide et messages d'erreur. La page se recharge : un fichier ouvert dans PDF, Retoucher ou Couper sera à déposer à nouveau.
+The whole app changes: pages, help and error messages. The page reloads: a file open in PDF, Retouch or Trim will have to be dropped again.
+
+Au premier lancement, Fily prend la langue de Windows : français si Windows est en français, anglais sinon.
+On first launch, Fily uses the Windows language: French if Windows is in French, English otherwise.
+
+English
+English
+
+Limite de 8 Go par fichier
+8 GB limit per file
+
+Fily refuse les fichiers de plus de 8 Go. C'est largement assez pour les photos, la musique, les tableaux et la plupart des vidéos. Désactivez la limite seulement pour un fichier vraiment plus gros, en connaissant les contreparties ci-dessous.
+Fily refuses files over 8 GB. That is more than enough for photos, music, spreadsheets and most videos. Turn the limit off only for a file that is really bigger, knowing the trade-offs below.
+
+Activée
+On
+
+Sans limite, à savoir
+Without a limit, good to know
+
+<b>Place sur le disque.</b> Comptez environ trois fois la taille du fichier : une copie dans le dossier temporaire de Windows (sur le disque C:), le fichier converti, puis sa copie dans vos Téléchargements. Les deux premières sont effacées à la fermeture de Fily.
+<b>Disk space.</b> Allow about three times the size of the file: a copy in the temporary Windows folder (on drive C:), the converted file, then its copy in your Downloads. The first two are deleted when Fily closes.
+
+<b>Temps.</b> Si l'image d'origine ne peut pas être gardée, ou si vous choisissez un codec (Encodage des vidéos, ci-dessous), la vidéo est entièrement recompressée. Pour un film de plusieurs dizaines de Go, comptez plusieurs heures, processeur à fond : le PC reste utilisable, mais plus lent.
+<b>Time.</b> If the original picture cannot be kept, or if you choose a codec (Video encoding, below), the video is fully recompressed. For a film of tens of GB, allow several hours with the processor at full load: the PC stays usable, but slower.
+
+<b>Lecture des pistes.</b> Une vidéo est envoyée dès son dépôt, pour que Fily lise ses pistes (langues, sous-titres). Pour un gros film, cet envoi prend quelques minutes avant que le bouton <b>Pistes</b> apparaisse.
+<b>Reading the tracks.</b> A video is sent as soon as you drop it, so that Fily can read its tracks (languages, subtitles). For a big film, this takes a few minutes before the <b>Tracks</b> button appears.
+
+<b>Envoi à ne pas interrompre.</b> Le fichier est d'abord copié par le navigateur : fermer l'onglet pendant cet envoi l'annule. Une fois envoyé, la conversion continue même onglet fermé ; seul <b>Quitter</b> l'arrête.
+<b>Do not interrupt sending.</b> The file is first copied by the browser: closing the tab during this step cancels it. Once sent, the conversion goes on even with the tab closed; only <b>Quit</b> stops it.
+
+Pour régler un film encore plus finement, un logiciel d'encodage (Media Encoder, HandBrake…) va plus loin que Fily.
+To fine-tune a film even further, encoding software (Media Encoder, HandBrake…) goes beyond Fily.
+
+Encodage des vidéos
+Video encoding
+
+S'applique aux prochaines conversions vers MP4, MKV, MOV et WEBM. Le GIF et l'AVI gardent leurs propres réglages.
+Applies to the next conversions to MP4, MKV, MOV and WEBM. GIF and AVI keep their own settings.
+
+Codec
+Codec
+
+Garder l'original
+Keep the original
+
+Sans réencodage si le format le permet : très rapide, aucune perte. Sinon, H.264 (VP9 en WEBM).
+No re-encoding if the format allows it: very fast, no loss. Otherwise, H.264 (VP9 in WEBM).
+
+Lu partout, plus lourd que H.265. En WEBM : VP9.
+Plays everywhere, bigger than H.265. In WEBM: VP9.
+
+Plus léger, lu par beaucoup d'appareils. En WEBM : VP9.
+Smaller, plays on many devices. In WEBM: VP9.
+
+Très léger, pour les appareils récents. En MOV : H.264.
+Very small, for recent devices. In MOV: H.264.
+
+Encoder avec
+Encode with
+
+Processeur
+Processor
+
+Marche toujours, mais plus lent.
+Always works, but slower.
+
+Carte graphique
+Graphics card
+
+Recherche d'une carte compatible…
+Looking for a compatible card…
+
+Qualité
+Quality
+
+Légère
+Light
+
+Petit fichier, défauts visibles quand ça bouge.
+Small file, visible flaws when things move.
+
+Équilibrée
+Balanced
+
+Pour l'usage courant.
+For everyday use.
+
+Haute
+High
+
+Pour les scènes rapides.
+For fast scenes.
+
+Maximale
+Maximum
+
+Très proche de l'original, gros fichier.
+Very close to the original, big file.
+
+Ménager le PC
+Go easy on the PC
+
+Choisissez la part du processeur que Fily peut utiliser pendant une conversion. Windows l'empêche de dépasser cette part, et Fily passe après vos autres programmes : le PC reste fluide, une grosse vidéo prend un peu plus longtemps.
+Choose how much of the processor Fily can use during a conversion. Windows keeps it from going over, and Fily runs after your other programs: the PC stays smooth, a big video takes a little longer.
+
+Unité de la jauge
+Gauge unit
+
+Cœurs
+Cores
+
+PC plus fluide
+Smoother PC
+
+Conversion plus rapide
+Faster conversion
+
+Prévenir à la fin d'une longue conversion
+Notify me when a long conversion ends
+
+Une conversion ou un téléchargement de plus de 30 secondes envoie une notification de Windows quand il se termine, si vous êtes passé à autre chose. Fily continue de travailler même si vous fermez son onglet, dès que les fichiers sont envoyés : rouvrez Fily pour retrouver la liste et les fichiers prêts. Seul <b>Quitter</b> arrête tout.
+A conversion or download of more than 30 seconds sends a Windows notification when it ends, if you have moved on to something else. Fily keeps working even if you close its tab, once the files are sent: open Fily again to find the list and the finished files. Only <b>Quit</b> stops everything.
+
+Onglet fermé, c'est Windows qui prévient, sans réglage : cliquez sur la notification pour rouvrir Fily. Onglet ouvert mais caché, la notification peut arriver avec une minute de retard.
+With the tab closed, Windows notifies you, no setting needed: click the notification to reopen Fily. With the tab open but hidden, the notification may arrive one minute late.
+
+Désactivé
+Off
+
+Le format qui rend un fichier le plus léger, et ce qu'on y perd en échange. Dans chaque famille, les formats vont du plus léger au plus lourd : plus la barre est remplie, plus le fichier est compressé.
+The format that makes a file the smallest, and what you give up in return. In each family, formats go from smallest to biggest: the fuller the bar, the more compressed the file.
+
+Tous les formats de Fily
+All Fily formats
+
+Ce que Fily sait lire, et ce qu'il peut en faire. Il reconnaît chaque fichier à son contenu, même mal nommé.
+What Fily can read, and what it can do with it. It recognizes each file by its content, even with the wrong name.
+
+Famille
+Family
+
+Fily lit
+Fily reads
+
+Fily produit
+Fily makes
+
+Sans perte
+Lossless
+
+Le fichier est rangé plus serré, sans rien jeter : on retrouve exactement l'original. Plus lourd, mais sûr.
+The file is packed tighter, without throwing anything away: you get exactly the original back. Bigger, but safe.
+
+PNG, FLAC, et les tableaux en XLSX.
+PNG, FLAC, and spreadsheets in XLSX.
+
+Avec perte
+Lossy
+
+Fily jette des détails que l'œil ou l'oreille remarquent peu. Beaucoup plus léger, mais la perte est définitive.
+Fily throws away details that the eye or ear barely notices. Much smaller, but the loss is permanent.
+
+JPG, WEBP, AVIF, MP3, M4A, OGG, et les vidéos recompressées.
+JPG, WEBP, AVIF, MP3, M4A, OGG, and recompressed videos.
+
+Repasser un fichier compressé avec perte en format sans perte (un JPG en PNG, un MP3 en WAV) ne lui rend pas sa qualité : il devient seulement plus lourd. Chaque nouvelle compression avec perte en retire encore un peu.
+Turning a lossy file back into a lossless format (a JPG into PNG, an MP3 into WAV) does not restore its quality: it only gets bigger. Each new lossy compression removes a little more.
+
+En bref
+In short
+
+<b>Une photo</b> : AVIF pour le plus léger, JPG pour l'envoyer à tout le monde.
+<b>A photo</b>: AVIF for the smallest, JPG to send it to anyone.
+
+<b>Une capture d'écran, un logo</b> : PNG, net et avec la transparence.
+<b>A screenshot, a logo</b>: PNG, sharp and with transparency.
+
+<b>De la musique</b> : M4A ou MP3 pour l'écouter partout, FLAC pour la garder intacte.
+<b>Music</b>: M4A or MP3 to listen anywhere, FLAC to keep it intact.
+
+<b>Une vidéo</b> : MP4, lu partout ; MKV pour garder toutes les langues et les sous-titres.
+<b>A video</b>: MP4, plays everywhere; MKV to keep all languages and subtitles.
+
+<b>Un tableau</b> : XLSX pour le plus léger, CSV pour l'ouvrir avec n'importe quoi.
+<b>A spreadsheet</b>: XLSX for the smallest, CSV to open it with anything.
+
+<b>Un PDF ou un document bureautique</b> : PNG pour des pages nettes, TXT pour en reprendre le texte.
+<b>A PDF or an office document</b>: PNG for sharp pages, TXT to reuse the text.
+
+<b>Un modèle 3D</b> : 3MF pour l'imprimer, STL pour l'ouvrir partout, GLB pour l'afficher.
+<b>A 3D model</b>: 3MF to print it, STL to open it anywhere, GLB to display it.
+
+<b>Un e-mail</b> : PDF pour l'archiver, HTML pour le relire tel qu'il a été écrit.
+<b>An email</b>: PDF to archive it, HTML to read it as it was written.
+
+Compression : 5 sur 5
+Compression: 5 out of 5
+
+avec perte
+lossy
+
+Le plus léger, transparence comprise.
+The smallest, transparency included.
+
+En échange : la conversion est plus lente, et les anciens logiciels ne l'ouvrent pas.
+In return: conversion is slower, and older software cannot open it.
+
+Compression : 4 sur 5
+Compression: 4 out of 5
+
+Très léger, garde la transparence et les animations.
+Very small, keeps transparency and animations.
+
+En échange : bien lu par les navigateurs, moins par certains logiciels d'image.
+In return: works well in browsers, less so in some image software.
+
+Compression : 3 sur 5
+Compression: 3 out of 5
+
+Le format des photos, lu absolument partout.
+The photo format, readable absolutely everywhere.
+
+En échange : pas de transparence, et du flou autour des textes et des traits fins.
+In return: no transparency, and some blur around text and thin lines.
+
+Compression : 2 sur 5
+Compression: 2 out of 5
+
+sans perte
+lossless
+
+Net au pixel près, idéal pour les captures, logos et schémas.
+Sharp to the pixel, ideal for screenshots, logos and diagrams.
+
+En échange : une photo en PNG pèse souvent plusieurs fois son JPG.
+In return: a photo in PNG is often several times bigger than its JPG.
+
+256 couleurs
+256 colors
+
+Pour les petites animations.
+For small animations.
+
+En échange : 256 couleurs seulement ; WEBP fait mieux et plus léger.
+In return: only 256 colors; WEBP does better and is smaller.
+
+Compression : aucune
+Compression: none
+
+non compressé
+uncompressed
+
+Pour l'impression (TIFF) ou les très vieux logiciels (BMP).
+For printing (TIFF) or very old software (BMP).
+
+En échange : les fichiers les plus lourds de la famille.
+In return: the biggest files in the family.
+
+Fily lit aussi les SVG, PSD (Photoshop, calques fusionnés), JXL et photos RAW (DNG, CR2, CR3, NEF, ARW), mais ne les produit pas : choisissez l'un des formats ci-dessus. Une photo RAW perd en passant en JPG la latitude qui permet de la retoucher ; gardez l'original.
+Fily also reads SVG, PSD (Photoshop, merged layers), JXL and RAW photos (DNG, CR2, CR3, NEF, ARW), but does not make them: choose one of the formats above. A RAW photo turned into JPG loses the latitude that lets you edit it; keep the original.
+
+Audio
+Audio
+
+Léger et de bonne qualité.
+Small and good quality.
+
+En échange : mal lu par les appareils Apple et certains autoradios.
+In return: poorly supported by Apple devices and some car radios.
+
+Le meilleur son pour son poids, lu partout, iPhone compris.
+The best sound for its size, plays everywhere, iPhone included.
+
+En échange : quelques vieux lecteurs MP3 ne le connaissent pas.
+In return: a few old MP3 players do not know it.
+
+Le plus universel : tout appareil le lit.
+The most universal: every device plays it.
+
+En échange : un peu plus lourd que M4A pour le même son.
+In return: a little bigger than M4A for the same sound.
+
+Le son intact, environ deux fois plus léger qu'un WAV.
+The sound intact, about half the size of a WAV.
+
+En échange : trois à cinq fois plus lourd qu'un MP3.
+In return: three to five times bigger than an MP3.
+
+Pour le montage et l'enregistrement.
+For editing and recording.
+
+En échange : environ 10 Mo par minute.
+In return: about 10 MB per minute.
+
+Une musique garde son titre, son artiste et son album dans tous ces formats. Sa pochette ne suit que vers MP3, M4A et FLAC.
+Music keeps its title, artist and album in all these formats. Its cover only carries over to MP3, M4A and FLAC.
+
+Vidéo
+Video
+
+Fait pour le web, souvent le plus léger.
+Made for the web, often the smallest.
+
+En échange : mal lu par les téléviseurs et les iPhone.
+In return: poorly supported by TVs and iPhones.
+
+L'équilibre : bonne image, poids raisonnable, lu partout. MOV est le même contenu, côté Apple.
+The balance: good picture, reasonable size, plays everywhere. MOV is the same content, the Apple way.
+
+En échange : rien de notable, c'est le choix par défaut.
+In return: nothing notable, it is the default choice.
+
+La même image que MP4, et garde toutes les langues et tous les sous-titres.
+The same picture as MP4, and keeps all languages and all subtitles.
+
+En échange : moins bien lu par les appareils Apple.
+In return: less well supported by Apple devices.
+
+Compression : 1 sur 5
+Compression: 1 out of 5
+
+Pour les vieux lecteurs DVD et logiciels.
+For old DVD players and software.
+
+En échange : plus lourd à image égale, une seule piste audio.
+In return: bigger for the same picture, only one audio track.
+
+Compression : très faible
+Compression: very low
+
+sans son
+no sound
+
+Pour un extrait de quelques secondes à partager.
+For sharing a clip of a few seconds.
+
+En échange : très lourd, sans son, 256 couleurs.
+In return: very big, no sound, 256 colors.
+
+Par défaut, Fily garde l'image d'origine quand le format l'accepte : c'est très rapide et sans perte, mais le fichier n'est pas allégé. Sinon, la vidéo est recompressée : la conversion prend du temps et retire un peu de qualité. Pour alléger une vidéo, choisissez un codec et une qualité dans les <a href="#parametres">Paramètres</a>. La vidéo sans perte existe (FFV1, utilisé pour l'archivage), mais Fily ne la propose pas : elle pèse plusieurs dizaines de Go par heure, se lit mal sur les téléviseurs et les téléphones, et ne rend rien à une vidéo déjà compressée, ce qui est le cas de presque toutes. Elle ne sert qu'au montage ou à l'archivage d'une source de qualité.
+By default, Fily keeps the original picture when the format accepts it: very fast and lossless, but the file does not get smaller. Otherwise, the video is recompressed: the conversion takes time and removes a little quality. To shrink a video, choose a codec and a quality in <a href="#parametres">Settings</a>. Lossless video exists (FFV1, used for archiving), but Fily does not offer it: it takes tens of GB per hour, plays badly on TVs and phones, and gives nothing back to a video that is already compressed, which is the case for almost all of them. It is only useful for editing or for archiving a quality source.
+
+Tableaux et documents
+Spreadsheets and documents
+
+Compressés à l'intérieur (ce sont des archives ZIP) : légers pour un gros tableau ou un long texte.
+Compressed inside (they are ZIP archives): small for a big spreadsheet or a long text.
+
+En échange : il faut Excel, Word ou équivalent pour les ouvrir.
+In return: you need Excel, Word or similar to open them.
+
+texte brut
+plain text
+
+Du texte simple, lisible par n'importe quel logiciel.
+Simple text, readable by any software.
+
+En échange : pas compressé, et sans mise en forme (ni couleurs, ni formules).
+In return: not compressed, and no formatting (no colors, no formulas).
+
+Faits pour les programmes et le web.
+Made for programs and the web.
+
+En échange : plus bavards, donc plus lourds que CSV ou TXT.
+In return: wordier, so bigger than CSV or TXT.
+
+Compression : variable
+Compression: varies
+
+mise en page figée
+fixed layout
+
+S'affiche pareil partout, prêt à imprimer.
+Looks the same everywhere, ready to print.
+
+En échange : son poids dépend surtout des images, et il se modifie mal.
+In return: its size depends mostly on the images, and it is hard to edit.
+
+En entrée, Fily lit aussi les tableaux TSV, XLSM (sans les macros), XLS et ODS, les fichiers YAML, TOML et XML, et les livres EPUB (leur texte, sans les images). En JSON, tout le contenu d'un YAML, d'un TOML ou d'un XML est gardé ; en CSV ou en XLSX, il faut que le fichier contienne une liste. Avec LibreOffice installé, un classeur devient aussi un PDF, et un Word garde ses images, ses couleurs et ses colonnes en PDF. Sans lui, le PDF d'un Word n'en reprend que le texte et les tableaux.
+As input, Fily also reads TSV, XLSM (without macros), XLS and ODS spreadsheets, YAML, TOML and XML files, and EPUB books (their text, without the images). In JSON, all the content of a YAML, TOML or XML file is kept; in CSV or XLSX, the file must contain a list. With LibreOffice installed, a spreadsheet can also become a PDF, and a Word file keeps its images, colors and columns in PDF. Without it, the PDF of a Word file only has its text and tables.
+
+PDF, documents bureautiques et e-mails
+PDFs, office documents and emails
+
+Un PDF, un document bureautique (DOC, ODT, RTF, PPTX, ODP, avec LibreOffice installé) ou un e-mail (EML, MSG) devient l'un de ces formats. Plusieurs pages en images arrivent dans un ZIP, une image par page.
+A PDF, an office document (DOC, ODT, RTF, PPTX, ODP, with LibreOffice installed) or an email (EML, MSG) becomes one of these formats. Several pages as images come in a ZIP, one image per page.
+
+texte seul
+text only
+
+Le plus léger : seulement le texte, à copier ou à chercher.
+The smallest: only the text, to copy or search.
+
+En échange : ni mise en page, ni images ; un PDF scanné n'a pas de texte à extraire.
+In return: no layout, no images; a scanned PDF has no text to extract.
+
+Chaque page en image légère, à partager ou à mettre en ligne.
+Each page as a small image, to share or put online.
+
+En échange : le texte n'est plus sélectionnable, et un peu de flou autour des lettres.
+In return: the text can no longer be selected, and there is some blur around the letters.
+
+sans la mise en page
+without the layout
+
+Le texte d'un PDF, à modifier dans Word.
+The text of a PDF, to edit in Word.
+
+En échange : colonnes, tableaux et images sont perdus : il reste les paragraphes.
+In return: columns, tables and images are lost: only the paragraphs remain.
+
+Un ancien Word, un ODT ou un RTF garde, lui, sa mise en page.
+An old Word file, an ODT or an RTF does keep its layout.
+
+Un e-mail relu dans le navigateur, comme il a été écrit. Fily bloque scripts et images distantes.
+An email read in the browser, as it was written. Fily blocks scripts and remote images.
+
+En échange : les images hébergées sur Internet ne s'affichent pas, et les pièces jointes sont seulement listées.
+In return: images hosted on the Internet are not shown, and attachments are only listed.
+
+Un e-mail ou un document bureautique prêt à imprimer ou à archiver.
+An email or an office document ready to print or archive.
+
+En échange : il se modifie mal ensuite.
+In return: it is hard to edit afterwards.
+
+Chaque page en image nette au pixel près.
+Each page as an image, sharp to the pixel.
+
+En échange : plusieurs fois plus lourd qu'en JPG ou WEBP.
+In return: several times bigger than JPG or WEBP.
+
+Modèles 3D
+3D models
+
+Un ou plusieurs objets avec leurs couleurs, dans un seul fichier binaire : le format du web et des visionneuses.
+One or more objects with their colors, in a single binary file: the format of the web and of viewers.
+
+En échange : peu lu par les logiciels d'impression 3D.
+In return: few 3D printing programs read it.
+
+Le format moderne de l'impression 3D (PrusaSlicer, Bambu Studio, Cura) : compressé, en millimètres, objets séparés.
+The modern 3D printing format (PrusaSlicer, Bambu Studio, Cura): compressed, in millimeters, separate objects.
+
+En échange : les vieux logiciels ne le connaissent pas.
+In return: old software does not know it.
+
+Le format universel de l'impression 3D : tout slicer l'ouvre.
+The universal 3D printing format: every slicer opens it.
+
+En échange : un seul objet, sans couleur ni unité, et plus lourd que 3MF.
+In return: a single object, no color or unit, and bigger than 3MF.
+
+Pour les scans 3D, garde les couleurs par sommet.
+For 3D scans, keeps colors per vertex.
+
+En échange : un seul objet, et peu connu des slicers.
+In return: a single object, and little known by slicers.
+
+texte
+text
+
+Lu par tous les logiciels 3D (Blender, etc.).
+Read by all 3D software (Blender, etc.).
+
+En échange : le plus lourd, et ses matériaux et textures, rangés à côté du fichier, ne sont pas repris par Fily.
+In return: the biggest, and its materials and textures, stored next to the file, are not carried over by Fily.
+
+Fily lit aussi les fichiers OFF. Vers STL ou PLY, les objets d'une scène sont fusionnés en un seul.
+Fily also reads OFF files. To STL or PLY, the objects of a scene are merged into one.
+
+Impression 3D (.bgcode)
+3D printing (.bgcode)
+
+Les mêmes instructions en texte : lisible, modifiable, et accepté par les imprimantes sans BGCODE.
+The same instructions as text: readable, editable, and accepted by printers without BGCODE.
+
+En échange : souvent trois à quatre fois plus lourd.
+In return: often three to four times bigger.
+
+aperçu seul
+preview only
+
+La plus grande image de la pièce rangée dans le fichier par le slicer.
+The biggest image of the part stored in the file by the slicer.
+
+En échange : une petite image, sans les instructions d'impression.
+In return: a small image, without the printing instructions.
+
+Assets Unreal (.uasset, .umap)
+Unreal assets (.uasset, .umap)
+
+Ici, pas de choix : Fily lit ce que contient l'asset et le sort dans le format qui lui va.
+No choice here: Fily reads what the asset contains and outputs it in the format that suits it.
+
+Un modèle 3D et ses textures, réunis dans un seul fichier binaire compact.
+A 3D model and its textures, together in one compact binary file.
+
+En échange : il faut un logiciel 3D, comme Blender, pour l'ouvrir.
+In return: you need 3D software, such as Blender, to open it.
+
+Une texture, pixel pour pixel.
+A texture, pixel for pixel.
+
+En échange : souvent plus lourde que dans le jeu, qui la range dans un format compressé pour la carte graphique. Convertissez-la ensuite en WEBP ou AVIF pour l'alléger.
+In return: often bigger than in the game, which stores it in a compressed format for the graphics card. Convert it to WEBP or AVIF afterwards to shrink it.
+
+Un son, décodé pour se lire partout (le plus souvent en WAV).
+A sound, decoded to play everywhere (usually as WAV).
+
+En échange : bien plus lourd que dans le jeu ; passez-le en M4A ou MP3 pour l'alléger.
+In return: much bigger than in the game; turn it into M4A or MP3 to shrink it.
+
+Tout le reste (données, réglages, tableaux du jeu), décrit en texte.
+Everything else (data, settings, game tables), described as text.
+
+En échange : lisible mais bavard, donc plus lourd que l'asset d'origine.
+In return: readable but wordy, so bigger than the original asset.
+
+Ce que Fily fait de vos fichiers, et comment en tirer le meilleur.
+What Fily does with your files, and how to get the best out of it.
+
+Mes fichiers sont-ils envoyés sur Internet ?
+Are my files sent over the Internet?
+
+Non. Fily tourne entièrement sur votre PC : le navigateur ne parle qu'à Fily, à l'adresse 127.0.0.1, joignable seulement depuis cet ordinateur. Fily ne se connecte à Internet que pour quatre choses : chercher une nouvelle version au lancement (sur GitHub), sur la page Télécharger une vidéo, contacter le site du lien que vous collez (yt-dlp se met aussi à jour une fois par jour, et le tout premier lien récupère Deno, un outil de 44 Mo utile pour YouTube), la première fois que vous enlevez le fond d'une image, récupérer le modèle qui s'en charge (178 Mo, sur GitHub), et, pour vos premiers sous-titres, récupérer le modèle qui écoute la voix (190 ou 570 Mo, sur Hugging Face). L'image et la voix, elles, ne quittent pas votre PC.
+No. Fily runs entirely on your PC: the browser only talks to Fily, at the address 127.0.0.1, reachable only from this computer. Fily goes online for only four things: looking for a new version at startup (on GitHub); on the Download a video page, contacting the site of the link you paste (yt-dlp also updates itself once a day, and the very first link downloads Deno, a 44 MB tool needed for YouTube); the first time you remove the background of an image, downloading the model that does it (178 MB, on GitHub); and, for your first subtitles, downloading the model that listens to the voice (190 or 570 MB, on Hugging Face). The image and the voice themselves never leave your PC.
+
+Quels formats Fily sait-il convertir ?
+Which formats can Fily convert?
+
+Treize familles. Un fichier ne change que dans la sienne : une image devient une autre image ou un PDF, une vidéo une autre vidéo, un GIF ou son seul son, un PDF ses pages en images ou son texte, un e-mail une page lisible, un document bureautique un PDF, un Word récent ou ses pages en images et un classeur un PDF (avec LibreOffice, s'il est installé), un modèle 3D un autre format 3D, un BGCODE d'imprimante 3D un GCODE lisible ou son image d'aperçu (jamais un STL : il ne contient que les trajets de la buse, pas la pièce). Des sous-titres deviennent d'autres sous-titres, et une archive 7Z ou TAR un ZIP que Windows ouvre d'un double-clic. Les assets Unreal se convertissent sur la page Unreal.
+Thirteen families. A file only changes within its own: an image becomes another image or a PDF, a video another video, a GIF or just its audio, a PDF its pages as images or its text, an email a readable page, an office document a PDF, a recent Word file or its pages as images, and a spreadsheet a PDF (with LibreOffice, if it is installed), a 3D model another 3D format, a 3D printer BGCODE a readable GCODE or its preview image (never an STL: it only contains the paths of the nozzle, not the part). Subtitles become other subtitles, and a 7Z or TAR archive a ZIP that Windows opens with a double-click. Unreal assets are converted on the Unreal page.
+
+devient
+becomes
+
++ le son seul
++ audio only
+
+Données
+Data
+
+PDF : un classeur, avec LibreOffice
+PDF: a spreadsheet, with LibreOffice
+
+Word
+Word
+
+Markdown
+Markdown
+
+Word en PDF : mise en page gardée avec LibreOffice
+Word to PDF: layout kept with LibreOffice
+
+E-mails
+Emails
+
+pièces jointes listées, pas converties
+attachments listed, not converted
+
+Impression 3D
+3D printing
+
+image d'aperçu, s'il y en a une
+preview image, if there is one
+
+Bureautique
+Office
+
+avec LibreOffice installé
+with LibreOffice installed
+
+Word sans la mise en page
+Word without the layout
+
+Archives
+Archives
+
+selon le contenu
+depends on the content
+
+Pourquoi certaines conversions ne vont que dans un sens ?
+Why do some conversions only go one way?
+
+Trois raisons, selon le cas :
+Three reasons, depending on the case:
+
+<b>Ça n'aurait pas de sens.</b> Une image ne devient pas un son, ni un tableau une vidéo. Les seules passerelles entre familles sont celles qui servent : une image en PDF, un PDF en images ou en texte, une vidéo en GIF ou en son seul.
+<b>It would make no sense.</b> An image does not become a sound, nor a spreadsheet a video. The only bridges between families are the useful ones: an image to PDF, a PDF to images or text, a video to GIF or audio only.
+
+<b>Le chemin inverse devinerait au lieu de convertir.</b> Un PDF fixe la place de chaque lettre sur la page, pas la structure du texte : en retrouver les titres, les paragraphes et les tableaux serait souvent faux. Fily lit donc le texte d'un PDF (en texte brut ou en Word), sans prétendre en refaire la mise en page. Même chose pour Unreal : Fily extrait le contenu d'un asset, mais en refaire un demande l'éditeur du jeu.
+<b>The way back would be guessing, not converting.</b> A PDF fixes the place of each letter on the page, not the structure of the text: finding its headings, paragraphs and tables again would often go wrong. So Fily reads the text of a PDF (as plain text or Word), without claiming to rebuild its layout. The same goes for Unreal: Fily extracts the content of an asset, but making one again requires the game editor.
+
+<b>Un choix, pas une limite.</b> Certains formats sont lus pour ouvrir ce que vous avez déjà (DDS des jeux, HEIC d'iPhone, SVG, PSD de Photoshop, JPEG XL, photos RAW DNG, CR2, CR3, NEF et ARW, OPUS, AAC, WMA, WMV, FLV, M4V, OGV), sans être proposés en sortie : Fily privilégie des fichiers qui s'ouvrent partout. Ils pourraient être ajoutés.
+<b>A choice, not a limit.</b> Some formats are read to open what you already have (DDS from games, HEIC from iPhone, SVG, Photoshop PSD, JPEG XL, RAW photos in DNG, CR2, CR3, NEF and ARW, OPUS, AAC, WMA, WMV, FLV, M4V, OGV), without being offered as output: Fily favors files that open everywhere. They could be added.
+
+Pourquoi Fily dit « PNG détecté, nommé .jpg » ?
+Why does Fily say “PNG detected, named .jpg”?
+
+Fily ne se fie jamais à l'extension : il lit le contenu du fichier pour trouver son vrai format. Un fichier mal nommé est donc converti correctement, et Fily le signale. Choisir le même format que le vrai corrige simplement l'extension.
+Fily never trusts the extension: it reads the content of the file to find its real format. A file with the wrong name is therefore converted correctly, and Fily tells you about it. Choosing the same format as the real one simply fixes the extension.
+
+Où vont les fichiers convertis ?
+Where do converted files go?
+
+Pendant qu'ils sont dans la liste, les fichiers reçus, convertis ou téléchargés sont gardés dans un dossier temporaire de Windows (le chemin est indiqué sous chaque liste). Le bouton Télécharger ou Enregistrer en fait une copie dans vos Téléchargements. Le dossier temporaire est vidé quand vous retirez un fichier de la liste, quand vous quittez Fily, et au lancement suivant si Fily a été fermé brutalement.
+While they are in the list, files that are received, converted or downloaded are kept in a temporary Windows folder (its path is shown under each list). The Download or Save button puts a copy in your Downloads. The temporary folder is emptied when you remove a file from the list, when you quit Fily, and at the next launch if Fily was closed abruptly.
+
+Que se passe-t-il si je ferme l'onglet ?
+What happens if I close the tab?
+
+Une fois les fichiers envoyés (la ligne affiche « Dans la file » ou « Conversion »), Fily continue sans l'onglet. Rouvrez Fily depuis le menu Démarrer ou le bureau : la liste revient avec les fichiers prêts. Seul un envoi en cours est perdu, et le navigateur demande confirmation avant de fermer. Le bouton <b>Quitter</b>, lui, arrête tout et efface les fichiers temporaires.
+Once the files are sent (the line shows “In the queue” or “Converting”), Fily carries on without the tab. Open Fily again from the Start menu or the desktop: the list comes back with the finished files. Only a file still being sent is lost, and the browser asks for confirmation before closing. The <b>Quit</b> button, on the other hand, stops everything and deletes the temporary files.
+
+Comment savoir qu'une longue conversion est finie ?
+How do I know that a long conversion is finished?
+
+Si l'onglet est fermé, Windows affiche une notification « Fily » à la fin d'un travail de plus de 30 secondes ; un clic rouvre Fily. Si l'onglet est ouvert mais caché, activez « Prévenir à la fin d'une longue conversion » dans les Paramètres.
+If the tab is closed, Windows shows a “Fily” notification at the end of any work longer than 30 seconds; one click reopens Fily. If the tab is open but hidden, turn on “Notify me when a long conversion ends” in Settings.
+
+Fily ralentit-il mon PC ?
+Does Fily slow down my PC?
+
+Par défaut, non : la jauge « Ménager le PC » (Paramètres) limite les conversions à la moitié du processeur, Windows les fait passer après vos autres programmes, et un seul fichier est traité à la fois. Glissez la jauge, en cœurs ou en pourcentage, pour aller plus vite ou garder plus de marge. Au maximum, Fily utilise tout le processeur et traite deux fichiers à la fois.
+By default, no: the “Go easy on the PC” gauge (Settings) limits conversions to half of the processor, Windows runs them after your other programs, and only one file is handled at a time. Drag the gauge, in cores or as a percentage, to go faster or keep more headroom. At maximum, Fily uses the whole processor and handles two files at once.
+
+Puis-je convertir un fichier de plus de 8 Go ?
+Can I convert a file over 8 GB?
+
+Oui, en désactivant la limite dans les Paramètres. Comptez alors environ trois fois la taille du fichier en place sur le disque, et plusieurs heures pour un film qui doit être recompressé. Pour un film, un logiciel de montage ou d'encodage reste mieux adapté.
+Yes, by turning the limit off in Settings. Then allow about three times the size of the file in disk space, and several hours for a film that has to be recompressed. For a film, editing or encoding software is still a better fit.
+
+Comment garder les sous-titres et les autres langues d'un film ?
+How do I keep the subtitles and other languages of a film?
+
+Après le dépôt d'une vidéo qui a plusieurs pistes ou des sous-titres, un bouton <b>Pistes</b> apparaît sur sa ligne. Il déplie un panneau juste en dessous, pour choisir la piste vidéo, une ou plusieurs pistes audio (la première cochée est lue par défaut), les sous-titres à garder, et un sous-titre à incruster dans l'image. Le panneau suit le format de sortie choisi : ce qu'il ne peut pas garder est grisé, avec la raison.
+After you drop a video that has several tracks or subtitles, a <b>Tracks</b> button appears on its line. It opens a panel just below, to choose the video track, one or more audio tracks (the first one ticked plays by default), the subtitles to keep, and one subtitle to burn into the picture. The panel follows the chosen output format: what it cannot keep is grayed out, with the reason.
+
+Sans y toucher, Fily garde la meilleure vidéo, la langue prévue par défaut dans le fichier et tous les sous-titres que le format accepte. Le MKV garde tout ; le MP4, le MOV et le WEBM gardent les sous-titres en texte ; l'AVI et le GIF ne les gardent qu'incrustés dans l'image. Un sous-titre incrusté se voit partout, mais ne se désactive plus.
+If you leave it alone, Fily keeps the best video, the default language set in the file and all the subtitles the format accepts. MKV keeps everything; MP4, MOV and WEBM keep text subtitles; AVI and GIF only keep them burned into the picture. A burned-in subtitle shows everywhere, but can no longer be turned off.
+
+Comment Fily choisit-il la « meilleure qualité » d'une piste ?
+How does Fily choose the “best quality” of a track?
+
+Pour la vidéo : la plus grande définition, puis le plus d'images par seconde, puis le plus gros débit. Pour l'audio : un son sans perte (FLAC, TrueHD, PCM) d'abord, puis le plus de canaux (7.1 avant 5.1, 5.1 avant stéréo), puis le débit. C'est un repère, pas une obligation : vous pouvez préférer une autre langue ou une piste plus légère.
+For video: the highest resolution, then the most frames per second, then the highest bitrate. For audio: lossless sound (FLAC, TrueHD, PCM) first, then the most channels (7.1 before 5.1, 5.1 before stereo), then the bitrate. It is a guide, not an obligation: you may prefer another language or a smaller track.
+
+Pourquoi le bouton Pistes met-il un moment à apparaître ?
+Why does the Tracks button take a moment to appear?
+
+Pour lire les pistes d'une vidéo, Fily a besoin du fichier entier : il est copié dans son dossier temporaire dès le dépôt (« Lecture des pistes… »). C'est une copie sur le PC, rien ne part sur Internet. La conversion reprend ensuite cette copie, sans la renvoyer.
+To read the tracks of a video, Fily needs the whole file: it is copied to its temporary folder as soon as you drop it (“Reading the tracks…”). It is a copy on the PC, nothing goes over the Internet. The conversion then uses this copy, without sending it again.
+
+La vidéo convertie est-elle moins bonne ?
+Is the converted video worse?
+
+Non, le plus souvent : quand le format de sortie l'accepte, Fily change seulement de conteneur sans toucher à l'image. Sinon, il la recompresse avec une bonne qualité, proche de l'original à l'œil mais jamais parfaitement identique. Si un appareil ne lit pas la vidéo obtenue, choisissez H.264 dans les Paramètres. Vous pouvez aussi y régler la qualité et la carte graphique.
+No, most of the time: when the output format accepts it, Fily only changes the container without touching the picture. Otherwise, it recompresses it with good quality, close to the original to the eye but never perfectly identical. If a device does not play the resulting video, choose H.264 in Settings. You can also set the quality and the graphics card there.
+
+Puis-je télécharger une vidéo depuis n'importe quel site ?
+Can I download a video from any site?
+
+Fily utilise yt-dlp, qui connaît des centaines de sites. Téléchargez seulement ce que vous avez le droit de garder : vos propres vidéos, du contenu libre, ou ce que le site autorise.
+Fily uses yt-dlp, which knows hundreds of sites. Only download what you are allowed to keep: your own videos, free content, or what the site permits.
+
+Je ne vois pas la page Unreal
+I cannot see the Unreal page
+
+La partie Unreal est facultative à l'installation. Relancez l'installeur de Fily, choisissez Modifier et cochez-la.
+The Unreal part is optional during installation. Run the Fily installer again, choose Modify and tick it.
+
+Fily se met-il à jour tout seul ?
+Does Fily update itself?
+
+Oui. Une fois ouvert, Fily regarde s'il existe une nouvelle version sur GitHub, la télécharge et vérifie son empreinte. Il l'installe au lancement suivant. Vos réglages sont gardés.
+Yes. Once open, Fily checks whether a new version exists on GitHub, downloads it and verifies its checksum. It installs it at the next launch. Your settings are kept.
+
+<b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls passent par Internet le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), la recherche de mises à jour au lancement et, la première fois que vous enlevez le fond d'une image, la récupération du modèle qui s'en charge, comme pour vos premiers sous-titres.
+<b>Your files stay here.</b> Fily runs on your PC and converts without a connection. Converted files are deleted on closing. The only things that use the Internet are downloading videos from the web (YouTube, Instagram, etc.), checking for updates at startup and, the first time you remove the background of an image, getting the model that does it, as for your first subtitles.
+
+Licences des composants
+Component licenses
+
+Selon le contenu
+Depends on the content
+
+Retirer de la liste
+Remove from the list
+
+Analyse…
+Analyzing…
+
+Convertir vers
+Convert to
+
+Pistes
+Tracks
+
+Images par seconde
+Frames per second
+
+Lancer
+Start
+
+Format pour toute la playlist
+Format for the whole playlist
+
+Retirer la playlist
+Remove the playlist
+
+<b>Fily est fermé.</b><br>Vous pouvez fermer cet onglet. Relancez Fily depuis le menu Démarrer.
+<b>Fily is closed.</b><br>You can close this tab. Start Fily again from the Start menu.
+
+Fily, licences
+Fily, licenses
+
+Retour à Fily
+Back to Fily
+
+Licences
+Licenses
+
+Fily et ses composants
+Fily and its components
+
+Usage, modification et partage libres sans but commercial. Usage commercial réservé à son auteur.
+Free to use, modify and share for noncommercial purposes. Commercial use reserved to its author.
+
+Lire la licence
+Read the license
+
+Voir le projet
+View the project
+
+Rechercher
+Search
+
+Rechercher un composant ou une licence
+Search for a component or a license
+
+Programmes à part
+Separate programs
+
+Audio et vidéo (conversion, page Télécharger une vidéo)
+Audio and video (conversion, Download a video page)
+
+Lire
+Read
+
+Site du projet
+Project site
+
+Page Télécharger une vidéo
+Download a video page
+
+Moteur JavaScript de yt-dlp (YouTube)
+JavaScript engine for yt-dlp (YouTube)
+
+Modèle qui enlève le fond d&#39;une image, téléchargé à la première. Apache 2.0 : licence du projet ; ses images d&#39;entraînement (DIS5K) sont réservées à un usage non commercial.
+Model that removes the background of an image, downloaded with the first one. Apache 2.0: license of the project; its training images (DIS5K) are reserved for noncommercial use.
+
+Page Sous-titres
+Subtitles page
+
+Modèles qui écoutent la voix, téléchargés au premier usage
+Models that listen to the voice, downloaded on first use
+
+Page Unreal (programme fily-unreal)
+Unreal page (fily-unreal program)
+
+Police
+Font
+
+Police de l&#39;interface
+Interface font
+
+Bibliothèques Python
+Python libraries
+
+voir le texte
+see the text
+
+Bibliothèques .NET (fily-unreal)
+.NET libraries (fily-unreal)
+
+Aucun composant ne correspond à cette recherche.
+No component matches this search.
+
+Fermer
+Close
+
+Fichiers de licence
+License files
+
+Lire la licence de {0}
+Read the license of {0}
+
+Site du projet {0}
+Site of the {0} project
+
+{0} composants
+{0} components
+
+Fily embarque {0} programmes et bibliothèques. Chacun garde sa propre licence, dont le texte complet est installé avec Fily.
+Fily includes {0} programs and libraries. Each keeps its own license, whose full text is installed with Fily.

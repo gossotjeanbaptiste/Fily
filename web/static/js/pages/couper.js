@@ -10,8 +10,8 @@ const formCoupe = $("#creer-coupe"), nouvelleCoupe = creation($("#creation-coupe
 
 // 3 723,46 s donne « 1:02:03,4 » : au dixième, sans arrondir au-delà de la durée du fichier
 function ecrireTemps(s) {
-  const dixiemes = Math.floor(s * 10 + 1e-6), m = Math.floor(dixiemes / 600), reste = String((dixiemes % 600) / 10).replace(".", ",");
-  const deux = (n) => String(n).padStart(2, "0"), secondes = reste.split(",")[0].padStart(2, "0") + "," + (reste.split(",")[1] || "0");
+  const dixiemes = Math.floor(s * 10 + 1e-6), m = Math.floor(dixiemes / 600), reste = String((dixiemes % 600) / 10).replace(".", ","), virgule = document.documentElement?.lang === "en" ? "." : ",";
+  const deux = (n) => String(n).padStart(2, "0"), secondes = reste.split(",")[0].padStart(2, "0") + virgule + (reste.split(",")[1] || "0");
   return m >= 60 ? `${Math.floor(m / 60)}:${deux(m % 60)}:${secondes}` : `${m}:${secondes}`;
 }
 // « 1:02,5 », « 62.5 » ou « 1:02:03 » en secondes ; NaN si ce n'est pas un temps

@@ -69,6 +69,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 - **Retirer les infos cachées** : le lieu, l'auteur ou l'appareil notés dans une photo ou un PDF, sans recompresser
   l'image.
 - **Textures de jeux DDS** : DXT1 à BC7, converties en PNG, JPG, WEBP…
+- **En français ou en anglais** : pages, aide et messages d'erreur. Fily suit la langue de Windows, et le choix se change dans les
+  Paramètres.
 - **Une application de bureau** : un installeur `.msi` sans droits administrateur, raccourcis dans le menu Démarrer
   et sur le Bureau, et des **mises à jour automatiques** vérifiées par leur empreinte SHA-256.
 

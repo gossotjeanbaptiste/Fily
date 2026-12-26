@@ -10,6 +10,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 - Page Couper : mettez plusieurs vidéos bout à bout, chacune avec son passage, dans l'ordre que vous voulez. L'image se recadre en vertical 9:16 ou en carré, se tourne, et le son peut être gardé, remis à un niveau normal ou retiré.
 - Page PDF : signez une page. La signature se dessine ou vient d'une photo (le papier disparaît), se place à la souris, et peut être gardée sur ce PC. C'est une image, pas une signature électronique certifiée.
 - Page Sous-titres : le texte peut être incrusté dans la vidéo, donc visible partout. Taille, couleur, fond et position se règlent sur un aperçu.
+- Fily en anglais : pages, aide, messages d'erreur, notifications et icône près de l'horloge. La langue se choisit dans les Paramètres ; au premier lancement, c'est celle de Windows (français, ou anglais pour toutes les autres).
 
 ### Corrigé
 - Page Couper : la taille affichée pour une vidéo filmée debout est la bonne.

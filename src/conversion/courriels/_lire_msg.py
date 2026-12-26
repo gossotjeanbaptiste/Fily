@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 import conversion
+import langue
 
 
 def _lire_msg(source):
@@ -22,7 +23,7 @@ def _lire_msg(source):
         nom_html = "__substg1.0_10130102"
         html = conversion._decoder(ole.openstream(nom_html).read()).rstrip("\x00") if ole.exists(nom_html) else None
         nom, adresse = texte("0C1A"), texte("5D01") or texte("0C1F")
-        pieces = [texte("3707", f"{d[0]}/") or texte("3704", f"{d[0]}/") or "sans nom"
+        pieces = [texte("3707", f"{d[0]}/") or texte("3704", f"{d[0]}/") or langue.message("sans nom")
                   for d in ole.listdir(streams=False, storages=True) if len(d) == 1 and d[0].startswith("__attach_version1.0_")]
         return {"sujet": texte("0037"), "de": f"{nom} <{adresse}>" if nom and adresse and nom != adresse else nom or adresse,
                 "a": texte("0E04"), "cc": texte("0E03"), "date": _date(ole), "html": html, "texte": texte("1000") or None,

@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import jsonify, request
 
 import conversion
+import langue
 import web
 from web import routes
 
@@ -37,7 +38,7 @@ def filigrane_creer():
     seul = len(recus) == 1
     cible = recus[0]["out"].suffix[1:] if seul else "zip"
     tache = {"status": "working", "progress": None, "name": f"{Path(recus[0]['name']).stem}-filigrane.{cible}" if seul else "filigranes.zip",
-             "page": "filigrane", "source": recus[0]["name"] if seul else f"{len(recus)} fichiers", "taille": sum(r["taille"] for r in recus),
+             "page": "filigrane", "source": recus[0]["name"] if seul else langue.message(f"{len(recus)} fichiers"), "taille": sum(r["taille"] for r in recus),
              "cible": cible, "debut": time.time(), "reglages": {"fichiers": fichiers, **reglages}}
     web.TACHES[jid] = tache
     threading.Thread(target=routes._executer, args=(tache, sources, cible, dossier), daemon=True).start()

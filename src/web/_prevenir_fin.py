@@ -4,6 +4,7 @@ import sys
 import time
 
 import fily
+import langue
 import web
 from conversion import media
 
@@ -34,7 +35,7 @@ def _prevenir_fin(tache):
     titre = {"done": "Fily : conversion terminée", "error": "Fily : la conversion a échoué"}.get(tache["status"])
     if tache.get("page") == "lien":
         titre = {"done": "Fily : vidéo récupérée", "error": "Fily : le téléchargement a échoué"}.get(tache["status"])
-    env = {**os.environ, "FILY_TITRE": titre or "Fily", "FILY_NOM": tache["name"], "FILY_URL": fily.URL,
+    env = {**os.environ, "FILY_TITRE": langue.message(titre or "Fily"), "FILY_NOM": tache["name"], "FILY_URL": fily.URL,
            "FILY_ICONE": str(fily.WEB / "static" / "img" / "favicon.ico")}
     try:
         subprocess.Popen(["powershell", "-NoProfile", "-NonInteractive", "-Command", SCRIPT], env=env,
