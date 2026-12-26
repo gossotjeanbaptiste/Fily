@@ -28,9 +28,26 @@
         <p>Vérifiez les noms propres et les chiffres. Videz une ligne pour la retirer.</p>
         <ol id="lignes-st"></ol>
       </div>
-      <form class="panel creer cote" id="creer-st">
-        <div class="champ"><label for="format-st">Format</label><select id="format-st"><option value="srt">Fichier SRT</option><option value="vtt">Fichier VTT (web)</option><option value="txt">Texte simple (.txt)</option><option value="video">Vidéo avec sous-titres activables</option></select></div>
-        <button class="btn primary" type="submit">Créer le fichier</button>
+      <form class="filigrane" id="creer-st" autocomplete="off">
+        <div class="panel vue-filigrane" id="vue-st" hidden>
+          <div class="ecran"><img alt="Aperçu de la vidéo avec ses sous-titres"></div>
+          <div class="vue-pied"><span id="dit-vue-st" role="status"></span></div>
+        </div>
+        <div class="panel reglages-filigrane">
+          <div class="champ"><label for="format-st">Format</label><select id="format-st" name="format"><option value="srt">Fichier SRT</option><option value="vtt">Fichier VTT (web)</option><option value="txt">Texte simple (.txt)</option><option value="video">Vidéo, texte activable</option><option value="incruste">Vidéo, texte incrusté</option></select>
+            <small id="dit-format-st"></small></div>
+          <div class="reglages-video" id="style-st" hidden>
+            <div class="champ"><label for="taille-st">Taille</label><input type="range" id="taille-st" name="taille" min="3" max="12" step="0.5" value="6"></div>
+            <fieldset class="coches deux"><legend>Couleur</legend>
+              <label class="coche"><input type="radio" name="couleur" value="blanc" checked><span>Blanc</span></label>
+              <label class="coche"><input type="radio" name="couleur" value="jaune"><span>Jaune</span></label></fieldset>
+            <fieldset class="coches deux"><legend>Fond</legend>
+              <label class="coche"><input type="radio" name="fond" value="contour" checked><span>Contour</span></label>
+              <label class="coche"><input type="radio" name="fond" value="bande"><span>Bande noire</span></label></fieldset>
+            <div class="champ"><label for="position-st">Position</label><select id="position-st" name="position"><option value="bas">En bas</option><option value="milieu">Au milieu</option><option value="haut">En haut</option></select></div>
+          </div>
+          <button class="btn primary" type="submit" id="lancer-st">Créer le fichier</button>
+        </div>
       </form>
       <div class="panel creation" id="creation-st" hidden></div>
     </div>
