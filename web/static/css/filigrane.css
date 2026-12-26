@@ -1,0 +1,21 @@
+/* Page Filigrane : l'aperçu à gauche, les réglages à droite. Espacements en suite de Fibonacci. */
+.filigrane { display: grid; grid-template-columns: minmax(0, 1fr) 233px; gap: 21px; align-items: start; margin-top: 21px; }
+.filigrane > .panel { padding: 21px; }
+.vue-filigrane .ecran { display: grid; place-items: center; min-height: 233px; }
+.vue-filigrane .ecran img { max-height: max(377px, calc(100vh - 233px)); background: repeating-conic-gradient(var(--raise) 0 25%, var(--surface-2) 0 50%) 0 0 / 21px 21px; transition: opacity .15s; }
+.vue-filigrane .ecran img:not([src]) { visibility: hidden; }
+.vue-filigrane .attend { opacity: .55; }
+.vue-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 21px; }
+.vue-pied .btn { height: 34px; line-height: 1; } .vue-pied .btn[aria-label] { width: 34px; padding: 0; }
+.vue-pied span { flex: 1 1 144px; min-width: 0; color: var(--mute); font-size: 13px; overflow-wrap: anywhere; }
+.reglages-filigrane { display: grid; gap: 21px; }
+.reglages-filigrane .coches { display: flex; gap: 13px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.reglages-filigrane .coche { flex: 1; } .reglages-filigrane .coche span { justify-content: center; width: 100%; }
+.reglages-filigrane .champ { gap: 8px; }
+.reglages-filigrane .champ input, .reglages-filigrane .champ select, .reglages-filigrane .champ .btn { width: 100%; height: 34px; }
+.reglages-filigrane .champ input[type="range"] { height: 21px; padding: 0; accent-color: var(--acc); }
+.reglages-filigrane .champ .btn { position: relative; line-height: 1; } .reglages-filigrane .btn:focus-within { outline: 2px solid var(--acc); outline-offset: 2px; }
+#nom-logo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sources-filigrane .nom { max-width: min(320px, 50vw); padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+#sources-filigrane li:has(.nom[aria-pressed="true"]) { border-color: var(--acc); }
+@media (max-width: 760px) { .filigrane { grid-template-columns: minmax(0, 1fr); } }

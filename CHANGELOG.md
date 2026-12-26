@@ -6,6 +6,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ## Non publié
 
 ### Ajouté
+- Page Filigrane : un texte ou un logo sur des copies de vos images et de vos PDF, répété partout, au centre ou en bas à droite, avec un aperçu exact.
 - Page Alléger : gardez vos réglages sous un nom (« Vidéo pour Discord ») et réappliquez-les d'un clic.
 
 ### Modifié
