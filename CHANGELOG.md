@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.10.0] - 2026-12-26
+
 ### Ajouté
 - Page Filigrane : un texte ou un logo sur des copies de vos images et de vos PDF, répété partout, au centre ou en bas à droite, avec un aperçu exact.
 - Page Alléger : gardez vos réglages sous un nom (« Vidéo pour Discord ») et réappliquez-les d'un clic.
@@ -349,6 +351,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.10.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.10.0
 [1.9.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.9.1
 [1.9.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.9.0
 [1.8.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.8.0
