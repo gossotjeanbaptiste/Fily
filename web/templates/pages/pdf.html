@@ -1,7 +1,7 @@
 <main class="layout seule" data-page="pdf" hidden>
   <section class="work" aria-labelledby="titre-pdf">
     <h1 id="titre-pdf">Organiser des PDF</h1>
-    <p class="lead">Fusionnez, triez, tournez ou retirez des pages. Tout se passe sur votre ordinateur.</p>
+    <p class="lead">Fusionnez, triez, tournez, retirez ou signez des pages. Tout se passe sur votre ordinateur.</p>
 
     <label class="drop" id="drop-pdf">
       <input type="file" id="picker-pdf" accept=".pdf,image/*" multiple hidden>
@@ -13,6 +13,7 @@
     <ul class="sources" id="sources-pdf" aria-label="Fichiers déposés"></ul>
 
     <div id="travail-pdf" hidden>
+      <div id="pages-pdf">
       <div class="panel feuillets">
         <div class="feuillets-tete">
           <p id="compte-pdf" aria-live="polite"></p>
@@ -20,6 +21,7 @@
             <button class="btn secondary" id="tourner-pdf" type="button">Tourner</button>
             <button class="btn secondary" id="garder-pdf" type="button">Garder seulement</button>
             <button class="btn secondary" id="retirer-pdf" type="button">Retirer</button>
+            <button class="btn secondary" id="signer-pdf" type="button">Signer</button>
             <button class="btn ghost" id="annuler-pdf" type="button">Annuler</button>
           </div>
         </div>
@@ -35,6 +37,23 @@
         <button class="btn primary" type="submit">Créer le PDF</button>
       </form>
       <div class="panel creation" id="creation-pdf" hidden></div>
+      </div>
+
+      <div class="filigrane" id="signature-pdf" hidden>
+        <div class="panel">
+          <div class="page-signee"><div id="scene-signature"><img alt="" id="page-signature"><div class="pose-signature" id="pose-signature" tabindex="0" role="group" aria-label="Votre signature. Flèches pour la déplacer, plus et moins pour changer sa taille." hidden><img alt="" draggable="false"></div></div></div>
+          <div class="vue-pied"><button class="btn secondary" id="retour-signature" type="button">Retour aux pages</button><span id="nom-signature"></span><button class="btn secondary" id="retirer-signature" type="button">Retirer la signature</button><button class="btn primary" id="poser-signature" type="button">Poser la signature</button></div>
+        </div>
+        <div class="panel reglages-filigrane">
+          <div class="champ"><span id="dit-signature">Dessinez votre signature</span><canvas id="dessin-signature" width="932" height="466" role="img" aria-labelledby="dit-signature"></canvas>
+            <button class="btn secondary" id="effacer-signature" type="button">Effacer</button>
+            <label class="btn secondary">Importer une photo<input type="file" id="picker-signature" accept="image/*" class="sr"></label>
+            <p class="etat-coupe" id="etat-signature" role="status"></p></div>
+          <div class="champ"><label for="taille-signature">Taille</label><input type="range" id="taille-signature" min="5" max="80" value="36"></div>
+          <label class="case"><input type="checkbox" id="garder-signature"> Garder ma signature sur ce PC</label>
+          <small>C'est l'image de votre signature, comme sur un papier scanné. Ce n'est pas une signature électronique certifiée.</small>
+        </div>
+      </div>
     </div>
   </section>
 </main>

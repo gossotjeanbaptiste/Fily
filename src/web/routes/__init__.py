@@ -29,6 +29,10 @@ from .trop_gros import trop_gros  # noqa: E402,F401
 from .file_attente import file_attente  # noqa: E402,F401
 from .pdf_ajouter import pdf_ajouter  # noqa: E402,F401
 from .pdf_vignette import pdf_vignette  # noqa: E402,F401
+from ._signature_valide import _signature_valide  # noqa: E402,F401
+from ._adresse_png import _adresse_png  # noqa: E402,F401
+from .signature_photo import signature_photo  # noqa: E402,F401
+from .signature_gardee import signature_gardee  # noqa: E402,F401
 from .pdf_creer import pdf_creer  # noqa: E402,F401
 from ._lire_filigrane import _lire_filigrane  # noqa: E402,F401
 from .filigrane_ajouter import filigrane_ajouter  # noqa: E402,F401

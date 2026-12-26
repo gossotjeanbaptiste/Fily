@@ -51,7 +51,7 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   nulle part
 - **Retoucher une image** : recadrer, tourner, redimensionner, ou cacher une zone en noir ou floutée.
 - **Ajouter un filigrane** : un texte ou un logo sur des copies de vos images et de vos PDF, avec un aperçu exact.
-- **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
+- **Organiser des PDF** : fusionner, trier, tourner, retirer ou signer des pages, ajouter ou enlever un mot de passe.
 - **Créer des sous-titres** : Fily écoute une vidéo ou un son, vous corrigez, et il écrit un SRT, un VTT, un texte ou la
   vidéo avec ses sous-titres.
 - **Lire le texte d'une image** : une photo ou un PDF scanné devient du texte à corriger, un Word ou un PDF dont le
@@ -181,6 +181,9 @@ une ou plusieurs pour les tourner, les retirer ou ne garder qu'elles, puis crée
 - Le nouveau PDF peut être protégé à son tour (AES-256).
 - Une image plus grande qu'une page A4 est ramenée à cette taille, sans perdre de pixels.
 - Réorganiser un PDF signé annule sa signature : Fily le signale.
+- **Signer** : choisissez une page (sinon la dernière s'ouvre), dessinez votre signature ou importez-en une photo, dont le papier
+  disparaît, puis placez-la à la souris. « Garder ma signature sur ce PC » l'enregistre dans `%LOCALAPPDATA%\Fily` ; décocher
+  l'efface. C'est l'image de votre signature, comme sur un papier scanné, pas une signature électronique certifiée.
 
 ### Texte
 

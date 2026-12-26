@@ -41,8 +41,8 @@ def convertir(nom, contenu, cible, chemin="/api/convert", **champs):
 
 def attendre(reponse):
     """Résultat de la tâche lancée ; la réponse elle-même si elle n'en a pas lancé (fichier reçu)."""
-    jid = reponse["id"]
-    if len(reponse) > 1:
+    jid = reponse.get("id")
+    if not jid or len(reponse) > 1:
         return reponse
     fin = time.monotonic() + 300   # le modèle qui enlève le fond (178 Mo) se télécharge pendant l'essai
     while time.monotonic() < fin:
@@ -142,6 +142,12 @@ def main():
             {"ids": [recu["id"]], "texte": "Copie", "position": "partout", "opacite": 30, "taille": 5}).encode())))
         rates += not sortie or not resultat.startswith(b"%PDF")
         print("ok   " if sortie else "RATÉ ", "page Filigrane", "" if sortie else f": {resultat}", flush=True)
+        feuille, scan = Image.new("RGB", (300, 200), "white"), io.BytesIO()
+        feuille.paste((20, 30, 90), (100, 80, 200, 90))
+        feuille.save(scan, "PNG")
+        signee = str(convertir("signature.png", scan.getvalue(), "", "/api/signature/photo").get("image")).startswith("data:image/png")
+        rates += not signee
+        print("ok   " if signee else "RATÉ ", "page PDF, signature", flush=True)
         recu = convertir("photo.png", next(fichiers())[1], "", "/api/retoucher/ajouter")
         sortie, resultat = attendre(json.loads(demander("/api/retoucher/creer", json.dumps(
             {"id": recu["id"], "tours": 1, "miroir": True, "cadre": [0, 0, 50, 90], "zones": [[5, 5, 20, 20]], "flou": True, "largeur": 100, "format": "webp"}).encode())))

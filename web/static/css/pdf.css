@@ -39,3 +39,11 @@
 .creation .bar { width: 220px; height: 4px; border-radius: 2px; background: var(--raise); overflow: hidden; }
 .creation .bar b { display: block; height: 100%; border-radius: 2px; background: var(--glow); background-size: 220px 100%; transition: width .3s var(--ease); }
 .creation .sans-fin b { width: 35%; animation: slide 1.1s ease-in-out infinite; }
+/* Signer une page : la page en grand, la signature posée dessus en pourcentage */
+.page-signee { text-align: center; } #scene-signature { position: relative; display: inline-block; max-width: 100%; vertical-align: top; }
+#page-signature { display: block; max-width: 100%; max-height: max(466px, calc(100vh - 233px)); background: #fff; border-radius: 3px; }
+.pose-signature { position: absolute; box-shadow: 0 0 0 1px var(--acc); cursor: move; touch-action: none; } .pose-signature img { display: block; width: 100%; height: 100%; }
+.pose-signature:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+#dessin-signature { width: 100%; background: #fff; border-radius: 8px; cursor: crosshair; touch-action: none; } #dit-signature { font-size: 13px; color: var(--mute); }
+#signature-pdf .etat-coupe { margin: 0; font-size: 13px; }
+#signature-pdf .champ label.btn { font-size: inherit; color: var(--ink); }
