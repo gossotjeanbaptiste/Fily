@@ -43,7 +43,7 @@ python installeur/essayer_exe.py                       # lance cet exe et conver
   - `fily/` : point d'entrée, et journal des erreurs (`%LOCALAPPDATA%\Fily\journal.txt`).
   - `version.py` : numéro de version, remplacé par le tag à la publication.
 - `web/` : `templates/` (`index.html` porte le menu et assemble `pages/`) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, atelier (commun à detourer et alleger), creation (fichier créé depuis une page), fichiers, conversion, liens, unreal, detourer, alleger, pdf, texte, couper, sous-titres, filigrane, favoris (réglages gardés de la page Alléger), effets, menu, pages, parametres, actions, reprise).
-- `installeur/` : `Fily.spec`, `Fily.wxs`, `recuperer_yt_dlp.py`, `recuperer_whisper.py`, `essayer_exe.py` et `generer_licences.py`.
+- `installeur/` : `Fily.spec`, `Fily.wxs` et ses images (`accueil.bmp`, `bandeau.bmp`), `recuperer_yt_dlp.py`, `recuperer_whisper.py`, `essayer_exe.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
 - `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` et `whisper/` y sont téléchargés, non versionnés.

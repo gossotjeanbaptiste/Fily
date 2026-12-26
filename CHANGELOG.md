@@ -10,6 +10,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 - Page Alléger : gardez vos réglages sous un nom (« Vidéo pour Discord ») et réappliquez-les d'un clic.
 
 ### Modifié
+- L'installeur montre le logo de Fily sur ses écrans.
 - Les pages sont dans un menu à gauche, rangées par sujet. Un bouton le réduit en icônes, et il s'ouvre par-dessus la page sur une fenêtre étroite.
 
 ## [1.9.1] - 2026-12-25
