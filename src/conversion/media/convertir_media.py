@@ -7,9 +7,10 @@ import parametres
 from conversion import media
 
 
-def convertir_media(source, sortie, cible, progression, pistes=None, coupe=None):
+def convertir_media(source, sortie, cible, progression, pistes=None, coupe=None, filtre=None):
     """pistes : {video, audio: [...], sous_titres: [...], incruster} (index des flux) ; None : choix par défaut.
-    coupe : (début, fin) en secondes du seul passage à garder ; l'image est alors toujours réencodée."""
+    coupe : (début, fin) en secondes du seul passage à garder ; l'image est alors toujours réencodée.
+    filtre : filtre ffmpeg de plus sur l'image, réencodée elle aussi."""
     exe = media.ffmpeg_exe()
     if not exe:
         raise conversion.ErreurConversion("ffmpeg est introuvable : impossible de convertir l'audio ou la vidéo.")
@@ -22,6 +23,7 @@ def convertir_media(source, sortie, cible, progression, pistes=None, coupe=None)
         total = coupe[1] - coupe[0]
         saut, arret = ["-ss", f"{coupe[0]:.3f}"], ["-t", f"{total:.3f}"]
     carte, incrustation = media._carte(liste, choix, cible, source.name)
+    incrustation = ",".join(f for f in (filtre, incrustation) if f) or None
     options = list(media.ARGUMENTS[cible])
     filtres = [incrustation] if incrustation else []   # sous-titre dessiné dans l'image, avant les autres filtres
     if cible in ("mp4", "mov", "mkv"):

@@ -10,8 +10,9 @@ from web import routes
 
 
 def pdf_creer():
-    """Lance l'assemblage : {pages: [{id, page, tour}], nom, separes, mot_de_passe}. id : fichier reçu par
-    /api/pdf/ajouter ; page : son rang, depuis 0 ; tour : 0, 90, 180 ou 270 degrés."""
+    """Lance l'assemblage : {pages: [{id, page, tour, signature}], nom, separes, mot_de_passe}. id : fichier reçu par
+    /api/pdf/ajouter ; page : son rang, depuis 0 ; tour : 0, 90, 180 ou 270 degrés ;
+    signature : null, ou {image, x, y, l, h, tour} (pdf._poser_signature)."""
     d = request.get_json(silent=True)
     d = d if isinstance(d, dict) else {}
     demande, nom, separes, mot_de_passe = d.get("pages"), d.get("nom", ""), d.get("separes", False), d.get("mot_de_passe") or None
@@ -30,7 +31,12 @@ def pdf_creer():
         if type(rang) is not int or not 0 <= rang < recu["pages"] or type(tour) is not int or tour not in (0, 90, 180, 270):
             return jsonify(error="Demande illisible."), 400
         recus[jid] = recu
-        pages.append((jid, rang, tour))
+        signature = p.get("signature")
+        if signature is not None:
+            if not routes._signature_valide(signature):
+                return jsonify(error="Signature illisible : dessinez-la à nouveau."), 400
+            signature = {c: signature[c] for c in ("image", "x", "y", "l", "h", "tour")}
+        pages.append((jid, rang, tour, signature))
     nouveau = uuid.uuid4().hex
     dossier = web.TRAVAIL / nouveau
     sources = dossier / "sources"

@@ -49,13 +49,15 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
   `OggS`, `ftyp`…), et le serveur revérifie avant chaque conversion.
 - **Détourer une image** : la page Détourer enlève le fond toute seule et montre l'avant / après, sans envoyer l'image
   nulle part
+- **Retoucher une image** : recadrer, tourner, redimensionner, ou cacher une zone en noir ou floutée.
 - **Ajouter un filigrane** : un texte ou un logo sur des copies de vos images et de vos PDF, avec un aperçu exact.
-- **Organiser des PDF** : fusionner, trier, tourner, retirer des pages, ajouter ou enlever un mot de passe.
+- **Organiser des PDF** : fusionner, trier, tourner, retirer ou signer des pages, ajouter ou enlever un mot de passe.
 - **Créer des sous-titres** : Fily écoute une vidéo ou un son, vous corrigez, et il écrit un SRT, un VTT, un texte ou la
   vidéo avec ses sous-titres.
 - **Lire le texte d'une image** : une photo ou un PDF scanné devient du texte à corriger, un Word ou un PDF dont le
   texte se sélectionne.
-- **Couper une vidéo ou un son** : ne garder qu'un passage, à l'endroit exact ou sans toucher à la qualité.
+- **Couper et assembler** : ne garder qu'un passage d'une vidéo ou d'un son, ou mettre plusieurs vidéos bout à bout, en
+  vertical ou en carré si besoin.
 - **Des conversions qui ont du sens** : une image ne devient qu'une autre image ou un PDF, un tableau qu'un autre
   tableau. Le serveur refuse le reste.
 - **Télécharger une vidéo ou un son** : un lien YouTube, TikTok, Instagram, SoundCloud, Vimeo… (plus de mille
@@ -67,6 +69,8 @@ photo JPG nommée `.png` est traitée comme un JPG, un fichier sans extension re
 - **Retirer les infos cachées** : le lieu, l'auteur ou l'appareil notés dans une photo ou un PDF, sans recompresser
   l'image.
 - **Textures de jeux DDS** : DXT1 à BC7, converties en PNG, JPG, WEBP…
+- **En français ou en anglais** : pages, aide et messages d'erreur. Fily suit la langue de Windows, et le choix se change dans les
+  Paramètres.
 - **Une application de bureau** : un installeur `.msi` sans droits administrateur, raccourcis dans le menu Démarrer
   et sur le Bureau, et des **mises à jour automatiques** vérifiées par leur empreinte SHA-256.
 
@@ -157,6 +161,13 @@ Déposez une ou plusieurs images : le fond est enlevé tout de suite, et la sép
 glisser sur l'image. Le résultat est transparent (blanc en JPG, BMP et PDF). La première image demande une connexion,
 le temps de récupérer le modèle (178 Mo) ; ensuite tout se fait hors ligne, en une seconde environ par image.
 
+### Retoucher
+
+Déposez une image, puis tirez les coins ou les bords du cadre pour la recadrer, librement ou aux proportions d'un carré, d'un
+16:9 ou d'une photo d'identité. Tournez-la, retournez-la en miroir, donnez une largeur en pixels, et dessinez des rectangles
+sur ce qui doit être caché : ce qu'ils couvrent n'est plus dans la copie. « Annuler » revient en arrière, geste par geste.
+Le noir est le plus sûr : un flou se devine parfois.
+
 ### Filigrane
 
 Déposez des images et des PDF, écrivez un texte (« Copie pour location ») ou choisissez un logo, puis sa position, son
@@ -172,6 +183,9 @@ une ou plusieurs pour les tourner, les retirer ou ne garder qu'elles, puis crée
 - Le nouveau PDF peut être protégé à son tour (AES-256).
 - Une image plus grande qu'une page A4 est ramenée à cette taille, sans perdre de pixels.
 - Réorganiser un PDF signé annule sa signature : Fily le signale.
+- **Signer** : choisissez une page (sinon la dernière s'ouvre), dessinez votre signature ou importez-en une photo, dont le papier
+  disparaît, puis placez-la à la souris. « Garder ma signature sur ce PC » l'enregistre dans `%LOCALAPPDATA%\Fily` ; décocher
+  l'efface. C'est l'image de votre signature, comme sur un papier scanné, pas une signature électronique certifiée.
 
 ### Texte
 
@@ -193,7 +207,12 @@ coupe précise).
 - **Rapide** : la qualité d'origine, en peu de temps, mais la vidéo peut commencer quelques secondes plus tôt.
 - **Un son** est coupé à l'endroit choisi sans perdre en qualité.
 
-Une vidéo que le navigateur ne sait pas lire (AVI, WMV…) est montrée par des images fixes. Un seul passage, d'un seul fichier à la fois.
+Déposez **plusieurs vidéos** pour les mettre bout à bout, chacune avec son passage et dans l'ordre de la liste. Leurs formats,
+tailles et sons peuvent être différents : Fily en fait un seul MP4, réencodé. L'image se recadre en vertical 9:16 ou en carré, en
+choisissant la partie gardée, ou reste entière, avec des bandes noires si une vidéo n'a pas les proportions de la première. Chaque
+vidéo peut être tournée, et le son gardé, remis à un niveau normal ou retiré. Ces réglages marchent aussi sur une seule vidéo.
+
+Une vidéo que le navigateur ne sait pas lire (AVI, WMV…) est montrée par des images fixes.
 
 ### Alléger
 
@@ -215,6 +234,9 @@ Page **Sous-titres** : déposez une vidéo ou un son, choisissez la langue parl�
 l'écoute. Relisez ensuite ligne par ligne, puis créez un fichier SRT, VTT ou texte, ou la vidéo avec une piste de
 sous-titres à activer dans le lecteur : l'image et le son sont copiés sans perte (MP4, MOV, WEBM et MKV gardent leur
 format, les autres passent en MKV).
+
+Le texte peut aussi être **incrusté** dans l'image : il se voit partout, même sur les réseaux sociaux, mais ne s'enlève plus. Taille,
+couleur, contour ou bande noire et position se règlent sur un aperçu. La vidéo est réencodée en MP4.
 
 La voix ne quitte pas le PC : c'est [whisper.cpp](https://github.com/ggml-org/whisper.cpp) qui écoute. Son modèle est
 récupéré une seule fois. Pour 3 minutes de voix sur un PC portable récent (Core Ultra 5 125H) :

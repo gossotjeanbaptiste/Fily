@@ -46,8 +46,8 @@ def _ajouter(client, contenu, nom="a.pdf", **champs):
 
 
 def _creer(client, pages, **reste):
-    """(tâche finie, octets du résultat) ; pages : (id, rang, rotation)."""
-    r = client.post("/api/pdf/creer", json={"pages": [{"id": i, "page": p, "tour": t} for i, p, t in pages], "nom": "tout", **reste})
+    """(tâche finie, octets du résultat) ; pages : (id, rang, rotation), avec une signature au besoin."""
+    r = client.post("/api/pdf/creer", json={"pages": [{"id": i, "page": p, "tour": t, "signature": s[0] if s else None} for i, p, t, *s in pages], "nom": "tout", **reste})
     assert r.status_code == 200, r.json
     fin = time.time() + 60
     while (tache := client.get(f"/api/job/{r.json['id']}").json)["status"] == "working" and time.time() < fin:

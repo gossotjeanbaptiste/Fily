@@ -4,10 +4,12 @@ import itertools
 import zipfile
 
 import conversion
+from conversion import pdf
 
 
 def assembler_pdf(dossier, progression, sources, pages, separes=False, mot_de_passe=None):
-    """Nouveau PDF fait des pages choisies : [(clé de sources, rang de la page, rotation en degrés)], dans cet ordre.
+    """Nouveau PDF fait des pages choisies : [(clé de sources, rang de la page, rotation en degrés, signature)], dans
+    cet ordre ; signature : les réglages de pdf._poser_signature, ou None.
     separes : un PDF par page, dans un .zip dès la deuxième. Renvoie le chemin produit."""
     from pypdf import PdfReader, PdfWriter
 
@@ -17,8 +19,10 @@ def assembler_pdf(dossier, progression, sources, pages, separes=False, mot_de_pa
             for cle, suite in itertools.groupby(choisies, key=lambda p: p[0]):
                 if not separes:
                     progression(len(neuf.pages) / len(pages))
-                neuf.append(lus[cle], pages=[rang for _, rang, _ in suite])
-            for page, (_, _, tour) in zip(neuf.pages, choisies, strict=True):
+                neuf.append(lus[cle], pages=[rang for _, rang, *_ in suite])
+            for page, (_, _, tour, signature) in zip(neuf.pages, choisies, strict=True):
+                if signature:
+                    pdf._poser_signature(page, **signature)
                 if tour:
                     page.rotate(tour)
             if mot_de_passe:

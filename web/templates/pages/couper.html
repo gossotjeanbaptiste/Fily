@@ -1,17 +1,22 @@
 <main class="layout seule" data-page="couper" hidden>
   <section class="work" aria-labelledby="titre-couper">
-    <h1 id="titre-couper">Couper une vidéo ou un son</h1>
-    <p class="lead">Choisissez le début et la fin du passage à garder. Tout se passe sur votre ordinateur.</p>
+    <h1 id="titre-couper">Couper et assembler</h1>
+    <p class="lead">Gardez un passage d'une vidéo ou d'un son, ou mettez plusieurs vidéos bout à bout. Tout se passe sur votre ordinateur.</p>
 
     <label class="drop" id="drop-couper">
-      <input type="file" id="picker-couper" accept="video/*,audio/*,.mkv,.flv,.wma,.opus" hidden>
+      <input type="file" id="picker-couper" accept="video/*,audio/*,.mkv,.flv,.wma,.opus" multiple hidden>
       <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h4M17 8h4M3 16h4M17 16h4M10.5 9.5v5l4-2.5z"/></svg></span>
-      <span class="drop-text"><b>Glissez une vidéo ou un son ici</b><span>ou cliquez pour parcourir. Un fichier à la fois.</span></span>
+      <span class="drop-text"><b>Glissez vos vidéos ici, ou un son</b><span>ou cliquez pour parcourir. Plusieurs vidéos se mettent bout à bout.</span></span>
       <span class="btn secondary" aria-hidden="true">Parcourir</span>
     </label>
     <p class="etat-coupe" id="etat-coupe" role="status"></p>
 
     <div id="travail-couper" hidden>
+      <div class="panel clips" id="clips-coupe">
+        <div class="clips-tete"><p id="compte-coupe" role="status"></p><label class="btn secondary" for="picker-couper">Ajouter une vidéo</label></div>
+        <ol id="liste-coupe"></ol>
+      </div>
+      <div class="filigrane">
       <div class="panel decoupe">
         <div class="detour-tete"><h2 class="detour-nom" id="nom-coupe"></h2><span class="meta" id="infos-coupe"></span></div>
         <div class="ecran" id="ecran-coupe"></div>
@@ -27,14 +32,29 @@
           <div><input id="temps-fin" type="text" inputmode="decimal" aria-label="Fin, en minutes et secondes"><button class="btn secondary lecture" id="ici-fin" type="button">Fin ici</button></div>
         </div>
       </div>
-      <form class="panel creer" id="creer-coupe">
-        <fieldset id="facon-coupe"><legend class="sr">Façon de couper</legend>
-          <label class="case"><input type="radio" name="facon" value="precis" checked> <span>Précis <small>réencodé, plus long</small></span></label>
-          <label class="case"><input type="radio" name="facon" value="rapide"> <span>Rapide <small>qualité d'origine, peut commencer quelques secondes plus tôt</small></span></label>
-        </fieldset>
-        <p class="case" id="son-coupe">Le son garde sa qualité d'origine.</p>
-        <button class="btn primary" type="submit">Couper</button>
+      <form class="panel reglages-filigrane" id="creer-coupe" autocomplete="off">
+        <div class="reglages-video" id="reglages-coupe">
+          <fieldset class="coches deux"><legend>Cadrage</legend>
+            <label class="coche large"><input type="radio" name="cadrage" value="origine" checked><span>D'origine</span></label>
+            <label class="coche"><input type="radio" name="cadrage" value="vertical"><span>Vertical</span></label>
+            <label class="coche"><input type="radio" name="cadrage" value="carre"><span>Carré</span></label>
+            <small>Vertical 9:16, pour TikTok, Shorts et Reels.</small>
+          </fieldset>
+          <div class="champ" id="champ-place"><label for="place-coupe">Partie gardée</label><input type="range" id="place-coupe" name="place" min="0" max="100" value="50"></div>
+          <div class="champ"><label for="tour-coupe" id="dit-tour-coupe">Tourner</label>
+            <select id="tour-coupe" name="tour"><option value="0">Ne pas tourner</option><option value="90">90° à droite</option><option value="270">90° à gauche</option><option value="180">180°</option></select></div>
+          <div class="champ"><label for="son-video">Son</label>
+            <select id="son-video" name="son"><option value="garder">Garder tel quel</option><option value="normal">Remettre à un niveau normal</option><option value="retirer">Retirer</option></select></div>
+          <fieldset class="coches deux" id="facon-coupe"><legend>Façon de couper</legend>
+            <label class="coche"><input type="radio" name="facon" value="precis" checked><span>Précis</span></label>
+            <label class="coche"><input type="radio" name="facon" value="rapide"><span>Rapide</span></label>
+            <small id="dit-facon"></small>
+          </fieldset>
+        </div>
+        <p id="son-coupe">Le son garde sa qualité d'origine.</p>
+        <button class="btn primary" type="submit" id="lancer-coupe">Couper</button>
       </form>
+      </div>
       <div class="panel creation" id="creation-coupe" hidden></div>
     </div>
   </section>

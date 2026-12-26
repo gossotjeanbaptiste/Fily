@@ -4,6 +4,7 @@ from itertools import groupby
 from flask import render_template_string, send_from_directory
 
 import fily
+import langue
 
 
 def licences(nom=None):
@@ -16,4 +17,4 @@ def licences(nom=None):
     autres = [c for c in composants if c["groupe"] != "Fily"]
     groupes = [(g, list(cs)) for g, cs in groupby(autres, key=lambda c: c["groupe"])]
     page = (fily.WEB / "templates" / "licences.html").read_text(encoding="utf-8")
-    return render_template_string(page, fily=fily_, groupes=groupes, total=len(autres))
+    return langue.page(render_template_string(page, fily=fily_, groupes=groupes, total=len(autres)))

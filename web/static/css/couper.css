@@ -1,7 +1,19 @@
-/* Page Couper : lecteur, frise aux deux poignées et temps du passage. La barre de création est dans pdf.css. */
+/* Page Couper : liste des vidéos, lecteur, frise aux deux poignées et temps du passage. Les réglages à droite sont dans filigrane.css. */
 .etat-coupe { margin-top: 12px; color: var(--mute); } .etat-coupe:empty { display: none; } .etat-coupe.error { color: var(--err); }
-.decoupe { margin-top: 16px; padding: 16px; }
-.ecran video, .ecran img { display: block; max-width: 100%; max-height: max(220px, calc(100vh - 480px)); margin: 0 auto; border-radius: var(--r); background: #000; }
+.clips { margin-top: 21px; padding: 21px; } .clips-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 13px; } .clips-tete p { font-weight: 600; } .clips-tete .btn { height: 34px; line-height: 1; }
+.clips ol { list-style: none; margin: 13px 0 0; padding: 0; display: grid; gap: 8px; }
+.clips li { display: flex; align-items: center; gap: 13px; min-width: 0; padding: 8px 13px; border: 1px solid var(--line); border-radius: 8px; }
+.clips li.actif { border-color: var(--acc); background: var(--acc-soft); }
+.clips img { flex: none; width: 55px; height: 34px; object-fit: cover; border-radius: 5px; background: #000; } .clips li > span { color: var(--mute); font-size: 13px; white-space: nowrap; }
+.clips .nom, .poignee { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } .clips .nom { flex: 1; min-width: 0; padding: 0; font-weight: 600; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.poignee { flex: none; width: 21px; height: 34px; padding: 0; color: var(--mute); cursor: grab; }
+/* le cadre a la forme de l'image une fois tournée ; l'image y est posée au milieu, puis tournée */
+.cadre-video { position: relative; overflow: hidden; width: min(100%, max(233px, 100vh - 480px) * var(--image)); aspect-ratio: var(--image); margin: 0 auto; border-radius: var(--r); background: #000; }
+.cadre-video > video, .cadre-video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.cadre-video[data-tour="180"] > :first-child { rotate: 180deg; }
+.cadre-video[data-tour="90"] > :first-child, .cadre-video[data-tour="270"] > :first-child { inset: 50% auto auto 50%; width: calc(100% / var(--image)); height: calc(100% * var(--image)); translate: -50% -50%; rotate: 90deg; }
+.cadre-video[data-tour="270"] > :first-child { rotate: -90deg; }
+.fenetre { position: absolute; box-shadow: 0 0 0 9999px rgba(13, 14, 18, .68), inset 0 0 0 2px var(--acc); pointer-events: none; }
 .ecran audio { display: block; width: 100%; }
 .frise { position: relative; height: 48px; margin-top: 16px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface-2); }
 .frise .garde { position: absolute; top: 0; bottom: 0; background: var(--acc-soft); border-block: 2px solid var(--acc); }
@@ -16,5 +28,5 @@
 .bornes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .bornes > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .bornes input { width: 96px; height: 36px; padding: 0 10px; font: inherit; text-align: center; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; }
-#facon-coupe { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.reglages-video { display: grid; gap: 21px; } .reglages-filigrane .coche.large { grid-column: 1 / -1; }
 .case small { color: var(--mute); font-size: 13px; }

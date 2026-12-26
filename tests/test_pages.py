@@ -168,11 +168,13 @@ def test_page_texte_refus_et_fichier_remplace():
 
 
 SOUS_TITRES = r"""
-charger("commun/creation.js", "pages/sous-titres.js");
 serveur["/api/couper/ajouter"] = { id: "f1", duree: 3725, definition: [64, 64] };
 serveur["/api/sous-titres/lus/j1"] = { langue: "de", lignes: [{ debut: 0, fin: 1.5, texte: "Un" }, { debut: 3600, fin: 3661.9, texte: "Deux" }] };
 const modele = $("#options-st [name=modele-st]:checked"); modele.value = "rapide";
-$("#langue-st").value = "auto"; $("#format-st").value = "video";
+$("#langue-st").value = "auto";
+const choixSt = Object.fromEntries(Object.entries({ format: "video", taille: "6", couleur: "blanc", fond: "contour", position: "bas" }).map(([nom, value]) => [nom, { value }])); $("#creer-st").elements = choixSt;
+
+charger("commun/creation.js", "pages/sous-titres.js");
 const champs = () => $("#lignes-st").querySelectorAll("input"), ouvrir = async (nom) => { lire("ouvrirSt")({ name: nom }); await fini(); };
 """
 
@@ -192,7 +194,7 @@ def test_page_sous_titres_ecouter_corriger_creer():
     assert r["temps"] == ["00:00 à 00:01", "1:00:00 à 1:01:01"]
     lignes = [{"debut": 0, "fin": 1.5, "texte": "Un"}, {"debut": 3600, "fin": 3661.9, "texte": "Deux corrigé"}]
     assert r["demandes"] == [["/api/sous-titres/ecouter", {"id": "f1", "langue": "auto", "modele": "rapide"}],
-                             ["/api/sous-titres/creer", {"id": "f1", "lignes": lignes, "langue": "de", "format": "video"}]]
+                             ["/api/sous-titres/creer", {"id": "f1", "lignes": lignes, "langue": "de", "format": "video", "style": None}]]
     assert r["fin"] == "/api/download/j2" and r["garde"] == ["Deux corrigé", 3, 2, "f1"]
 
 
@@ -200,7 +202,7 @@ def test_page_sous_titres_son_silence_et_refus():
     r = _node(SOUS_TITRES + r"""
     const option = $("#format-st option[value=video]"), sortie = {}; option.selected = true;
     serveur["/api/couper/ajouter"] = { id: "f1", duree: 60, definition: null }; await ouvrir("voix.mp3");
-    sortie.son = [option.disabled, option.hidden, $("#format-st").value];
+    sortie.son = [option.disabled, option.hidden, choixSt.format.value, $("#format-st option[value=incruste]").disabled];
     serveur["/api/sous-titres/lus/j1"] = { langue: "fr", lignes: [] }; envoyer("#options-st"); await fini();
     sortie.silence = [suivi("#ecoute-st").texte, suivi("#ecoute-st").erreur, $("#travail-st").hidden];
     serveur["/api/couper/ajouter"] = { error: "Déposez une vidéo ou un son." }; await ouvrir("a.pdf");
@@ -210,10 +212,28 @@ def test_page_sous_titres_son_silence_et_refus():
     sortie.garde = [lire("ficheSt.id"), oublies.includes("vieux"), option.disabled];
     ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.at(-1);
     rendre(sortie);""")
-    assert r["son"] == [True, True, "srt"]
+    assert r["son"] == [True, True, "srt", True]
     assert r["silence"] == ["Aucune parole trouvée dans ce fichier.", True, True]
     assert r["refus"] == ["Déposez une vidéo ou un son.", True, True, True]
     assert r["garde"] == ["f3", True, False] and r["ferme"] == "f3"
+
+
+def test_page_sous_titres_incrustes():
+    """L'aperçu suit la ligne où l'on écrit et les réglages ; une réponse dépassée ne remplace pas la bonne."""
+    r = _node(SOUS_TITRES + r"""
+    const vues = [], avant = ctx.fetch; let reponse = async () => ({ ok: true, blob: async () => "image" });
+    ctx.fetch = async (url, o) => (url === "/api/sous-titres/apercu" ? (vues.push(JSON.parse(o.body)), reponse()) : avant(url, o));
+    await ouvrir("plage.mp4"); envoyer("#options-st"); await fini();
+    const sortie = { avant: [vues.length, $("#style-st").hidden, $("#lancer-st").textContent] };
+    choixSt.format.value = "incruste"; $("#creer-st").oninput(); await fini(); sortie.vue = [vues.at(-1), $("#dit-vue-st").textContent, $("#vue-st").hidden, $("#lancer-st").textContent];
+    champs()[1].onfocus(); champs()[1].value = "Deux !"; champs()[1].oninput(); choixSt.couleur.value = "jaune"; $("#creer-st").oninput(); await fini(); sortie.suite = [vues.length, vues.at(-1).ligne.texte, vues.at(-1).style.couleur];
+    reponse = async () => ({ ok: false, json: async () => ({ error: "Plus là." }) }); $("#creer-st").oninput(); await fini(); sortie.erreur = $("#dit-vue-st").textContent;
+    envoyer("#creer-st"); await fini(); sortie.demande = demandes.at(-1)[1].style;
+    rendre(sortie);""")
+    style = {"taille": 6, "couleur": "blanc", "fond": "contour", "position": "bas"}
+    assert r["avant"] == [0, True, "Créer la vidéo"]
+    assert r["vue"][0] == {"id": "f1", "ligne": {"debut": 0, "fin": 1.5, "texte": "Un"}, "style": style} and r["vue"][1].startswith("plage.mp4, aperçu à 00:00") and r["vue"][2:] == [False, "Créer la vidéo"]
+    assert r["suite"] == [2, "Deux !", "jaune"] and r["erreur"] == "Plus là." and r["demande"] == {**style, "couleur": "jaune"}
 
 
 def test_page_identifier_garde_seulement_ce_qui_est_decoche():
@@ -266,43 +286,121 @@ def test_page_pdf_depot_mot_de_passe_et_retrait():
     assert r["ordre"] == ["a.pdf0", "a.pdf1", "c.pdf0"] and r["nom"] == "a"
     assert r["notes"][0] == "2 pages" and "protégé" in r["notes"][1] and "signature" in r["notes"][2] and r["notes"][3] == "Ce PDF est abîmé."
     assert "incorrect" in r["faux"] and r["bon"] == "1 page" and r["apres"] == ["a.pdf0", "a.pdf1", "c.pdf0", "secret.pdf0"]
-    pages = [{"id": i, "page": p, "tour": 0} for i, p in (("f1", 0), ("f1", 1), ("f2", 0), ("f3", 0))]
+    pages = [{"id": i, "page": p, "tour": 0, "signature": None} for i, p in (("f1", 0), ("f1", 1), ("f2", 0), ("f3", 0))]
     assert r["demande"] == ["/api/pdf/creer", {"pages": pages, "nom": "tout", "separes": True, "mot_de_passe": "xyz"}]
     assert r["retire"] == [["c.pdf0", "secret.pdf0"], True, False] and r["ferme"]
 
 
-def test_page_couper_ouvrir_lire_et_couper():
+def test_page_pdf_signer():
     r = _node(r"""
+    const encre = [], toile = { clearRect() { encre.length = 0; }, drawImage() {}, translate() {}, rotate() {}, scale() {}, beginPath() {}, moveTo() {}, stroke() {},
+      lineTo: (x, y) => encre.push([x, y]), getImageData: (x, y, L, H) => { const data = new Uint8Array(L * H * 4); for (const [a, b] of encre) data[(b * L + a) * 4 + 3] = 255; return { data }; } };
+    Object.assign(El.prototype, { getContext: () => toile, setPointerCapture() {}, toDataURL: (t) => `data:${t}`, getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 50 }) });
+    const Img = ctx.Image; ctx.Image = class extends Img { decode() { return Promise.resolve(); } naturalWidth = 200; naturalHeight = 100; };
+    Object.assign($("#page-signature"), { naturalWidth: 600, naturalHeight: 800, decode: async () => {} });
+    Object.assign($("#dessin-signature"), { width: 100, height: 50 });
+    const envois = [], avant = ctx.fetch; ctx.fetch = async (url, o) => { envois.push([o?.method || "GET", url]); return url === "/api/signature" ? { ok: true, json: async () => ({ image: null }) } : avant(url, o); };
+    serveur["/api/signature"] = { image: null };
+    charger("commun/creation.js", "pages/pdf.js", "pages/signature.js");
+    serveur["/api/pdf/ajouter"] = { id: "f1", pages: [[1, 1], [1, 1]], signe: false }; lire("ajouterPdf")([{ name: "bail.pdf" }]); await fini();
+    const p = (i) => lire(`pagesPdf[${i}]`), place = () => lire("placeSignature"), sortie = {};
+    $("#signer-pdf").onclick(); await fini();
+    sortie.ouvert = [$("#nom-signature").textContent, $("#page-signature").src, $("#pages-pdf").hidden, $("#poser-signature").disabled, $("#retirer-signature").hidden];
+    const d = $("#dessin-signature"), geste = (x, y) => ({ clientX: x, clientY: y, button: 0 });
+    d.onpointerdown(geste(10, 10)); d.onpointermove(geste(50, 30)); d.onpointerup();   // 41 × 21 pixels d'encre
+    sortie.dessinee = [lire("signature.ratio"), $("#poser-signature").disabled];
+    const s = $("#pose-signature"); s.onpointerdown(geste(0, 0)); s.onpointermove(geste(-20, -10)); s.onpointerup(); sortie.glissee = place();
+    s.onpointerdown(geste(0, 0)); s.onpointermove(geste(500, 500)); s.onpointerup(); sortie.bord = [place().x + place().l, place().y + lire("hauteurSignature()")];
+    $("#taille-signature").oninput({ target: { value: "20" } }); sortie.taille = place().l; s.onkeydown({ key: "ArrowLeft", preventDefault() {} });
+    $("#garder-signature").checked = true; await $("#poser-signature").onclick(); await fini();
+    sortie.posee = [p(0).signature, Object.keys(p(1).signature), p(1).el.querySelector("img").src, p(1).el.attrs["aria-label"], $("#signature-pdf").hidden, demandes.at(-1)[0]];
+    envoyer("#creer-pdf"); await fini(); sortie.demande = demandes.at(-1)[1].pages.map((q) => q.signature && Object.keys(q.signature).sort().join());
+    $("#annuler-pdf").onclick(); sortie.annule = [p(1).signature, p(1).el.querySelector("img").src];
+    p(0).el.onclick({}); $("#tourner-pdf").onclick(); $("#signer-pdf").onclick(); await fini(); sortie.choisie = [$("#nom-signature").textContent, $("#page-signature").src];
+    serveur["/api/signature/photo"] = { error: "Aucune signature trouvée." }; await $("#picker-signature").onchange({ target: { files: [{ name: "a.jpg" }] } }); sortie.rate = $("#etat-signature").textContent;
+    serveur["/api/signature/photo"] = { image: "data:photo" }; await $("#picker-signature").onchange({ target: { files: [{ name: "a.jpg" }] } }); sortie.photo = [lire("signature"), $("#etat-signature").textContent];
+    await $("#poser-signature").onclick(); await fini(); $("#signer-pdf").onclick(); await fini(); sortie.deja = $("#retirer-signature").hidden;
+    $("#retirer-signature").onclick(); sortie.retiree = p(0).signature;
+    $("#garder-signature").checked = false; $("#garder-signature").onchange(); await fini(); sortie.efface = envois.at(-1);
+    $("#signer-pdf").onclick(); await fini(); $("#sources-pdf").children[0].children[2].onclick(); sortie.fichierRetire = [$("#signature-pdf").hidden, lire("pageSignee")];
+    rendre(sortie);""")
+    assert r["ouvert"] == ["bail.pdf, page 2", "/api/pdf/vignette/f1/1?grand=1&tour=0", True, True, True]
+    assert r["dessinee"] == [pytest.approx(41 / 21), False]
+    assert r["glissee"] == {"x": pytest.approx(.35), "y": pytest.approx(.55), "l": .36} and r["bord"] == [pytest.approx(1), pytest.approx(1)] and r["taille"] == .2
+    sans, cles, vignette, dit, ferme, garde = r["posee"]
+    assert sans is None and set(cles) == {"image", "x", "y", "l", "h", "tour", "vue"} and vignette == "data:image/webp" and dit.endswith("signée") and ferme and garde == "/api/signature"
+    assert r["demande"] == [None, "h,image,l,tour,x,y"] and r["annule"] == [None, "/api/pdf/vignette/f1/1"]
+    assert r["choisie"] == ["bail.pdf, page 1", "/api/pdf/vignette/f1/0?grand=1&tour=90"]
+    assert r["rate"] == "Aucune signature trouvée." and r["photo"] == [{"image": "data:photo", "ratio": 2}, ""] and r["deja"] is False and r["retiree"] is None
+    assert r["efface"] == ["DELETE", "/api/signature"] and r["fichierRetire"] == [True, None]
+
+
+COUPER = r"""
+    const choix = $("#creer-coupe"), reglage = (nom, value) => { choix.elements[nom].value = value; choix.oninput(); };
+    choix.elements = Object.fromEntries(Object.entries({ facon: "precis", cadrage: "origine", son: "garder", tour: "0", place: "50" }).map(([nom, value]) => [nom, { value }]));
     charger("commun/creation.js", "pages/couper.js");
     serveur["/api/couper/ajouter"] = { id: "f1", duree: 60, definition: [640, 360] };
-    const ouvrir = async (nom) => { lire("ouvrirCoupe")({ name: nom }); await fini(); }, lecteur = () => lire("coupe.lecteur");
-    $("#creer-coupe").elements = { facon: { value: "precis" } };
+    const ouvrir = async (...noms) => { lire("ajouterCoupe")(noms.map((name) => ({ name }))); await fini(); }, lecteur = () => lire("coupe.lecteur");
+    const noms = () => lire("clipsCoupe.map((c) => c.nom)"), lignes = () => $("#liste-coupe").children, etat = $("#etat-coupe");
+"""
+
+
+def test_page_couper_ouvrir_lire_et_couper():
+    r = _node(COUPER + r"""
     await ouvrir("film.mp4");
     const sortie = { infos: $("#infos-coupe").textContent, sorte: lecteur().tag, facon: $("#facon-coupe").hidden };
     $("#temps-debut").onchange({ target: { value: "0:10" } }); lecteur().currentTime = 20; $("#ici-fin").onclick(); sortie.garde = $("#longueur-coupe").textContent;
     $("#lire-coupe").onclick(); const l = lecteur(); sortie.lecture = [l.joue, l.currentTime]; l.currentTime = 20.1; l.ontimeupdate(); sortie.arret = l.joue;   // s'arrête à la fin du passage
     envoyer("#creer-coupe"); await fini(); sortie.demande = demandes.at(-1); sortie.fin = suivi("#creation-coupe").lien;
-    l.onerror(); await fini(); sortie.illisible = [lire("coupe.lecteur"), $("#ecran-coupe").children[0].src ?? $("#ecran-coupe img").src, $("#note-coupe").hidden];
-    serveur["/api/couper/ajouter"] = { id: "f2", duree: 5, definition: null }; await ouvrir("son.mp3"); sortie.son = [lecteur().tag, $("#facon-coupe").hidden, $("#son-coupe").hidden, oublies.includes("f1")];
-    serveur["/api/couper/ajouter"] = { error: "Déposez une vidéo ou un son." }; await ouvrir("a.pdf"); sortie.refus = [$("#etat-coupe").textContent, $("#etat-coupe").classList.contains("error"), $("#travail-couper").hidden, oublies.includes("f2")];
-    let lent; serveur["/api/couper/ajouter"] = () => new Promise((r) => { lent = r; }); await ouvrir("lent.mp4");
-    serveur["/api/couper/ajouter"] = { id: "f3", duree: 5, definition: null }; await ouvrir("vite.mp3"); lent({ id: "vieux" }); await fini(); sortie.vieux = [lire("coupe.id"), oublies.includes("vieux")];
+    l.onerror(); await fini(); sortie.illisible = [lire("coupe.lecteur"), $("#ecran-coupe").children[0].children[0].src ?? $("#ecran-coupe img").src, $("#note-coupe").hidden];
+    serveur["/api/couper/ajouter"] = { id: "f2", duree: 5, definition: null }; await ouvrir("son.mp3");   // un son se coupe seul : il remplace la vidéo
+    sortie.son = [lecteur().tag, $("#reglages-coupe").hidden, $("#son-coupe").hidden, oublies.includes("f1"), noms()];
+    envoyer("#creer-coupe"); await fini(); sortie.demandeSon = demandes.at(-1);
+    serveur["/api/couper/ajouter"] = { error: "Déposez une vidéo ou un son." }; await ouvrir("a.pdf"); sortie.refus = [etat.textContent, etat.classList.contains("error"), noms()];
+    serveur["/api/couper/ajouter"] = { id: "f3", duree: 5, definition: [1, 1] }; await ouvrir("b.mp4"); sortie.remplace = [noms(), oublies.includes("f2")];
     ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.at(-1);
     rendre(sortie);""")
     assert r["infos"] == "640 × 360, 1:00,0" and r["sorte"] == "video" and not r["facon"]
     assert r["garde"] == "Gardé : 0:10,0" and r["lecture"] == [True, 10] and r["arret"] is False
     assert r["demande"] == ["/api/couper/lancer", {"id": "f1", "debut": 10, "fin": 20, "precis": True}] and r["fin"] == "/api/download/j1"
     assert r["illisible"] == [None, "/api/couper/image/f1/10.0", False]
-    assert r["son"] == ["audio", True, False, True] and r["refus"] == ["Déposez une vidéo ou un son.", True, True, True]
-    assert r["vieux"] == ["f3", True] and r["ferme"] == "f3"
+    assert r["son"] == ["audio", True, False, True, ["son.mp3"]] and r["demandeSon"][0] == "/api/couper/lancer"
+    assert r["refus"] == ["a.pdf : Déposez une vidéo ou un son.", True, ["son.mp3"]] and r["remplace"] == [["b.mp4"], True] and r["ferme"] == "f3"
 
 
-@pytest.mark.parametrize("onglet, recoit", [("#pdf", "pdf 2"), ("#texte", "texte a"), ("#couper", "couper a"), ("#sous-titres", "st a"),
+def test_page_couper_assembler():
+    r = _node(COUPER + r"""
+    let n = 0; serveur["/api/couper/ajouter"] = ({ file }) => ({ id: `f${++n}`, duree: 10, definition: file.endsWith("mp3") ? null : [640, 360] });
+    await ouvrir("a.mp4", "b.mp4", "c.mp4");
+    const bouton = $("#lancer-coupe"), sortie = { depart: [noms(), $("#compte-coupe").textContent, bouton.textContent, lire("coupe.nom"), $("#facon-coupe").hidden] };
+    lignes()[1].children[2].onclick(); reglage("tour", "90"); $("#temps-fin").onchange({ target: { value: "4" } });
+    sortie.par_clip = [lire("clipsCoupe.map((c) => c.tour)"), lignes()[1].children[3].textContent, lecteur().controls];
+    reglage("cadrage", "vertical"); sortie.dejaVertical = $("#champ-place").hidden;   // 640 × 360 tournée : déjà en 9:16
+    lignes()[0].children[2].onclick(); reglage("place", "100");
+    const f = $("#ecran-coupe .fenetre").style; sortie.fenetre = [$("#champ-place").hidden, f.width, f.left].map((v) => (typeof v === "string" ? Math.round(parseFloat(v)) : v));
+    lignes()[2].children[0].onkeydown({ key: "ArrowUp", preventDefault() {} }); lignes()[0].ondragstart({ dataTransfer: { setData() {} } }); lignes()[1].ondragover();
+    sortie.ordre = noms(); lignes()[0].ondragend();
+    reglage("son", "normal"); envoyer("#creer-coupe"); await fini(); sortie.demande = demandes.at(-1); sortie.fin = suivi("#creation-coupe").lien;
+    await ouvrir("s.mp3"); sortie.son = [etat.textContent, noms().length, oublies];
+    lignes()[1].children[4].onclick(); lignes()[1].children[4].onclick(); sortie.reste = [noms(), lire("coupe.nom"), bouton.textContent, suivi("#creation-coupe").visible];
+    reglage("cadrage", "origine"); reglage("son", "garder"); sortie.simple = [bouton.textContent, $("#facon-coupe").hidden];
+    lignes()[0].children[4].onclick(); sortie.vide = [$("#travail-couper").hidden, lire("coupe")];
+    rendre(sortie);""")
+    assert r["depart"] == [["a.mp4", "b.mp4", "c.mp4"], "3 vidéos, 0:30,0 en tout", "Assembler les 3 vidéos", "a.mp4", True]
+    assert r["par_clip"] == [[0, 90, 0], "0:00,0 à 0:04,0", False] and r["dejaVertical"] and r["fenetre"] == [False, 32, 68]
+    assert r["ordre"] == ["c.mp4", "a.mp4", "b.mp4"]
+    attendu = [("f3", 10, 0, .5), ("f1", 10, 0, 1), ("f2", 4, 90, .5)]
+    assert r["demande"] == ["/api/couper/assembler", {"clips": [{"id": i, "debut": 0, "fin": f, "tour": t, "place": p} for i, f, t, p in attendu], "cadrage": "vertical", "son": "normal"}] and r["fin"]
+    assert "se coupe seul" in r["son"][0] and r["son"][1] == 3 and "f4" in r["son"][2]
+    assert r["reste"] == [["c.mp4"], "c.mp4", "Créer la vidéo", False] and r["simple"] == ["Couper", False] and r["vide"] == [True, None]
+
+
+@pytest.mark.parametrize("onglet, recoit", [("#pdf", "pdf 2"), ("#texte", "texte a"), ("#retoucher", "retoucher a"), ("#couper", "couper 2"), ("#sous-titres", "st a"),
                                              ("#identifier", "identifier 2"), ("", "convertir 2")])
 def test_fichier_glisse_va_a_la_page_ouverte(onglet, recoit):
     r = _node(r"""
     const vus = [], liste = (nom) => (f) => vus.push(`${nom} ${f.length}`), un = (nom) => (f) => vus.push(`${nom} ${f.name}`);
-    Object.assign(ctx, { location: { hash: "%s" }, ajouterPdf: liste("pdf"), ouvrirTexte: un("texte"), ouvrirCoupe: un("couper"), ouvrirSt: un("st"), identifier: liste("identifier"), add: liste("convertir"),
+    Object.assign(ctx, { location: { hash: "%s" }, ajouterPdf: liste("pdf"), ouvrirTexte: un("texte"), ouvrirRetouche: un("retoucher"), ajouterCoupe: liste("couper"), ouvrirSt: un("st"), identifier: liste("identifier"), add: liste("convertir"),
       ajouterUe: liste("unreal"), items: [], zipEnCours: false, list: $("#list"), dessinerCommuns() {}, detourage: { deposer: liste("detourer") }, allegement: { deposer: liste("alleger") } });
     charger("commun/actions.js");
     ecoute.drop({ preventDefault() {}, dataTransfer: { types: ["Files"], files: [{ name: "a" }, { name: "b" }] } });
@@ -362,6 +460,81 @@ def test_favoris_de_la_page_alleger():
     assert r[6] == [["Discord", "Mail"], ""] and r[7] == [["Discord", "MAIL"], ""]
     assert r[8] == {"nom": "MAIL", "poids": 7, "unite": "Mo", "cote": 1920, "formats": ["mp4"], "reduire": False}
     assert r[9] == [2, "Disque plein"] and r[10] == [1, ""]
+
+
+RETOUCHER = r"""
+  const form = $("#form-retouche"), scene = $("#scene-retouche"), dessins = [];
+  Object.assign(form, { reset() {}, elements: { cache: { value: "noir" }, largeur: {}, format: {}, ratio: { value: "" } } });
+  $("#image-retouche").getContext = () => ({ translate() {}, rotate: (a) => dessins.push(Math.round(a / Math.PI * 2)), scale: (x) => dessins.push(x), drawImage() {} });
+  Object.assign(scene, { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 50 }), setPointerCapture() {} });
+  ctx.Image = class { constructor() { this.naturalWidth = 200; this.naturalHeight = 100; } async decode() {} };
+  Object.defineProperty(El.prototype, "lastElementChild", { get() { return this.children.at(-1); } });
+  serveur["/api/retoucher/ajouter"] = { id: "f1", largeur: 1000, hauteur: 500, format: "jpg" };
+  charger("commun/creation.js", "pages/retoucher.js");
+  const ouvrir = async (name) => { $("#picker-retoucher").onchange({ target: { files: [{ name }] } }); await fini(); };
+  const etat = (cle) => lire("retouche")[cle], boite = (b) => [b.x, b.y, b.l, b.h];
+  const cible = (el, prise, zone) => ({ dataset: prise ? { prise } : {}, closest: (s) => (s === "button" ? null : s === "#cadre-retouche" ? (zone ? null : el) : zone ? el : null) });
+  const glisser = (t, de, a) => { scene.onpointerdown({ button: 0, pointerId: 1, target: t, clientX: de[0], clientY: de[1] }); scene.onpointermove({ clientX: a[0], clientY: a[1] }); scene.onpointerup(); };
+  const cadre = $("#cadre-retouche"), zone = (i) => $("#zones-retouche").children[i];
+"""
+
+
+def test_retoucher_geometrie():
+    r = _node(RETOUCHER + r"""
+      const f = Object.fromEntries(["tourner", "retourner", "plusGrand", "etirer"].map((n) => [n, lire(n)])), b = { x: 10, y: 20, l: 30, h: 40 }, B = (o) => boite(o);
+      let quatre = b, L = 200, H = 100;
+      for (let i = 0; i < 4; i++) { quatre = f.tourner(quatre, L, H); [L, H] = [H, L]; }
+      rendre({ droite: B(f.tourner(b, 200, 100)), quatre: B(quatre), miroir: B(f.retourner(b, 200)), carre: B(f.plusGrand(1, 200, 100)), large: B(f.plusGrand(16 / 9, 100, 200)),
+        est: B(f.etirer(b, "e", 15, 99, 200, 100)), bute: B(f.etirer(b, "se", 999, 999, 200, 100)), coin: B(f.etirer(b, "no", -99, -5, 200, 100)), mini: B(f.etirer(b, "o", 99, 0, 200, 100)),
+        fixe: B(f.etirer({ x: 0, y: 0, l: 20, h: 20 }, "se", 30, 5, 200, 100, 1)), fixeBute: B(f.etirer({ x: 0, y: 0, l: 20, h: 20 }, "se", 900, 5, 200, 100, 1)) });""")
+    assert r["droite"] == [40, 10, 40, 30] and r["quatre"] == [10, 20, 30, 40] and r["miroir"] == [160, 20, 30, 40]
+    assert r["carre"] == [50, 0, 100, 100] and r["large"] == [0, 72, 100, 56]
+    assert r["est"] == [10, 20, 45, 40] and r["bute"] == [10, 20, 190, 80] and r["coin"] == [0, 15, 40, 45] and r["mini"] == [32, 20, 8, 40]
+    assert r["fixe"] == [0, 0, 50, 50] and r["fixeBute"] == [0, 0, 100, 100]
+
+
+def test_page_retoucher_recadrer_cacher_tourner_annuler():
+    r = _node(RETOUCHER + r"""
+      await ouvrir("carte.png");
+      const sortie = { ouvert: [form.hidden, boite(etat("cadre")), form.elements.format.value, $("#annuler-retouche").disabled] };
+      glisser(cible(cadre, "se"), [100, 50], [80, 40]); glisser(cible(cadre), [10, 10], [20, 15]);   // un pixel à l'écran : 10 dans l'image
+      sortie.cadre = [boite(etat("cadre")), $("#taille-retouche").textContent];
+      glisser(cible(cadre), [10, 10], [11, 10]); sortie.clic = lire("passeRetouche").length;
+      $("#dessiner-retouche").onclick({ detail: 1 }); glisser(cible(cadre), [60, 30], [40, 20]); $("#dessiner-retouche").onclick({ detail: 1 });
+      sortie.zone = etat("zones").map(boite);
+      glisser(cible(zone(0), "", true), [50, 25], [45, 25]); sortie.deplacee = etat("zones").map(boite);
+      $("#droite-retouche").onclick(); sortie.tourne = [etat("tours"), boite(etat("cadre")), etat("zones").map(boite)];
+      $("#miroir-retouche").onclick(); sortie.miroir = [etat("tours"), etat("miroir"), dessins.slice(-2)];
+      form.onchange({ target: { name: "largeur", value: "200" } });
+      form.elements.cache.value = "flou"; form.onchange({ target: { name: "cache" } }); envoyer("#form-retouche"); await fini();
+      sortie.demande = demandes.at(-1); sortie.fin = suivi("#creation-retouche").lien;
+      for (let i = 0; i < 3; i++) $("#annuler-retouche").onclick();
+      sortie.annule = [etat("tours"), etat("miroir"), etat("largeur"), etat("zones").map(boite), suivi("#creation-retouche").visible];
+      scene.onkeydown({ key: "Delete", target: zone(0).querySelector("closest .zone-retouche") && Object.assign(zone(0), { closest: () => zone(0) }), preventDefault() {} }); sortie.supprimee = etat("zones").length;
+      form.onchange({ target: { name: "ratio", value: "1" } }); $("#gauche-retouche").onclick(); sortie.carre = boite(etat("cadre"));
+      $("#dessiner-retouche").onclick({ detail: 0 }); sortie.clavier = etat("zones").length;
+      ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.at(-1);
+      rendre(sortie);""")
+    assert r["ouvert"] == [False, [0, 0, 1000, 500], "jpg", True]
+    assert r["cadre"] == [[100, 50, 800, 400], "carte.png, 1000 × 500 vers 800 × 400"] and r["clic"] == 2
+    assert r["zone"] == [[400, 200, 201, 101]] and r["deplacee"] == [[350, 200, 201, 101]]
+    assert r["tourne"] == [1, [50, 100, 400, 800], [[199, 350, 101, 201]]]
+    assert r["miroir"] == [3, True, [3, -1]]   # retourner une image tournée à droite : retournée d'abord, puis tournée à gauche
+    assert r["demande"] == ["/api/retoucher/creer", {"id": "f1", "tours": 3, "miroir": True, "cadre": [50, 100, 400, 800], "zones": [[200, 350, 101, 201]],
+                                                    "flou": True, "largeur": 200, "format": "jpg"}] and r["fin"]
+    assert r["annule"] == [0, False, None, [[350, 200, 201, 101]], False] and r["supprimee"] == 0
+    assert r["carre"] == [0, 250, 500, 500] and r["clavier"] == 1 and r["ferme"] == "f1"
+
+
+def test_page_retoucher_refus_et_image_remplacee():
+    r = _node(RETOUCHER + r"""
+      const bon = serveur["/api/retoucher/ajouter"], note = $("#etat-retouche");
+      serveur["/api/retoucher/ajouter"] = { error: "Déposez une image." }; await ouvrir("a.csv");
+      const refus = [note.textContent, note.classList.contains("error"), form.hidden];
+      let lent; serveur["/api/retoucher/ajouter"] = () => new Promise((r) => { lent = r; }); await ouvrir("lente.png");
+      serveur["/api/retoucher/ajouter"] = bon; await ouvrir("vite.png"); lent({ id: "vieux" }); await fini();
+      rendre({ refus, garde: [lire("imageRetouche.nom"), oublies.includes("vieux"), form.hidden] });""")
+    assert r["refus"] == ["Déposez une image.", True, True] and r["garde"] == ["vite.png", True, False]
 
 
 FILIGRANE = r"""

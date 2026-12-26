@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import Flask
 
 import fily
+import langue
 import parametres
 
 import web
@@ -26,6 +27,7 @@ def creer_app():
     atexit.register(web.VERROU.close)   # atexit dans l'ordre inverse : fermé avant l'effacement
     atexit.register(web._arreter_travaux)   # et avant tout : un programme encore lancé tiendrait ses fichiers ouverts
     app.before_request(web._local_seulement)
+    app.after_request(langue.reponse)
     for regle, vue, methodes in (
         ("/", routes.accueil, ["GET"]),
         ("/static/<path:nom>", routes.fichier_statique, ["GET"]),
@@ -48,12 +50,18 @@ def creer_app():
         ("/api/pdf/ajouter", routes.pdf_ajouter, ["POST"]),
         ("/api/pdf/vignette/<jid>/<int:rang>", routes.pdf_vignette, ["GET"]),
         ("/api/pdf/creer", routes.pdf_creer, ["POST"]),
+        ("/api/signature", routes.signature_gardee, ["GET", "POST", "DELETE"]),
+        ("/api/signature/photo", routes.signature_photo, ["POST"]),
         ("/api/filigrane/ajouter", routes.filigrane_ajouter, ["POST"]),
         ("/api/filigrane/apercu", routes.filigrane_apercu, ["POST"]),
         ("/api/filigrane/creer", routes.filigrane_creer, ["POST"]),
+        ("/api/retoucher/ajouter", routes.retoucher_ajouter, ["POST"]),
+        ("/api/retoucher/vue/<jid>", routes.retoucher_vue, ["GET"]),
+        ("/api/retoucher/creer", routes.retoucher_creer, ["POST"]),
         ("/api/couper/ajouter", routes.couper_ajouter, ["POST"]),
         ("/api/couper/image/<jid>/<float:instant>", routes.couper_image, ["GET"]),
         ("/api/couper/lancer", routes.couper_lancer, ["POST"]),
+        ("/api/couper/assembler", routes.couper_assembler, ["POST"]),
         ("/api/infos/ajouter", routes.infos_ajouter, ["POST"]),
         ("/api/infos/retirer", routes.infos_retirer, ["POST"]),
         ("/api/texte/langues", routes.texte_langues, ["GET"]),
@@ -62,6 +70,7 @@ def creer_app():
         ("/api/texte/creer", routes.texte_creer, ["POST"]),
         ("/api/sous-titres/ecouter", routes.sous_titres_ecouter, ["POST"]),
         ("/api/sous-titres/lus/<jid>", routes.sous_titres_lus, ["GET"]),
+        ("/api/sous-titres/apercu", routes.sous_titres_apercu, ["POST"]),
         ("/api/sous-titres/creer", routes.sous_titres_creer, ["POST"]),
         ("/licences/", routes.licences, ["GET"]),
         ("/licences/<path:nom>", routes.licences, ["GET"]),

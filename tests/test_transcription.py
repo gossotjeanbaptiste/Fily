@@ -157,3 +157,105 @@ def test_info_dit_si_la_partie_est_installee(monkeypatch):
         monkeypatch.setattr(transcription, "whisper_exe", lambda: "whisper-cli.exe")
         monkeypatch.setattr(transcription, "modeles_presents", lambda: ["rapide"])
         assert client.get("/api/info").get_json()["sous_titres"] == ["rapide"]
+
+
+# --- incrustés ---------------------------------------------------------------------------------------------------
+STYLE = {"taille": 10, "couleur": "blanc", "fond": "contour", "position": "bas"}
+
+
+def _bande(image, seuil=lambda p: min(p) > 200):
+    """Rectangle, en parts de l'image, où se trouvent les pixels voulus ; None s'il n'y en a aucun."""
+    pixels = image.load()
+    trouves = [(x, y) for x in range(image.width) for y in range(image.height) if seuil(pixels[x, y])]
+    if not trouves:
+        return None
+    xs, ys = zip(*trouves)
+    return min(xs) / image.width, min(ys) / image.height, max(xs) / image.width, max(ys) / image.height
+
+
+@pytest.fixture(scope="module")
+def bleu(tmp_path_factory):
+    """Quatre secondes de bleu, avec du son, en 320 × 180."""
+    chemin = tmp_path_factory.mktemp("bleu") / "bleu.mkv"
+    subprocess.run([media.ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=0x000060:s=320x180:d=4:r=10", "-f", "lavfi", "-i", "sine=d=4", str(chemin)], check=True)
+    return chemin
+
+
+def test_incruste_au_bon_moment_au_bon_endroit(bleu, tmp_path):
+    from conversion import allegement
+    source = tmp_path / "f.mkv"
+    source.write_bytes(bleu.read_bytes())
+    sortie = transcription.creer_sous_titres(source, tmp_path, lambda p: None, [{"debut": 1, "fin": 2, "texte": "Bonjour"}], "incruste", "fr", STYLE)
+    exe = media.ffmpeg_exe()
+    assert sortie.name == "resultat.mp4" and [(p["genre"], p["codec"]) for p in media.pistes(exe, sortie)] == [("video", "h264"), ("audio", "aac")]
+    vues = [_bande(allegement._vue_video(exe, sortie, t)) for t in (.5, 1.5, 3)]
+    assert vues[0] is None and vues[2] is None
+    g, h, d, b = vues[1]
+    assert (g + d) / 2 == pytest.approx(.5, abs=.03) and h > .7 and b < .98
+    assert not list(tmp_path.glob("*.ass"))
+
+
+@pytest.mark.parametrize("change, haut, couleur", [({}, .8, "blanc"), ({"position": "haut"}, .03, "blanc"), ({"position": "milieu"}, .45, "blanc"), ({"couleur": "jaune"}, .8, "jaune")])
+def test_apercu_incruste(bleu, change, haut, couleur):
+    vue = transcription.apercu_incruste(bleu, {"debut": 1, "fin": 2, "texte": "Bonjour"}, {**STYLE, **change})
+    blanc, jaune = _bande(vue), _bande(vue, lambda p: p[0] > 200 and p[2] < 110)
+    trouve = jaune if couleur == "jaune" else blanc
+    assert trouve[1] == pytest.approx(haut, abs=.07) and (blanc is None) == (couleur == "jaune")
+
+
+def test_bande_noire_et_taille(bleu):
+    ligne, noir = {"debut": 1, "fin": 2, "texte": "Bonjour"}, lambda p: max(p) < 45
+    large = lambda b: b[2] - b[0]   # noqa: E731
+    contour, bande = (_bande(transcription.apercu_incruste(bleu, ligne, {**STYLE, "fond": f}), noir) for f in ("contour", "bande"))
+    texte = _bande(transcription.apercu_incruste(bleu, ligne, {**STYLE, "fond": "bande"}))
+    assert bande[0] < texte[0] and bande[2] > texte[2] and large(bande) > large(contour)
+    petit = _bande(transcription.apercu_incruste(bleu, ligne, {**STYLE, "taille": 5}))
+    assert large(petit) == pytest.approx(large(_bande(transcription.apercu_incruste(bleu, ligne, STYLE))) / 2, abs=.04)
+
+
+def test_texte_piege_montre_tel_quel(bleu):
+    r"""« {\an8} » enverrait la ligne en haut, « \N » la couperait en deux : ils se lisent, ils n'agissent pas."""
+    vue = lambda texte: _bande(transcription.apercu_incruste(bleu, {"debut": 1, "fin": 2, "texte": texte}, STYLE))   # noqa: E731
+    normal, piege = vue("ab"), vue(r"a{\an8}b")
+    assert piege[1] > .7 and piege[2] - piege[0] > 2 * (normal[2] - normal[0])
+    coupe = vue(r"aa\Nbb\hcc")
+    assert coupe[1] > .75
+    assert transcription._ecrire_ass([{"debut": 0, "fin": 3661.257, "texte": "a\n\n b  c"}], (10, 10), STYLE).splitlines()[-1] == r"Dialogue: 0,0:00:00.00,1:01:01.26,Fily,,0,0,0,,a\Nb c"
+
+
+def test_telephone_et_pixels_larges(bleu, tmp_path):
+    """Une vidéo debout reste debout, et des pixels qui ne sont pas carrés n'étirent pas les lettres."""
+    exe, ligne = media.ffmpeg_exe(), {"debut": 1, "fin": 2, "texte": "OOO"}
+    debout, large = tmp_path / "debout.mp4", tmp_path / "large.mkv"
+    subprocess.run([exe, "-y", "-loglevel", "error", "-i", str(bleu), "-c:v", "libx264", "-an", str(tmp_path / "c.mp4")], check=True)
+    subprocess.run([exe, "-y", "-loglevel", "error", "-display_rotation", "-90", "-i", str(tmp_path / "c.mp4"), "-c", "copy", str(debout)], check=True)
+    subprocess.run([exe, "-y", "-loglevel", "error", "-i", str(bleu), "-vf", "scale=160:180,setsar=2", str(large)], check=True)
+    vue = transcription.apercu_incruste(debout, ligne, STYLE)
+    assert vue.size == (180, 320) and _bande(vue)[1] > .85
+    vue, temoin = transcription.apercu_incruste(large, ligne, STYLE), transcription.apercu_incruste(bleu, ligne, STYLE)
+    assert vue.size == (320, 180) and _bande(vue) == pytest.approx(_bande(temoin), abs=.02)
+
+
+def test_incruste_par_le_serveur_et_refus(bleu, monkeypatch, tmp_path):
+    client = web.creer_app().test_client()
+    monkeypatch.setattr(web, "TACHES", {})
+    jid = client.post("/api/couper/ajouter", data={"file": (io.BytesIO(bleu.read_bytes()), "Mer.mkv")}).json["id"]
+    ligne = {"debut": 1, "fin": 2, "texte": "Oui"}
+    r = client.post("/api/sous-titres/apercu", json={"id": jid, "ligne": ligne, "style": STYLE})
+    assert r.data[:2] == b"\xff\xd8"
+    demande = {"id": jid, "lignes": [ligne], "langue": "fr", "format": "incruste", "style": STYLE}
+    tid, fin = client.post("/api/sous-titres/creer", json=demande).json["id"], time.time() + 60
+    while (tache := client.get(f"/api/job/{tid}").json)["status"] == "working" and time.time() < fin:
+        time.sleep(0.02)
+    assert tache["status"] == "done" and tache["name"] == "Mer-sous-titres.mp4"
+    for mauvais in ({"taille": 1}, {"taille": "6"}, {"taille": True}, {"taille": float("nan")}, {"couleur": "vert"}, {"couleur": []}, {"fond": "flou"}, {"position": None}):
+        for url, d in (("creer", demande), ("apercu", {"id": jid, "ligne": ligne})):
+            assert client.post(f"/api/sous-titres/{url}", json={**d, "style": {**STYLE, **mauvais}}).status_code == 400, mauvais
+    assert client.post("/api/sous-titres/creer", json={**demande, "style": None}).status_code == 400
+    assert client.post("/api/sous-titres/apercu", json={"id": jid, "ligne": {}, "style": STYLE}).status_code == 400
+    assert client.post("/api/sous-titres/apercu", json={"id": "x", "ligne": ligne, "style": STYLE}).status_code == 409
+    son = tmp_path / "s.wav"
+    subprocess.run([media.ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=d=3", str(son)], check=True)
+    jid = client.post("/api/couper/ajouter", data={"file": (io.BytesIO(son.read_bytes()), "s.wav")}).json["id"]
+    r = client.post("/api/sous-titres/apercu", json={"id": jid, "ligne": ligne, "style": STYLE})
+    assert r.status_code == 422 and "pas d'image" in r.json["error"]

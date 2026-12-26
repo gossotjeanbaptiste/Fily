@@ -9,6 +9,7 @@ import io
 import json
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -16,6 +17,8 @@ import uuid
 import wave
 import zipfile
 from pathlib import Path
+
+import imageio_ffmpeg
 
 RACINE = Path(__file__).resolve().parent.parent
 URL = "http://127.0.0.1:47815"
@@ -38,8 +41,8 @@ def convertir(nom, contenu, cible, chemin="/api/convert", **champs):
 
 def attendre(reponse):
     """Résultat de la tâche lancée ; la réponse elle-même si elle n'en a pas lancé (fichier reçu)."""
-    jid = reponse["id"]
-    if len(reponse) > 1:
+    jid = reponse.get("id")
+    if not jid or len(reponse) > 1:
         return reponse
     fin = time.monotonic() + 300   # le modèle qui enlève le fond (178 Mo) se télécharge pendant l'essai
     while time.monotonic() < fin:
@@ -126,7 +129,7 @@ def main():
         for nom, contenu, cible, champs, debut in fichiers():
             sortie, resultat = convertir(nom, contenu, cible, **champs)
             # un dégradé n'a pas forcément de sujet : ce message prouve que le modèle a tourné
-            bon = resultat.startswith(debut) if sortie else resultat.startswith("Aucun sujet")
+            bon = resultat.startswith(debut) if sortie else resultat.startswith(("Aucun sujet", "No subject"))   # Fily suit la langue de Windows
             rates += not bon
             print("ok   " if bon else "RATÉ ", nom, "vers", cible, "" if sortie else f": {resultat}", flush=True)
         recu = convertir("photo.png", next(fichiers())[1], "", "/api/pdf/ajouter")
@@ -139,10 +142,34 @@ def main():
             {"ids": [recu["id"]], "texte": "Copie", "position": "partout", "opacite": 30, "taille": 5}).encode())))
         rates += not sortie or not resultat.startswith(b"%PDF")
         print("ok   " if sortie else "RATÉ ", "page Filigrane", "" if sortie else f": {resultat}", flush=True)
+        feuille, scan = Image.new("RGB", (300, 200), "white"), io.BytesIO()
+        feuille.paste((20, 30, 90), (100, 80, 200, 90))
+        feuille.save(scan, "PNG")
+        signee = str(convertir("signature.png", scan.getvalue(), "", "/api/signature/photo").get("image")).startswith("data:image/png")
+        rates += not signee
+        print("ok   " if signee else "RATÉ ", "page PDF, signature", flush=True)
+        recu = convertir("photo.png", next(fichiers())[1], "", "/api/retoucher/ajouter")
+        sortie, resultat = attendre(json.loads(demander("/api/retoucher/creer", json.dumps(
+            {"id": recu["id"], "tours": 1, "miroir": True, "cadre": [0, 0, 50, 90], "zones": [[5, 5, 20, 20]], "flou": True, "largeur": 100, "format": "webp"}).encode())))
+        rates += not sortie or not resultat.startswith(b"RIFF")
+        print("ok   " if sortie else "RATÉ ", "page Retoucher", "" if sortie else f": {resultat}", flush=True)
         recu = convertir("son.wav", {f[0]: f[1] for f in fichiers()}["son.wav"], "", "/api/couper/ajouter")
         sortie, resultat = attendre(json.loads(demander("/api/couper/lancer", json.dumps({"id": recu["id"], "debut": 0.2, "fin": 0.7}).encode())))
         rates += not sortie or not resultat.startswith(b"RIFF")
         print("ok   " if sortie else "RATÉ ", "page Couper", "" if sortie else f": {resultat}", flush=True)
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-f", "lavfi", "-i", "color=red:s=320x240:d=1", f"{d}/film.mp4"], check=True)
+            film = Path(d, "film.mp4").read_bytes()
+        recu = convertir("film.mp4", film, "", "/api/couper/ajouter")
+        clip = {"id": recu["id"], "debut": 0, "fin": recu["duree"], "tour": 90, "place": 0.5}
+        sortie, resultat = attendre(json.loads(demander("/api/couper/assembler", json.dumps({"clips": [clip, clip], "cadrage": "vertical", "son": "normal"}).encode())))
+        rates += not sortie or resultat[4:8] != b"ftyp"
+        print("ok   " if sortie else "RATÉ ", "page Couper, assembler", "" if sortie else f": {resultat}", flush=True)
+        style = {"taille": 8, "couleur": "jaune", "fond": "bande", "position": "bas"}
+        sortie, resultat = attendre(json.loads(demander("/api/sous-titres/creer", json.dumps({"id": recu["id"], "lignes": [{"debut": 0, "fin": 1, "texte": "Été"}],
+                                                                                             "langue": "fr", "format": "incruste", "style": style}).encode())))
+        rates += not sortie or resultat[4:8] != b"ftyp"
+        print("ok   " if sortie else "RATÉ ", "page Sous-titres, texte incrusté", "" if sortie else f": {resultat}", flush=True)
         auteur = io.BytesIO()
         exif = Image.Exif()
         exif[0x013B] = "Camille"

@@ -16,7 +16,7 @@ function decrirePiste(p) {
   const codec = p.codec.replace(/_subtitle$/, "").replace("hdmv_pgs", "PGS").replace("dvd", "VobSub").toUpperCase();
   if (p.genre === "video") return [`${p.largeur}×${p.hauteur}`, p.ips && `${+p.ips.toFixed(2)} i/s`, codec, p.debit && `${p.debit} kb/s`];
   if (p.genre === "audio") return [langue(p), CANAUX[p.canaux] || `${p.canaux} canaux`, p.debit && `${p.debit} kb/s`, codec];
-  return [langue(p), p.image ? "dessiné" : "texte", p.forcee && "forcé"];
+  return [langue(p), p.image ? "dessiné" : "en texte", p.forcee && "forcé"];
 }
 
 // Après la détection : une vidéo locale part tout de suite vers le serveur, qui lit ses pistes.

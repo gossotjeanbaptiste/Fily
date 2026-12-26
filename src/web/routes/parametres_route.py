@@ -2,6 +2,8 @@ import os
 
 from flask import current_app, jsonify, request
 
+import icone_tache
+import langue
 import parametres
 
 
@@ -15,6 +17,7 @@ def parametres_route():
             return jsonify(error=str(e)), 400
         except OSError:
             return jsonify(error="Impossible d'enregistrer les paramètres sur ce PC."), 500
+        icone_tache.traduire()
         current_app.config["MAX_CONTENT_LENGTH"] = parametres.limite(valeurs)
     # coeurs : cœurs réellement permis (0 : pleine puissance), et non la valeur enregistrée
-    return jsonify({**valeurs, "limite": parametres.limite(valeurs), "coeurs": parametres.coeurs(), "total": os.cpu_count() or 2})
+    return jsonify({**valeurs, "langue": langue.courante(), "limite": parametres.limite(valeurs), "coeurs": parametres.coeurs(), "total": os.cpu_count() or 2})

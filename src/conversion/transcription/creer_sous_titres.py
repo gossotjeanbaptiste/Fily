@@ -3,16 +3,22 @@ import formats
 from conversion import allegement, media, transcription
 
 
-def creer_sous_titres(source, dossier, progression, lignes, cible, langue):
+def creer_sous_titres(source, dossier, progression, lignes, cible, langue, style=None):
     """Fichier fait des lignes corrigées : srt, vtt, txt, ou la vidéo avec une piste de sous-titres en plus, à activer dans le
-    lecteur (image et son copiés sans perte). Renvoie le chemin produit."""
-    if cible != "video":
+    lecteur (image et son copiés sans perte), ou incruste : un MP4 réencodé où le texte est dessiné (style : voir _ecrire_ass).
+    Renvoie le chemin produit."""
+    if cible in ("srt", "vtt", "txt"):
         sortie = dossier / f"resultat.{cible}"
         sortie.write_text(transcription._ecrire(lignes, cible), encoding="utf-8")
         return sortie
     exe = media.ffmpeg_exe()
     if not exe:
         raise conversion.ErreurConversion("ffmpeg est introuvable : impossible de créer cette vidéo.")
+    if cible == "incruste":
+        sortie = dossier / "resultat.mp4"   # lu partout, réseaux sociaux compris
+        with transcription._filtre_incruste(exe, source, lignes, style) as filtre:
+            media.convertir_media(source, sortie, "mp4", progression, filtre=filtre)
+        return sortie
     ext = formats.extension(source.name)
     ext = ext if ext in transcription.AVEC_PISTE else "mkv"
     # ffmpeg perd le compte après 35 min sans sous-titre dans un MP4 ou un MOV, et décale tous les suivants : un sous-titre

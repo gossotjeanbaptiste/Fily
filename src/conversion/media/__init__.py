@@ -67,6 +67,11 @@ AMD = {
 }
 CARTES = [NVIDIA, INTEL, AMD]   # essayées dans cet ordre ; celle qui manque échoue aussitôt
 
+# page Couper : proportions de l'image assemblée (None : entière, celles de la première vidéo), rotations et traitements du son
+CADRAGES = {"origine": None, "vertical": 9 / 16, "carre": 1}
+TOURS = {0: [], 90: ["transpose=1"], 180: ["hflip", "vflip"], 270: ["transpose=2"]}
+SONS = {"garder": "", "normal": ",loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000", "retirer": ""}   # loudnorm travaille à 192 kHz
+
 # MOV n'écrit que les codes de langue de l'ancienne table Mac : « fra » oui, « fre » non ; « ger » oui, « deu » non
 # shortcut: seules les langues courantes sont traduites, compléter si une autre langue se perd en MOV
 LANGUE_MOV = {"fre": "fra", "deu": "ger", "nld": "dut", "ell": "gre", "isl": "ice", "zho": "chi"}
@@ -83,6 +88,9 @@ from ._carte import _carte  # noqa: E402,F401
 from ._essais import _essais  # noqa: E402,F401
 from ._lancer import _lancer  # noqa: E402,F401
 from ._echec import _echec  # noqa: E402,F401
+from ._taille_affichee import _taille_affichee  # noqa: E402,F401
+from ._filtre_clip import _filtre_clip  # noqa: E402,F401
 from .codecs_carte import codecs_carte  # noqa: E402,F401
 from .convertir_media import convertir_media  # noqa: E402,F401
 from .couper_media import couper_media  # noqa: E402,F401
+from .assembler_media import assembler_media  # noqa: E402,F401

@@ -1,0 +1,26 @@
+/* Page Retoucher : l'image, son cadre et ses zones cachées, placés en pourcentage de l'image. Le reste vient de filigrane.css. */
+#form-retouche > .panel:first-child { text-align: center; }
+.scene-retouche { position: relative; display: inline-block; max-width: 100%; vertical-align: top; touch-action: none; user-select: none; }
+.scene-retouche canvas { display: block; max-width: 100%; max-height: max(377px, calc(100vh - 233px)); background: repeating-conic-gradient(var(--raise) 0 25%, var(--surface-2) 0 50%) 0 0 / 21px 21px; }
+.scene-retouche.dessine, .scene-retouche.dessine * { cursor: crosshair !important; }
+.ombre-retouche { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ombre-retouche i { position: absolute; box-shadow: 0 0 0 9999px rgba(13, 14, 18, .62); }
+.cadre-retouche { position: absolute; box-shadow: 0 0 0 2px var(--acc); cursor: move; }
+.cadre-retouche:focus-visible, .zone-retouche:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* prises de 21 px sous le doigt, 13 px à l'œil */
+.scene-retouche [data-prise] { position: absolute; width: 21px; height: 21px; translate: -50% -50%; display: grid; place-items: center; }
+.scene-retouche [data-prise]::before { content: ""; width: 13px; height: 13px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 0 1px rgba(13, 14, 18, .62); }
+[data-prise="no"] { left: 0; top: 0; cursor: nwse-resize; } [data-prise="n"] { left: 50%; top: 0; cursor: ns-resize; } [data-prise="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
+[data-prise="o"] { left: 0; top: 50%; cursor: ew-resize; } [data-prise="e"] { left: 100%; top: 50%; cursor: ew-resize; }
+[data-prise="so"] { left: 0; top: 100%; cursor: nesw-resize; } [data-prise="s"] { left: 50%; top: 100%; cursor: ns-resize; } [data-prise="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
+.cadre-retouche.fixe [data-prise="n"], .cadre-retouche.fixe [data-prise="s"], .cadre-retouche.fixe [data-prise="e"], .cadre-retouche.fixe [data-prise="o"] { display: none; }   /* proportions fixes : seuls les coins */
+/* au-dessus du cadre : une zone se reprend toujours */
+.zone-retouche { position: absolute; z-index: 1; background: #000; box-shadow: 0 0 0 1px var(--mute); cursor: move; }
+.zone-retouche.flou { background: none; backdrop-filter: blur(13px); }
+.zone-retouche button { position: absolute; right: -13px; top: -13px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 50%; background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.zone-retouche button svg { width: 13px; height: 13px; }
+.reglages-filigrane .coches.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.coches.deux legend { margin-bottom: 8px; padding: 0; font-size: 13px; color: var(--mute); } .coches.deux .coche span { height: 34px; padding: 0 8px; font-size: 13px; }
+.coches.deux > .btn, .coches.deux > small { grid-column: 1 / -1; } .coches.deux > .btn { height: 34px; line-height: 1; font-size: 13px; } .coches.deux > .btn[aria-pressed="true"] { border-color: var(--acc); background: var(--acc-soft); }
+.reglages-filigrane small { color: var(--mute); font-size: 12px; line-height: 1.5; }
+.boutons-retouche { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; } .reglages-filigrane .boutons-retouche .btn { padding: 0 5px; font-size: 13px; }
