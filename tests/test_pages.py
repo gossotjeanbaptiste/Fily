@@ -168,11 +168,13 @@ def test_page_texte_refus_et_fichier_remplace():
 
 
 SOUS_TITRES = r"""
-charger("commun/creation.js", "pages/sous-titres.js");
 serveur["/api/couper/ajouter"] = { id: "f1", duree: 3725, definition: [64, 64] };
 serveur["/api/sous-titres/lus/j1"] = { langue: "de", lignes: [{ debut: 0, fin: 1.5, texte: "Un" }, { debut: 3600, fin: 3661.9, texte: "Deux" }] };
 const modele = $("#options-st [name=modele-st]:checked"); modele.value = "rapide";
-$("#langue-st").value = "auto"; $("#format-st").value = "video";
+$("#langue-st").value = "auto";
+const choixSt = Object.fromEntries(Object.entries({ format: "video", taille: "6", couleur: "blanc", fond: "contour", position: "bas" }).map(([nom, value]) => [nom, { value }])); $("#creer-st").elements = choixSt;
+
+charger("commun/creation.js", "pages/sous-titres.js");
 const champs = () => $("#lignes-st").querySelectorAll("input"), ouvrir = async (nom) => { lire("ouvrirSt")({ name: nom }); await fini(); };
 """
 
@@ -192,7 +194,7 @@ def test_page_sous_titres_ecouter_corriger_creer():
     assert r["temps"] == ["00:00 à 00:01", "1:00:00 à 1:01:01"]
     lignes = [{"debut": 0, "fin": 1.5, "texte": "Un"}, {"debut": 3600, "fin": 3661.9, "texte": "Deux corrigé"}]
     assert r["demandes"] == [["/api/sous-titres/ecouter", {"id": "f1", "langue": "auto", "modele": "rapide"}],
-                             ["/api/sous-titres/creer", {"id": "f1", "lignes": lignes, "langue": "de", "format": "video"}]]
+                             ["/api/sous-titres/creer", {"id": "f1", "lignes": lignes, "langue": "de", "format": "video", "style": None}]]
     assert r["fin"] == "/api/download/j2" and r["garde"] == ["Deux corrigé", 3, 2, "f1"]
 
 
@@ -200,7 +202,7 @@ def test_page_sous_titres_son_silence_et_refus():
     r = _node(SOUS_TITRES + r"""
     const option = $("#format-st option[value=video]"), sortie = {}; option.selected = true;
     serveur["/api/couper/ajouter"] = { id: "f1", duree: 60, definition: null }; await ouvrir("voix.mp3");
-    sortie.son = [option.disabled, option.hidden, $("#format-st").value];
+    sortie.son = [option.disabled, option.hidden, choixSt.format.value, $("#format-st option[value=incruste]").disabled];
     serveur["/api/sous-titres/lus/j1"] = { langue: "fr", lignes: [] }; envoyer("#options-st"); await fini();
     sortie.silence = [suivi("#ecoute-st").texte, suivi("#ecoute-st").erreur, $("#travail-st").hidden];
     serveur["/api/couper/ajouter"] = { error: "Déposez une vidéo ou un son." }; await ouvrir("a.pdf");
@@ -210,10 +212,28 @@ def test_page_sous_titres_son_silence_et_refus():
     sortie.garde = [lire("ficheSt.id"), oublies.includes("vieux"), option.disabled];
     ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.at(-1);
     rendre(sortie);""")
-    assert r["son"] == [True, True, "srt"]
+    assert r["son"] == [True, True, "srt", True]
     assert r["silence"] == ["Aucune parole trouvée dans ce fichier.", True, True]
     assert r["refus"] == ["Déposez une vidéo ou un son.", True, True, True]
     assert r["garde"] == ["f3", True, False] and r["ferme"] == "f3"
+
+
+def test_page_sous_titres_incrustes():
+    """L'aperçu suit la ligne où l'on écrit et les réglages ; une réponse dépassée ne remplace pas la bonne."""
+    r = _node(SOUS_TITRES + r"""
+    const vues = [], avant = ctx.fetch; let reponse = async () => ({ ok: true, blob: async () => "image" });
+    ctx.fetch = async (url, o) => (url === "/api/sous-titres/apercu" ? (vues.push(JSON.parse(o.body)), reponse()) : avant(url, o));
+    await ouvrir("plage.mp4"); envoyer("#options-st"); await fini();
+    const sortie = { avant: [vues.length, $("#style-st").hidden, $("#lancer-st").textContent] };
+    choixSt.format.value = "incruste"; $("#creer-st").oninput(); await fini(); sortie.vue = [vues.at(-1), $("#dit-vue-st").textContent, $("#vue-st").hidden, $("#lancer-st").textContent];
+    champs()[1].onfocus(); champs()[1].value = "Deux !"; champs()[1].oninput(); choixSt.couleur.value = "jaune"; $("#creer-st").oninput(); await fini(); sortie.suite = [vues.length, vues.at(-1).ligne.texte, vues.at(-1).style.couleur];
+    reponse = async () => ({ ok: false, json: async () => ({ error: "Plus là." }) }); $("#creer-st").oninput(); await fini(); sortie.erreur = $("#dit-vue-st").textContent;
+    envoyer("#creer-st"); await fini(); sortie.demande = demandes.at(-1)[1].style;
+    rendre(sortie);""")
+    style = {"taille": 6, "couleur": "blanc", "fond": "contour", "position": "bas"}
+    assert r["avant"] == [0, True, "Créer la vidéo"]
+    assert r["vue"][0] == {"id": "f1", "ligne": {"debut": 0, "fin": 1.5, "texte": "Un"}, "style": style} and r["vue"][1].startswith("plage.mp4, aperçu à 00:00") and r["vue"][2:] == [False, "Créer la vidéo"]
+    assert r["suite"] == [2, "Deux !", "jaune"] and r["erreur"] == "Plus là." and r["demande"] == {**style, "couleur": "jaune"}
 
 
 def test_page_identifier_garde_seulement_ce_qui_est_decoche():

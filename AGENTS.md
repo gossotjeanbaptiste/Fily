@@ -37,7 +37,7 @@ python installeur/essayer_exe.py                       # lance cet exe et conver
   - `conversion/filigrane/` : texte ou logo posé sur des images et des PDF (page Filigrane) ; l'aperçu et la copie passent par `_poser`.
   - `conversion/retouche/` : recadrer, tourner, redimensionner, cacher une zone (page Retoucher) ; les rectangles sont en pixels de l'image entière, déjà tournée.
   - `conversion/lecture/` : lire le texte d'une image (page Texte) avec le moteur de Windows, appelé par `lire.ps1`.
-  - `conversion/transcription/` : page Sous-titres, avec `whisper-cli.exe` (whisper.cpp, programme à part, partie facultative de l'installeur). Lui donner des chemins relatifs : il plante sur un accent.
+  - `conversion/transcription/` : page Sous-titres, avec `whisper-cli.exe` (whisper.cpp, programme à part, partie facultative de l'installeur). Lui donner des chemins relatifs : il plante sur un accent. Texte incrusté : un fichier ASS (`_ecrire_ass`), le même pour l'aperçu et la vidéo.
   - `conversion/pdf/` : PDF en entrée, et la page PDF (`preparer_pdf`, `assembler_pdf`, et l'image d'une signature : `_poser_signature`, `signature_depuis_photo`). Tout appel à pdfium se fait sous `pdf.VERROU`.
   - `conversion/unreal/` : assets Unreal (.uasset) avec `fily-unreal.exe`, programme C# à part (CUE4Parse).
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et Deno (son moteur JavaScript, téléchargé au premier lien dans ce même dossier, empreinte vérifiée ; écarté : QuickJS, 10 s de plus par lien).

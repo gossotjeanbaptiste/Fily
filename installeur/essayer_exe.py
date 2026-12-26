@@ -165,6 +165,11 @@ def main():
         sortie, resultat = attendre(json.loads(demander("/api/couper/assembler", json.dumps({"clips": [clip, clip], "cadrage": "vertical", "son": "normal"}).encode())))
         rates += not sortie or resultat[4:8] != b"ftyp"
         print("ok   " if sortie else "RATÉ ", "page Couper, assembler", "" if sortie else f": {resultat}", flush=True)
+        style = {"taille": 8, "couleur": "jaune", "fond": "bande", "position": "bas"}
+        sortie, resultat = attendre(json.loads(demander("/api/sous-titres/creer", json.dumps({"id": recu["id"], "lignes": [{"debut": 0, "fin": 1, "texte": "Été"}],
+                                                                                             "langue": "fr", "format": "incruste", "style": style}).encode())))
+        rates += not sortie or resultat[4:8] != b"ftyp"
+        print("ok   " if sortie else "RATÉ ", "page Sous-titres, texte incrusté", "" if sortie else f": {resultat}", flush=True)
         auteur = io.BytesIO()
         exif = Image.Exif()
         exif[0x013B] = "Camille"

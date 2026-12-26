@@ -68,6 +68,7 @@ def creer_app():
         ("/api/texte/creer", routes.texte_creer, ["POST"]),
         ("/api/sous-titres/ecouter", routes.sous_titres_ecouter, ["POST"]),
         ("/api/sous-titres/lus/<jid>", routes.sous_titres_lus, ["GET"]),
+        ("/api/sous-titres/apercu", routes.sous_titres_apercu, ["POST"]),
         ("/api/sous-titres/creer", routes.sous_titres_creer, ["POST"]),
         ("/licences/", routes.licences, ["GET"]),
         ("/licences/<path:nom>", routes.licences, ["GET"]),

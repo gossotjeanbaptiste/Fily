@@ -233,6 +233,9 @@ l'écoute. Relisez ensuite ligne par ligne, puis créez un fichier SRT, VTT ou t
 sous-titres à activer dans le lecteur : l'image et le son sont copiés sans perte (MP4, MOV, WEBM et MKV gardent leur
 format, les autres passent en MKV).
 
+Le texte peut aussi être **incrusté** dans l'image : il se voit partout, même sur les réseaux sociaux, mais ne s'enlève plus. Taille,
+couleur, contour ou bande noire et position se règlent sur un aperçu. La vidéo est réencodée en MP4.
+
 La voix ne quitte pas le PC : c'est [whisper.cpp](https://github.com/ggml-org/whisper.cpp) qui écoute. Son modèle est
 récupéré une seule fois. Pour 3 minutes de voix sur un PC portable récent (Core Ultra 5 125H) :
 
