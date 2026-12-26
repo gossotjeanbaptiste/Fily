@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Menu : les titres de groupe sont plus clairs, donc plus faciles à lire.
+
 ## [1.10.1] - 2026-12-26
 
 ### Modifié
