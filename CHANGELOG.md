@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.11.0] - 2026-12-26
+
 ### Ajouté
 - Page Retoucher : recadrez une image (librement, en carré, en 16:9 ou aux proportions d'une photo d'identité), tournez-la, retournez-la en miroir, choisissez sa largeur en pixels et cachez des zones, en noir ou floutées. L'original ne change pas.
 - Page Couper : mettez plusieurs vidéos bout à bout, chacune avec son passage, dans l'ordre que vous voulez. L'image se recadre en vertical 9:16 ou en carré, se tourne, et le son peut être gardé, remis à un niveau normal ou retiré.
@@ -367,6 +369,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.11.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.0
 [1.10.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.10.1
 [1.10.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.10.0
 [1.9.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.9.1
