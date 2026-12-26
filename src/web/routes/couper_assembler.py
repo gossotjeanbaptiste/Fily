@@ -5,6 +5,7 @@ from pathlib import Path
 
 from flask import jsonify, request
 
+import langue
 import web
 from conversion import media
 from web import routes
@@ -39,7 +40,7 @@ def couper_assembler():
         web._relier(recu["out"], clip["source"])
     seule = len(recus) == 1
     tache = {"status": "working", "progress": None, "name": f"{Path(recus[0]['name']).stem}-{'coupe' if seule else 'assemble'}.mp4", "page": "assembler",
-             "source": recus[0]["name"] if seule else f"{len(recus)} vidéos", "taille": sum(r["taille"] for r in recus), "cible": "mp4", "debut": time.time(),
+             "source": recus[0]["name"] if seule else langue.message(f"{len(recus)} vidéos"), "taille": sum(r["taille"] for r in recus), "cible": "mp4", "debut": time.time(),
              "reglages": {"clips": clips, "cadrage": cadrage, "son": son}}
     web.TACHES[nouveau] = tache
     threading.Thread(target=routes._executer, args=(tache, sources, "mp4", dossier), daemon=True).start()

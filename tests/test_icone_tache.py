@@ -43,7 +43,7 @@ def test_menu_ouvrir_et_quitter(faux_pystray, monkeypatch):
 
     icone_tache.demarrer(fily.URL, fily.WEB / "static" / "img" / "favicon.ico")
     ouvrir, quitter = faux_pystray["menu"]
-    assert (faux_pystray["titre"], ouvrir.texte, quitter.texte) == ("Fily", "Ouvrir Fily", "Quitter Fily")
+    assert (faux_pystray["titre"], ouvrir.texte(ouvrir), quitter.texte(quitter)) == ("Fily", "Ouvrir Fily", "Quitter Fily")
     assert ouvrir.default and faux_pystray["ordre"] == ["lancée"]
 
     ouvrir.action()

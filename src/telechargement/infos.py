@@ -3,6 +3,7 @@ import subprocess
 import time
 
 import conversion
+import langue
 import telechargement
 from conversion import media
 
@@ -27,7 +28,7 @@ def infos(url):
         raise conversion.ErreurConversion(telechargement._message_erreur(r.stderr))
     d = json.loads(r.stdout)
     if d.get("_type") == "playlist":
-        elements = [{"url": e["url"], "title": e.get("title") or "Sans titre", "duration": e.get("duration")}
+        elements = [{"url": e["url"], "title": e.get("title") or langue.message("Sans titre"), "duration": e.get("duration")}
                     for e in d.get("entries") or [] if str(e.get("url", "")).startswith(("http://", "https://"))]
         if not elements:
             raise conversion.ErreurConversion("Aucune vidéo trouvée dans cette liste. Pour une chaîne, collez le lien de son onglet Vidéos.")
@@ -42,6 +43,6 @@ def infos(url):
         if f.get("height") and f.get("vcodec") != "none":
             qualites.setdefault(f["height"], set()).update([round(f["fps"])] if f.get("fps") else [])
     qualites = [{"height": h, "fps": sorted(qualites[h], reverse=True)} for h in sorted(qualites, reverse=True)]
-    return {"title": d.get("title") or "Sans titre", "duration": d.get("duration"), "thumbnail": d.get("thumbnail"),
+    return {"title": d.get("title") or langue.message("Sans titre"), "duration": d.get("duration"), "thumbnail": d.get("thumbnail"),
             "site": d.get("extractor_key") or "", "qualities": qualites,
             "targets": (telechargement.VIDEO if qualites else []) + telechargement.AUDIO}

@@ -129,7 +129,7 @@ def main():
         for nom, contenu, cible, champs, debut in fichiers():
             sortie, resultat = convertir(nom, contenu, cible, **champs)
             # un dégradé n'a pas forcément de sujet : ce message prouve que le modèle a tourné
-            bon = resultat.startswith(debut) if sortie else resultat.startswith("Aucun sujet")
+            bon = resultat.startswith(debut) if sortie else resultat.startswith(("Aucun sujet", "No subject"))   # Fily suit la langue de Windows
             rates += not bon
             print("ok   " if bon else "RATÉ ", nom, "vers", cible, "" if sortie else f": {resultat}", flush=True)
         recu = convertir("photo.png", next(fichiers())[1], "", "/api/pdf/ajouter")

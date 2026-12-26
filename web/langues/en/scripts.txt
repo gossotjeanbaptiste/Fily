@@ -1,0 +1,890 @@
+Reprendre la file
+Resume the queue
+
+Mettre la file en pause
+Pause the queue
+
+Des conversions ou des téléchargements sont en cours. Fermer Fily quand même ?
+Conversions or downloads are in progress. Close Fily anyway?
+
+En attente…
+Waiting…
+
+Création
+Creating
+
+Télécharger
+Download
+
+Arrêter
+Stop
+
+Préparation…
+Preparing…
+
+${job.name} est prêt, ${fmtSize(job.size)}
+${job.name} is ready, ${fmtSize(job.size)}
+
+Dossier : ${travail}
+Folder: ${travail}
+
+selon le contenu
+depends on the content
+
+PDF : un classeur, avec LibreOffice
+PDF: a spreadsheet, with LibreOffice
+
+Fermer le menu
+Close the menu
+
+Ouvrir le menu
+Open the menu
+
+Agrandir le menu
+Expand menu
+
+Réduire le menu
+Collapse menu
+
+Images
+Images
+
+Audio
+Audio
+
+Vidéo
+Video
+
+Données
+Data
+
+Documents
+Documents
+
+Bureautique
+Office
+
+Impression 3D
+3D printing
+
+Sous-titres
+Subtitles
+
+Archives
+Archives
+
+Unreal
+Unreal
+
+${(b / 1048576).toFixed(1).replace(".", ",")} Mo
+${(b / 1048576).toFixed(1)} MB
+
+${(b / 1073741824).toFixed(2).replace(".", ",")} Go
+${(b / 1073741824).toFixed(2)} GB
+
+Préparation du .zip…
+Preparing the .zip…
+
+Le .zip n'a pas pu être préparé. Vérifiez la place libre sur le disque, puis réessayez.
+The .zip could not be prepared. Check the free space on the disk, then try again.
+
+Erreur ${r.status}
+Error ${r.status}
+
+Fily, organiser des PDF
+Fily, organize PDFs
+
+Fily, lire le texte d'une image
+Fily, read the text in an image
+
+Fily, retoucher une image
+Fily, retouch an image
+
+Fily, couper et assembler
+Fily, trim and join
+
+Fily, créer des sous-titres
+Fily, create subtitles
+
+Fily, enlever le fond d'une image
+Fily, remove the background of an image
+
+Fily, ajouter un filigrane
+Fily, add a watermark
+
+Fily, alléger des fichiers
+Fily, shrink files
+
+Fily, télécharger une vidéo ou un son
+Fily, download a video or audio
+
+Fily, assets Unreal Engine
+Fily, Unreal Engine assets
+
+Fily, identifier un fichier
+Fily, identify a file
+
+Fily, paramètres
+Fily, settings
+
+Fily, questions fréquentes
+Fily, frequently asked questions
+
+Fily, quel format choisir
+Fily, which format to choose
+
+Fily, convertisseur de fichiers local
+Fily, local file converter
+
+Reprise…
+Resuming…
+
+Format par ligne
+Format per line
+
+Tout en ${c.toUpperCase()}
+All to ${c.toUpperCase()}
+
+Dans la file…
+In the queue…
+
+Envoi local…
+Sending locally…
+
+Fichier de plus de 8 Go : la limite se désactive dans les Paramètres.
+File over 8 GB: the limit can be turned off in Settings.
+
+Erreur ${xhr.status}
+Error ${xhr.status}
+
+Fily ne répond plus : relancez l'application.
+Fily is not responding: start the app again.
+
+Conversion…
+Converting…
+
+Fily : conversion terminée
+Fily: conversion finished
+
+Fily : la conversion a échoué
+Fily: the conversion failed
+
+fichiers convertis
+files converted
+
+fichier converti
+file converted
+
+Terminé
+Done
+
+Analyse…
+Analyzing…
+
+${t.ext.toUpperCase()} détecté, nommé .${t.declared}
+${t.ext.toUpperCase()} detected, named .${t.declared}
+
+${t.ext.toUpperCase()} détecté, sans extension
+${t.ext.toUpperCase()} detected, no extension
+
+Asset Unreal : ouvrez la page Unreal.
+Unreal asset: open the Unreal page.
+
+Asset Unreal : la partie Unreal n'est pas installée (relancez l'installeur de Fily et cochez-la).
+Unreal asset: the Unreal part is not installed (run the Fily installer again and tick it).
+
+ (extension corrigée)
+ (extension fixed)
+
+En attente
+Waiting
+
+Déjà en ${it.ext.toUpperCase()}, laissé tel quel
+Already ${it.ext.toUpperCase()}, left as is
+
+Français
+French
+
+Anglais
+English
+
+Allemand
+German
+
+Espagnol
+Spanish
+
+Italien
+Italian
+
+Portugais
+Portuguese
+
+Japonais
+Japanese
+
+Chinois
+Chinese
+
+Coréen
+Korean
+
+Russe
+Russian
+
+Arabe
+Arabic
+
+Néerlandais
+Dutch
+
+Polonais
+Polish
+
+Suédois
+Swedish
+
+Norvégien
+Norwegian
+
+Danois
+Danish
+
+Finnois
+Finnish
+
+Turc
+Turkish
+
+Hindi
+Hindi
+
+Grec
+Greek
+
+Hébreu
+Hebrew
+
+Tchèque
+Czech
+
+Hongrois
+Hungarian
+
+Ukrainien
+Ukrainian
+
+Thaï
+Thai
+
+Vietnamien
+Vietnamese
+
+stéréo
+stereo
+
+Langue inconnue
+Unknown language
+
+VobSub
+VobSub
+
+dessiné
+image-based
+
+en texte
+text
+
+forcé
+forced
+
+Lecture des pistes…
+Reading the tracks…
+
+${n("audio")} audios
+${n("audio")} audio tracks
+
+Audio (une piste)
+Audio (one track)
+
+Le GIF n'a pas de son.
+GIF has no sound.
+
+La première piste cochée sera lue par défaut.
+The first track ticked will play by default.
+
+dessiné : gardé seulement en MKV
+image-based: only kept in MKV
+
+pas de piste de sous-titres en ${ext}
+no subtitle track in ${ext}
+
+Gardés en pistes, ils s'activent dans le lecteur. Incrusté, un sous-titre fait partie de l'image et se voit partout.
+Kept as tracks, they can be turned on in the player. Burned in, a subtitle is part of the picture and shows everywhere.
+
+Indiquez un poids supérieur à zéro.
+Enter a size above zero.
+
+Choisissez au moins un format.
+Choose at least one format.
+
+Indiquez un nombre entier de pixels.
+Enter a whole number of pixels.
+
+Déjà conforme : le fichier est laissé tel quel
+Already fits: the file is left as is
+
+Poids : ${fmtSize(job.taille)} avant, ${fmtSize(job.size)} après
+Size: ${fmtSize(job.taille)} before, ${fmtSize(job.size)} after
+
+Format : ${format}${garde}, ${b.qualite ? `qualité ${b.qualite} sur 100` : "sans perte"}
+Format: ${format}${garde}, ${b.qualite ? `quality ${b.qualite} out of 100` : "lossless"}
+
+Format : ${format}${garde}, ${b.debit ? `${b.debit.toLocaleString("fr")} kbit/s` : "image d'origine"}
+Format: ${format}${garde}, ${b.debit ? `${b.debit.toLocaleString("en")} kbit/s` : "original picture"}
+
+Format : ${format}${garde}, ${b.debit} kbit/s
+Format: ${format}${garde}, ${b.debit} kbit/s
+
+${b.images} image${b.images > 1 ? "s allégées" : " allégée"}, texte intact
+${b.images} image${b.images > 1 ? "s" : ""} made smaller, text intact
+
+Mieux compressé, sans rien perdre
+Better compressed, without losing anything
+
+Version binaire, avec les mêmes triangles
+Binary version, with the same triangles
+
+Dimensions : ${dim(b.apres)} pixels${dim(b.avant) === dim(b.apres) ? ", inchangées" : ` au lieu de ${dim(b.avant)}`}
+Dimensions: ${dim(b.apres)} pixels${dim(b.avant) === dim(b.apres) ? ", unchanged" : ` instead of ${dim(b.avant)}`}
+
+La transparence est devenue un fond blanc : acceptez PNG ou WEBP pour la garder
+Transparency became a white background: accept PNG or WEBP to keep it
+
+La pochette de l'album a été retirée pour tenir dans le poids
+The album cover was removed to fit the size
+
+Fily : fichier allégé
+Fily: file made smaller
+
+Recherche de la meilleure qualité…
+Looking for the best quality…
+
+Déjà conforme
+Already fits
+
+Fily : passage coupé
+Fily: part trimmed
+
+Gardé : ${ecrireTemps(fin - debut + 1e-6)}
+Kept: ${ecrireTemps(fin - debut + 1e-6)}
+
+Assembler les ${clipsCoupe.length} vidéos
+Join the ${clipsCoupe.length} videos
+
+Créer la vidéo
+Create the video
+
+Couper
+Trim
+
+${clipsCoupe.length} vidéo${plusieurs ? "s" : ""}, ${ecrireTemps(clipsCoupe.reduce((t, c) => t + c.fin - c.debut, 0) + 1e-6)} en tout
+${clipsCoupe.length} video${plusieurs ? "s" : ""}, ${ecrireTemps(clipsCoupe.reduce((t, c) => t + c.fin - c.debut, 0) + 1e-6)} in total
+
+${ecrireTemps(c.debut)} à ${ecrireTemps(c.fin)}
+${ecrireTemps(c.debut)} to ${ecrireTemps(c.fin)}
+
+Tourner cette vidéo
+Rotate this video
+
+Tourner
+Rotate
+
+Réencodé, plus long.
+Re-encoded, takes longer.
+
+Qualité d'origine, mais peut commencer quelques secondes plus tôt.
+Original quality, but may start a few seconds earlier.
+
+Image de la vidéo à l'endroit choisi
+Picture of the video at the chosen point
+
+Votre navigateur ne sait pas lire ce format : Fily montre une image à l'endroit choisi.
+Your browser cannot play this format: Fily shows a picture at the chosen point.
+
+Votre navigateur ne sait pas lire ce format, mais Fily peut le couper.
+Your browser cannot play this format, but Fily can trim it.
+
+Glisser pour déplacer
+Drag to move
+
+Déplacer ${clip.nom}, avec les flèches haut et bas
+Move ${clip.nom}, with the up and down arrows
+
+Lecture de ${file.name}…
+Reading ${file.name}…
+
+Un son se coupe seul. Retirez d'abord les vidéos de la liste.
+An audio file is trimmed on its own. First remove the videos from the list.
+
+Fily : image détourée
+Fily: image cut out
+
+Détourage…
+Cutting out…
+
+Première fois : récupération du modèle
+First time: downloading the model
+
+Terminé, ${fmtSize(job.size)}
+Done, ${fmtSize(job.size)}
+
+Ce n'est pas une image.
+This is not an image.
+
+Supprimer ${f.nom}
+Delete ${f.nom}
+
+Donnez un nom à ce favori.
+Give this favorite a name.
+
+20 favoris au plus : supprimez-en un.
+20 favorites at most: delete one.
+
+Fily : copies avec filigrane
+Fily: copies with watermark
+
+Choisissez un logo.
+Choose a logo.
+
+Écrivez le texte du filigrane.
+Write the watermark text.
+
+Créer les ${prets.length} copies
+Create the ${prets.length} copies
+
+Créer la copie
+Create the copy
+
+Fily ne répond pas.
+Fily is not responding.
+
+Lecture…
+Reading…
+
+signé : sa signature ne vaudra plus dans la copie
+signed: its signature will no longer be valid in the copy
+
+Format non reconnu par Fily.
+Format not recognized by Fily.
+
+C'est bien un ${ext}.
+This really is a ${ext}.
+
+C'est un ${ext}, nommé .${t.declared}.
+This is a ${ext}, named .${t.declared}.
+
+C'est un ${ext}, sans extension.
+This is a ${ext}, with no extension.
+
+Peut devenir : ${cibles.join(", ")}
+Can become: ${cibles.join(", ")}
+
+Recherche d'infos cachées…
+Looking for hidden info…
+
+Aucune info cachée trouvée.
+No hidden info found.
+
+Fily : copie sans infos cachées
+Fily: copy without hidden info
+
+1 info cachée
+1 piece of hidden info
+
+${recu.infos.length} infos cachées
+${recu.infos.length} pieces of hidden info
+
+Fily crée une copie. Votre fichier d'origine ne change pas.
+Fily makes a copy. Your original file does not change.
+
+Tout retirer
+Remove all
+
+Retirer ${n} info${n > 1 ? "s" : ""}
+Remove ${n} item${n > 1 ? "s" : ""}
+
+Rien à retirer
+Nothing to remove
+
+Chargement…
+Loading…
+
+Texte introuvable : réinstallez Fily.
+Text not found: reinstall Fily.
+
+Pour vos propres vidéos ou du contenu libre de droits.
+For your own videos or royalty-free content.
+
+Fily lit le lien…
+Fily is reading the link…
+
+Premier lien : Fily récupère d'abord un outil pour YouTube (44 Mo, une seule fois), puis lit le lien…
+First link: Fily first downloads a tool for YouTube (44 MB, only once), then reads the link…
+
+Playlist de ${info.total} éléments : les ${info.entries.length} premiers sont ajoutés.
+Playlist of ${info.total} items: the first ${info.entries.length} are added.
+
+Ajouter
+Add
+
+Prêt
+Ready
+
+Meilleure
+Best
+
+Auto
+Auto
+
+Échec
+Failed
+
+, ${info.total} élément${info.total > 1 ? "s" : ""}
+, ${info.total} item${info.total > 1 ? "s" : ""}
+
+Tout en ${f.toUpperCase()}
+All to ${f.toUpperCase()}
+
+En file
+Queued
+
+Ce lien est lui-même une playlist : collez-le à part.
+This link is itself a playlist: paste it separately.
+
+Connexion au site…
+Connecting to the site…
+
+Fily : vidéo récupérée
+Fily: video downloaded
+
+Fily : le téléchargement a échoué
+Fily: the download failed
+
+Récupération…
+Downloading…
+
+Assemblage…
+Assembling…
+
+liens récupérés
+links downloaded
+
+lien récupéré
+link downloaded
+
+Récupéré
+Downloaded
+
+Activée
+On
+
+Désactivée
+Off
+
+Jusqu\'à 8 Go par fichier. Cette limite se désactive dans les <a href="#parametres">Paramètres</a>, avec ses contreparties.
+Up to 8 GB per file. You can turn this limit off in <a href="#parametres">Settings</a>, with a few trade-offs.
+
+Aucune limite de taille par fichier. Voir les contreparties dans les <a href="#parametres">Paramètres</a>.
+No size limit per file. See the trade-offs in <a href="#parametres">Settings</a>.
+
+${pc} % du processeur
+${pc}% of the processor
+
+${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}
+${n} ${n > 1 ? "cores" : "core"} out of ${total}
+
+${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}, ${pc} %
+${n} ${n > 1 ? "cores" : "core"} out of ${total}, ${pc}%
+
+Pleine puissance : priorité normale et deux fichiers à la fois. Le PC peut ralentir pendant une conversion vidéo.
+Full power: normal priority and two files at a time. The PC may slow down during a video conversion.
+
+Soit ${enPourcent ? `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}` : `${pc} % du processeur`}. Un fichier à la fois, en priorité basse.
+That is ${enPourcent ? `${n} ${n > 1 ? "cores" : "core"} out of ${total}` : `${pc}% of the processor`}. One file at a time, at low priority.
+
+Recherche d'une carte compatible…
+Looking for a compatible card…
+
+Aucune carte ou puce NVIDIA, Intel ou AMD compatible trouvée sur ce PC.
+No compatible NVIDIA, Intel or AMD card or chip found on this PC.
+
+Votre carte n'encode pas en ${noms[codec]} : le processeur s'en charge.
+Your card cannot encode in ${noms[codec]}: the processor takes care of it.
+
+NVIDIA, Intel ou AMD, plus rapide et le processeur reste libre. En cas d'échec, et pour le VP9, le processeur prend le relais.
+NVIDIA, Intel or AMD, faster and the processor stays free. If it fails, and for VP9, the processor takes over.
+
+Limite de 8 Go réactivée.
+8 GB limit back on.
+
+Limite désactivée : les fichiers de toute taille sont acceptés.
+Limit off: files of any size are accepted.
+
+Enregistré : appliqué dès la prochaine conversion.
+Saved: applies from the next conversion.
+
+Pleine puissance dès la prochaine conversion.
+Full power from the next conversion.
+
+Activé
+On
+
+Désactivé
+Off
+
+Plus de notification à la fin des conversions.
+No more notifications when conversions end.
+
+Ce navigateur ne sait pas afficher de notification.
+This browser cannot show notifications.
+
+Activé : Windows préviendra à la fin d'une longue conversion.
+On: Windows will notify you when a long conversion ends.
+
+Le navigateur bloque les notifications de Fily : autorisez-les dans les paramètres du site (le cadenas à gauche de l'adresse), puis réessayez.
+The browser is blocking notifications from Fily: allow them in the site settings (the padlock to the left of the address), then try again.
+
+Fily : PDF créé
+Fily: PDF created
+
+${i + 1}. ${p.source.nom}, page ${p.rang + 1}${p.tour ? `, tournée de ${p.tour} degrés` : ""}${p.signature ? ", signée" : ""}
+${i + 1}. ${p.source.nom}, page ${p.rang + 1}${p.tour ? `, rotated by ${p.tour} degrees` : ""}${p.signature ? ", signed" : ""}
+
+${recu.pages.length} page${recu.pages.length > 1 ? "s" : ""}${recu.signe ? ", signé : sa signature ne vaudra plus dans le nouveau PDF" : ""}
+${recu.pages.length} page${recu.pages.length > 1 ? "s" : ""}${recu.signe ? ", signed: its signature will no longer be valid in the new PDF" : ""}
+
+Mot de passe
+Password
+
+Mot de passe de ${file.name}
+Password of ${file.name}
+
+Ouvrir
+Open
+
+Écrivez le mot de passe, ou décochez la protection.
+Write the password, or untick the protection.
+
+Fily : image retouchée
+Fily: image retouched
+
+Zone cachée ${i + 1}. Flèches pour la déplacer, Maj et flèches pour changer sa taille, Suppr pour la retirer.
+Hidden area ${i + 1}. Arrows to move it, Shift and arrows to change its size, Delete to remove it.
+
+Ouverture…
+Opening…
+
+La signature n'a pas pu être effacée de ce PC.
+The signature could not be deleted from this PC.
+
+Fily : sous-titres prêts
+Fily: subtitles ready
+
+Fily : écoute terminée
+Fily: listening finished
+
+Écoute
+Listening
+
+Vos corrections seront perdues. Ouvrir quand même un autre fichier ?
+Your corrections will be lost. Open another file anyway?
+
+Durée : ${tempsSt(recu.duree)}
+Length: ${tempsSt(recu.duree)}
+
+Aucune parole trouvée dans ce fichier.
+No speech found in this file.
+
+${tempsSt(ligne.debut)} à ${tempsSt(ligne.fin)}
+${tempsSt(ligne.debut)} to ${tempsSt(ligne.fin)}
+
+Sous-titre ${i + 1}, à ${tempsSt(ligne.debut)}
+Subtitle ${i + 1}, at ${tempsSt(ligne.debut)}
+
+Vos corrections seront perdues. Écouter à nouveau ?
+Your corrections will be lost. Listen again?
+
+Le texte s'affiche si on l'active dans le lecteur. L'image garde sa qualité.
+The text shows if you turn it on in the player. The picture keeps its quality.
+
+Visible partout, même sur les réseaux sociaux, mais impossible à enlever ensuite.
+Visible everywhere, even on social media, but impossible to remove afterwards.
+
+Créer le fichier
+Create the file
+
+${ficheSt.nom}, aperçu à ${tempsSt((ligne.debut + ligne.fin) / 2)}. Cliquez dans une ligne pour la voir ici.
+${ficheSt.nom}, preview at ${tempsSt((ligne.debut + ligne.fin) / 2)}. Click in a line to see it here.
+
+Fily : texte prêt
+Fily: text ready
+
+Fily : texte lu
+Fily: text read
+
+Lecture
+Reading
+
+Windows n'a aucune langue de lecture sur ce PC. Ajoutez-en une dans Paramètres de Windows, Heure et langue, Langue et région, puis déposez à nouveau le fichier.
+Windows has no reading language on this PC. Add one in Windows Settings, Time & language, Language & region, then drop the file again.
+
+Ce PDF a un mot de passe. Ouvrez-le d'abord dans la page PDF pour en créer une copie sans protection.
+This PDF has a password. First open it in the PDF page to make a copy without protection.
+
+Page ${rang + 1}
+Page ${rang + 1}
+
+Cette page avait déjà son texte. Vos corrections iront dans le Word et le Texte, pas dans le PDF.
+This page already had its text. Your corrections will go into the Word and Text files, not into the PDF.
+
+Aucun texte trouvé sur cette page.
+No text found on this page.
+
+Texte de la page ${rang + 1}
+Text of page ${rang + 1}
+
+Page ${rang + 1} du fichier
+Page ${rang + 1} of the file
+
+Vos corrections seront perdues. Relire dans cette langue ?
+Your corrections will be lost. Read again in this language?
+
+Texte copié
+Text copied
+
+Copie refusée par le navigateur
+Copy refused by the browser
+
+Copier le texte
+Copy the text
+
+Texture
+Texture
+
+Modèle 3D
+3D model
+
+Son
+Audio
+
+Plusieurs fichiers
+Several files
+
+Ce fichier n'est pas un asset Unreal.
+This file is not an Unreal asset.
+
+avec ${exts.length > 1 ? `${exts.slice(0, -1).join(", ")} et ${exts.at(-1)}` : exts[0]}, 
+with ${exts.length > 1 ? `${exts.slice(0, -1).join(", ")} and ${exts.at(-1)}` : exts[0]}, 
+
+${enAttente} morceaux attendent leur .uasset
+${enAttente} pieces are waiting for their .uasset
+
+1 morceau attend son .uasset
+1 piece is waiting for its .uasset
+
+${autres} fichiers ignorés : ce ne sont pas des assets Unreal (page Convertir)
+${autres} files ignored: they are not Unreal assets (Convert page)
+
+1 fichier ignoré : ce n'est pas un asset Unreal (page Convertir)
+1 file ignored: it is not an Unreal asset (Convert page)
+
+Lecture de l'asset…
+Reading the asset…
+
+Fily : asset exporté
+Fily: asset exported
+
+Fichier
+File
+
+Aucun
+None
+
+Changer
+Change
+
+Joindre
+Attach
+
+${pauseFile ? "File en pause" : "Dans la file"}, ${rang === 1 ? "1er" : `${rang}e`}
+${pauseFile ? "Queue paused" : "In the queue"}, no. ${rang}
+
+${b} o
+${b} B
+
+${(b / 1024).toFixed(0)} Ko
+${(b / 1024).toFixed(0)} KB
+
+0 o
+0 B
+
+E-mails
+Emails
+
+depuis ${site}
+from ${site}
+
+avec LibreOffice
+with LibreOffice
+
+${Math.round(valeur)} % avant
+${Math.round(valeur)}% before
+
+${p.canaux} canaux
+${p.canaux} channels
+
+${+p.ips.toFixed(2)} i/s
+${+p.ips.toFixed(2)} fps
+
+, ${dim(b.apres)} pixels
+, ${dim(b.apres)} pixels
+
+SON
+SND
+
+${n("sous_titre")} sous-titre${n("sous_titre") > 1 ? "s" : ""}
+${n("sous_titre")} subtitle${n("sous_titre") > 1 ? "s" : ""}
+
+${pagesPdf.length} page${pagesPdf.length > 1 ? "s" : ""}${choisies ? `, ${choisies} choisie${choisies > 1 ? "s" : ""}` : ""}
+${pagesPdf.length} page${pagesPdf.length > 1 ? "s" : ""}${choisies ? `, ${choisies} selected` : ""}
+
+${n} composant${n > 1 ? "s" : ""}
+${n} component${n > 1 ? "s" : ""}
+
+<span class="chip">vers ${o}</span>
+<span class="chip">to ${o}</span>
+
+<p class="note-pistes">Ce format de sortie ne garde pas de pistes à choisir.</p>
+<p class="note-pistes">This output format keeps no tracks to choose.</p>
+
+<span class="meilleure">Meilleure qualité</span>
+<span class="meilleure">Best quality</span>
+
+ <span class="tag">par défaut</span>
+ <span class="tag">default</span>
+
+<option value="">Aucun</option>
+<option value="">None</option>
+
+<label class="incruster">Incruster dans l'image <select>${options}</select></label>
+<label class="incruster">Burn into the picture <select>${options}</select></label>
+
+, comme l'original
+, like the original
+
+${f.nom}, page ${pageFiligrane + 1} sur ${f.pages}
+${f.nom}, page ${pageFiligrane + 1} of ${f.pages}
+
+${imageRetouche.nom}, ${imageRetouche.l} × ${imageRetouche.h} vers ${l} × ${Math.max(1, Math.round(cadre.h * l / cadre.l))}
+${imageRetouche.nom}, ${imageRetouche.l} × ${imageRetouche.h} to ${l} × ${Math.max(1, Math.round(cadre.h * l / cadre.l))}

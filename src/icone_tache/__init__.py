@@ -6,6 +6,7 @@ import webbrowser  # noqa: F401
 
 ICONE = {"objet": None}
 
+from .traduire import traduire  # noqa: E402,F401
 from .demarrer import demarrer  # noqa: E402,F401
 from .arreter import arreter  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401

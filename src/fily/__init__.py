@@ -6,6 +6,7 @@ Organisation du code (src/ : un dossier par sujet, une fonction par fichier) :
     detection/     vrai format d'un fichier d'après son contenu (jamais d'après l'extension)
     conversion/    conversions, un sous-dossier par famille : images/, media/ (ffmpeg), donnees/, documents/…
     mise_a_jour/   mise à jour automatique depuis les versions publiées sur GitHub
+    langue/        Fily en anglais : pages, scripts et messages traduits à la sortie
     parametres/    réglages gardés sur ce PC
     telechargement/ vidéo ou son depuis un lien (yt-dlp)
     icone_tache/   icône près de l'horloge (Ouvrir, Quitter)

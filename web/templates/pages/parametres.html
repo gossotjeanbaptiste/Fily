@@ -5,6 +5,16 @@
 
     <div class="panel reglage">
       <div class="reglage-texte">
+        <h2 id="titre-langue">Langue</h2>
+        <p>Toute l'application change : pages, aide et messages d'erreur. La page se recharge : un fichier ouvert dans PDF, Retoucher ou Couper sera à déposer à nouveau.</p>
+        <p class="sans">Au premier lancement, Fily prend la langue de Windows : français si Windows est en français, anglais sinon.</p>
+      </div>
+      <select id="langue" aria-labelledby="titre-langue"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option></select>
+    </div>
+    <p class="enregistre" id="langue-statut" role="status"></p>
+
+    <div class="panel reglage">
+      <div class="reglage-texte">
         <h2 id="titre-limite">Limite de 8 Go par fichier</h2>
         <p>Fily refuse les fichiers de plus de 8 Go. C'est largement assez pour les photos, la musique, les tableaux et la plupart des vidéos. Désactivez la limite seulement pour un fichier vraiment plus gros, en connaissant les contreparties ci-dessous.</p>
       </div>

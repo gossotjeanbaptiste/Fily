@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import Flask
 
 import fily
+import langue
 import parametres
 
 import web
@@ -26,6 +27,7 @@ def creer_app():
     atexit.register(web.VERROU.close)   # atexit dans l'ordre inverse : fermé avant l'effacement
     atexit.register(web._arreter_travaux)   # et avant tout : un programme encore lancé tiendrait ses fichiers ouverts
     app.before_request(web._local_seulement)
+    app.after_request(langue.reponse)
     for regle, vue, methodes in (
         ("/", routes.accueil, ["GET"]),
         ("/static/<path:nom>", routes.fichier_statique, ["GET"]),

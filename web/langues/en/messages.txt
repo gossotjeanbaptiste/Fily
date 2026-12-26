@@ -1,0 +1,668 @@
+Le disque est plein : libérez de la place, puis recommencez.
+The disk is full: free up some space, then try again.
+
+{0} Vérifiez votre connexion à Internet, puis réessayez.
+{0} Check your Internet connection, then try again.
+
+Fichier audio/vidéo illisible ou endommagé.
+Audio/video file unreadable or damaged.
+
+Impossible de descendre sous {0} sans trop abîmer {1}. {2}
+Cannot go below {0} without damaging {1} too much. {2}
+
+de vidéo
+video
+
+Cochez au moins un format {0}.
+Tick at least one {0} format.
+
+Document illisible ou endommagé.
+Document unreadable or damaged.
+
+Ce qui pèse n'est peut-être pas une image. Augmentez le poids maximum.
+What takes up space may not be an image. Increase the maximum size.
+
+Autorisez la réduction des dimensions des images.
+Allow the image dimensions to be reduced.
+
+Ce document est signé : l'alléger annulerait sa signature.
+This document is signed: shrinking it would void its signature.
+
+Ce document est protégé par un mot de passe.
+This document is protected by a password.
+
+Ce PDF est abîmé : il se lit, mais Fily ne peut pas le réécrire.
+This PDF is damaged: it can be read, but Fily cannot rewrite it.
+
+Ce qui pèse n'est pas une image, ou est une image que Fily ne touche pas (couleurs d'imprimerie, scan en noir et blanc). Augmentez le poids maximum.
+What takes up space is not an image, or is an image that Fily does not touch (printing colors, black and white scan). Increase the maximum size.
+
+Ce PDF est signé : l'alléger annulerait sa signature.
+This PDF is signed: shrinking it would void its signature.
+
+Ce PDF est protégé : Fily ne peut pas le réécrire.
+This PDF is protected: Fily cannot rewrite it.
+
+Augmentez le poids maximum.
+Increase the maximum size.
+
+le modèle
+the model
+
+Augmentez le poids maximum, ou convertissez-le en 3MF, plus compact.
+Increase the maximum size, or convert it to 3MF, which is more compact.
+
+la vidéo
+the video
+
+Cette vidéo ne contient que du son : cochez au moins un format de son.
+This video only contains audio: tick at least one audio format.
+
+Augmentez le poids maximum, ou raccourcissez-la.
+Increase the maximum size, or make it shorter.
+
+Autorisez la réduction des dimensions.
+Allow the dimensions to be reduced.
+
+Fily ne sait pas alléger un fichier {0}.
+Fily cannot shrink a {0} file.
+
+Un texte ne peut pas être allégé sans en retirer : il est laissé tel quel.
+A text cannot be made smaller without removing some of it: it is left as is.
+
+Cette archive est protégée par un mot de passe : Fily ne peut pas l'ouvrir.
+This archive is protected by a password: Fily cannot open it.
+
+Cette archive contient un chemin dangereux : Fily refuse de la convertir.
+This archive contains a dangerous path: Fily refuses to convert it.
+
+Cette archive est abîmée, ou compressée d'une façon que Fily ne connaît pas.
+This archive is damaged, or compressed in a way that Fily does not know.
+
+Il faut LibreOffice pour ce format : installez-le depuis libreoffice.org, puis réessayez.
+This format needs LibreOffice: install it from libreoffice.org, then try again.
+
+LibreOffice n'a pas pu convertir ce document.
+LibreOffice could not convert this document.
+
+LibreOffice ne répond plus.
+LibreOffice stopped responding.
+
+Conversion {0} vers {1} non prise en charge.
+Conversion from {0} to {1} not supported.
+
+La conversion n'a produit aucun fichier.
+The conversion produced no file.
+
+Pièces jointes (non converties) :
+Attachments (not converted):
+
+E-mail illisible.
+Unreadable email.
+
+E-mail Outlook illisible.
+Unreadable Outlook email.
+
+Ce livre EPUB est abîmé : Fily ne peut pas le lire.
+This EPUB book is damaged: Fily cannot read it.
+
+Ce livre est protégé (DRM) : Fily ne peut pas le lire.
+This book is protected (DRM): Fily cannot read it.
+
+Impossible de créer le PDF à partir de ce document.
+Could not create the PDF from this document.
+
+Ce fichier doit contenir une liste d'objets pour devenir un tableau.
+This file must contain a list of objects to become a spreadsheet.
+
+Ce fichier contient des données qui n'existent pas en JSON.
+This file contains data that does not exist in JSON.
+
+JSON invalide.
+Invalid JSON.
+
+Classeur OpenDocument illisible.
+Unreadable OpenDocument spreadsheet.
+
+TOML invalide.
+Invalid TOML.
+
+Classeur Excel (.xls) illisible.
+Unreadable Excel spreadsheet (.xls).
+
+Classeur Excel illisible.
+Unreadable Excel spreadsheet.
+
+XML invalide.
+Invalid XML.
+
+YAML invalide.
+Invalid YAML.
+
+YAML invalide, vers la ligne {0}.
+Invalid YAML, around line {0}.
+
+Windows n'a pas de police pour écrire ce texte. Essayez d'autres caractères.
+Windows has no font to write this text. Try other characters.
+
+Image trop grande pour le {0}. Convertissez-la d'abord en PNG.
+Image too big for {0}. Convert it to PNG first.
+
+Ce PDF est abîmé : Fily ne peut pas réécrire ses pages.
+This PDF is damaged: Fily cannot rewrite its pages.
+
+Image trop grande : 300 millions de pixels au plus.
+Image too big: 300 million pixels at most.
+
+Image illisible ou endommagée.
+Image unreadable or damaged.
+
+Aucun sujet trouvé sur cette image : le fond n'a pas été enlevé.
+No subject found in this image: the background was not removed.
+
+Le modèle qui enlève le fond (178 Mo, une seule fois) n'a pas pu être récupéré.
+The model that removes the background (178 MB, only once) could not be downloaded.
+
+Seule une image fixe peut être allégée.
+Only a still image can be made smaller.
+
+Autorisez la réduction des dimensions, ou acceptez un format plus léger.
+Allow the dimensions to be reduced, or accept a smaller format.
+
+Image trop grande pour le {0} : {1} pixels de côté au plus. Choisissez le PNG ou le TIFF.
+Image too big for {0}: {1} pixels per side at most. Choose PNG or TIFF.
+
+Enlever le fond ne marche que sur une image fixe. Choisissez le PNG pour la première image.
+Removing the background only works on a still image. Choose PNG for the first image.
+
+Fichier BGCODE illisible ou endommagé.
+BGCODE file unreadable or damaged.
+
+Version de BGCODE inconnue de Fily.
+This version of BGCODE is unknown to Fily.
+
+Ce fichier BGCODE ne contient pas d'image d'aperçu.
+This BGCODE file has no preview image.
+
+L'image d'aperçu de ce fichier BGCODE est illisible.
+The preview image of this BGCODE file cannot be read.
+
+Ce fichier BGCODE ne contient aucun G-code.
+This BGCODE file contains no G-code.
+
+Cette photo range ses infos d'une façon que Fily ne sait pas encore modifier.
+This photo stores its info in a way that Fily cannot change yet.
+
+Les infos à garder ne tiennent plus dans cette photo : retirez-les toutes.
+The info to keep no longer fits in this photo: remove all of it.
+
+Les infos à garder sont trop longues pour une photo JPG : retirez aussi le titre et les commentaires.
+The info to keep is too long for a JPG photo: remove the title and comments too.
+
+Cette photo est abîmée : Fily ne peut pas en faire une copie sûre.
+This photo is damaged: Fily cannot make a safe copy of it.
+
+données du fabricant
+manufacturer data
+
+données GPS sans position lisible
+GPS data without a readable position
+
+Une vidéo ou une image HDR est cachée à la suite de cette photo : la copie ne l'aura pas.
+A video or an HDR image is hidden after this photo: the copy will not have it.
+
+Les infos de ce fichier sont illisibles.
+The info of this file cannot be read.
+
+Ce PDF est signé : la copie n'aura plus de signature valable.
+This PDF is signed: the copy will no longer have a valid signature.
+
+Ce PDF est protégé : enlevez d'abord sa protection avec la page PDF.
+This PDF is protected: first remove its protection with the PDF page.
+
+Certaines infos n'ont pas pu être retirées : aucune copie n'a été créée.
+Some info could not be removed: no copy was created.
+
+Ce fichier est abîmé : Fily ne peut pas en faire une copie sûre.
+This file is damaged: Fily cannot make a safe copy of it.
+
+Le moteur de lecture de Windows est introuvable sur ce PC.
+The Windows text reader cannot be found on this PC.
+
+Cette langue de lecture n'est plus installée dans Windows.
+This reading language is no longer installed in Windows.
+
+Le moteur de lecture de Windows n'a pas répondu.
+The Windows text reader did not respond.
+
+Ce PDF est abîmé : Fily ne peut pas y ajouter le texte. Essayez Word ou Texte.
+This PDF is damaged: Fily cannot add the text to it. Try Word or Text.
+
+Ce fichier n'a pas de piste audio.
+This file has no audio track.
+
+Piste choisie introuvable dans ce fichier.
+The chosen track cannot be found in this file.
+
+Ce fichier n'a pas de piste vidéo.
+This file has no video track.
+
+Le GIF n'a pas de son.
+GIF has no sound.
+
+Une seule piste audio possible en {0} : gardez-en une, ou choisissez MKV.
+Only one audio track possible in {0}: keep one, or choose MKV.
+
+Ce sous-titre est dessiné (Blu-ray, DVD) : il ne peut pas encore être incrusté.
+This subtitle is image-based (Blu-ray, DVD): it cannot be burned in yet.
+
+Nom de fichier inattendu pour l'incrustation.
+Unexpected file name for burning in.
+
+Ce sous-titre est dessiné (Blu-ray, DVD) : il ne reste une piste qu'en MKV.
+This subtitle is image-based (Blu-ray, DVD): it can only stay a track in MKV.
+
+Le {0} ne garde pas de sous-titres en pistes : incrustez-en un, ou choisissez MKV.
+{0} does not keep subtitles as tracks: burn one in, or choose MKV.
+
+ffmpeg est introuvable : impossible d'assembler ces vidéos.
+ffmpeg cannot be found: these videos cannot be joined.
+
+Un des fichiers n'a pas d'image : seules des vidéos s'assemblent.
+One of the files has no picture: only videos can be joined.
+
+ffmpeg est introuvable : impossible de convertir l'audio ou la vidéo.
+ffmpeg cannot be found: the audio or video cannot be converted.
+
+Ce fichier 3D ne contient aucun objet.
+This 3D file contains no object.
+
+Fichier 3D illisible ou endommagé.
+3D file unreadable or damaged.
+
+PDF illisible ou endommagé.
+PDF unreadable or damaged.
+
+Mot de passe incorrect.
+Wrong password.
+
+Ce PDF est protégé par un mot de passe.
+This PDF is protected by a password.
+
+Un des PDF est abîmé : Fily ne peut pas réécrire ses pages.
+One of the PDFs is damaged: Fily cannot rewrite its pages.
+
+Ce PDF ne contient pas de texte (sans doute un scan) : convertissez-le en image.
+This PDF contains no text (probably a scan): convert it to an image.
+
+Signature illisible : dessinez-la à nouveau.
+Unreadable signature: draw it again.
+
+Ce PDF n'a aucune page.
+This PDF has no pages.
+
+Aucune signature trouvée sur cette image : il faut une encre foncée sur un papier clair.
+No signature found in this image: it needs dark ink on light paper.
+
+Image trop grande pour le {0}. Choisissez PNG, ou une largeur plus petite.
+Image too big for {0}. Choose PNG, or a smaller width.
+
+Ces sous-titres sont abîmés : Fily ne peut pas les lire.
+These subtitles are damaged: Fily cannot read them.
+
+L'écoute s'est arrêtée. Fermez d'autres programmes pour libérer de la mémoire, puis réessayez, ou choisissez Rapide.
+Listening stopped. Close other programs to free up memory, then try again, or choose Fast.
+
+Ce fichier n'a pas d'image où écrire les sous-titres.
+This file has no picture to write the subtitles on.
+
+ffmpeg est introuvable : impossible de créer cette vidéo.
+ffmpeg cannot be found: this video cannot be created.
+
+Le modèle qui écoute la voix ({0}, une seule fois) n'a pas pu être récupéré.
+The model that listens to the voice ({0}, only once) could not be downloaded.
+
+La partie « Sous-titres automatiques » n'est pas installée.
+The “Automatic subtitles” part is not installed.
+
+Cette vidéo n'a pas de son : il n'y a rien à écouter.
+This video has no sound: there is nothing to listen to.
+
+L'asset Unreal n'a produit aucun fichier.
+The Unreal asset produced no file.
+
+La partie Unreal n'est pas installée : relancez l'installeur de Fily et cochez-la.
+The Unreal part is not installed: run the Fily installer again and tick it.
+
+fily-unreal n'a rien répondu.
+fily-unreal gave no answer.
+
+L'asset Unreal a pris trop de temps à convertir.
+The Unreal asset took too long to convert.
+
+fichier compressé GZip
+GZip compressed file
+
+ancienne présentation PowerPoint
+old PowerPoint presentation
+
+Vidéo pour Discord
+Video for Discord
+
+Ce site protège ses fichiers contre la copie (DRM) : Fily ne peut pas les récupérer.
+This site protects its files against copying (DRM): Fily cannot download them.
+
+Cette vidéo est privée.
+This video is private.
+
+Ce contenu demande une connexion au site : Fily ne peut pas le récupérer.
+This content requires signing in to the site: Fily cannot download it.
+
+Ce site n'est pas pris en charge.
+This site is not supported.
+
+Cette qualité n'est plus disponible : choisissez-en une autre.
+This quality is no longer available: choose another one.
+
+Ce contenu n'est pas disponible dans votre pays.
+This content is not available in your country.
+
+Contenu introuvable ou supprimé.
+Content not found or deleted.
+
+Le site a refusé le téléchargement pour le moment : réessayez.
+The site refused the download for now: try again.
+
+Pas de connexion Internet, ou le site ne répond pas.
+No Internet connection, or the site is not responding.
+
+Téléchargement impossible depuis ce lien.
+Cannot download from this link.
+
+yt-dlp est introuvable : réinstallez Fily.
+yt-dlp cannot be found: reinstall Fily.
+
+Le site ne répond pas.
+The site is not responding.
+
+Aucune vidéo trouvée dans cette liste. Pour une chaîne, collez le lien de son onglet Vidéos.
+No video found in this list. For a channel, paste the link of its Videos tab.
+
+Ce lien pointe vers votre ordinateur ou votre réseau local.
+This link points to your computer or your local network.
+
+Format non pris en charge par Fily ({0}).
+Format not supported by Fily ({0}).
+
+Contenu inconnu : Fily ne reconnaît pas ce type de fichier.
+Unknown content: Fily does not recognize this type of file.
+
+Ce fichier est trop gros pour la mémoire de ce PC.
+This file is too big for the memory of this PC.
+
+Fily : conversion terminée
+Fily: conversion finished
+
+Fily : la conversion a échoué
+Fily: the conversion failed
+
+Fily : vidéo récupérée
+Fily: video downloaded
+
+Fily : le téléchargement a échoué
+Fily: the download failed
+
+Retiré de la liste.
+Removed from the list.
+
+Erreur inattendue pendant la conversion.
+Unexpected error during the conversion.
+
+Demande illisible.
+Unreadable request.
+
+Le logo n'est plus là : choisissez-le à nouveau.
+The logo is gone: choose it again.
+
+Écrivez le texte du filigrane.
+Write the watermark text.
+
+Texte trop long : 100 caractères au plus.
+Text too long: 100 characters at most.
+
+Version d'Unreal inconnue.
+Unknown Unreal version.
+
+Fichier joint non pris en charge : {0}.
+Attached file not supported: {0}.
+
+Ce fichier n'est pas un .usmap.
+This file is not a .usmap.
+
+Erreur inattendue pendant le téléchargement.
+Unexpected error during the download.
+
+Aucun fichier converti à télécharger.
+No converted file to download.
+
+Seule une image peut être détourée.
+Only an image can be cut out.
+
+Aucun fichier reçu.
+No file received.
+
+Exigences invalides : vérifiez le poids, les formats et les pixels.
+Invalid requirements: check the size, formats and pixels.
+
+Ce fichier est un {0} : il ne peut pas devenir un {1}.
+This file is a {0}: it cannot become a {1}.
+
+Choix de pistes illisible.
+Unreadable track selection.
+
+Déposez une vidéo ou un son.
+Drop a video or an audio file.
+
+{0} vidéos
+{0} videos
+
+Une des vidéos n'est plus là : déposez-la à nouveau.
+One of the videos is gone: drop it again.
+
+Passage impossible : la fin doit venir après le début, dans la durée du fichier.
+Impossible part: the end must come after the start, within the length of the file.
+
+Le fichier n'est plus là : déposez-le à nouveau.
+The file is gone: drop it again.
+
+Erreur inattendue de Fily.
+Unexpected Fily error.
+
+Réglage de pause illisible.
+Unreadable pause setting.
+
+Le logo doit être une image.
+The logo must be an image.
+
+Fily ne pose un filigrane que sur une image fixe. Un TIFF de plusieurs pages se convertit d'abord en PDF.
+Fily only places a watermark on a still image. Convert a TIFF with several pages to PDF first.
+
+Déposez une image ou un PDF.
+Drop an image or a PDF.
+
+Ce PDF a un mot de passe. Ouvrez-le d'abord dans la page PDF pour en créer une copie sans protection.
+This PDF has a password. First open it in the PDF page to make a copy without protection.
+
+Un des fichiers n'est plus là : déposez-le à nouveau.
+One of the files is gone: drop it again.
+
+Fily ne lit les infos cachées que des photos et des PDF.
+Fily only reads the hidden info of photos and PDFs.
+
+Format non proposé pour un lien.
+Format not offered for a link.
+
+Qualité invalide.
+Invalid quality.
+
+Nombre d'images par seconde invalide.
+Invalid number of frames per second.
+
+Impossible d'enregistrer les paramètres sur ce PC.
+The settings could not be saved on this PC.
+
+Déposez un PDF ou une image. Pour un autre document, passez d'abord par la page Convertir.
+Drop a PDF or an image. For another document, use the Convert page first.
+
+Il ne reste aucune page.
+There are no pages left.
+
+Mot de passe trop long : 127 caractères au plus.
+Password too long: 127 characters at most.
+
+Seules les vidéos ont des pistes à choisir.
+Only videos have tracks to choose.
+
+Fily ne retouche qu'une image fixe, pas une animation ni un TIFF de plusieurs pages.
+Fily only retouches a still image, not an animation or a TIFF with several pages.
+
+Déposez une image.
+Drop an image.
+
+Largeur impossible : l'image aurait plus de 300 millions de pixels, ou aucun.
+Impossible width: the image would have more than 300 million pixels, or none.
+
+Choisissez une image de votre signature.
+Choose an image of your signature.
+
+Il n'y a aucun sous-titre à enregistrer.
+There are no subtitles to save.
+
+Il n'y a aucun texte à enregistrer.
+There is no text to save.
+
+Langue inconnue.
+Unknown language.
+
+Fichier de plus de 8 Go : la limite se désactive dans les Paramètres.
+File over 8 GB: the limit can be turned off in Settings.
+
+Il manque le fichier .uexp de cet asset : déposez-le avec le .uasset.
+The .uexp file of this asset is missing: drop it with the .uasset.
+
+Modèle 3D de l'éditeur : exportez-le depuis Unreal (Asset Actions, Export) ou déposez la version cuite (Saved/Cooked).
+3D model from the editor: export it from Unreal (Asset Actions, Export) or drop the cooked version (Saved/Cooked).
+
+Son illisible dans cet asset.
+Unreadable sound in this asset.
+
+Texture de l'éditeur sans image lisible : exportez-la depuis Unreal ou déposez la version cuite.
+Texture from the editor without a readable image: export it from Unreal or drop the cooked version.
+
+Cet asset a besoin du fichier .usmap du jeu.
+This asset needs the .usmap file of the game.
+
+Ce fichier n'est pas un asset Unreal.
+This file is not an Unreal asset.
+
+Asset Unreal illisible : vérifiez la version d'Unreal choisie.
+Unreadable Unreal asset: check the Unreal version you chose.
+
+À :
+To:
+
+De :
+From:
+
+Date :
+Date:
+
+Cc :
+Cc:
+
+le document
+the document
+
+le PDF
+the PDF
+
+le son
+the audio
+
+de son
+audio
+
+d'image
+image
+
+E-mail sans sujet
+Email without a subject
+
+sans nom
+unnamed
+
+Titre et commentaires
+Title and comments
+
+ffmpeg est introuvable : impossible de couper ce fichier.
+ffmpeg cannot be found: this file cannot be trimmed.
+
+ffmpeg est introuvable : impossible de convertir ces sous-titres.
+ffmpeg cannot be found: these subtitles cannot be converted.
+
+Photo pour un site
+Photo for a website
+
+Lien invalide : collez une adresse qui commence par https://
+Invalid link: paste an address that starts with https://
+
+Word sans la mise en page
+Word without the layout
+
+PDF sans la mise en page : installez LibreOffice pour la garder
+PDF without the layout: install LibreOffice to keep it
+
+{0} fichiers
+{0} files
+
+Ouvrir Fily
+Open Fily
+
+Quitter Fily
+Quit Fily
+
+Sans titre
+Untitled
+
+Lieu
+Location
+
+Auteur
+Author
+
+Appareil
+Device
+
+Dates
+Dates
+
+Logiciel
+Software
+
+archive RAR
+RAR archive
+
+programme Windows
+Windows program
+
+archive Java
+Java archive
+
+Asset Unreal illisible : {0}
+Unreadable Unreal asset: {0}
+
+Export impossible : {0}
+Export failed: {0}
+
+aucun fichier produit
+no file produced
