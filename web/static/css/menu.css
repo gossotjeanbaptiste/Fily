@@ -15,7 +15,7 @@
 .pages { position: relative; display: flex; flex-direction: column; gap: 13px; }
 .groupe { display: flex; flex-direction: column; gap: 5px; }
 .groupe:not(:has(a:not([hidden]))) { display: none; }   /* partie Unreal non installée */
-.groupe h2 { padding: 0 9px; font-size: 12px; font-weight: 600; line-height: 21px; color: var(--faint); }
+.groupe h2 { padding: 0 9px; font-size: 12px; font-weight: 600; line-height: 21px; color: var(--mute); }
 .pastille { position: absolute; top: 0; left: 0; width: 100%; height: var(--rang); border-radius: 8px; background: var(--raise); }
 .pages.pret .pastille { transition: transform .35s var(--ease); }
 @media (min-width: 1001px) {   /* réduit : les noms restent lus (clip, pas display: none) */
