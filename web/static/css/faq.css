@@ -1,6 +1,5 @@
 /* Page FAQ. */
 /* Page FAQ : questions dépliables (details natifs) */
-.aide[aria-current], .guide[aria-current] { background: var(--surface-2); color: var(--ink); }
 .faq { padding: 6px 22px; }
 .question { border-bottom: 1px solid var(--line); }
 .question:last-child { border-bottom: 0; }

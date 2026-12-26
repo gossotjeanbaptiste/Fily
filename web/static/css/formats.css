@@ -37,7 +37,6 @@
 @media (max-width: 640px) {
   .compr-bases { grid-template-columns: 1fr; }
   .compr-liste li { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "fmt jauge" "perte perte" "texte texte"; }
-  .guide span { display: none; }
 }
 
 /* page Formats : tableau de tous les formats */

@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Modifié
+- Les pages sont dans un menu à gauche, rangées par sujet. Un bouton le réduit en icônes, et il s'ouvre par-dessus la page sur une fenêtre étroite.
+
 ## [1.9.1] - 2026-12-25
 
 ### Corrigé

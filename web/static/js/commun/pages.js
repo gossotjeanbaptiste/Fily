@@ -6,10 +6,7 @@ function voirPage() {
   document.title = { pdf: "Fily, organiser des PDF", texte: "Fily, lire le texte d'une image", couper: "Fily, couper une vidéo ou un son", "sous-titres": "Fily, créer des sous-titres", detourer: "Fily, enlever le fond d'une image", alleger: "Fily, alléger des fichiers", telecharger: "Fily, télécharger une vidéo ou un son", unreal: "Fily, assets Unreal Engine", identifier: "Fily, identifier un fichier", parametres: "Fily, paramètres", faq: "Fily, questions fréquentes", compression: "Fily, quel format choisir" }[page]
     || "Fily, convertisseur de fichiers local";
   placerOnglet();
-  document.querySelector(".reglages").toggleAttribute("aria-current", page === "parametres");
-  document.querySelector(".aide").toggleAttribute("aria-current", page === "faq");
-  document.querySelector(".guide").toggleAttribute("aria-current", page === "compression");
   cascade(document.querySelector(`main[data-page="${page}"]`), ".work > *, .side > *");
 }
-addEventListener("hashchange", () => { voirPage(); scrollTo(0, 0); });
+addEventListener("hashchange", () => { voirPage(); scrollTo(0, 0); fermerMenu(); });
 voirPage();

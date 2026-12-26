@@ -308,3 +308,26 @@ def test_fichier_glisse_va_a_la_page_ouverte(onglet, recoit):
     ecoute.drop({ preventDefault() {}, dataTransfer: { types: ["Files"], files: [{ name: "a" }, { name: "b" }] } });
     rendre(vus);""" % onglet)
     assert r == [recoit]
+
+
+def test_menu_reduit_et_fenetre_etroite():
+    """Un seul bouton : il réduit le menu et s'en souvient, ou l'ouvre sur une fenêtre étroite, où un clic ailleurs et Échap le ferment."""
+    r = _node(r"""
+      const racine = new El(), garde = {}, evenements = {};
+      ctx.document.documentElement = racine;
+      ctx.document.addEventListener = (nom, f) => { evenements[nom] = f; };
+      ctx.etroite = { matches: false };
+      Object.assign(ctx, { matchMedia: () => ctx.etroite, localStorage: { setItem: (c, v) => { garde[c] = v; } }, placerOnglet() {} });
+      racine.classList.toggle = function (c) { const oui = !this.contains(c); this[oui ? "add" : "remove"](c); return oui; };
+      $(".menu").classList.toggle = racine.classList.toggle;
+      charger("commun/menu.js");
+      const bouton = $("#plier"), vu = [], noter = () => vu.push([bouton.title, bouton.attrs["aria-expanded"]]);
+      noter(); bouton.onclick(); noter();
+      vu.push(garde["fily-menu"]);
+      ctx.etroite.matches = true; ctx.etroite.onchange(); noter();
+      bouton.onclick(); noter(); evenements.keydown({ key: "Escape" }); noter();
+      bouton.onclick(); evenements.click({ target: { closest: () => null } }); noter();
+      rendre(vu);
+    """)
+    ferme = ["Ouvrir le menu", False]
+    assert r == [["Réduire le menu", True], ["Agrandir le menu", False], "reduit", ferme, ["Fermer le menu", True], ferme, ferme]
