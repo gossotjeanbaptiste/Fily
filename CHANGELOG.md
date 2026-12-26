@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Page Alléger : gardez vos réglages sous un nom (« Vidéo pour Discord ») et réappliquez-les d'un clic.
+
 ### Modifié
 - Les pages sont dans un menu à gauche, rangées par sujet. Un bouton le réduit en icônes, et il s'ouvre par-dessus la page sur une fenêtre étroite.
 

@@ -1,5 +1,13 @@
 /* Page Alléger : le formulaire et le bilan ; la liste et l'avant / après viennent de detourer.css. */
 .exigences { padding: 18px 20px; margin-bottom: 16px; }
+/* réglages favoris : espacements en suite de Fibonacci */
+.favoris { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 13px; }
+.favoris .favoris { display: contents; }
+.favori { display: inline-flex; }
+.favoris .btn { height: 34px; padding: 0 13px; line-height: 1; } .favoris .btn svg { width: 13px; height: 13px; stroke-width: 2.4; }
+.favori .btn:first-child { border-radius: 8px 0 0 8px; } .favori .btn:last-child { width: 34px; padding: 0; border-left: 0; border-radius: 0 8px 8px 0; }
+.favori .btn[aria-pressed="true"] { border-color: var(--acc); background: var(--acc-soft); }
+.favoris input { width: 233px; height: 34px; padding: 0 13px; font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 8px; }
 .demandes { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 12px; }
 .demande { border: 0; margin: 0; padding: 0; min-width: 0; }
 .demande > label, .demande legend { display: block; padding: 0; margin-bottom: 6px; font-size: 13px; color: var(--mute); }

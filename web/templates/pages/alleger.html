@@ -3,6 +3,19 @@
     <h1 id="titre-allege">Alléger des fichiers</h1>
     <p class="lead">Dites ce que le site demande : Fily trouve la meilleure qualité qui passe. Tout se passe sur votre ordinateur.</p>
 
+    <div class="panel exigences">
+      <h2>Réglages favoris</h2>
+      <div class="favoris">
+        <div class="favoris" id="favoris"></div>
+        <button class="btn secondary" id="garder-favori" type="button" aria-expanded="false" aria-controls="nouveau-favori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Garder ces réglages</button>
+      </div>
+      <form class="favoris" id="nouveau-favori" autocomplete="off" hidden>
+        <input id="nom-favori" type="text" maxlength="40" placeholder="Photo pour Vinted" aria-label="Nom du favori">
+        <button class="btn primary" type="submit">Enregistrer</button>
+      </form>
+      <p class="erreur-exigences" id="erreur-favori" role="alert"></p>
+    </div>
+
     <form class="panel exigences" id="exigences" autocomplete="off">
       <h2>Ce que le site demande</h2>
       <div class="demandes">
