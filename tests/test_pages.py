@@ -266,9 +266,53 @@ def test_page_pdf_depot_mot_de_passe_et_retrait():
     assert r["ordre"] == ["a.pdf0", "a.pdf1", "c.pdf0"] and r["nom"] == "a"
     assert r["notes"][0] == "2 pages" and "protégé" in r["notes"][1] and "signature" in r["notes"][2] and r["notes"][3] == "Ce PDF est abîmé."
     assert "incorrect" in r["faux"] and r["bon"] == "1 page" and r["apres"] == ["a.pdf0", "a.pdf1", "c.pdf0", "secret.pdf0"]
-    pages = [{"id": i, "page": p, "tour": 0} for i, p in (("f1", 0), ("f1", 1), ("f2", 0), ("f3", 0))]
+    pages = [{"id": i, "page": p, "tour": 0, "signature": None} for i, p in (("f1", 0), ("f1", 1), ("f2", 0), ("f3", 0))]
     assert r["demande"] == ["/api/pdf/creer", {"pages": pages, "nom": "tout", "separes": True, "mot_de_passe": "xyz"}]
     assert r["retire"] == [["c.pdf0", "secret.pdf0"], True, False] and r["ferme"]
+
+
+def test_page_pdf_signer():
+    r = _node(r"""
+    const encre = [], toile = { clearRect() { encre.length = 0; }, drawImage() {}, translate() {}, rotate() {}, scale() {}, beginPath() {}, moveTo() {}, stroke() {},
+      lineTo: (x, y) => encre.push([x, y]), getImageData: (x, y, L, H) => { const data = new Uint8Array(L * H * 4); for (const [a, b] of encre) data[(b * L + a) * 4 + 3] = 255; return { data }; } };
+    Object.assign(El.prototype, { getContext: () => toile, setPointerCapture() {}, toDataURL: (t) => `data:${t}`, getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 50 }) });
+    const Img = ctx.Image; ctx.Image = class extends Img { decode() { return Promise.resolve(); } naturalWidth = 200; naturalHeight = 100; };
+    Object.assign($("#page-signature"), { naturalWidth: 600, naturalHeight: 800, decode: async () => {} });
+    Object.assign($("#dessin-signature"), { width: 100, height: 50 });
+    const envois = [], avant = ctx.fetch; ctx.fetch = async (url, o) => { envois.push([o?.method || "GET", url]); return url === "/api/signature" ? { ok: true, json: async () => ({ image: null }) } : avant(url, o); };
+    serveur["/api/signature"] = { image: null };
+    charger("commun/creation.js", "pages/pdf.js", "pages/signature.js");
+    serveur["/api/pdf/ajouter"] = { id: "f1", pages: [[1, 1], [1, 1]], signe: false }; lire("ajouterPdf")([{ name: "bail.pdf" }]); await fini();
+    const p = (i) => lire(`pagesPdf[${i}]`), place = () => lire("placeSignature"), sortie = {};
+    $("#signer-pdf").onclick(); await fini();
+    sortie.ouvert = [$("#nom-signature").textContent, $("#page-signature").src, $("#pages-pdf").hidden, $("#poser-signature").disabled, $("#retirer-signature").hidden];
+    const d = $("#dessin-signature"), geste = (x, y) => ({ clientX: x, clientY: y, button: 0 });
+    d.onpointerdown(geste(10, 10)); d.onpointermove(geste(50, 30)); d.onpointerup();   // 41 × 21 pixels d'encre
+    sortie.dessinee = [lire("signature.ratio"), $("#poser-signature").disabled];
+    const s = $("#pose-signature"); s.onpointerdown(geste(0, 0)); s.onpointermove(geste(-20, -10)); s.onpointerup(); sortie.glissee = place();
+    s.onpointerdown(geste(0, 0)); s.onpointermove(geste(500, 500)); s.onpointerup(); sortie.bord = [place().x + place().l, place().y + lire("hauteurSignature()")];
+    $("#taille-signature").oninput({ target: { value: "20" } }); sortie.taille = place().l; s.onkeydown({ key: "ArrowLeft", preventDefault() {} });
+    $("#garder-signature").checked = true; await $("#poser-signature").onclick(); await fini();
+    sortie.posee = [p(0).signature, Object.keys(p(1).signature), p(1).el.querySelector("img").src, p(1).el.attrs["aria-label"], $("#signature-pdf").hidden, demandes.at(-1)[0]];
+    envoyer("#creer-pdf"); await fini(); sortie.demande = demandes.at(-1)[1].pages.map((q) => q.signature && Object.keys(q.signature).sort().join());
+    $("#annuler-pdf").onclick(); sortie.annule = [p(1).signature, p(1).el.querySelector("img").src];
+    p(0).el.onclick({}); $("#tourner-pdf").onclick(); $("#signer-pdf").onclick(); await fini(); sortie.choisie = [$("#nom-signature").textContent, $("#page-signature").src];
+    serveur["/api/signature/photo"] = { error: "Aucune signature trouvée." }; await $("#picker-signature").onchange({ target: { files: [{ name: "a.jpg" }] } }); sortie.rate = $("#etat-signature").textContent;
+    serveur["/api/signature/photo"] = { image: "data:photo" }; await $("#picker-signature").onchange({ target: { files: [{ name: "a.jpg" }] } }); sortie.photo = [lire("signature"), $("#etat-signature").textContent];
+    await $("#poser-signature").onclick(); await fini(); $("#signer-pdf").onclick(); await fini(); sortie.deja = $("#retirer-signature").hidden;
+    $("#retirer-signature").onclick(); sortie.retiree = p(0).signature;
+    $("#garder-signature").checked = false; $("#garder-signature").onchange(); await fini(); sortie.efface = envois.at(-1);
+    $("#signer-pdf").onclick(); await fini(); $("#sources-pdf").children[0].children[2].onclick(); sortie.fichierRetire = [$("#signature-pdf").hidden, lire("pageSignee")];
+    rendre(sortie);""")
+    assert r["ouvert"] == ["bail.pdf, page 2", "/api/pdf/vignette/f1/1?grand=1&tour=0", True, True, True]
+    assert r["dessinee"] == [pytest.approx(41 / 21), False]
+    assert r["glissee"] == {"x": pytest.approx(.35), "y": pytest.approx(.55), "l": .36} and r["bord"] == [pytest.approx(1), pytest.approx(1)] and r["taille"] == .2
+    sans, cles, vignette, dit, ferme, garde = r["posee"]
+    assert sans is None and set(cles) == {"image", "x", "y", "l", "h", "tour", "vue"} and vignette == "data:image/webp" and dit.endswith("signée") and ferme and garde == "/api/signature"
+    assert r["demande"] == [None, "h,image,l,tour,x,y"] and r["annule"] == [None, "/api/pdf/vignette/f1/1"]
+    assert r["choisie"] == ["bail.pdf, page 1", "/api/pdf/vignette/f1/0?grand=1&tour=90"]
+    assert r["rate"] == "Aucune signature trouvée." and r["photo"] == [{"image": "data:photo", "ratio": 2}, ""] and r["deja"] is False and r["retiree"] is None
+    assert r["efface"] == ["DELETE", "/api/signature"] and r["fichierRetire"] == [True, None]
 
 
 COUPER = r"""

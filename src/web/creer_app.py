@@ -48,6 +48,8 @@ def creer_app():
         ("/api/pdf/ajouter", routes.pdf_ajouter, ["POST"]),
         ("/api/pdf/vignette/<jid>/<int:rang>", routes.pdf_vignette, ["GET"]),
         ("/api/pdf/creer", routes.pdf_creer, ["POST"]),
+        ("/api/signature", routes.signature_gardee, ["GET", "POST", "DELETE"]),
+        ("/api/signature/photo", routes.signature_photo, ["POST"]),
         ("/api/filigrane/ajouter", routes.filigrane_ajouter, ["POST"]),
         ("/api/filigrane/apercu", routes.filigrane_apercu, ["POST"]),
         ("/api/filigrane/creer", routes.filigrane_creer, ["POST"]),

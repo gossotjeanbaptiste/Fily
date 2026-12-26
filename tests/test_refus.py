@@ -236,10 +236,10 @@ def test_pdf_abime(tmp_path, monkeypatch):
     with pytest.raises(ERREUR, match="ne peut pas y ajouter le texte"):
         lecture.creer_texte(bancal, tmp_path, _rien, [], [], "pdf", "a")
     with pytest.raises(ERREUR, match="Un des PDF est abîmé"):
-        pdf.assembler_pdf(tmp_path, _rien, {"a": bancal}, [("a", 0, 0)])
+        pdf.assembler_pdf(tmp_path, _rien, {"a": bancal}, [("a", 0, 0, None)])
     bon = _ecrire(tmp_path, "bon.pdf", _pdf(["A", "B"]))
     with pytest.raises(ERREUR, match="Retiré"):   # la croix n'est pas prise pour un fichier abîmé
-        pdf.assembler_pdf(tmp_path, _leve(ERREUR("Retiré de la liste.")), {"a": bon}, [("a", 0, 0)])
+        pdf.assembler_pdf(tmp_path, _leve(ERREUR("Retiré de la liste.")), {"a": bon}, [("a", 0, 0, None)])
     page = {"texte": "", "rangees": None}
     with pytest.raises(ERREUR, match="Retiré"):
         lecture.creer_texte(bon, tmp_path, _leve(ERREUR("Retiré de la liste.")), [page, page], ["", ""], "pdf", "a")

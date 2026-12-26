@@ -2,9 +2,10 @@
 // avant « Créer le PDF » : la page ne retient que l'ordre et la rotation, le serveur garde les fichiers.
 const COULEURS_PDF = ["pdf", "image", "acc", "audio", "document", "data", "video", "modele3d"];
 const sourcesPdf = [];        // { id, nom, el, couleur } : un fichier déposé
-let pagesPdf = [];            // { source, rang, tour, choisie, el }, dans l'ordre du nouveau PDF
+let pagesPdf = [];            // { source, rang, tour, choisie, signature, el }, dans l'ordre du nouveau PDF ; signature : voir signature.js
 const passePdf = [];          // états précédents, pour Annuler
 let ancrePdf = null, glissee = null, ajoutsPdf = Promise.resolve();
+let pageSignee = null;        // el de la page ouverte pour être signée
 const grillePdf = $("#grille-pdf"), nouveauPdf = creation($("#creation-pdf"), "Fily : PDF créé");
 
 // Toute modification passe par ici : elle peut être annulée, et le PDF déjà créé ne lui correspond plus.
@@ -22,14 +23,19 @@ function dessinerPdf() {
   if (grillePdf.contains(focus)) focus.focus();   // une page déplacée au clavier garde le focus
   pagesPdf.forEach((p, i) => {
     p.el.setAttribute("aria-pressed", Boolean(p.choisie));
-    p.el.setAttribute("aria-label", `${i + 1}. ${p.source.nom}, page ${p.rang + 1}${p.tour ? `, tournée de ${p.tour} degrés` : ""}`);
-    p.el.querySelector("img").style.rotate = `${p.tour}deg`;
+    p.el.setAttribute("aria-label", `${i + 1}. ${p.source.nom}, page ${p.rang + 1}${p.tour ? `, tournée de ${p.tour} degrés` : ""}${p.signature ? ", signée" : ""}`);
+    const img = p.el.querySelector("img"), vue = p.signature?.vue || adressePdf(p);
+    if (p.el.vue !== vue) img.src = p.el.vue = vue;
+    img.style.rotate = `${p.tour}deg`;
   });
   $("#compte-pdf").textContent = `${pagesPdf.length} page${pagesPdf.length > 1 ? "s" : ""}${choisies ? `, ${choisies} choisie${choisies > 1 ? "s" : ""}` : ""}`;
   for (const nom of ["tourner", "garder", "retirer"]) $(`#${nom}-pdf`).disabled = !choisies;
   $("#annuler-pdf").disabled = !passePdf.length;
-  $("#creer-pdf button").disabled = !pagesPdf.length;
+  $("#creer-pdf button").disabled = $("#signer-pdf").disabled = !pagesPdf.length;
+  if (pageSignee && !pagesPdf.some((p) => p.el === pageSignee)) fermerSignature();   // son fichier vient d'être retiré
 }
+
+const adressePdf = (p) => `/api/pdf/vignette/${p.source.id}/${p.rang}`;
 
 function choisirPdf(p, plage) {
   const de = pagesPdf.indexOf(ancrePdf), a = pagesPdf.indexOf(p);
@@ -48,12 +54,13 @@ function deplacerPdf(p, rang) {
 
 function pagePdf(source, rang) {
   const el = document.createElement("div"), cadre = document.createElement("span"), img = new Image(), nom = document.createElement("span");
-  const p = { source, rang, tour: 0, choisie: false, el };
+  const p = { source, rang, tour: 0, choisie: false, signature: null, el };
   const trouver = () => pagesPdf.find((q) => q.el === el);   // Annuler remplace les pages par leurs copies
   Object.assign(el, { className: "feuillet", tabIndex: 0, draggable: true });
   el.setAttribute("role", "button");
   el.style.setProperty("--fam", `var(--${source.couleur})`);
-  Object.assign(img, { loading: "lazy", alt: "", draggable: false, src: `/api/pdf/vignette/${source.id}/${rang}` });
+  Object.assign(img, { loading: "lazy", alt: "", draggable: false, src: adressePdf(p) });
+  el.vue = adressePdf(p);
   cadre.append(img);
   nom.textContent = `page ${rang + 1}`;
   el.append(cadre, nom);
@@ -157,7 +164,7 @@ $("#creer-pdf").onsubmit = (e) => {
   e.preventDefault();
   const secret = $("#proteger-pdf").checked ? $("#secret-pdf").value : null;
   if (secret === "") return nouveauPdf.erreur("Écrivez le mot de passe, ou décochez la protection.");
-  nouveauPdf.lancer("/api/pdf/creer", { pages: pagesPdf.map((p) => ({ id: p.source.id, page: p.rang, tour: p.tour })),
+  nouveauPdf.lancer("/api/pdf/creer", { pages: pagesPdf.map((p) => ({ id: p.source.id, page: p.rang, tour: p.tour, signature: p.signature && { ...p.signature, vue: undefined } })),
     nom: $("#nom-pdf").value, separes: Boolean($("#resultat-pdf").value), mot_de_passe: secret });
 };
 // Onglet fermé ou rechargé : la grille ne revient pas, le serveur peut effacer les fichiers déposés.

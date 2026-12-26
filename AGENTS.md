@@ -38,12 +38,12 @@ python installeur/essayer_exe.py                       # lance cet exe et conver
   - `conversion/retouche/` : recadrer, tourner, redimensionner, cacher une zone (page Retoucher) ; les rectangles sont en pixels de l'image entière, déjà tournée.
   - `conversion/lecture/` : lire le texte d'une image (page Texte) avec le moteur de Windows, appelé par `lire.ps1`.
   - `conversion/transcription/` : page Sous-titres, avec `whisper-cli.exe` (whisper.cpp, programme à part, partie facultative de l'installeur). Lui donner des chemins relatifs : il plante sur un accent.
-  - `conversion/pdf/` : PDF en entrée, et la page PDF (`preparer_pdf`, `assembler_pdf`). Tout appel à pdfium se fait sous `pdf.VERROU`.
+  - `conversion/pdf/` : PDF en entrée, et la page PDF (`preparer_pdf`, `assembler_pdf`, et l'image d'une signature : `_poser_signature`, `signature_depuis_photo`). Tout appel à pdfium se fait sous `pdf.VERROU`.
   - `conversion/unreal/` : assets Unreal (.uasset) avec `fily-unreal.exe`, programme C# à part (CUE4Parse).
   - `telechargement/` : vidéo ou son depuis un lien, avec yt-dlp (programme à part, copié dans `%LOCALAPPDATA%\Fily`) et Deno (son moteur JavaScript, téléchargé au premier lien dans ce même dossier, empreinte vérifiée ; écarté : QuickJS, 10 s de plus par lien).
   - `fily/` : point d'entrée, et journal des erreurs (`%LOCALAPPDATA%\Fily\journal.txt`).
   - `version.py` : numéro de version, remplacé par le tag à la publication.
-- `web/` : `templates/` (`index.html` porte le menu et assemble `pages/`) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, atelier (commun à detourer et alleger), creation (fichier créé depuis une page), fichiers, conversion, liens, unreal, detourer, alleger, pdf, texte, couper, sous-titres, retoucher, filigrane, favoris (réglages gardés de la page Alléger), effets, menu, pages, parametres, actions, reprise).
+- `web/` : `templates/` (`index.html` porte le menu et assemble `pages/`) et `static/` (`css/` découpé par sujet et chargé dans un ordre fixe, `fonts/`, `img/`, et `js/` découpé en `commun/`, `convertir/` et `pages/` : outils, formats, atelier (commun à detourer et alleger), creation (fichier créé depuis une page), fichiers, conversion, liens, unreal, detourer, alleger, pdf, texte, signature (signer une page de la page PDF), couper, sous-titres, retoucher, filigrane, favoris (réglages gardés de la page Alléger), effets, menu, pages, parametres, actions, reprise).
 - `installeur/` : `Fily.spec`, `Fily.wxs` et ses images (`accueil.bmp`, `bandeau.bmp`), `recuperer_yt_dlp.py`, `recuperer_whisper.py`, `essayer_exe.py` et `generer_licences.py`.
 - `licences/` : licences des composants embarqués, servies sur `/licences/` et installées avec Fily.
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
