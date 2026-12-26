@@ -1,5 +1,5 @@
 /* Page Filigrane : l'aperçu à gauche, les réglages à droite. Espacements en suite de Fibonacci. */
-.filigrane { display: grid; grid-template-columns: minmax(0, 1fr) 233px; gap: 21px; align-items: start; margin-top: 21px; }
+.filigrane { display: grid; grid-template-columns: minmax(0, 1fr) 259px; gap: 21px; align-items: start; margin-top: 21px; }
 .filigrane > .panel { padding: 21px; }
 .vue-filigrane .ecran { display: grid; place-items: center; min-height: 233px; }
 .vue-filigrane .ecran img { max-height: max(377px, calc(100vh - 233px)); background: repeating-conic-gradient(var(--raise) 0 25%, var(--surface-2) 0 50%) 0 0 / 21px 21px; transition: opacity .15s; }

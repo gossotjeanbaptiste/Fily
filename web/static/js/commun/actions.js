@@ -33,7 +33,7 @@ $("#quit").onclick = async () => {
 };
 
 // --- glisser-déposer sur toute la fenêtre ----------------------------------------------------------------------
-const zone = () => ({ "#pdf": $("#drop-pdf"), "#texte": $("#drop-texte"), "#couper": $("#drop-couper"), "#sous-titres": $("#drop-st"), "#detourer": $("#drop-detour"), "#filigrane": $("#drop-filigrane"), "#alleger": $("#drop-allege"), "#unreal": $("#drop-ue"), "#identifier": $("#drop-id") }[location.hash] || $("#drop"));   // pages qui ont la leur
+const zone = () => ({ "#pdf": $("#drop-pdf"), "#texte": $("#drop-texte"), "#retoucher": $("#drop-retoucher"), "#couper": $("#drop-couper"), "#sous-titres": $("#drop-st"), "#detourer": $("#drop-detour"), "#filigrane": $("#drop-filigrane"), "#alleger": $("#drop-allege"), "#unreal": $("#drop-ue"), "#identifier": $("#drop-id") }[location.hash] || $("#drop"));   // pages qui ont la leur
 $("#picker").onchange = (e) => { add([...e.target.files]); e.target.value = ""; };
 let depth = 0;
 addEventListener("dragenter", (e) => { if (e.dataTransfer.types.includes("Files")) { depth++; zone().classList.add("over"); } });
@@ -47,6 +47,7 @@ addEventListener("drop", (e) => {
   if (location.hash === "#unreal") return ajouterUe([...e.dataTransfer.files]);
   if (location.hash === "#pdf") return ajouterPdf([...e.dataTransfer.files]);
   if (location.hash === "#texte") return ouvrirTexte(e.dataTransfer.files[0]);
+  if (location.hash === "#retoucher") return ouvrirRetouche(e.dataTransfer.files[0]);
   if (location.hash === "#couper") return ouvrirCoupe(e.dataTransfer.files[0]);
   if (location.hash === "#sous-titres") return ouvrirSt(e.dataTransfer.files[0]);
   if (location.hash === "#detourer") return detourage.deposer([...e.dataTransfer.files]);

@@ -297,12 +297,12 @@ def test_page_couper_ouvrir_lire_et_couper():
     assert r["vieux"] == ["f3", True] and r["ferme"] == "f3"
 
 
-@pytest.mark.parametrize("onglet, recoit", [("#pdf", "pdf 2"), ("#texte", "texte a"), ("#couper", "couper a"), ("#sous-titres", "st a"),
+@pytest.mark.parametrize("onglet, recoit", [("#pdf", "pdf 2"), ("#texte", "texte a"), ("#retoucher", "retoucher a"), ("#couper", "couper a"), ("#sous-titres", "st a"),
                                              ("#identifier", "identifier 2"), ("", "convertir 2")])
 def test_fichier_glisse_va_a_la_page_ouverte(onglet, recoit):
     r = _node(r"""
     const vus = [], liste = (nom) => (f) => vus.push(`${nom} ${f.length}`), un = (nom) => (f) => vus.push(`${nom} ${f.name}`);
-    Object.assign(ctx, { location: { hash: "%s" }, ajouterPdf: liste("pdf"), ouvrirTexte: un("texte"), ouvrirCoupe: un("couper"), ouvrirSt: un("st"), identifier: liste("identifier"), add: liste("convertir"),
+    Object.assign(ctx, { location: { hash: "%s" }, ajouterPdf: liste("pdf"), ouvrirTexte: un("texte"), ouvrirRetouche: un("retoucher"), ouvrirCoupe: un("couper"), ouvrirSt: un("st"), identifier: liste("identifier"), add: liste("convertir"),
       ajouterUe: liste("unreal"), items: [], zipEnCours: false, list: $("#list"), dessinerCommuns() {}, detourage: { deposer: liste("detourer") }, allegement: { deposer: liste("alleger") } });
     charger("commun/actions.js");
     ecoute.drop({ preventDefault() {}, dataTransfer: { types: ["Files"], files: [{ name: "a" }, { name: "b" }] } });
@@ -362,6 +362,81 @@ def test_favoris_de_la_page_alleger():
     assert r[6] == [["Discord", "Mail"], ""] and r[7] == [["Discord", "MAIL"], ""]
     assert r[8] == {"nom": "MAIL", "poids": 7, "unite": "Mo", "cote": 1920, "formats": ["mp4"], "reduire": False}
     assert r[9] == [2, "Disque plein"] and r[10] == [1, ""]
+
+
+RETOUCHER = r"""
+  const form = $("#form-retouche"), scene = $("#scene-retouche"), dessins = [];
+  Object.assign(form, { reset() {}, elements: { cache: { value: "noir" }, largeur: {}, format: {}, ratio: { value: "" } } });
+  $("#image-retouche").getContext = () => ({ translate() {}, rotate: (a) => dessins.push(Math.round(a / Math.PI * 2)), scale: (x) => dessins.push(x), drawImage() {} });
+  Object.assign(scene, { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 50 }), setPointerCapture() {} });
+  ctx.Image = class { constructor() { this.naturalWidth = 200; this.naturalHeight = 100; } async decode() {} };
+  Object.defineProperty(El.prototype, "lastElementChild", { get() { return this.children.at(-1); } });
+  serveur["/api/retoucher/ajouter"] = { id: "f1", largeur: 1000, hauteur: 500, format: "jpg" };
+  charger("commun/creation.js", "pages/retoucher.js");
+  const ouvrir = async (name) => { $("#picker-retoucher").onchange({ target: { files: [{ name }] } }); await fini(); };
+  const etat = (cle) => lire("retouche")[cle], boite = (b) => [b.x, b.y, b.l, b.h];
+  const cible = (el, prise, zone) => ({ dataset: prise ? { prise } : {}, closest: (s) => (s === "button" ? null : s === "#cadre-retouche" ? (zone ? null : el) : zone ? el : null) });
+  const glisser = (t, de, a) => { scene.onpointerdown({ button: 0, pointerId: 1, target: t, clientX: de[0], clientY: de[1] }); scene.onpointermove({ clientX: a[0], clientY: a[1] }); scene.onpointerup(); };
+  const cadre = $("#cadre-retouche"), zone = (i) => $("#zones-retouche").children[i];
+"""
+
+
+def test_retoucher_geometrie():
+    r = _node(RETOUCHER + r"""
+      const f = Object.fromEntries(["tourner", "retourner", "plusGrand", "etirer"].map((n) => [n, lire(n)])), b = { x: 10, y: 20, l: 30, h: 40 }, B = (o) => boite(o);
+      let quatre = b, L = 200, H = 100;
+      for (let i = 0; i < 4; i++) { quatre = f.tourner(quatre, L, H); [L, H] = [H, L]; }
+      rendre({ droite: B(f.tourner(b, 200, 100)), quatre: B(quatre), miroir: B(f.retourner(b, 200)), carre: B(f.plusGrand(1, 200, 100)), large: B(f.plusGrand(16 / 9, 100, 200)),
+        est: B(f.etirer(b, "e", 15, 99, 200, 100)), bute: B(f.etirer(b, "se", 999, 999, 200, 100)), coin: B(f.etirer(b, "no", -99, -5, 200, 100)), mini: B(f.etirer(b, "o", 99, 0, 200, 100)),
+        fixe: B(f.etirer({ x: 0, y: 0, l: 20, h: 20 }, "se", 30, 5, 200, 100, 1)), fixeBute: B(f.etirer({ x: 0, y: 0, l: 20, h: 20 }, "se", 900, 5, 200, 100, 1)) });""")
+    assert r["droite"] == [40, 10, 40, 30] and r["quatre"] == [10, 20, 30, 40] and r["miroir"] == [160, 20, 30, 40]
+    assert r["carre"] == [50, 0, 100, 100] and r["large"] == [0, 72, 100, 56]
+    assert r["est"] == [10, 20, 45, 40] and r["bute"] == [10, 20, 190, 80] and r["coin"] == [0, 15, 40, 45] and r["mini"] == [32, 20, 8, 40]
+    assert r["fixe"] == [0, 0, 50, 50] and r["fixeBute"] == [0, 0, 100, 100]
+
+
+def test_page_retoucher_recadrer_cacher_tourner_annuler():
+    r = _node(RETOUCHER + r"""
+      await ouvrir("carte.png");
+      const sortie = { ouvert: [form.hidden, boite(etat("cadre")), form.elements.format.value, $("#annuler-retouche").disabled] };
+      glisser(cible(cadre, "se"), [100, 50], [80, 40]); glisser(cible(cadre), [10, 10], [20, 15]);   // un pixel à l'écran : 10 dans l'image
+      sortie.cadre = [boite(etat("cadre")), $("#taille-retouche").textContent];
+      glisser(cible(cadre), [10, 10], [11, 10]); sortie.clic = lire("passeRetouche").length;
+      $("#dessiner-retouche").onclick({ detail: 1 }); glisser(cible(cadre), [60, 30], [40, 20]); $("#dessiner-retouche").onclick({ detail: 1 });
+      sortie.zone = etat("zones").map(boite);
+      glisser(cible(zone(0), "", true), [50, 25], [45, 25]); sortie.deplacee = etat("zones").map(boite);
+      $("#droite-retouche").onclick(); sortie.tourne = [etat("tours"), boite(etat("cadre")), etat("zones").map(boite)];
+      $("#miroir-retouche").onclick(); sortie.miroir = [etat("tours"), etat("miroir"), dessins.slice(-2)];
+      form.onchange({ target: { name: "largeur", value: "200" } });
+      form.elements.cache.value = "flou"; form.onchange({ target: { name: "cache" } }); envoyer("#form-retouche"); await fini();
+      sortie.demande = demandes.at(-1); sortie.fin = suivi("#creation-retouche").lien;
+      for (let i = 0; i < 3; i++) $("#annuler-retouche").onclick();
+      sortie.annule = [etat("tours"), etat("miroir"), etat("largeur"), etat("zones").map(boite), suivi("#creation-retouche").visible];
+      scene.onkeydown({ key: "Delete", target: zone(0).querySelector("closest .zone-retouche") && Object.assign(zone(0), { closest: () => zone(0) }), preventDefault() {} }); sortie.supprimee = etat("zones").length;
+      form.onchange({ target: { name: "ratio", value: "1" } }); $("#gauche-retouche").onclick(); sortie.carre = boite(etat("cadre"));
+      $("#dessiner-retouche").onclick({ detail: 0 }); sortie.clavier = etat("zones").length;
+      ecoute.pagehide({ persisted: false }); sortie.ferme = oublies.at(-1);
+      rendre(sortie);""")
+    assert r["ouvert"] == [False, [0, 0, 1000, 500], "jpg", True]
+    assert r["cadre"] == [[100, 50, 800, 400], "carte.png, 1000 × 500 vers 800 × 400"] and r["clic"] == 2
+    assert r["zone"] == [[400, 200, 201, 101]] and r["deplacee"] == [[350, 200, 201, 101]]
+    assert r["tourne"] == [1, [50, 100, 400, 800], [[199, 350, 101, 201]]]
+    assert r["miroir"] == [3, True, [3, -1]]   # retourner une image tournée à droite : retournée d'abord, puis tournée à gauche
+    assert r["demande"] == ["/api/retoucher/creer", {"id": "f1", "tours": 3, "miroir": True, "cadre": [50, 100, 400, 800], "zones": [[200, 350, 101, 201]],
+                                                    "flou": True, "largeur": 200, "format": "jpg"}] and r["fin"]
+    assert r["annule"] == [0, False, None, [[350, 200, 201, 101]], False] and r["supprimee"] == 0
+    assert r["carre"] == [0, 250, 500, 500] and r["clavier"] == 1 and r["ferme"] == "f1"
+
+
+def test_page_retoucher_refus_et_image_remplacee():
+    r = _node(RETOUCHER + r"""
+      const bon = serveur["/api/retoucher/ajouter"], note = $("#etat-retouche");
+      serveur["/api/retoucher/ajouter"] = { error: "Déposez une image." }; await ouvrir("a.csv");
+      const refus = [note.textContent, note.classList.contains("error"), form.hidden];
+      let lent; serveur["/api/retoucher/ajouter"] = () => new Promise((r) => { lent = r; }); await ouvrir("lente.png");
+      serveur["/api/retoucher/ajouter"] = bon; await ouvrir("vite.png"); lent({ id: "vieux" }); await fini();
+      rendre({ refus, garde: [lire("imageRetouche.nom"), oublies.includes("vieux"), form.hidden] });""")
+    assert r["refus"] == ["Déposez une image.", True, True] and r["garde"] == ["vite.png", True, False]
 
 
 FILIGRANE = r"""
