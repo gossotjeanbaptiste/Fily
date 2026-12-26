@@ -41,8 +41,8 @@ def convertir(nom, contenu, cible, chemin="/api/convert", **champs):
 
 def attendre(reponse):
     """Résultat de la tâche lancée ; la réponse elle-même si elle n'en a pas lancé (fichier reçu)."""
-    jid = reponse["id"]
-    if len(reponse) > 1:
+    jid = reponse.get("id")
+    if not jid or len(reponse) > 1:
         return reponse
     fin = time.monotonic() + 300   # le modèle qui enlève le fond (178 Mo) se télécharge pendant l'essai
     while time.monotonic() < fin:
