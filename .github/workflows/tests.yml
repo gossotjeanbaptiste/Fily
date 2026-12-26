@@ -1,12 +1,12 @@
 # Tests de Fily (python -m pytest, sous Windows comme l'application) :
-# - à chaque envoi sur main et sur chaque pull request ;
+# - sur chaque pull request, sauf si elle ne change que de la documentation ;
+# - pas sur la PR de version (dev vers main) : le travail y est sauté, ce que la protection de main accepte ;
 # - appelés par « Publier une version » avant la fabrication de l'installeur (qui n'a lieu que s'ils passent).
 name: Tests
 
 on:
-  push:
-    branches: [main]
   pull_request:
+    paths-ignore: ["*.md", ".github/readme/**"]
   workflow_dispatch:
   workflow_call:
 
@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   tests:
+    if: github.base_ref != 'main' || github.event.pull_request.head.label != format('{0}:dev', github.repository_owner)
     runs-on: windows-latest
     timeout-minutes: 30
     steps:

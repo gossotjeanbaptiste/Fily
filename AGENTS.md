@@ -48,7 +48,7 @@ python installeur/essayer_exe.py                       # lance cet exe et conver
 - `outils-unreal/` : projet C# de `fily-unreal` (CUE4Parse, comme FModel), publié dans `build/fily-unreal`.
 - `outils/` : `lancer_interface.bat` (lance Fily depuis le code) ; `yt-dlp.exe` et `whisper/` y sont téléchargés, non versionnés.
 - `tests/` : pytest, sans réseau, sauf `test_raw.py` (`-m reseau`, lancé aussi sur GitHub) qui télécharge de vraies photos RAW puis les efface.
-- `.github/workflows/` : `tests.yml` à chaque push, `publier.yml` sur un tag `vX.Y.Z`.
+- `.github/workflows/` : `tests.yml` sur chaque PR (sauf documentation seule et PR `dev` vers `main`), `publier.yml` sur un tag `vX.Y.Z`, qui relance toute la suite avant de fabriquer l'installeur.
 
 ## Règles de code
 
