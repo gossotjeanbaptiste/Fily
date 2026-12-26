@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/static/css/alleger.css">
 <link rel="stylesheet" href="/static/css/pdf.css">
 <link rel="stylesheet" href="/static/css/couper.css">
+<link rel="stylesheet" href="/static/css/filigrane.css">
 <link rel="stylesheet" href="/static/css/texte.css">
 <link rel="stylesheet" href="/static/css/sous-titres.css">
 <script>if (localStorage.getItem("fily-menu") === "reduit") document.documentElement.classList.add("menu-reduit");</script>
@@ -55,6 +56,7 @@
       <a href="#pdf" title="PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l4 4v10H8z"/><path d="M5 7v14h10"/></svg><span>PDF</span></a>
       <a href="#texte" title="Texte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M12 9v7"/></svg><span>Texte</span></a>
       <a href="#detourer" title="Détourer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></svg><span>Détourer</span></a>
+      <a href="#filigrane" title="Filigrane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3z"/></svg><span>Filigrane</span></a>
     </div>
     <div class="groupe" role="group" aria-labelledby="groupe-3">
       <h2 id="groupe-3">Vidéos et sons</h2>
@@ -82,6 +84,7 @@
 
 {% include "pages/texte.html" %}
 
+{% include "pages/filigrane.html" %}
 {% include "pages/couper.html" %}
 
 {% include "pages/sous-titres.html" %}
@@ -208,6 +211,7 @@
 <script src="/static/js/commun/creation.js"></script>
 <script src="/static/js/pages/pdf.js"></script>
 <script src="/static/js/pages/texte.js"></script>
+<script src="/static/js/pages/filigrane.js"></script>
 <script src="/static/js/pages/couper.js"></script>
 <script src="/static/js/pages/sous-titres.js"></script>
 <script src="/static/js/pages/identifier.js"></script>

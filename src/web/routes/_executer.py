@@ -4,7 +4,7 @@ from pathlib import Path
 
 import conversion
 import web
-from conversion import allegement, infos, lecture, media, pdf, transcription
+from conversion import allegement, filigrane, infos, lecture, media, pdf, transcription
 
 
 def _executer(tache, source, cible, dossier):
@@ -22,6 +22,8 @@ def _executer(tache, source, cible, dossier):
                     tache["name"] = tache["name"].replace("-allege.", ".")
             elif tache.get("page") == "pdf":   # source : le dossier des PDF à assembler
                 tache["out"] = pdf.assembler_pdf(dossier, avancer, **tache["reglages"])
+            elif tache.get("page") == "filigrane":   # source : le dossier des fichiers à marquer
+                tache["out"] = filigrane.creer_filigranes(dossier, avancer, **tache["reglages"])
             elif tache.get("page") == "couper":
                 tache["out"] = media.couper_media(source, dossier, avancer, **tache["reglages"])
             elif tache.get("page") == "infos":

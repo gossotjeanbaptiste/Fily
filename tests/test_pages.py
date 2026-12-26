@@ -362,3 +362,63 @@ def test_favoris_de_la_page_alleger():
     assert r[6] == [["Discord", "Mail"], ""] and r[7] == [["Discord", "MAIL"], ""]
     assert r[8] == {"nom": "MAIL", "poids": 7, "unite": "Mo", "cote": 1920, "formats": ["mp4"], "reduire": False}
     assert r[9] == [2, "Disque plein"] and r[10] == [1, ""]
+
+
+FILIGRANE = r"""
+  const el = (value, type = "text") => ({ value, type }), form = $("#form-filigrane"), envoi = form.querySelector("[type=submit]");
+  form.hidden = true;   // comme dans la page
+  form.elements = { sorte: el("texte"), texte: el("Copie"), position: el("partout"), opacite: el("30"), taille: el("5") };
+  let recus = 0;
+  serveur["/api/filigrane/ajouter"] = (c) => c.file.startsWith("non") ? { error: "Déposez une image ou un PDF." } : { id: c.logo ? "logo" + ++recus : c.file, sorte: c.file.endsWith("pdf") ? "pdf" : "image", pages: c.file.endsWith("pdf") ? 3 : 1, signe: c.file.startsWith("signe") };
+  let refus = null;
+  ctx.fetch = async (url, o) => { demandes.push([url, JSON.parse(o.body)]); return refus ? { ok: false, json: async () => ({ error: refus }) } : { ok: true, blob: async () => ({}) }; };
+  charger("commun/creation.js", "pages/filigrane.js");
+  const deposer = async (...noms) => { $("#picker-filigrane").onchange({ target: { files: noms.map((name) => ({ name })) } }); await fini(); };
+  const logo = async (name) => { $("#picker-logo").onchange({ target: { files: [{ name }] } }); await fini(); };
+  const lignes = () => $("#sources-filigrane").children, apercus = () => demandes.filter((d) => d[0].endsWith("apercu")).map((d) => d[1]);
+"""
+
+
+def test_filigrane_apercu_pages_et_copies():
+    r = _node(FILIGRANE + r"""
+      await deposer("non.csv"); const refuse = [form.hidden, lignes()[0].children[1].textContent];
+      await deposer("bail.pdf", "signe.pdf");
+      const un = [form.hidden, envoi.textContent, $("#page-filigrane").textContent, $("#page-avant").disabled, lignes().map((l) => l.children[1].textContent)];
+      $("#page-apres").onclick(); $("#page-apres").onclick(); await fini();
+      const page = [apercus().at(-1).page, apercus().length, $("#page-apres").disabled];
+      envoyer("#form-filigrane"); await fini();
+      const cree = [demandes.at(-1), suivi("#creation-filigrane").lien !== null];
+      form.elements.opacite.value = "50"; form.oninput({ target: { type: "range" } }); await fini();
+      const change = [suivi("#creation-filigrane").visible, apercus().at(-1).opacite, $("#dit-opacite").textContent];
+      lignes()[1].children[2].onclick(); await fini();
+      const retire = [$("#page-filigrane").textContent, apercus().at(-1), oublies.includes("bail.pdf")];
+      lignes()[1].children[2].onclick(); await fini();
+      rendre({ refuse, un, page, cree, change, retire, vide: form.hidden });
+    """)
+    assert r["refuse"] == [True, "Déposez une image ou un PDF."]
+    assert r["un"] == [False, "Créer les 2 copies", "bail.pdf, page 1 sur 3", True, ["Déposez une image ou un PDF.", "3 pages", "signé : sa signature ne vaudra plus dans la copie"]]
+    assert r["page"] == [2, 2, True]   # deux clics rapides : un seul aperçu de plus
+    assert r["cree"] == [["/api/filigrane/creer", {"ids": ["bail.pdf", "signe.pdf"], "texte": "Copie", "position": "partout", "opacite": 30, "taille": 5}], True]
+    assert r["change"] == [False, 50, "50 %"]   # la copie déjà faite ne correspond plus aux réglages
+    assert r["retire"] == ["signe.pdf, page 1 sur 3", {"id": "signe.pdf", "page": 0, "texte": "Copie", "position": "partout", "opacite": 50, "taille": 5}, True]
+    assert r["vide"]
+
+
+def test_filigrane_logo_et_erreurs():
+    r = _node(FILIGRANE + r"""
+      await deposer("photo.png");
+      const erreur = () => $("#erreur-filigrane").textContent, changer = async () => { form.oninput({ target: { type: "radio" } }); await fini(); return erreur(); };
+      form.elements.texte.value = "  "; const vide = await changer();
+      envoyer("#form-filigrane"); await fini(); const rienCree = !demandes.some((d) => d[0].endsWith("creer"));
+      form.elements.sorte.value = "logo"; const sans = await changer();
+      await logo("a.png"); await logo("b.png");
+      const pose = [erreur(), apercus().at(-1), oublies, $("#nom-logo").textContent, $("#champ-texte").hidden];
+      await logo("non.pdf"); const mauvais = [erreur(), $("#nom-logo").textContent];
+      refus = "Le logo n'est plus là"; const perdu = await changer();
+      ecoute.pagehide({ persisted: false });
+      rendre({ vide, rienCree, sans, pose, mauvais, perdu, oublies: [...oublies] });
+    """)
+    assert r["vide"] == "Écrivez le texte du filigrane." and r["rienCree"] and r["sans"] == "Choisissez un logo."
+    assert r["pose"][0] == "" and r["pose"][1] == {"id": "photo.png", "page": 0, "logo": "logo2", "position": "partout", "opacite": 30, "taille": 5}
+    assert r["pose"][3:] == ["b.png", True] and r["mauvais"] == ["Déposez une image ou un PDF.", "b.png"]
+    assert r["perdu"] == "Le logo n'est plus là" and r["oublies"] == ["logo1", "logo2", "photo.png"]
