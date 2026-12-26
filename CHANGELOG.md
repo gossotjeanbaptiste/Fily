@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.10.1] - 2026-12-26
+
+### Modifié
+- Le menu des pages est entouré d'un cadre arrondi, comme l'était la barre du haut, et tient en entier sur un écran bas.
+
 ## [1.10.0] - 2026-12-26
 
 ### Ajouté
@@ -351,6 +356,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.10.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.10.1
 [1.10.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.10.0
 [1.9.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.9.1
 [1.9.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.9.0
