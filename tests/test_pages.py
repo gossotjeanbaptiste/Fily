@@ -331,3 +331,34 @@ def test_menu_reduit_et_fenetre_etroite():
     """)
     ferme = ["Ouvrir le menu", False]
     assert r == [["Réduire le menu", True], ["Agrandir le menu", False], "reduit", ferme, ["Fermer le menu", True], ferme, ferme]
+
+
+def test_favoris_de_la_page_alleger():
+    """Appliquer, garder, remplacer sous le même nom et supprimer ; un échec garde la liste à l'écran."""
+    r = _node(r"""
+      const coches = ["jpg", "png", "mp4"].map((value) => ({ value, checked: value !== "mp4" }));
+      const champs = { poids: { value: "2" }, unite: { value: "Mo" }, cote: { value: "", validity: {} }, reduire: { checked: true } }, refaits = [];
+      ctx.formulaire = { elements: champs, querySelectorAll: () => coches, oninput: () => refaits.push(champs.poids.value), addEventListener() {} };
+      ctx.exigences = () => { if (!(champs.poids.value > 0)) throw new Error("Indiquez un poids supérieur à zéro."); return { cote: champs.cote.value ? +champs.cote.value : null, formats: coches.filter((c) => c.checked).map((c) => c.value), reduire: champs.reduire.checked }; };
+      const discord = { nom: "Discord", poids: 10, unite: "Mo", cote: 1920, formats: ["mp4"], reduire: false };
+      serveur["/api/parametres"] = (corps) => corps || { favoris: [discord] };
+      charger("pages/favoris.js"); await fini();
+      const lignes = () => $("#favoris").children.map((b) => [b.children[0].textContent, b.children[0].attrs["aria-pressed"]]);
+      const vu = [lignes()];
+      $("#favoris").children[0].children[0].onclick();
+      vu.push(lignes(), [champs.poids.value, champs.cote.value, champs.reduire.checked, coches.map((c) => c.checked)], refaits);
+      const garder = async (nom, poids) => { champs.poids.value = poids; $("#nom-favori").value = nom; envoyer("#nouveau-favori"); await fini(); vu.push([lignes().map((l) => l[0]), $("#erreur-favori").textContent]); };
+      await garder("  ", "5"); await garder("Mail", "0"); await garder("Mail", "5"); await garder("MAIL", "7");
+      vu.push(demandes.at(-1)[1].favoris[1]);
+      const ok = serveur["/api/parametres"]; serveur["/api/parametres"] = { error: "Disque plein" };
+      $("#favoris").children[0].children[1].onclick(); await fini(); vu.push([lignes().length, $("#erreur-favori").textContent]);
+      serveur["/api/parametres"] = ok;
+      $("#favoris").children[0].children[1].onclick(); await fini(); vu.push([lignes().length, $("#erreur-favori").textContent]);
+      rendre(vu);
+    """)
+    assert r[0] == [["Discord", False]] and r[1] == [["Discord", True]]
+    assert r[2] == [10, 1920, False, [False, False, True]] and r[3] == [10]   # les fichiers déjà déposés sont refaits
+    assert r[4] == [["Discord"], "Donnez un nom à ce favori."] and r[5] == [["Discord"], "Indiquez un poids supérieur à zéro."]
+    assert r[6] == [["Discord", "Mail"], ""] and r[7] == [["Discord", "MAIL"], ""]
+    assert r[8] == {"nom": "MAIL", "poids": 7, "unite": "Mo", "cote": 1920, "formats": ["mp4"], "reduire": False}
+    assert r[9] == [2, "Disque plein"] and r[10] == [1, ""]

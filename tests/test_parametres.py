@@ -91,3 +91,24 @@ def test_valeur_du_mauvais_type_valeur_par_defaut(contenu):
     parametres.FICHIER.write_text(contenu, encoding="utf-8")
     assert parametres.lire_parametres() == parametres.DEFAUT
     assert creer_app().test_client().get("/api/info", base_url=LOCAL).status_code == 200
+
+
+FAVORI = {"nom": "Vinted", "poids": 1.5, "unite": "Mo", "cote": None, "formats": ["jpg"], "reduire": True}
+
+
+def test_favoris_gardes_meme_apres_un_redemarrage():
+    assert [f["nom"] for f in creer_app().test_client().get("/api/parametres", base_url=LOCAL).json["favoris"]] == ["Vidéo pour Discord", "Photo pour un site"]
+    assert creer_app().test_client().post("/api/parametres", json={"favoris": [FAVORI]}, base_url=LOCAL).json["favoris"] == [FAVORI]
+    assert creer_app().test_client().get("/api/parametres", base_url=LOCAL).json["favoris"] == [FAVORI]
+    assert creer_app().test_client().post("/api/parametres", json={"favoris": []}, base_url=LOCAL).json["favoris"] == []   # les exemples aussi se suppriment
+    assert parametres.lire_parametres()["favoris"] == []
+
+
+@pytest.mark.parametrize("favoris", [None, {}, ["x"], [FAVORI] * 2, [FAVORI, {**FAVORI, "nom": "VINTED"}], [{**FAVORI, "nom": " "}], [{**FAVORI, "nom": "a" * 41}],
+                                     [{**FAVORI, "poids": 0}], [{**FAVORI, "poids": True}], [{**FAVORI, "poids": float("inf")}], [{**FAVORI, "unite": "Go"}],
+                                     [{**FAVORI, "cote": 0}], [{**FAVORI, "formats": []}], [{**FAVORI, "formats": [1]}], [{**FAVORI, "reduire": 1}],
+                                     [{**FAVORI, "autre": 1}], [{**FAVORI, "nom": str(i)} for i in range(21)]])
+def test_favoris_invalides_refuses(favoris):
+    with pytest.raises(ValueError):
+        parametres.ecrire_parametres({"favoris": favoris})
+    assert not parametres.FICHIER.exists()
