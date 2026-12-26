@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 import conversion.infos
 import detection
@@ -206,3 +207,13 @@ def test_json_converti_rendu_tel_quel(client, anglais, tmp_path):
     web.TACHES["t"] = {"status": "done", "name": "a.json", "out": sortie, "page": None, "debut": 0}
     r = client.get("/api/download/t", **LOCAL)
     assert r.status_code == 200 and r.data == sortie.read_bytes()
+
+
+def test_infos_cachees_en_anglais(anglais, tmp_path):
+    """Ces deux textes de Fily se mêlent aux valeurs lues dans la photo, que la réponse ne traduit pas."""
+    exif = Image.Exif()
+    exif[0x8769], exif[0x8825] = {0x927C: b"fabricant"}, {6: 35.0}   # altitude seule
+    Image.new("RGB", (9, 9)).save(tmp_path / "a.jpg", exif=exif)
+    with Image.open(tmp_path / "a.jpg") as image:
+        trouve = conversion.infos._lire_exif(image.getexif())
+    assert set(trouve) == {"appareil", "lieu"} and not FRANCAIS.search(str(list(trouve.values())))

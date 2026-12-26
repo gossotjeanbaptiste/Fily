@@ -1,3 +1,4 @@
+import langue
 from conversion import infos
 
 
@@ -14,7 +15,7 @@ def _lire_exif(exif):
         ordre = [infos._propre(exif.get(c) or "") for c in (0x010F, 0x0110)]
         trouve["appareil"].sort(key=lambda t: ordre.index(t) if t in ordre else 2)
     if infos.FABRICANT in details:   # données propres à la marque, souvent avec un numéro de série
-        trouve.setdefault("appareil", []).append("données du fabricant")
+        trouve.setdefault("appareil", []).append(langue.message("données du fabricant"))
     if gps:
         def degres(champ, signe, negatif):
             d, m, s = (float(x) for x in gps[champ])
@@ -22,5 +23,5 @@ def _lire_exif(exif):
         try:
             trouve["lieu"] = [f"{degres(2, 1, 'S'):.5f}, {degres(4, 3, 'W'):.5f}"]
         except (KeyError, TypeError, ValueError, ZeroDivisionError):   # altitude ou heure seules, ou coordonnées abîmées
-            trouve["lieu"] = ["données GPS sans position lisible"]
+            trouve["lieu"] = [langue.message("données GPS sans position lisible")]
     return trouve
