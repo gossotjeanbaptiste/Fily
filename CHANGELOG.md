@@ -5,6 +5,11 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.11.1] - 2026-12-27
+
+### Corrigé
+- Le pied de page reste tout en bas de la fenêtre quand la page est courte.
+
 ## [1.11.0] - 2026-12-26
 
 ### Ajouté
@@ -369,6 +374,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.11.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.1
 [1.11.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.0
 [1.10.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.10.1
 [1.10.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.10.0
