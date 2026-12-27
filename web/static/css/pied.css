@@ -1,6 +1,7 @@
 /* Pied de page commun. */
 /* pied de page, commun à toutes les pages : ce que Fily fait (ou pas) de vos fichiers */
-.pied { margin: -32px auto 0; padding: 20px 28px 32px; display: flex; align-items: center; gap: 24px;
+/* sticky sous la fenêtre : poussé tout en bas quand la page est courte, sans effet sur une page longue */
+.pied { position: sticky; top: 100vh; margin: -32px auto 0; padding: 20px 28px 32px; display: flex; align-items: center; gap: 24px;
   border-top: 1px solid var(--line); }
 .pied .privacy { flex: 1; align-items: center; }
 .pied .privacy p { margin: 0; }

@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Le pied de page reste tout en bas de la fenêtre quand la page est courte.
+
 ## [1.11.0] - 2026-12-26
 
 ### Ajouté
