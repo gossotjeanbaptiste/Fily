@@ -252,7 +252,24 @@ def test_csv_guillemets_doubles_loin_du_debut(tmp_path):
 @pytest.mark.parametrize("objet, attendu", [({"nom": "Ada", "enfants": []}, [{"nom": "Ada", "enfants": []}]), ({"nom": "Ada", "tags": ["a"]}, [{"nom": "Ada", "tags": ["a"]}]),
                                             ({"total": 1, "villes": [{"n": 1}]}, [{"n": 1}])])
 def test_objet_dont_la_liste_n_est_pas_un_tableau(objet, attendu):
-    assert donnees._en_tableau(objet) == attendu
+    assert donnees._en_tableau(objet)[0] == attendu
+
+
+@pytest.mark.parametrize("nom, contenu, laisses", [
+    ("a.json", '{"client": "Dupont", "lignes": [{"a": 1}], "total": 3}', ["client", "total"]),
+    ("a.json", '{"lignes": [{"a": 1}]}', None), ("a.json", '[{"a": 1}]', None),
+    ("a.yaml", "client: Dupont\n2026: x\nlignes:\n  - a: 1\n", ["client", "2026"]),
+    ("a.toml", 'client = "Dupont"\n[[lignes]]\na = 1\n', ["client"]),
+    ("a.xml", '<rss version="2.0"><channel><title>T</title><item><a>1</a></item><item><a>2</a></item></channel></rss>', ["version", "title"])])
+def test_champs_hors_du_tableau_signales(tmp_path, nom, contenu, laisses):
+    """Ce qui est à côté de la liste ne va pas dans le tableau : la page doit le dire. En JSON, tout est gardé."""
+    (tmp_path / nom).write_text(contenu, encoding="utf-8")
+    recus = []
+    conversion.convertir(tmp_path / nom, "csv", tmp_path, signaler=recus.append)
+    assert recus == ([laisses] if laisses else [])
+    if not nom.endswith("json"):
+        conversion.convertir(tmp_path / nom, "json", tmp_path, signaler=recus.append)
+        assert len(recus) == 1
 
 
 def test_modele_recupere_une_seule_fois_a_deux(tmp_path, monkeypatch):

@@ -82,6 +82,7 @@ function done(it, job) {
     g.textContent = `−${Math.round((diff / it.file.size) * 100)} %`;
     meta.append(g);
   }
+  if (job.laisses) meta.append(` (pas dans le tableau : ${job.laisses.slice(0, 5).join(", ")}${job.laisses.length > 5 ? "…" : ""})`);
   stats.n++;
   stats.saved += Math.max(diff, 0);
   chiffre($("#stat-n"), String(stats.n));
