@@ -7,6 +7,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ### Corrigé
 - Un JSON, YAML, TOML ou XML converti en CSV ou en XLSX : les champs à côté de la liste, qui n'ont pas leur place dans le tableau, sont signalés sous le nom du fichier au lieu de disparaître sans un mot.
+- Un petit YAML dont les références s'emboîtent est refusé avec un message clair, au lieu de remplir le disque.
+- Page Identifier : la copie d'une photo HEIC ou AVIF ne garde plus le morceau abîmé qui peut traîner à la fin du fichier.
+- Page Alléger en anglais : les favoris fournis avec Fily reviennent bien en français quand on change de langue.
 
 ## [1.11.1] - 2026-12-27
 

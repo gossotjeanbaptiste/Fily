@@ -181,6 +181,16 @@ def test_heic_anime_perd_sa_video(tmp_path, large):
     assert b"cachee" not in copie.read_bytes() and Image.open(copie).size == Image.open(source).size
 
 
+@pytest.mark.parametrize("reste", [(9999).to_bytes(4, "big") + b"mpvdNancy cachee", b"Nancy cachee", b"abc"])
+def test_heic_au_bout_coupe(tmp_path, reste):
+    """Une vidéo de photo animée coupée en route, ou des octets ajoutés : illisibles, mais leur texte ne doit pas rester."""
+    source = _photo(tmp_path, "heic")
+    entiere = source.read_bytes()
+    source.write_bytes(entiere + reste)
+    copie = _retirer(source)
+    assert len(copie.read_bytes()) == len(entiere) and Image.open(copie).size == Image.open(source).size
+
+
 def test_boites_tronquees():
     assert list(infos._boites(_boite(b"mdat", b"abc", True), 0, 19)) == [(b"mdat", 0, 16, 19)]
     assert [b[0] for b in infos._boites(_boite(b"ftyp", b"abc") + b"\0\0\xff\xffmdat", 0, 19)] == [b"ftyp"]
