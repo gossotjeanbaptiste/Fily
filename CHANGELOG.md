@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Un JSON, YAML, TOML ou XML converti en CSV ou en XLSX : les champs à côté de la liste, qui n'ont pas leur place dans le tableau, sont signalés sous le nom du fichier au lieu de disparaître sans un mot.
+
 ## [1.11.1] - 2026-12-27
 
 ### Corrigé

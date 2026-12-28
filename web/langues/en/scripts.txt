@@ -888,3 +888,6 @@ ${f.nom}, page ${pageFiligrane + 1} of ${f.pages}
 
 ${imageRetouche.nom}, ${imageRetouche.l} × ${imageRetouche.h} vers ${l} × ${Math.max(1, Math.round(cadre.h * l / cadre.l))}
 ${imageRetouche.nom}, ${imageRetouche.l} × ${imageRetouche.h} to ${l} × ${Math.max(1, Math.round(cadre.h * l / cadre.l))}
+
+ (pas dans le tableau : ${job.laisses.slice(0, 5).join(", ")}${job.laisses.length > 5 ? "…" : ""})
+ (not in the table: ${job.laisses.slice(0, 5).join(", ")}${job.laisses.length > 5 ? "…" : ""})
