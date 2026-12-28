@@ -5,10 +5,11 @@ import formats
 from conversion import archives, bureautique, courriels, documents, donnees, images, impression, media, modeles3d, pdf, sous_titres, unreal
 
 
-def convertir(source, cible, dossier, progression=lambda fraction: None, **reglages):
+def convertir(source, cible, dossier, progression=lambda fraction: None, signaler=lambda champs: None, **reglages):
     """Convertit source vers l'extension cible dans dossier ; renvoie le chemin produit.
     progression(f) reçoit l'avancement entre 0 et 1 (audio, vidéo, pages d'un PDF, G-code ; le reste est quasi instantané),
     ou None pendant un travail sans pourcentage (Unreal, LibreOffice).
+    signaler(champs) reçoit les champs d'un fichier de données qui ne tiennent pas dans un tableau.
     reglages : jeu et usmap pour un asset Unreal, dont la sortie (cible « auto ») dépend du contenu ;
     pistes pour une vidéo (pistes vidéo, audio et sous-titres choisies, voir media._carte) ;
     fond pour enlever le fond d'une image, qui peut alors garder son format (PNG vers PNG)."""
@@ -46,7 +47,7 @@ def convertir(source, cible, dossier, progression=lambda fraction: None, **regla
     elif fam == "document":
         documents.convertir_document(source, sortie, cible)
     else:
-        donnees.convertir_donnees(source, sortie, cible)
+        donnees.convertir_donnees(source, sortie, cible, signaler)
     if not sortie.exists() or sortie.stat().st_size == 0:
         raise conversion.ErreurConversion("La conversion n'a produit aucun fichier.")
     return sortie

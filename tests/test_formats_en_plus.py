@@ -57,6 +57,16 @@ def test_donnees_abimees(tmp_path, nom, texte, message):
         convertir(_ecrire(tmp_path, nom, texte), "json", tmp_path)
 
 
+def test_yaml_aux_references_imbriquees(tmp_path):
+    """Dix lignes en vaudraient des milliards : refusé tout de suite. Des références ordinaires passent."""
+    def niveaux(n, ligne):
+        return "a0: &a0 {k: xxxxxxxxxx}\n" + "".join(f"a{i}: &a{i} " + ligne.replace("*", f"*a{i - 1}") + "\n" for i in range(1, n))
+    for enorme in (niveaux(12, "[*, *, *, *, *, *, *, *, *]"), niveaux(40, "{<<: [*, *]}")):
+        with pytest.raises(conversion.ErreurConversion, match="énorme"):
+            _json(tmp_path, "x.yaml", enorme)
+    assert len(_json(tmp_path, "x.yaml", "base: &b {x: 1}\nliste:\n" + "  - *b\n" * 5000)["liste"]) == 5000
+
+
 def test_yaml_sans_liste_ne_devient_pas_un_tableau(tmp_path):
     with pytest.raises(conversion.ErreurConversion, match="liste d'objets"):
         convertir(_ecrire(tmp_path, "x.yaml", "- 1\n- 2\n"), "csv", tmp_path)

@@ -5,6 +5,14 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.11.2] - 2026-12-28
+
+### Corrigé
+- Un JSON, YAML, TOML ou XML converti en CSV ou en XLSX : les champs à côté de la liste, qui n'ont pas leur place dans le tableau, sont signalés sous le nom du fichier au lieu de disparaître sans un mot.
+- Un petit YAML dont les références s'emboîtent est refusé avec un message clair, au lieu de remplir le disque.
+- Page Identifier : la copie d'une photo HEIC ou AVIF ne garde plus le morceau abîmé qui peut traîner à la fin du fichier.
+- Page Alléger en anglais : les favoris fournis avec Fily reviennent bien en français quand on change de langue.
+
 ## [1.11.1] - 2026-12-27
 
 ### Corrigé
@@ -374,6 +382,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.11.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.2
 [1.11.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.1
 [1.11.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.0
 [1.10.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.10.1

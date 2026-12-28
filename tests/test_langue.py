@@ -197,6 +197,13 @@ def test_choix_de_la_langue(client, monkeypatch, tmp_path):
     assert lire()["langue"] == "en" and lire()["favoris"][0]["nom"] == "Video for Discord"
     assert client.post("/api/parametres", json={"langue": "fr"}, **LOCAL).json["langue"] == "fr"
     assert lire()["favoris"][0]["nom"] == "Vidéo pour Discord" and refaits == ["Quitter Fily"]
+    # la page anglaise enregistre toute la liste : les favoris fournis restent traduisibles, celui de l'utilisateur garde son nom
+    client.post("/api/parametres", json={"langue": "en"}, **LOCAL)
+    recus = lire()["favoris"]
+    client.post("/api/parametres", json={"favoris": [recus[0], {**recus[1], "nom": "Holiday"}]}, **LOCAL)
+    assert [f["nom"] for f in lire()["favoris"]] == ["Video for Discord", "Holiday"]
+    client.post("/api/parametres", json={"langue": "fr"}, **LOCAL)
+    assert [f["nom"] for f in lire()["favoris"]] == ["Vidéo pour Discord", "Holiday"]
     assert client.post("/api/parametres", json={"langue": "de"}, **LOCAL).status_code == 400
 
 

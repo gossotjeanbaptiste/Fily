@@ -11,7 +11,11 @@ def _heif_sans(octets, exif):
         return int.from_bytes(octets[pos:pos + taille], "big")
 
     genres, places = {}, {}
-    for genre, debut, contenu, fin in list(infos._boites(octets, 0, len(octets))):
+    boites = list(infos._boites(octets, 0, len(octets)))
+    bout = boites[-1][3] if boites else 0
+    if octets[bout + 4:bout + 8] not in (b"mdat", b"moov"):   # boîte coupée ou reste sans forme : illisible, mais ses infos se liraient encore
+        del octets[bout:]
+    for genre, debut, contenu, fin in boites:
         if genre not in (b"ftyp", b"meta", b"mdat", b"moov", b"free", b"skip"):   # vidéo d'une photo animée, ajouts d'une marque
             octets[debut + 4:debut + 8] = b"free"
             octets[contenu:fin] = bytes(fin - contenu)
