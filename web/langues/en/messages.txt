@@ -666,3 +666,6 @@ Export failed: {0}
 
 aucun fichier produit
 no file produced
+
+Ce YAML répète trop de fois les mêmes données : une fois converti, il serait énorme.
+This YAML repeats the same data too many times: once converted, it would be huge.
