@@ -6,6 +6,7 @@
 .mark { width: 28px; height: 28px; }
 /* ouverture de Fily, plein écran (une fois par onglet) : la feuille se pose, ses deux flèches arrivent en sens
    opposé comme une conversion, le nom apparaît, puis l'écran s'efface sur la page. Absente avec « mouvement réduit ». */
+html:has(.intro) { overflow: hidden; scrollbar-gutter: stable; }   /* la page ne défile pas dessous ; place de l'ascenseur gardée : rien ne bouge à la fin */
 .intro { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px;
   background: radial-gradient(40vmax 40vmax at 50% 45%, rgba(217, 70, 239, .16), transparent 70%), var(--bg);
   cursor: pointer; animation: intro-part .45s var(--ease) 1.3s forwards; }

@@ -33,7 +33,7 @@
 ## À propos
 
 **Fily** (prononcé « faï-li ») est un convertisseur de fichiers qui tourne entièrement sur votre ordinateur. Il
-s'ouvre dans le navigateur, mais aucun fichier ne quitte la machine : pas de site en ligne, pas de compte, pas de
+s'ouvre dans sa propre fenêtre et aucun fichier ne quitte la machine : pas de site en ligne, pas de compte, pas de
 limite de taille ni de file d'attente. On glisse ses fichiers, on choisit le format, on récupère le résultat.
 
 Fily ne se fie jamais à l'extension : il lit le contenu de chaque fichier pour savoir ce qu'il est vraiment. Une
@@ -263,8 +263,8 @@ copie avant de la donner. Les noms des auteurs de commentaires écrits dans un P
    inconnu » : l'installeur n'est pas signé).
 2. L'écran **Installation personnalisée** permet de décocher **Assets Unreal** (environ 50 Mo) et **Sous-titres
    automatiques** (environ 11 Mo) : leur page est alors masquée. Pour les ajouter plus tard, relancer l'installeur, ou Paramètres > Applications > Fily > Modifier.
-3. Ouvrir **Fily** depuis le menu Démarrer ou le Bureau : l'interface s'ouvre dans le navigateur. Le bouton
-   **Quitter** arrête Fily.
+3. Ouvrir **Fily** depuis le menu Démarrer ou le Bureau : il s'ouvre dans sa fenêtre (ou dans le navigateur si WebView2
+   manque à Windows). La croix cache la fenêtre, Fily reste près de l'horloge ; le bouton **Quitter** l'arrête.
 
 Les **mises à jour s'installent toutes seules** : pendant que Fily est ouvert, il demande à GitHub la dernière version,
 télécharge le `.msi` et vérifie son empreinte SHA-256. Il l'installe au lancement suivant et se relance. Sans connexion,
@@ -304,7 +304,8 @@ Organisation du code (une fonction par fichier) :
 
 ```
 fily.py              lanceur
-src/fily/            démarrage : serveur local, ouverture du navigateur
+src/fily/            démarrage : serveur local, ouverture de la fenêtre
+src/fenetre/         fenêtre de Fily (pywebview, WebView2) ; à défaut, le navigateur
 src/formats/         familles, extensions acceptées, formats de sortie autorisés
 src/detection/       vrai format d'un fichier d'après son contenu
 src/conversion/      images/, media/ (ffmpeg), donnees/, documents/, impression/ (BGCODE), unreal/ (fily-unreal.exe)

@@ -53,6 +53,7 @@ function zipper(bouton, ids) {
 // Fin d'un travail long (plus de 30 s) pendant que Fily n'est pas sous les yeux : notification de Windows.
 // L'onglet en arrière-plan ne vérifie qu'environ une fois par minute : la notification peut arriver avec ce retard.
 function prevenir(titre, nom, debut) {
+  if ("fenetre" in document.body.dataset) return;   // Fily dans sa fenêtre : le serveur prévient lui-même (_prevenir_fin)
   if (Date.now() - debut < 30000 || !document.hidden && document.hasFocus()) return;
   if (localStorage.getItem("fily-notifier") === "non" || !("Notification" in window) || Notification.permission !== "granted") return;
   const n = new Notification(titre, { body: nom, icon: "/static/img/favicon.ico", tag: nom });

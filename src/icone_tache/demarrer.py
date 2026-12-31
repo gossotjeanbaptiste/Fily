@@ -1,3 +1,4 @@
+import fenetre
 import icone_tache
 import langue
 
@@ -10,7 +11,7 @@ def demarrer(url, image):
     except ImportError:
         return None
     menu = pystray.Menu(
-        pystray.MenuItem(lambda _: langue.message("Ouvrir Fily"), lambda: icone_tache.webbrowser.open(url), default=True),
+        pystray.MenuItem(lambda _: langue.message("Ouvrir Fily"), lambda: fenetre.montrer() or icone_tache.webbrowser.open(url), default=True),
         pystray.MenuItem(lambda _: langue.message("Quitter Fily"), lambda: icone_tache.quitter()),
     )
     icone = pystray.Icon("Fily", Image.open(image), "Fily", menu)

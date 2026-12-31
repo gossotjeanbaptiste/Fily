@@ -5,6 +5,17 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.13.0] - 2026-12-31
+
+### Ajouté
+- Fily s'ouvre dans sa propre fenêtre, sans onglets ni barre d'adresse. La croix cache la fenêtre sans couper les conversions : Fily reste près de l'horloge, et le relancer ramène la fenêtre. Si WebView2 manque à Windows, Fily s'ouvre dans le navigateur, comme avant.
+
+### Modifié
+- Une notification de Windows prévient à la fin d'un travail de plus de 30 secondes dès que vous regardez autre chose, sans réglage à activer. Un clic dessus ramène Fily.
+
+### Corrigé
+- La page ne défile plus sous l'animation d'ouverture.
+
 ## [1.12.1] - 2026-12-31
 
 ### Modifié
@@ -395,6 +406,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.13.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.13.0
 [1.12.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.12.1
 [1.12.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.12.0
 [1.11.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.2

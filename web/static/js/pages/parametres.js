@@ -97,11 +97,12 @@ document.querySelectorAll(".unites button").forEach((b) => {
 // Notifications : réglage de ce navigateur (la permission est donnée au navigateur, pas à Fily).
 const caseNotifier = $("#notifier");
 function montrerNotifier() {
+  if (!caseNotifier) return;   // Fily dans sa fenêtre : c'est Windows qui prévient, sans réglage
   const actif = "Notification" in window && Notification.permission === "granted" && localStorage.getItem("fily-notifier") !== "non";
   caseNotifier.checked = actif;
   $("#notifier-etat").textContent = actif ? "Activé" : "Désactivé";
 }
-caseNotifier.onchange = async () => {
+if (caseNotifier) caseNotifier.onchange = async () => {
   const statut = $("#notifier-statut");
   if (!caseNotifier.checked) {
     localStorage.setItem("fily-notifier", "non");

@@ -409,11 +409,11 @@ Original quality, but may start a few seconds earlier.
 Image de la vidéo à l'endroit choisi
 Picture of the video at the chosen point
 
-Votre navigateur ne sait pas lire ce format : Fily montre une image à l'endroit choisi.
-Your browser cannot play this format: Fily shows a picture at the chosen point.
+Ce format ne peut pas être lu ici : Fily montre une image à l'endroit choisi.
+This format cannot be played here: Fily shows a picture at the chosen point.
 
-Votre navigateur ne sait pas lire ce format, mais Fily peut le couper.
-Your browser cannot play this format, but Fily can trim it.
+Ce format ne peut pas être lu ici, mais Fily peut le couper.
+This format cannot be played here, but Fily can trim it.
 
 Glisser pour déplacer
 Drag to move
