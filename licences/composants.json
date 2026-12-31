@@ -91,6 +91,17 @@
   ]
  },
  {
+  "groupe": "Programmes à part",
+  "nom": "WebView2 (bibliothèques de liaison)",
+  "version": "1.0.3856.49",
+  "licence": "BSD-3-Clause",
+  "role": "Fenêtre de Fily",
+  "projet": "https://developer.microsoft.com/microsoft-edge/webview2",
+  "fichiers": [
+   "programmes/webview2-LICENSE.txt"
+  ]
+ },
+ {
   "groupe": "Police",
   "nom": "Geist",
   "version": "",
@@ -133,12 +144,32 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "bottle",
+  "version": "0.13.5",
+  "licence": "MIT",
+  "projet": "https://github.com/bottlepy/bottle",
+  "fichiers": [
+   "python/bottle-0.13.5.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "brotli",
   "version": "1.2.1",
   "licence": "MIT",
   "projet": "https://github.com/google/brotli",
   "fichiers": [
    "python/brotli-1.2.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "cffi",
+  "version": "2.1.1",
+  "licence": "MIT-0",
+  "projet": "https://github.com/python-cffi/cffi",
+  "fichiers": [
+   "python/cffi-2.1.1.txt"
   ]
  },
  {
@@ -159,6 +190,16 @@
   "projet": "https://github.com/pallets/click/",
   "fichiers": [
    "python/click-8.5.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "clr_loader",
+  "version": "0.3.1",
+  "licence": "voir le texte",
+  "projet": "https://pythonnet.github.io/clr-loader/",
+  "fichiers": [
+   "python/clr_loader-0.3.1.txt"
   ]
  },
  {
@@ -363,6 +404,16 @@
  },
  {
   "groupe": "Bibliothèques Python",
+  "nom": "proxy_tools",
+  "version": "0.1.0",
+  "licence": "MIT",
+  "projet": "http://github.com/jtushman/proxy_tools",
+  "fichiers": [
+   "python/proxy_tools-0.1.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
   "nom": "psutil",
   "version": "7.2.2",
   "licence": "BSD-3-Clause",
@@ -389,6 +440,16 @@
   "projet": "https://pypi.org/project/pybcj",
   "fichiers": [
    "python/pybcj-1.0.8.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "pycparser",
+  "version": "3.12",
+  "licence": "BSD-3-Clause",
+  "projet": "https://github.com/eliben/pycparser",
+  "fichiers": [
+   "python/pycparser-3.12.txt"
   ]
  },
  {
@@ -449,6 +510,26 @@
   "projet": "https://github.com/python-openxml/python-docx",
   "fichiers": [
    "python/python-docx-1.2.0.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "pythonnet",
+  "version": "3.2.1",
+  "licence": "MIT",
+  "projet": "https://pythonnet.github.io/",
+  "fichiers": [
+   "python/pythonnet-3.2.1.txt"
+  ]
+ },
+ {
+  "groupe": "Bibliothèques Python",
+  "nom": "pywebview",
+  "version": "6.2.1",
+  "licence": "BSD 3-Clause",
+  "projet": "https://pywebview.flowrl.com/",
+  "fichiers": [
+   "python/pywebview-6.2.1.txt"
   ]
  },
  {

@@ -2,6 +2,7 @@
 À relancer quand une dépendance change (python installeur/generer_licences.py), puis commiter licences/.
 Lit les paquets Python installés et les paquets NuGet de outils-unreal ; télécharge les textes absents du PC."""
 import importlib.metadata as meta
+import io
 import json
 import re
 import shutil
@@ -9,11 +10,12 @@ import subprocess
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "licences"
-PYTHON = ["flask", "pillow", "pillow-heif", "openpyxl", "imageio-ffmpeg", "markdown", "xhtml2pdf", "python-docx", "pypdfium2", "pypdf", "resvg-py", "imagecodecs", "rawpy", "xlrd", "pyyaml", "py7zr", "olefile", "trimesh", "networkx", "pystray", "opencv-python-headless"]
+PYTHON = ["flask", "pillow", "pillow-heif", "openpyxl", "imageio-ffmpeg", "markdown", "xhtml2pdf", "python-docx", "pypdfium2", "pypdf", "resvg-py", "imagecodecs", "rawpy", "xlrd", "pyyaml", "py7zr", "olefile", "trimesh", "networkx", "pystray", "pywebview", "opencv-python-headless"]
 NUGET = Path.home() / ".nuget" / "packages"
 DOTNET = Path(r"C:\Program Files\dotnet")
 TEXTES = {   # textes qui ne sont pas sur le PC
@@ -23,11 +25,13 @@ TEXTES = {   # textes qui ne sont pas sur le PC
     "programmes/deno-LICENSE.md": "https://raw.githubusercontent.com/denoland/deno/v2.9.9/LICENSE.md",
     "programmes/whisper.cpp-LICENSE.txt": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.2/LICENSE",
     "programmes/whisper-LICENSE.txt": "https://raw.githubusercontent.com/openai/whisper/main/LICENSE",
+    "programmes/webview2-LICENSE.txt": "https://raw.githubusercontent.com/MicrosoftEdge/WebView2Samples/main/LICENSE",
     "programmes/isnet-LICENSE.md": "https://raw.githubusercontent.com/xuebinqin/DIS/main/LICENSE.md",
     "fily-unreal/CUE4Parse-LICENSE.txt": "https://raw.githubusercontent.com/FabianFG/CUE4Parse/master/LICENSE",
     "fily-unreal/CUE4Parse-NOTICE.txt": "https://raw.githubusercontent.com/FabianFG/CUE4Parse/master/NOTICE",
     "polices/Geist-OFL.txt": "https://raw.githubusercontent.com/vercel/geist-font/main/OFL.txt",
 }
+WEBVIEW2 = "1.0.3856.49"   # version des DLL livrées par pywebview (webview/lib) ; leur licence n'est que dans le paquet NuGet
 NOMS_LICENCE = re.compile(r"(licen[cs]e|copying|notice|authors)", re.I)
 
 
@@ -67,6 +71,12 @@ def _licence_python(dist):
         classes = [c.split("::")[-1].strip() for c in dist.metadata.get_all("Classifier") or [] if c.startswith("License ::")]
         licence = classes[0] if classes else licence
     return licence[:60]
+
+
+def _webview2():
+    url = f"https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/{WEBVIEW2}/microsoft.web.webview2.{WEBVIEW2}.nupkg"
+    with urllib.request.urlopen(url, timeout=60) as r, zipfile.ZipFile(io.BytesIO(r.read())) as z:
+        (SORTIE / "programmes" / "webview2-LICENSE.txt").write_bytes(z.read("LICENSE.txt"))
 
 
 def _python(composants):
@@ -120,6 +130,7 @@ def main():
     for chemin, url in TEXTES.items():
         with urllib.request.urlopen(url, timeout=30) as r:
             (SORTIE / chemin).write_bytes(r.read())
+    _webview2()
     shutil.copyfile(RACINE / "LICENSE.md", SORTIE / "Fily-LICENSE.md")
     import imageio_ffmpeg
     version_ffmpeg = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-version"], capture_output=True, text=True).stdout
@@ -153,6 +164,9 @@ def main():
         dict(groupe="Programmes à part", nom="CUE4Parse", version="", licence="Apache-2.0",
              role="Page Unreal (programme fily-unreal)", projet="https://github.com/FabianFG/CUE4Parse",
              fichiers=["fily-unreal/CUE4Parse-LICENSE.txt", "fily-unreal/CUE4Parse-NOTICE.txt"]),
+        dict(groupe="Programmes à part", nom="WebView2 (bibliothèques de liaison)", version=WEBVIEW2, licence="BSD-3-Clause",
+             role="Fenêtre de Fily", projet="https://developer.microsoft.com/microsoft-edge/webview2",
+             fichiers=["programmes/webview2-LICENSE.txt"]),
         dict(groupe="Police", nom="Geist", version="", licence="OFL-1.1", role="Police de l'interface",
              projet="https://vercel.com/font", fichiers=["polices/Geist-OFL.txt"]),
     ]

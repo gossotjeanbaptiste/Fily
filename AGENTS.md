@@ -31,6 +31,7 @@ python installeur/essayer_exe.py                       # lance cet exe et conver
   - `web/` : app Flask et routes.
   - `mise_a_jour/` : mise à jour automatique depuis les versions GitHub (téléchargée pendant que Fily tourne, installée au lancement suivant).
   - `langue/` : Fily en anglais. Le code et les pages restent écrits en français, tout est traduit à la sortie (page rendue, script servi, réponse JSON) d'après `web/langues/en/*.txt`.
+  - `fenetre/` : la fenêtre de Fily (pywebview avec WebView2), `preparer` puis `ouvrir` dans le fil principal ; si `preparer` renvoie False, Fily va dans le navigateur. La croix la cache (`_fermer`), un second lancement la rappelle (`rappeler`, `/api/montrer`).
   - `icone_tache/` : icône de Fily près de l'horloge (pystray) : Ouvrir et Quitter.
   - `parametres/` : réglages gardés dans `%LOCALAPPDATA%\Fily\parametres.json` (limite de 8 Go par fichier).
   - `conversion/allegement/` : page Alléger, une fonction par sorte de fichier (vidéo, son, PDF, Office, STL ; les images sont dans `conversion/images/`).

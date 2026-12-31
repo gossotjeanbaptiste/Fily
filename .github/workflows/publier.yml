@@ -99,7 +99,7 @@ jobs:
           $notes = @'
           Installeur Windows : télécharge `Fily-*.msi` et lance-le (installation pour ton compte, sans droits
           administrateur). Windows peut afficher « éditeur inconnu » : l'installeur n'est pas signé.
-          Fily s'ouvre dans ton navigateur ; tes fichiers ne quittent jamais ton ordinateur.
+          Fily s'ouvre dans sa propre fenêtre ; tes fichiers ne quittent jamais ton ordinateur.
           '@
           $msi = "dist/Fily-$env:VERSION.msi"
           gh release create "v$env:VERSION" $msi "$msi.sha256" --verify-tag --title "Fily v$env:VERSION" --notes $notes

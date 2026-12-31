@@ -22,3 +22,4 @@ trimesh>=4.0           # modèles 3D
 networkx>=3.0          # 3MF (utilisé par trimesh)
 opencv-python-headless>=5.1   # enlever le fond d'une image (fait tourner le modèle IS-Net)
 pystray>=0.19          # icône près de l'horloge (Ouvrir, Quitter)
+pywebview>=6.2.1,<7    # fenêtre de Fily (WebView2) ; fenetre/preparer.py remplace deux de ses fonctions

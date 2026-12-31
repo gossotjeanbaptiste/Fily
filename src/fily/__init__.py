@@ -1,4 +1,4 @@
-"""Démarrage de Fily : serveur sur 127.0.0.1 puis ouverture du navigateur.
+"""Démarrage de Fily : serveur sur 127.0.0.1 puis ouverture de la fenêtre (ou du navigateur).
 
 Organisation du code (src/ : un dossier par sujet, une fonction par fichier) :
     fily/          démarrage (ce paquet)
@@ -9,6 +9,7 @@ Organisation du code (src/ : un dossier par sujet, une fonction par fichier) :
     langue/        Fily en anglais : pages, scripts et messages traduits à la sortie
     parametres/    réglages gardés sur ce PC
     telechargement/ vidéo ou son depuis un lien (yt-dlp)
+    fenetre/       fenêtre de Fily (WebView2), sinon le navigateur
     icone_tache/   icône près de l'horloge (Ouvrir, Quitter)
     web/           serveur Flask local : creer_app, routes/ (une route par fichier)
 Les fichiers de l'interface (HTML, CSS, JavaScript, polices) sont dans web/ à la racine du projet.
