@@ -906,3 +906,33 @@ ${imageRetouche.nom}, ${imageRetouche.l} × ${imageRetouche.h} to ${l} × ${Math
 
  (pas dans le tableau : ${job.laisses.slice(0, 5).join(", ")}${job.laisses.length > 5 ? "…" : ""})
  (not in the table: ${job.laisses.slice(0, 5).join(", ")}${job.laisses.length > 5 ? "…" : ""})
+
+Fily ${maj.version.replace(/^v/, "")} est prête
+Fily ${maj.version.replace(/^v/, "")} is ready
+
+Fily redémarre…
+Fily is restarting…
+
+C'est noté : Fily redémarrera quand vos fichiers seront finis et enregistrés.
+Got it: Fily will restart once your files are finished and saved.
+
+Un travail est en cours. Fily redémarrera quand il sera fini et enregistré.
+A job is in progress. Fily will restart once it is finished and saved.
+
+Redémarrer après
+Restart afterwards
+
+Enregistrez vos fichiers : Fily redémarrera ensuite.
+Save your files: Fily will then restart.
+
+Redémarrer quand même
+Restart anyway
+
+Des fichiers ne sont pas encore enregistrés, et un redémarrage les efface.
+Some files are not saved yet, and restarting deletes them.
+
+Fily se ferme, s'installe et se rouvre tout seul, en une minute environ.
+Fily closes, installs and reopens by itself, in about a minute.
+
+Redémarrer pour installer
+Restart to install

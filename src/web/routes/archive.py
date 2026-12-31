@@ -6,6 +6,7 @@ from flask import jsonify, request, send_file
 
 import conversion
 import web
+from web import routes
 
 
 def archive():
@@ -35,4 +36,4 @@ def archive():
     reponse.content_length = os.fstat(fd).st_size   # le navigateur affiche la progression
     if request.form.get("jeton"):   # la page attend ce cookie pour savoir que l'enregistrement commence
         reponse.set_cookie("fily-zip", request.form["jeton"], max_age=60, samesite="Strict")
-    return reponse
+    return routes._noter_envoi(reponse, [web.TACHES[i] for i in ids if i in web.TACHES])

@@ -44,6 +44,7 @@ def creer_app():
         ("/api/apercu/<jid>/<vue>", routes.apercu, ["GET"]),
         ("/api/zip", routes.archive, ["POST"]),
         ("/api/quit", routes.quitter, ["POST"]),
+        ("/api/mise-a-jour", routes.mise_a_jour_route, ["GET", "POST"]),
         ("/api/montrer", routes.montrer, ["POST"]),
         ("/api/parametres", routes.parametres_route, ["GET", "POST"]),
         ("/api/encodeurs", routes.encodeurs, ["GET"]),
