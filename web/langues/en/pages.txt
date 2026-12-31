@@ -901,8 +901,8 @@ Without a limit, good to know
 <b>Lecture des pistes.</b> Une vidéo est envoyée dès son dépôt, pour que Fily lise ses pistes (langues, sous-titres). Pour un gros film, cet envoi prend quelques minutes avant que le bouton <b>Pistes</b> apparaisse.
 <b>Reading the tracks.</b> A video is sent as soon as you drop it, so that Fily can read its tracks (languages, subtitles). For a big film, this takes a few minutes before the <b>Tracks</b> button appears.
 
-<b>Envoi à ne pas interrompre.</b> Le fichier est d'abord copié par le navigateur : fermer l'onglet pendant cet envoi l'annule. Une fois envoyé, la conversion continue même onglet fermé ; seul <b>Quitter</b> l'arrête.
-<b>Do not interrupt sending.</b> The file is first copied by the browser: closing the tab during this step cancels it. Once sent, the conversion goes on even with the tab closed; only <b>Quit</b> stops it.
+<b>Quitter arrête tout.</b> Fermer la fenêtre de Fily n'interrompt pas le travail en cours : elle est seulement cachée, et Fily reste près de l'horloge. Seul <b>Quitter</b> l'arrête.
+<b>Quit stops everything.</b> Closing the Fily window does not interrupt the work in progress: it is only hidden, and Fily stays near the clock. Only <b>Quit</b> stops it.
 
 Pour régler un film encore plus finement, un logiciel d'encodage (Media Encoder, HandBrake…) va plus loin que Fily.
 To fine-tune a film even further, encoding software (Media Encoder, HandBrake…) goes beyond Fily.
@@ -997,8 +997,8 @@ Files at a time
 Prévenir à la fin d'une longue conversion
 Notify me when a long conversion ends
 
-Une conversion ou un téléchargement de plus de 30 secondes envoie une notification de Windows quand il se termine, si vous êtes passé à autre chose. Fily continue de travailler même si vous fermez son onglet, dès que les fichiers sont envoyés : rouvrez Fily pour retrouver la liste et les fichiers prêts. Seul <b>Quitter</b> arrête tout.
-A conversion or download of more than 30 seconds sends a Windows notification when it ends, if you have moved on to something else. Fily keeps working even if you close its tab, once the files are sent: open Fily again to find the list and the finished files. Only <b>Quit</b> stops everything.
+Une conversion ou un téléchargement de plus de 30 secondes envoie une notification de Windows quand il se termine, si vous êtes passé à autre chose. Fily continue de travailler même si vous fermez sa fenêtre : cliquez sur la notification, ou rouvrez Fily, pour retrouver la liste et les fichiers prêts. Seul <b>Quitter</b> arrête tout.
+A conversion or download of more than 30 seconds sends a Windows notification when it ends, if you have moved on to something else. Fily keeps working even if you close its window: click the notification, or open Fily again, to find the list and the finished files. Only <b>Quit</b> stops everything.
 
 Onglet fermé, c'est Windows qui prévient, sans réglage : cliquez sur la notification pour rouvrir Fily. Onglet ouvert mais caché, la notification peut arriver avec une minute de retard.
 With the tab closed, Windows notifies you, no setting needed: click the notification to reopen Fily. With the tab open but hidden, the notification may arrive one minute late.
@@ -1486,17 +1486,23 @@ Where do converted files go?
 Pendant qu'ils sont dans la liste, les fichiers reçus, convertis ou téléchargés sont gardés dans un dossier temporaire de Windows (le chemin est indiqué sous chaque liste). Le bouton Télécharger ou Enregistrer en fait une copie dans vos Téléchargements. Le dossier temporaire est vidé quand vous retirez un fichier de la liste, quand vous quittez Fily, et au lancement suivant si Fily a été fermé brutalement.
 While they are in the list, files that are received, converted or downloaded are kept in a temporary Windows folder (its path is shown under each list). The Download or Save button puts a copy in your Downloads. The temporary folder is emptied when you remove a file from the list, when you quit Fily, and at the next launch if Fily was closed abruptly.
 
-Que se passe-t-il si je ferme l'onglet ?
-What happens if I close the tab?
+Pourquoi Fily s'ouvre-t-il dans mon navigateur ?
+Why does Fily open in my browser?
 
-Une fois les fichiers envoyés (la ligne affiche « Dans la file » ou « Conversion »), Fily continue sans l'onglet. Rouvrez Fily depuis le menu Démarrer ou le bureau : la liste revient avec les fichiers prêts. Seul un envoi en cours est perdu, et le navigateur demande confirmation avant de fermer. Le bouton <b>Quitter</b>, lui, arrête tout et efface les fichiers temporaires.
-Once the files are sent (the line shows “In the queue” or “Converting”), Fily carries on without the tab. Open Fily again from the Start menu or the desktop: the list comes back with the finished files. Only a file still being sent is lost, and the browser asks for confirmation before closing. The <b>Quit</b> button, on the other hand, stops everything and deletes the temporary files.
+La fenêtre de Fily utilise WebView2, un composant de Windows présent sur presque tous les PC. S'il manque, Fily s'ouvre dans votre navigateur, avec les mêmes pages.
+The Fily window uses WebView2, a Windows component found on almost every PC. If it is missing, Fily opens in your browser, with the same pages.
+
+Que se passe-t-il si je ferme la fenêtre ?
+What happens if I close the window?
+
+Elle est seulement cachée : Fily continue de travailler et reste près de l'horloge. Cliquez sur son icône, ou rouvrez Fily depuis le menu Démarrer ou le bureau, pour retrouver la liste et les fichiers prêts. Le bouton <b>Quitter</b>, lui, arrête tout et efface les fichiers temporaires.
+It is only hidden: Fily keeps working and stays near the clock. Click its icon, or open Fily again from the Start menu or the desktop, to find the list and the finished files. The <b>Quit</b> button, on the other hand, stops everything and deletes the temporary files.
 
 Comment savoir qu'une longue conversion est finie ?
 How do I know that a long conversion is finished?
 
-Si l'onglet est fermé, Windows affiche une notification « Fily » à la fin d'un travail de plus de 30 secondes ; un clic rouvre Fily. Si l'onglet est ouvert mais caché, activez « Prévenir à la fin d'une longue conversion » dans les Paramètres.
-If the tab is closed, Windows shows a “Fily” notification at the end of any work longer than 30 seconds; one click reopens Fily. If the tab is open but hidden, turn on “Notify me when a long conversion ends” in Settings.
+Si vous êtes passé à autre chose, Windows affiche une notification « Fily » à la fin d'un travail de plus de 30 secondes. Un clic dessus rouvre Fily.
+If you have moved on to something else, Windows shows a “Fily” notification at the end of any work longer than 30 seconds. Clicking it reopens Fily.
 
 Fily ralentit-il mon PC ?
 Does Fily slow down my PC?
@@ -1638,6 +1644,12 @@ JavaScript engine for yt-dlp (YouTube)
 
 Modèle qui enlève le fond d&#39;une image, téléchargé à la première. Apache 2.0 : licence du projet ; ses images d&#39;entraînement (DIS5K) sont réservées à un usage non commercial.
 Model that removes the background of an image, downloaded with the first one. Apache 2.0: license of the project; its training images (DIS5K) are reserved for noncommercial use.
+
+Fenêtre de Fily
+The Fily window
+
+WebView2 (bibliothèques de liaison)
+WebView2 (interface libraries)
 
 Page Sous-titres
 Subtitles page

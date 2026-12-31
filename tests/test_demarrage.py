@@ -6,6 +6,7 @@ import urllib.request
 
 import pytest
 
+import fenetre
 import fily
 import icone_tache
 import mise_a_jour
@@ -30,6 +31,7 @@ def test_la_page_ouverte_au_lancement_repond_deja(monkeypatch):
     monkeypatch.setattr(icone_tache, "demarrer", lambda *a: None)
     monkeypatch.setattr(mise_a_jour, "au_demarrage", lambda: False)
     monkeypatch.setattr(telechargement, "mettre_a_jour_outil", lambda: None)
+    monkeypatch.setattr(fenetre, "preparer", lambda url: False)   # sans WebView2 : navigateur
     monkeypatch.setattr("webbrowser.open", navigateur)
     threading.Thread(target=fily.main, daemon=True).start()
     assert fini.wait(30) and recu == [200]

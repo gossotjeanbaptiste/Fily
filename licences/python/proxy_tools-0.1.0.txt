@@ -1,0 +1,2 @@
+Licence : MIT
+Projet : http://github.com/jtushman/proxy_tools

@@ -31,7 +31,7 @@ a = Analysis(
              + [(str(RACINE / "outils" / "yt-dlp.exe"), "."),    # liens vidéo (python installeur/recuperer_yt_dlp.py)
                 (str(RACINE / "build" / "fily-unreal" / "fily-unreal.exe"), ".")],   # assets Unreal (dotnet publish outils-unreal)
     # modules chargés par leur nom (PyInstaller ne les voit pas) : extensions Markdown, codes-barres de reportlab (PDF)
-    hiddenimports=["pillow_heif", "openpyxl", "pystray._win32", "resvg_py", "rawpy", "imagecodecs._jpegxl", "imagecodecs._shared",
+    hiddenimports=["pillow_heif", "openpyxl", "pystray._win32", "webview.platforms.winforms", "clr", "resvg_py", "rawpy", "imagecodecs._jpegxl", "imagecodecs._shared",
                                                                  "imagecodecs._shared_cython", "imagecodecs.imagecodecs"] + collect_submodules("markdown.extensions")
                   + collect_submodules("reportlab.graphics.barcode")
                   + collect_submodules("trimesh.exchange") + ["networkx"],   # formats 3D chargés à la demande ; 3MF
@@ -51,7 +51,7 @@ exe = EXE(
     exclude_binaries=True,
     name="Fily",
     icon=str(RACINE / "web" / "static" / "img" / "favicon.ico"),
-    console=False,         # pas de fenêtre noire : Fily s'ouvre dans le navigateur, « Quitter » l'arrête
+    console=False,         # pas de fenêtre noire : Fily a la sienne (src/fenetre/), « Quitter » l'arrête
     upx=False,
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="Fily", upx=False)

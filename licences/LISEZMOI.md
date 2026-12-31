@@ -13,13 +13,17 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Programmes à part | whisper.cpp | 1.9.2 | MIT | `programmes/whisper.cpp-LICENSE.txt` |
 | Programmes à part | Whisper (small et large-v3-turbo) |  | MIT | `programmes/whisper-LICENSE.txt` |
 | Programmes à part | CUE4Parse |  | Apache-2.0 | `fily-unreal/CUE4Parse-LICENSE.txt`, `fily-unreal/CUE4Parse-NOTICE.txt` |
+| Programmes à part | WebView2 (bibliothèques de liaison) | 1.0.3856.49 | BSD-3-Clause | `programmes/webview2-LICENSE.txt` |
 | Police | Geist |  | OFL-1.1 | `polices/Geist-OFL.txt` |
 | Bibliothèques Python | arabic-reshaper | 3.1.0 | MIT | `python/arabic-reshaper-3.1.0.txt` |
 | Bibliothèques Python | backports.zstd | 1.9.0 | PSF-2.0 | `python/backports.zstd-1.9.0.txt` |
 | Bibliothèques Python | blinker | 1.9.0 | MIT | `python/blinker-1.9.0.txt` |
+| Bibliothèques Python | bottle | 0.13.5 | MIT | `python/bottle-0.13.5.txt` |
 | Bibliothèques Python | brotli | 1.2.1 | MIT | `python/brotli-1.2.1.txt` |
+| Bibliothèques Python | cffi | 2.1.1 | MIT-0 | `python/cffi-2.1.1.txt` |
 | Bibliothèques Python | charset-normalizer | 3.5.2 | MIT | `python/charset-normalizer-3.5.2.txt` |
 | Bibliothèques Python | click | 8.5.0 | BSD-3-Clause | `python/click-8.5.0.txt` |
+| Bibliothèques Python | clr_loader | 0.3.1 | voir le texte | `python/clr_loader-0.3.1.txt` |
 | Bibliothèques Python | cssselect2 | 0.10.1 | BSD | `python/cssselect2-0.10.1.txt` |
 | Bibliothèques Python | et_xmlfile | 2.0.0 | MIT | `python/et_xmlfile-2.0.0.txt` |
 | Bibliothèques Python | Flask | 3.1.1 | BSD-3-Clause | `python/Flask-3.1.1.txt` |
@@ -40,15 +44,19 @@ Fichier généré par `python installeur/generer_licences.py` (avec `composants.
 | Bibliothèques Python | openpyxl | 3.1.5 | MIT | `python/openpyxl-3.1.5.txt` |
 | Bibliothèques Python | pillow | 13.0.0 | MIT-CMU | `python/pillow-13.0.0.txt` |
 | Bibliothèques Python | pillow_heif | 1.9.0 | BSD-3-Clause | `python/pillow_heif-1.9.0.txt` |
+| Bibliothèques Python | proxy_tools | 0.1.0 | MIT | `python/proxy_tools-0.1.0.txt` |
 | Bibliothèques Python | psutil | 7.2.2 | BSD-3-Clause | `python/psutil-7.2.2.txt` |
 | Bibliothèques Python | py7zr | 1.1.5 | LGPL-2.1-or-later | `python/py7zr-1.1.5.txt` |
 | Bibliothèques Python | pybcj | 1.0.8 | LGPL-2.1-or-later | `python/pybcj-1.0.8.txt` |
+| Bibliothèques Python | pycparser | 3.12 | BSD-3-Clause | `python/pycparser-3.12.txt` |
 | Bibliothèques Python | pycryptodome | 4.8.0 | BSD-2-Clause AND Unlicense AND MIT | `python/pycryptodome-4.8.0.txt` |
 | Bibliothèques Python | pypdf | 6.21.1 | BSD-3-Clause | `python/pypdf-6.21.1.txt` |
 | Bibliothèques Python | pypdfium2 | 5.15.2 | BSD-3-Clause, Apache-2.0, dependency licenses | `python/pypdfium2-5.15.2.txt` |
 | Bibliothèques Python | pyppmd | 1.3.3 | LGPL-2.1-or-later | `python/pyppmd-1.3.3.txt` |
 | Bibliothèques Python | pystray | 0.19.5 | LGPLv3 | `python/pystray-0.19.5.txt` |
 | Bibliothèques Python | python-docx | 1.2.0 | MIT | `python/python-docx-1.2.0.txt` |
+| Bibliothèques Python | pythonnet | 3.2.1 | MIT | `python/pythonnet-3.2.1.txt` |
+| Bibliothèques Python | pywebview | 6.2.1 | BSD 3-Clause | `python/pywebview-6.2.1.txt` |
 | Bibliothèques Python | PyYAML | 6.0.5 | MIT | `python/PyYAML-6.0.5.txt` |
 | Bibliothèques Python | rawpy | 0.28.0 | MIT | `python/rawpy-0.28.0.txt` |
 | Bibliothèques Python | reportlab | 5.1.3 | BSD | `python/reportlab-5.1.3.txt` |

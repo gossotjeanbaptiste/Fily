@@ -102,7 +102,7 @@ function sansLecture() {
   coupe.lecteur = null;
   coupe.lisible = false;
   if (coupe.video) poserEcran(Object.assign(new Image(), { alt: "Image de la vidéo à l'endroit choisi" })); else $("#ecran-coupe").replaceChildren();
-  $("#note-coupe").textContent = coupe.video ? "Votre navigateur ne sait pas lire ce format : Fily montre une image à l'endroit choisi." : "Votre navigateur ne sait pas lire ce format, mais Fily peut le couper.";
+  $("#note-coupe").textContent = coupe.video ? "Ce format ne peut pas être lu ici : Fily montre une image à l'endroit choisi." : "Ce format ne peut pas être lu ici, mais Fily peut le couper.";
   $("#note-coupe").hidden = false;
   document.querySelectorAll(".lecture").forEach((b) => { b.hidden = true; });
   dessinerCoupe();

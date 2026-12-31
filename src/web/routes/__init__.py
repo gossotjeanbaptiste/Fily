@@ -22,6 +22,7 @@ from .telecharger import telecharger  # noqa: E402,F401
 from .apercu import apercu  # noqa: E402,F401
 from .archive import archive  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
+from .montrer import montrer  # noqa: E402,F401
 from .parametres_route import parametres_route  # noqa: E402,F401
 from .encodeurs import encodeurs  # noqa: E402,F401
 from .erreur_interne import erreur_interne  # noqa: E402,F401
