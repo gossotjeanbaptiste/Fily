@@ -1,14 +1,13 @@
 # Tests de Fily (python -m pytest, sous Windows comme l'application) :
 # - sur chaque pull request, sauf si elle ne change que de la documentation ;
 # - pas sur la PR de version (dev vers main) : le travail y est sauté, ce que la protection de main accepte ;
-# - appelés par « Publier une version » avant la fabrication de l'installeur (qui n'a lieu que s'ils passent).
+# - pas à la publication : ne fusionner dans dev qu'une PR dont les tests sont verts.
 name: Tests
 
 on:
   pull_request:
     paths-ignore: ["*.md", ".github/readme/**"]
   workflow_dispatch:
-  workflow_call:
 
 permissions:
   contents: read
