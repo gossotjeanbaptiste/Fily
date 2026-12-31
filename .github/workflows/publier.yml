@@ -1,6 +1,7 @@
 # Publication d'une version : pousser un tag vX.Y.Z (ex. git tag v1.0.0 && git push origin v1.0.0)
-# -> tests (tests.yml, l'installeur n'est fabriqué que s'ils passent), compilation de Fily.exe (PyInstaller),
+# -> compilation de Fily.exe (PyInstaller), essayé avant d'aller plus loin (essayer_exe.py),
 #    installeur Fily-X.Y.Z.msi (WiX), empreinte SHA-256, et création de la version GitHub avec ces fichiers.
+# Les tests ne sont pas relancés ici : ils sont déjà passés sur chaque PR vers dev (tests.yml).
 name: Publier une version
 
 on:
@@ -12,11 +13,7 @@ permissions:
   contents: write
 
 jobs:
-  tests:                  # tous les tests d'abord : pas d'installeur si l'un échoue
-    uses: ./.github/workflows/tests.yml
-
   installeur:
-    needs: tests
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
