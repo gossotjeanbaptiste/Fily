@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.14.0] - 2026-12-31
+
 ### Ajouté
 - Mise à jour prête : Fily le dit en bas à droite et propose de redémarrer pour l'installer, ou plus tard (une ligne « Mettre à jour » reste alors dans le menu). Si un travail est en cours ou si des fichiers convertis ne sont pas encore enregistrés, le redémarrage attend.
 
@@ -412,6 +414,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.14.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.14.0
 [1.13.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.13.0
 [1.12.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.12.1
 [1.12.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.12.0
