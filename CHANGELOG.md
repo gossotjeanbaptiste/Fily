@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Modifié
+- Démarrage : Fily s'ouvre plus de deux secondes plus tôt. La page s'affiche dès qu'il est prêt, et vérifier qu'il n'est pas déjà ouvert ne prend plus deux secondes.
+
 ## [1.12.0] - 2026-12-31
 
 ### Ajouté
