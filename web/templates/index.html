@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/static/css/menu.css">
 <link rel="stylesheet" href="/static/css/telecharger.css">
 <link rel="stylesheet" href="/static/css/pied.css">
+<link rel="stylesheet" href="/static/css/maj.css">
 <link rel="stylesheet" href="/static/css/unreal.css">
 <link rel="stylesheet" href="/static/css/identifier.css">
 <link rel="stylesheet" href="/static/css/petits-ecrans.css">
@@ -75,6 +76,7 @@
       <a href="#faq" title="Questions fréquentes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/></svg><span>FAQ</span></a>
       <a href="#compression" title="Quel format choisir ?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l4-4 4 4M8 10v10M20 10l-4 4-4-4M16 14V4"/></svg><span>Formats</span></a>
       <a href="#parametres" title="Paramètres de Fily"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Paramètres</span></a>
+      <button id="maj-menu" type="button" title="Mettre à jour Fily" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4h-4"/></svg><span>Mettre à jour</span></button>
       <button id="quit" type="button" title="Fermer Fily (arrête le serveur local)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.4 6.4a8 8 0 1 0 11.2 0"/></svg><span>Quitter</span></button>
     </div>
   </nav>
@@ -113,7 +115,7 @@
 <footer class="pied">
   <div class="privacy">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-    <p><b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls passent par Internet le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), la recherche de mises à jour au lancement et, la première fois que vous enlevez le fond d'une image, la récupération du modèle qui s'en charge, comme pour vos premiers sous-titres.</p>
+    <p><b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls passent par Internet le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), la recherche de mises à jour et, la première fois que vous enlevez le fond d'une image, la récupération du modèle qui s'en charge, comme pour vos premiers sous-titres.</p>
   </div>
   <a class="lien-licences" href="/licences/" target="_blank" rel="noopener">Licences des composants</a>
 </footer>
@@ -200,6 +202,15 @@
   </li>
 </template>
 
+<!-- nouvelle version téléchargée : proposer de redémarrer (maj.js) -->
+<div role="status">
+  <aside class="maj" id="maj" aria-labelledby="maj-titre" hidden>
+    <h2 id="maj-titre"></h2>
+    <p id="maj-texte"></p>
+    <div class="maj-boutons"><button class="btn primary" id="maj-go" type="button"></button><button class="btn secondary" id="maj-tard" type="button">Plus tard</button></div>
+  </aside>
+</div>
+
 <div class="bye" id="bye" hidden><p><b>Fily est fermé.</b><br>Vous pouvez fermer cet onglet. Relancez Fily depuis le menu Démarrer.</p></div>
 <script src="/static/js/commun/outils.js"></script>
 <script src="/static/js/commun/formats.js"></script>
@@ -228,5 +239,6 @@
 <script src="/static/js/pages/parametres.js"></script>
 <script src="/static/js/commun/actions.js"></script>
 <script src="/static/js/commun/reprise.js"></script>
+<script src="/static/js/commun/maj.js"></script>
 </body>
 </html>

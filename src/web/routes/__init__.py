@@ -18,10 +18,12 @@ from .tache import tache  # noqa: E402,F401
 from .recevoir import recevoir  # noqa: E402,F401
 from .taches import taches  # noqa: E402,F401
 from .supprimer_tache import supprimer_tache  # noqa: E402,F401
+from ._noter_envoi import _noter_envoi  # noqa: E402,F401
 from .telecharger import telecharger  # noqa: E402,F401
 from .apercu import apercu  # noqa: E402,F401
 from .archive import archive  # noqa: E402,F401
 from .quitter import quitter  # noqa: E402,F401
+from .mise_a_jour_route import mise_a_jour_route  # noqa: E402,F401
 from .montrer import montrer  # noqa: E402,F401
 from .parametres_route import parametres_route  # noqa: E402,F401
 from .encodeurs import encodeurs  # noqa: E402,F401

@@ -28,10 +28,11 @@ api("/api/jobs").then((liste) => {
   if (liste.length) { refresh(); majLiens(); }
 }).catch(() => {});
 
-// Perdus si l'onglet se ferme : les fichiers pas encore envoyés (le navigateur les tient encore) et les textes corrigés à la main.
-addEventListener("beforeunload", (e) => {
-  if (ficheTexte.corrige || ficheSt.corrige || items.some((i) => ["queued", "uploading"].includes(i.state)) || assets.some((a) => a.state === "queued") || ateliers.some((a) => a.images.some((i) => i.state === "attente"))) e.preventDefault();
-});
+// Perdus si l'onglet se ferme (ou si Fily redémarre, maj.js) : les fichiers pas encore envoyés (le navigateur les tient
+// encore) et les textes corrigés à la main.
+const texteCorrige = () => ficheTexte.corrige || ficheSt.corrige;
+const pasEnvoye = () => items.some((i) => ["queued", "uploading"].includes(i.state)) || assets.some((a) => a.state === "queued") || ateliers.some((a) => a.images.some((i) => i.state === "attente"));
+addEventListener("beforeunload", (e) => { if (texteCorrige() || pasEnvoye()) e.preventDefault(); });
 
 // Onglet fermé ou rechargé : les vidéos reçues pour lire leurs pistes ne seront pas reprises (la liste revient sans
 // elles), le serveur peut les effacer tout de suite au lieu de les garder jusqu'à la fermeture de Fily.

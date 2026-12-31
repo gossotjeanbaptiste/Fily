@@ -5,6 +5,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Mise à jour prête : Fily le dit en bas à droite et propose de redémarrer pour l'installer, ou plus tard (une ligne « Mettre à jour » reste alors dans le menu). Si un travail est en cours ou si des fichiers convertis ne sont pas encore enregistrés, le redémarrage attend.
+
+### Modifié
+- Fily cherche une nouvelle version au lancement, puis toutes les 6 heures tant qu'il tourne : la croix ne fait que cacher sa fenêtre, il pouvait garder longtemps une ancienne version.
+
 ## [1.13.0] - 2026-12-31
 
 ### Ajouté

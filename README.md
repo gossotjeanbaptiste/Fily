@@ -274,7 +274,7 @@ il marche normalement.
 
 Le serveur de Fily écoute sur `127.0.0.1:47815` uniquement et refuse les requêtes venues d'autres sites. Les
 fichiers convertis sont effacés à la fermeture. Fily ne contacte Internet que dans quatre cas : la recherche de mise à
-jour au lancement (GitHub), la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
+jour, au lancement puis toutes les 6 heures (GitHub), la page Télécharger une vidéo (le site du lien, la mise à jour de yt-dlp une fois
 par jour, et l'outil Deno récupéré au premier lien), la première image dont on enlève le fond (le modèle IS-Net,
 178 Mo, sur GitHub ; l'image reste sur le PC) et les premiers sous-titres (le modèle Whisper, 190 ou 570 Mo, sur
 Hugging Face ; la voix reste sur le PC).

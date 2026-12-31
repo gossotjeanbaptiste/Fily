@@ -1402,8 +1402,8 @@ What Fily does with your files, and how to get the best out of it.
 Mes fichiers sont-ils envoyés sur Internet ?
 Are my files sent over the Internet?
 
-Non. Fily tourne entièrement sur votre PC : le navigateur ne parle qu'à Fily, à l'adresse 127.0.0.1, joignable seulement depuis cet ordinateur. Fily ne se connecte à Internet que pour quatre choses : chercher une nouvelle version au lancement (sur GitHub), sur la page Télécharger une vidéo, contacter le site du lien que vous collez (yt-dlp se met aussi à jour une fois par jour, et le tout premier lien récupère Deno, un outil de 44 Mo utile pour YouTube), la première fois que vous enlevez le fond d'une image, récupérer le modèle qui s'en charge (178 Mo, sur GitHub), et, pour vos premiers sous-titres, récupérer le modèle qui écoute la voix (190 ou 570 Mo, sur Hugging Face). L'image et la voix, elles, ne quittent pas votre PC.
-No. Fily runs entirely on your PC: the browser only talks to Fily, at the address 127.0.0.1, reachable only from this computer. Fily goes online for only four things: looking for a new version at startup (on GitHub); on the Download a video page, contacting the site of the link you paste (yt-dlp also updates itself once a day, and the very first link downloads Deno, a 44 MB tool needed for YouTube); the first time you remove the background of an image, downloading the model that does it (178 MB, on GitHub); and, for your first subtitles, downloading the model that listens to the voice (190 or 570 MB, on Hugging Face). The image and the voice themselves never leave your PC.
+Non. Fily tourne entièrement sur votre PC : le navigateur ne parle qu'à Fily, à l'adresse 127.0.0.1, joignable seulement depuis cet ordinateur. Fily ne se connecte à Internet que pour quatre choses : chercher une nouvelle version au lancement puis toutes les 6 heures (sur GitHub), sur la page Télécharger une vidéo, contacter le site du lien que vous collez (yt-dlp se met aussi à jour une fois par jour, et le tout premier lien récupère Deno, un outil de 44 Mo utile pour YouTube), la première fois que vous enlevez le fond d'une image, récupérer le modèle qui s'en charge (178 Mo, sur GitHub), et, pour vos premiers sous-titres, récupérer le modèle qui écoute la voix (190 ou 570 Mo, sur Hugging Face). L'image et la voix, elles, ne quittent pas votre PC.
+No. Fily runs entirely on your PC: the browser only talks to Fily, at the address 127.0.0.1, reachable only from this computer. Fily goes online for only four things: looking for a new version at startup and then every 6 hours (on GitHub); on the Download a video page, contacting the site of the link you paste (yt-dlp also updates itself once a day, and the very first link downloads Deno, a 44 MB tool needed for YouTube); the first time you remove the background of an image, downloading the model that does it (178 MB, on GitHub); and, for your first subtitles, downloading the model that listens to the voice (190 or 570 MB, on Hugging Face). The image and the voice themselves never leave your PC.
 
 Quels formats Fily sait-il convertir ?
 Which formats can Fily convert?
@@ -1558,11 +1558,11 @@ The Unreal part is optional during installation. Run the Fily installer again, c
 Fily se met-il à jour tout seul ?
 Does Fily update itself?
 
-Oui. Une fois ouvert, Fily regarde s'il existe une nouvelle version sur GitHub, la télécharge et vérifie son empreinte. Il l'installe au lancement suivant. Vos réglages sont gardés.
-Yes. Once open, Fily checks whether a new version exists on GitHub, downloads it and verifies its checksum. It installs it at the next launch. Your settings are kept.
+Oui. Une fois ouvert, Fily regarde s'il existe une nouvelle version sur GitHub, la télécharge et vérifie son empreinte. Il vous propose alors de redémarrer pour l'installer ; sinon, elle s'installe la prochaine fois que vous relancez Fily après l'avoir quitté. Vos réglages sont gardés.
+Yes. Once open, Fily checks whether a new version exists on GitHub, downloads it and verifies its checksum. It then offers to restart to install it; otherwise, it is installed the next time you start Fily after quitting it. Your settings are kept.
 
-<b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls passent par Internet le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), la recherche de mises à jour au lancement et, la première fois que vous enlevez le fond d'une image, la récupération du modèle qui s'en charge, comme pour vos premiers sous-titres.
-<b>Your files stay here.</b> Fily runs on your PC and converts without a connection. Converted files are deleted on closing. The only things that use the Internet are downloading videos from the web (YouTube, Instagram, etc.), checking for updates at startup and, the first time you remove the background of an image, getting the model that does it, as for your first subtitles.
+<b>Vos fichiers restent ici.</b> Fily tourne sur votre PC et convertit sans connexion. Les fichiers convertis sont effacés à la fermeture. Seuls passent par Internet le téléchargement de vidéos depuis le web (YouTube, Instagram, etc.), la recherche de mises à jour et, la première fois que vous enlevez le fond d'une image, la récupération du modèle qui s'en charge, comme pour vos premiers sous-titres.
+<b>Your files stay here.</b> Fily runs on your PC and converts without a connection. Converted files are deleted on closing. The only things that use the Internet are downloading videos from the web (YouTube, Instagram, etc.), checking for updates and, the first time you remove the background of an image, getting the model that does it, as for your first subtitles.
 
 Licences des composants
 Component licenses
@@ -1695,3 +1695,12 @@ Site of the {0} project
 
 Fily embarque {0} programmes et bibliothèques. Chacun garde sa propre licence, dont le texte complet est installé avec Fily.
 Fily includes {0} programs and libraries. Each keeps its own license, whose full text is installed with Fily.
+
+Mettre à jour Fily
+Update Fily
+
+Mettre à jour
+Update
+
+Plus tard
+Later
