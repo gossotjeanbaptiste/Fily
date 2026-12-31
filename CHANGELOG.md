@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.12.1] - 2026-12-31
+
 ### Modifié
 - Démarrage : Fily s'ouvre plus de deux secondes plus tôt. La page s'affiche dès qu'il est prêt, et vérifier qu'il n'est pas déjà ouvert ne prend plus deux secondes.
 
@@ -393,6 +395,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.12.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.12.1
 [1.12.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.12.0
 [1.11.2]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.2
 [1.11.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.11.1
