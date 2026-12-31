@@ -1,0 +1,7 @@
+/* Message « mise à jour prête », en bas à droite, par-dessus la page sans la bloquer. Espacements : suite de Fibonacci. */
+.maj { position: fixed; right: 21px; bottom: 21px; z-index: 5; width: min(377px, calc(100vw - 42px)); padding: 13px 21px 21px;
+  background: #1B1E26; border: 1px solid var(--line-2); border-radius: 13px; box-shadow: 0 8px 34px rgba(0, 0, 0, .45); animation: in .3s var(--ease); }
+.maj h2 { font-size: 16px; }
+.maj p { margin: 5px 0 13px; color: var(--mute); }
+.maj-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.pages #maj-menu { color: #C9C5FF; background: var(--acc-soft); }

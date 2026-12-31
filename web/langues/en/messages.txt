@@ -669,3 +669,9 @@ no file produced
 
 Ce YAML répète trop de fois les mêmes données : une fois converti, il serait énorme.
 This YAML repeats the same data too many times: once converted, it would be huge.
+
+Un travail est encore en cours : Fily ne redémarre pas.
+A job is still in progress: Fily is not restarting.
+
+La mise à jour n'a pas pu être lancée. Quittez Fily, puis relancez-le.
+The update could not be started. Quit Fily, then start it again.
