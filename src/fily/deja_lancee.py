@@ -16,4 +16,5 @@ def deja_lancee():
         if ctypes.get_last_error() == DEJA:
             return True
     with socket.socket() as s:
+        s.settimeout(0.2)   # port fermé : Windows insiste 2 s avant de répondre non ; ouvert, il répond tout de suite
         return s.connect_ex((fily.HOTE, fily.PORT)) == 0
