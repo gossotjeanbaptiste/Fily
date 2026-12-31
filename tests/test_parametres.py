@@ -73,6 +73,43 @@ def test_jauge_refuse_un_booleen(tmp_path, monkeypatch):
     assert parametres.ecrire_parametres({"coeurs": 3})["coeurs"] == 3
 
 
+@pytest.mark.parametrize("total, jauge, choisi, attendu, maxi", [
+    (2, 2, 9, 1, 1), (4, 0, 9, 1, 1), (4, 3, 2, 1, 1), (4, 4, 0, 1, 2), (4, 4, 2, 2, 2),   # peu de cœurs : bloqué à un, ou presque
+    (6, 0, 0, 1, 3), (6, 0, 9, 3, 3), (8, 0, 0, 2, 4), (16, 0, 0, 2, 8), (16, 0, 8, 8, 8), (16, 16, 99, 8, 8),
+    (16, 1, 8, 1, 1), (16, 3, 8, 3, 3), (16, 0, -4, 1, 8)])   # jamais plus de fichiers que de cœurs permis
+def test_fichiers_a_la_fois_selon_le_pc(monkeypatch, total, jauge, choisi, attendu, maxi):
+    monkeypatch.setattr("os.cpu_count", lambda: total)
+    monkeypatch.setattr(parametres, "lire_parametres", lambda: {"coeurs": jauge, "fichiers": choisi})
+    assert (parametres.fichiers(), parametres.fichiers_max()) == (attendu, maxi)
+
+
+@pytest.mark.skipif("sys.platform != 'win32'")
+def test_la_jauge_vaut_pour_tous_les_programmes_ensemble(monkeypatch):
+    """Quatre programmes qui tournent à fond, un cœur permis : à eux quatre, ils n'en prennent guère plus d'un."""
+    import ctypes
+    import subprocess
+    import sys
+    import time
+    monkeypatch.setattr(parametres, "coeurs", lambda: 1)
+    procs = [subprocess.Popen([sys.executable, "-c", "while True: pass"]) for _ in range(4)]
+
+    def temps():
+        t = [ctypes.c_ulonglong() for _ in range(4)]
+        somme = 0
+        for p in procs:
+            ctypes.windll.kernel32.GetProcessTimes(ctypes.c_void_p(int(p._handle)), *map(ctypes.byref, t))
+            somme += t[2].value + t[3].value
+        return somme / 1e7
+    try:
+        [parametres.brider(p) for p in procs]
+        time.sleep(1)
+        avant, debut = temps(), time.monotonic()
+        time.sleep(2)
+        assert (temps() - avant) / (time.monotonic() - debut) < 1.6
+    finally:
+        [p.kill() for p in procs]
+
+
 def test_bride_un_vrai_programme(monkeypatch):
     import subprocess
     import sys

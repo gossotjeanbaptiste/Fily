@@ -5,6 +5,12 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Paramètres : choisissez combien de fichiers Fily traite à la fois, jusqu'à la moitié des cœurs du PC. Au départ, c'est deux à partir de 8 cœurs, un seul en dessous. Un lot de photos, de sons ou de documents va nettement plus vite.
+
+### Modifié
+- La jauge « Ménager le PC » vaut maintenant pour toutes les conversions vidéo et son en cours ensemble, et non pour chacune.
+
 ## [1.11.2] - 2026-12-28
 
 ### Corrigé
