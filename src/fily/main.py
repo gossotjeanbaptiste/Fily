@@ -23,6 +23,8 @@ def main():
     import telechargement
     telechargement.mettre_a_jour_outil()  # yt-dlp suit les changements des sites (au plus une fois par jour)
     import web
-    threading.Timer(0.8, webbrowser.open, [fily.URL]).start()
-    web.creer_app().run(host=fily.HOTE, port=fily.PORT, threaded=True)
+    from werkzeug.serving import make_server
+    serveur = make_server(fily.HOTE, fily.PORT, web.creer_app(), threaded=True)   # écoute déjà : la page peut s'ouvrir
+    threading.Thread(target=webbrowser.open, args=[fily.URL], daemon=True).start()
+    serveur.serve_forever()
     return 0
