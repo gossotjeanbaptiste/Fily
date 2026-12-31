@@ -607,11 +607,26 @@ ${n} ${n > 1 ? "cores" : "core"} out of ${total}
 ${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}, ${pc} %
 ${n} ${n > 1 ? "cores" : "core"} out of ${total}, ${pc}%
 
-Pleine puissance : priorité normale et deux fichiers à la fois. Le PC peut ralentir pendant une conversion vidéo.
-Full power: normal priority and two files at a time. The PC may slow down during a video conversion.
+Pleine puissance : priorité normale. Le PC peut ralentir pendant une conversion vidéo.
+Full power: normal priority. The PC may slow down during a video conversion.
 
-Soit ${enPourcent ? `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}` : `${pc} % du processeur`}. Un fichier à la fois, en priorité basse.
-That is ${enPourcent ? `${n} ${n > 1 ? "cores" : "core"} out of ${total}` : `${pc}% of the processor`}. One file at a time, at low priority.
+Soit ${enPourcent ? `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}` : `${pc} % du processeur`}. En priorité basse.
+That is ${enPourcent ? `${n} ${n > 1 ? "cores" : "core"} out of ${total}` : `${pc}% of the processor`}. At low priority.
+
+Ce PC a trop peu de cœurs pour en traiter plusieurs.
+This PC has too few cores to handle several.
+
+Mettez la jauge au maximum pour pouvoir en traiter deux.
+Set the gauge to maximum to handle two.
+
+Montez la jauge pour pouvoir en traiter plusieurs.
+Raise the gauge to handle several.
+
+Jusqu'à ${max} avec ce PC et cette jauge. Un lot de photos, de sons ou de documents va plus vite ; une vidéo est ralentie par les autres.
+Up to ${max} with this PC and this gauge. A batch of photos, sounds or documents goes faster; a video is slowed down by the others.
+
+Enregistré : appliqué dès le prochain fichier.
+Saved: applied from the next file.
 
 Recherche d'une carte compatible…
 Looking for a compatible card…

@@ -1,5 +1,5 @@
 // Page Paramètres : limite de 8 Go par fichier et « Ménager le PC », enregistrés sur le PC par /api/parametres.
-const caseLimite = $("#limite-active"), jauge = $("#jauge");
+const caseLimite = $("#limite-active"), jauge = $("#jauge"), choixFichiers = $("#fichiers");
 
 function montrerLimite(max) {
   limite = max;
@@ -12,11 +12,19 @@ function montrerLimite(max) {
 
 // Jauge « Ménager le PC » : en cœurs (ce que Windows applique) ou en pourcentage du processeur.
 // coeurs : cœurs permis (0 : pleine puissance) ; total : cœurs du PC.
-function montrerMenager(coeurs, total) {
+// fichiers : traités à la fois ; fichiers_max : le plus possible avec ce PC et cette jauge.
+function montrerMenager({ coeurs, total, fichiers, fichiers_max: max }) {
   if (!total) return;
   jauge.max = total;
   jauge.value = coeurs || total;
   majJauge();
+  choixFichiers.replaceChildren(...Array.from({ length: max }, (_, i) => new Option(i + 1, i + 1)));
+  choixFichiers.value = fichiers;
+  choixFichiers.disabled = max < 2;
+  $("#fichiers-note").textContent = total < 4 ? "Ce PC a trop peu de cœurs pour en traiter plusieurs."
+    : max < 2 && total < 6 ? "Mettez la jauge au maximum pour pouvoir en traiter deux."
+    : max < 2 ? "Montez la jauge pour pouvoir en traiter plusieurs."
+    : `Jusqu'à ${max} avec ce PC et cette jauge. Un lot de photos, de sons ou de documents va plus vite ; une vidéo est ralentie par les autres.`;
 }
 
 function majJauge() {
@@ -27,8 +35,8 @@ function majJauge() {
   jauge.style.setProperty("--rempli", `${((n - 1) / Math.max(total - 1, 1)) * 100}%`);
   document.querySelectorAll(".unites button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.unite === (enPourcent ? "pourcent" : "coeurs"))));
   $("#jauge-detail").textContent = n >= total
-    ? "Pleine puissance : priorité normale et deux fichiers à la fois. Le PC peut ralentir pendant une conversion vidéo."
-    : `Soit ${enPourcent ? `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}` : `${pc} % du processeur`}. Un fichier à la fois, en priorité basse.`;
+    ? "Pleine puissance : priorité normale. Le PC peut ralentir pendant une conversion vidéo."
+    : `Soit ${enPourcent ? `${n} ${n > 1 ? "cœurs" : "cœur"} sur ${total}` : `${pc} % du processeur`}. En priorité basse.`;
 }
 
 // Encodage des vidéos : codec, processeur ou carte graphique, qualité (radios nommés comme les paramètres).
@@ -59,17 +67,17 @@ async function enregistrer(caseACocher, statut, changement, message) {
     const r = await api("/api/parametres", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(changement) });
     montrerLimite(r.limite);
-    montrerMenager(r.coeurs, r.total);
+    montrerMenager(r);
     montrerVideo(r);
     statut.textContent = message(r);
     statut.className = "enregistre ok";
   } catch (e) {
     if (caseACocher.type === "checkbox") caseACocher.checked = !caseACocher.checked;
-    else api("/api/parametres").then((r) => { montrerMenager(r.coeurs, r.total); montrerVideo(r); }).catch(() => {});
+    else api("/api/parametres").then((r) => { montrerMenager(r); montrerVideo(r); }).catch(() => {});
     statut.textContent = e.message;
     statut.className = "enregistre erreur";
   } finally {
-    caseACocher.disabled = false;
+    caseACocher.disabled = caseACocher === choixFichiers && choixFichiers.length < 2;
   }
 }
 
@@ -78,6 +86,8 @@ caseLimite.onchange = () => enregistrer(caseLimite, $("#param-statut"), { sans_l
 jauge.oninput = majJauge;
 jauge.onchange = () => enregistrer(jauge, $("#menager-statut"), { coeurs: +jauge.value },
   (r) => (r.coeurs ? "Enregistré : appliqué dès la prochaine conversion." : "Pleine puissance dès la prochaine conversion."));
+choixFichiers.onchange = () => enregistrer(choixFichiers, $("#menager-statut"), { fichiers: +choixFichiers.value },
+  () => "Enregistré : appliqué dès le prochain fichier.");
 encodage.onchange = ({ target: t }) => enregistrer(t, $("#encodage-statut"),
   { [t.name]: t.name === "video_carte" ? t.value === "oui" : t.value }, () => "Enregistré : appliqué dès la prochaine conversion.");
 document.querySelectorAll(".unites button").forEach((b) => {
@@ -125,5 +135,5 @@ choixLangue.onchange = async () => {
 };
 
 // chargé ici et non par formats.js : la réponse peut arriver avant que ce fichier soit lu
-api("/api/parametres").then((r) => { choixLangue.value = r.langue; montrerLimite(r.limite); montrerMenager(r.coeurs, r.total); montrerVideo(r); }).catch(() => {});
+api("/api/parametres").then((r) => { choixLangue.value = r.langue; montrerLimite(r.limite); montrerMenager(r); montrerVideo(r); }).catch(() => {});
 api("/api/encodeurs").then((r) => { codecsCarte = r.carte; }).catch(() => { codecsCarte = []; }).finally(majCarte);

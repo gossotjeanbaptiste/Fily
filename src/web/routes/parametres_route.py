@@ -19,5 +19,6 @@ def parametres_route():
             return jsonify(error="Impossible d'enregistrer les paramètres sur ce PC."), 500
         icone_tache.traduire()
         current_app.config["MAX_CONTENT_LENGTH"] = parametres.limite(valeurs)
-    # coeurs : cœurs réellement permis (0 : pleine puissance), et non la valeur enregistrée
-    return jsonify({**valeurs, "langue": langue.courante(), "limite": parametres.limite(valeurs), "coeurs": parametres.coeurs(), "total": os.cpu_count() or 2})
+    # coeurs : cœurs réellement permis (0 : pleine puissance), et non la valeur enregistrée ; fichiers : idem
+    return jsonify({**valeurs, "langue": langue.courante(), "limite": parametres.limite(valeurs), "coeurs": parametres.coeurs(),
+                    "fichiers": parametres.fichiers(), "fichiers_max": parametres.fichiers_max(), "total": os.cpu_count() or 2})

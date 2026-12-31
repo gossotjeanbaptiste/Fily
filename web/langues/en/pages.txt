@@ -991,6 +991,9 @@ Smoother PC
 Conversion plus rapide
 Faster conversion
 
+Fichiers à la fois
+Files at a time
+
 Prévenir à la fin d'une longue conversion
 Notify me when a long conversion ends
 
@@ -1498,8 +1501,8 @@ If the tab is closed, Windows shows a “Fily” notification at the end of any 
 Fily ralentit-il mon PC ?
 Does Fily slow down my PC?
 
-Par défaut, non : la jauge « Ménager le PC » (Paramètres) limite les conversions à la moitié du processeur, Windows les fait passer après vos autres programmes, et un seul fichier est traité à la fois. Glissez la jauge, en cœurs ou en pourcentage, pour aller plus vite ou garder plus de marge. Au maximum, Fily utilise tout le processeur et traite deux fichiers à la fois.
-By default, no: the “Go easy on the PC” gauge (Settings) limits conversions to half of the processor, Windows runs them after your other programs, and only one file is handled at a time. Drag the gauge, in cores or as a percentage, to go faster or keep more headroom. At maximum, Fily uses the whole processor and handles two files at once.
+Par défaut, non : la jauge « Ménager le PC » (Paramètres) limite les conversions à la moitié du processeur, Windows les fait passer après vos autres programmes, et Fily ne traite qu'un ou deux fichiers à la fois selon le PC. Glissez la jauge, en cœurs ou en pourcentage, pour aller plus vite ou garder plus de marge. Juste en dessous, choisissez combien de fichiers traiter à la fois : jusqu'à la moitié des cœurs du PC.
+By default, no: the “Go easy on the PC” gauge (Settings) limits conversions to half of the processor, Windows runs them after your other programs, and Fily only handles one or two files at a time depending on the PC. Drag the gauge, in cores or as a percentage, to go faster or keep more headroom. Just below it, choose how many files to handle at a time: up to half of the PC's cores.
 
 Puis-je convertir un fichier de plus de 8 Go ?
 Can I convert a file over 8 GB?
