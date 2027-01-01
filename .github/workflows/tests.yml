@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
 
       - name: Dépendances
-        run: pip install -r requirements.txt pytest
+        run: pip install -r requirements.txt pytest pytest-xdist
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -41,7 +41,7 @@ jobs:
         run: choco install libreoffice-fresh -y --no-progress
 
       - name: Tests
-        run: python -m pytest -q -rs
+        run: python -m pytest -n 4 -q -rs
 
       - name: Vraies photos RAW (téléchargées puis effacées)
-        run: python -m pytest -m reseau -rs
+        run: python -m pytest -n 4 -m reseau -rs
