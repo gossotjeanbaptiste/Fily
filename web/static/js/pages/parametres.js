@@ -42,6 +42,7 @@ function majJauge() {
 // Encodage des vidéos : codec, processeur ou carte graphique, qualité (radios nommés comme les paramètres).
 const encodage = $("#encodage"), radioCarte = encodage.querySelector('[name="video_carte"][value="oui"]');
 let codecsCarte = null;   // codecs encodés par la carte graphique (null : essai en cours)
+let piloteAncien = false;
 
 function montrerVideo(r) {
   for (const [nom, valeur] of [["video_codec", r.video_codec], ["video_carte", r.video_carte ? "oui" : "non"], ["video_qualite", r.video_qualite]]) {
@@ -55,6 +56,7 @@ function majCarte() {
   radioCarte.disabled = !codecsCarte?.length;
   radioCarte.closest("label").classList.toggle("off", radioCarte.disabled);
   $("#carte-note").textContent = !codecsCarte ? "Recherche d'une carte compatible…"
+    : !codecsCarte.length && piloteAncien ? "Le pilote de votre carte NVIDIA est trop ancien pour Fily. Mettez-le à jour si NVIDIA en propose un plus récent."
     : !codecsCarte.length ? "Aucune carte ou puce NVIDIA, Intel ou AMD compatible trouvée sur ce PC."
     : noms[codec] && !codecsCarte.includes(codec) ? `Votre carte n'encode pas en ${noms[codec]} : le processeur s'en charge.`
     : "NVIDIA, Intel ou AMD, plus rapide et le processeur reste libre. En cas d'échec, et pour le VP9, le processeur prend le relais.";
@@ -137,4 +139,4 @@ choixLangue.onchange = async () => {
 
 // chargé ici et non par formats.js : la réponse peut arriver avant que ce fichier soit lu
 api("/api/parametres").then((r) => { choixLangue.value = r.langue; montrerLimite(r.limite); montrerMenager(r); montrerVideo(r); }).catch(() => {});
-api("/api/encodeurs").then((r) => { codecsCarte = r.carte; }).catch(() => { codecsCarte = []; }).finally(majCarte);
+api("/api/encodeurs").then((r) => { codecsCarte = r.carte; piloteAncien = r.pilote_ancien; }).catch(() => { codecsCarte = []; }).finally(majCarte);

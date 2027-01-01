@@ -16,8 +16,10 @@ def _essais(codec_source, cible, reglages, incrustation=None, pochette=None):
         essais.append(["-c:v", "copy", *(apple if codec_source == "hevc" else [])])
     codec = voulu if voulu in media.CODECS[cible] else media.CODECS[cible][0]
     for encodeurs in (media.CARTES if reglages["video_carte"] else []) + [media.PROCESSEUR]:
+        if encodeurs is media.WINDOWS and cible == "mkv":
+            continue   # il ne donne ses en-têtes qu'avec la première image : le MKV les veut avant et échoue
         if codec in encodeurs:
             options, niveaux = encodeurs[codec]
             essais.append([*(o.format(niveaux[reglages["video_qualite"]]) for o in options),
-                           *(["-pix_fmt", "yuv420p"] if cible in ("mp4", "mov") else []), *(apple if codec == "h265" else [])])
+                           *(["-pix_fmt", "yuv420p"] if cible in ("mp4", "mov") and "-pix_fmt" not in options else []), *(apple if codec == "h265" else [])])
     return essais
