@@ -10,9 +10,9 @@ Il est livré en `.msi` (PyInstaller + WiX v5). Voir `README.md` pour les format
 ## Commandes
 
 ```powershell
-pip install -r requirements.txt pytest
+pip install -r requirements.txt pytest pytest-xdist
 python fily.py                                         # lance Fily (ou outils/lancer_interface.bat)
-python -m pytest                                       # toute la suite
+python -m pytest                                       # toute la suite, ou `-n 4` en plus pour quatre tests à la fois (pytest-xdist)
 python -m pytest -k donnees                            # un sous-ensemble
 python -m pytest -m reseau                             # vraies photos RAW, téléchargées puis effacées (20 Mo)
 python installeur/recuperer_yt_dlp.py                   # yt-dlp.exe dans outils/ (requis par le build)
