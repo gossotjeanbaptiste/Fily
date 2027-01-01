@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Cartes NVIDIA GTX (séries 700, 900 et 1000) annoncées « non compatibles » : leur pilote s'arrête avant la version que notre ffmpeg exige. Fily passe maintenant par l'encodeur de Windows, en H.264 et H.265 (vers un MKV, le processeur s'en charge). Si rien ne marche à cause du pilote, les Paramètres le disent.
+
 ## [1.14.0] - 2026-12-31
 
 ### Ajouté
