@@ -14,9 +14,9 @@ def codecs_carte():
 
     def marche(options, niveaux):
         try:
-            return subprocess.run([exe, "-loglevel", "error", "-f", "lavfi", "-i", "color=size=256x256:duration=0.2",
-                                   *(o.format(niveaux["equilibree"]) for o in options), "-pix_fmt", "yuv420p", "-f", "null", "-"],
+            return subprocess.run([exe, "-loglevel", "error", "-f", "lavfi", "-i", "color=size=256x256:duration=0.2", "-pix_fmt", "yuv420p",
+                                   *(o.format(niveaux["equilibree"]) for o in options), "-f", "null", "-"],
                                   capture_output=True, timeout=20, creationflags=media.SANS_FENETRE).returncode == 0
         except (OSError, subprocess.TimeoutExpired):
             return False
-    return [codec for codec in ("h264", "h265", "av1") if any(marche(*carte[codec]) for carte in media.CARTES)]
+    return [codec for codec in ("h264", "h265", "av1") if any(marche(*carte[codec]) for carte in media.CARTES if codec in carte)]

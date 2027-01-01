@@ -634,6 +634,9 @@ Looking for a compatible card…
 Aucune carte ou puce NVIDIA, Intel ou AMD compatible trouvée sur ce PC.
 No compatible NVIDIA, Intel or AMD card or chip found on this PC.
 
+Le pilote de votre carte NVIDIA est trop ancien pour Fily. Mettez-le à jour si NVIDIA en propose un plus récent.
+Your NVIDIA card's driver is too old for Fily. Update it if NVIDIA offers a newer one.
+
 Votre carte n'encode pas en ${noms[codec]} : le processeur s'en charge.
 Your card cannot encode in ${noms[codec]}: the processor takes care of it.
 

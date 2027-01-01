@@ -47,8 +47,8 @@ def test_par_defaut_garde_l_original():
 
 def test_ordre_des_essais(monkeypatch):
     r = _regler(monkeypatch, "origine", carte=True)
-    assert [e[1] for e in media._essais("h264", "mp4", r)] == ["copy", "h264_nvenc", "h264_qsv", "h264_amf", "libx264"]
-    assert [e[1] for e in media._essais("h264", "mp4", r, "subtitles=x")] == ["h264_nvenc", "h264_qsv", "h264_amf", "libx264"]   # incrusté : pas de copie
+    assert [e[1] for e in media._essais("h264", "mp4", r)] == ["copy", "h264_nvenc", "h264_qsv", "h264_amf", "h264_mf", "libx264"]
+    assert [e[1] for e in media._essais("h264", "mp4", r, "subtitles=x")] == ["h264_nvenc", "h264_qsv", "h264_amf", "h264_mf", "libx264"]   # incrusté : pas de copie
     assert [e[1] for e in media._essais("h264", "webm", r)] == ["libvpx-vp9"]   # H.264 interdit en WEBM, pas de VP9 sur la carte
     assert [e[1] for e in media._essais("h264", "mov", _regler(monkeypatch, "av1"))] == ["libx264"]
 
@@ -60,11 +60,32 @@ def test_options_amd(monkeypatch):
     assert essai[1] == "h264_amf" and essai[-6:] == ["-qp_i", q, "-qp_p", q, "-qp_b", q]
 
 
+def test_encodeur_de_windows_en_nv12(monkeypatch):
+    """Media Foundation refuse le yuv420p : rien ne doit le remettre après nv12, même en MP4."""
+    essai = media._essais("mpeg4", "mp4", _regler(monkeypatch, "h264", carte=True))[-2]
+    assert essai[1] == "h264_mf" and essai.count("-pix_fmt") == 1 and essai[essai.index("-pix_fmt") + 1] == "nv12"
+    assert "h264_mf" not in [e[1] for e in media._essais("mpeg4", "mkv", _regler(monkeypatch, "h264", carte=True))]   # le MKV échouerait
+
+
+def test_pilote_nvidia_trop_ancien(monkeypatch):
+    """Aucun codec à cause du pilote : la page le dit ; si un autre encodeur marche, rien à signaler."""
+    from web import creer_app
+    erreur = b"[h264_nvenc] Driver does not support the required nvenc API version. Required: 13.1 Found: 13.0"
+    monkeypatch.setattr(media, "ffmpeg_exe", lambda: "ffmpeg")
+    monkeypatch.setattr(media.pilote_ancien.__globals__["subprocess"], "run", lambda *a, **k: subprocess.CompletedProcess(a, 1, b"", erreur))
+    client = creer_app().test_client()
+    for codecs, ancien in (([], True), (["h264"], False)):
+        monkeypatch.setattr(media, "codecs_carte", lambda: codecs)
+        assert client.get("/api/encodeurs").json == {"carte": codecs, "pilote_ancien": ancien}
+    erreur = b"[h264_nvenc] Cannot load nvcuda.dll"   # pas de carte NVIDIA
+    assert not media.pilote_ancien()
+
+
 def test_chaque_niveau_existe_partout():
     for encodeurs in (media.PROCESSEUR, *media.CARTES):
         for _, niveaux in encodeurs.values():
             assert tuple(niveaux) == parametres.CHOIX["video_qualite"]
-            assert sorted(niveaux.values(), reverse=True) == list(niveaux.values())   # plus haut : moins compressé
+            assert sorted(niveaux.values(), reverse=encodeurs is not media.WINDOWS) == list(niveaux.values())   # plus haut : moins compressé, sauf pour Windows
 
 
 @avec_ffmpeg
@@ -110,6 +131,21 @@ def test_fichier_abime_message_clair(tmp_path, monkeypatch):
     with pytest.raises(conversion.ErreurConversion):
         conversion.convertir(tmp_path / "x.mkv", "mp4", tmp_path)
     assert not (tmp_path / "x.mp4").exists()
+
+
+@avec_ffmpeg
+@pytest.mark.parametrize("cible", ["mp4", "mov"])
+def test_encodeur_de_windows_de_ce_pc(film, tmp_path, monkeypatch, cible):
+    """Sur un PC dont la puce est connue de Windows, l'encodeur de Windows seul donne un vrai fichier."""
+    monkeypatch.setattr(media, "CARTES", [media.WINDOWS])
+    codecs = media.codecs_carte.__wrapped__()
+    if not codecs:
+        pytest.skip("pas d'encodeur matériel dans Windows")
+    monkeypatch.setattr(media, "PROCESSEUR", {})
+    for codec in codecs:
+        _regler(monkeypatch, codec, carte=True)
+        sortie = conversion.convertir(film, cible, tmp_path)
+        assert _codec(sortie) == {"h265": "hevc"}.get(codec, codec) and media.duree(EXE, sortie) == pytest.approx(media.duree(EXE, film), abs=0.2)
 
 
 @avec_ffmpeg

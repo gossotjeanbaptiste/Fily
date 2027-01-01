@@ -65,7 +65,15 @@ AMD = {
     "av1": (["-c:v", "av1_amf", "-rc", "cqp", "-qp_i", "{}", "-qp_p", "{}", "-qp_b", "{}"],   # échelle de 0 à 255
             {"legere": 142, "equilibree": 104, "haute": 66, "maximale": 35}),
 }
-CARTES = [NVIDIA, INTEL, AMD]   # essayées dans cet ordre ; celle qui manque échoue aussitôt
+# Encodeur de Windows (Media Foundation) : il passe par le pilote de la carte sans exiger une version récente. Il sert aux GTX 700,
+# 900 et 1000, arrêtées au pilote 580 alors que NVENC dans ffmpeg 9 veut le 610. Il ne prend l'image qu'en nv12 (le yuv420p rangé autrement).
+# shortcut: niveaux mesurés (VMAF) sur une puce Intel, jamais essayés sur une GTX ; à recalibrer sur une vraie
+_MF = ["-hw_encoding", "1", "-rate_control", "quality", "-quality", "{}", "-pix_fmt", "nv12"]
+WINDOWS = {
+    "h264": (["-c:v", "h264_mf", *_MF], {"legere": 45, "equilibree": 60, "haute": 75, "maximale": 90}),
+    "h265": (["-c:v", "hevc_mf", *_MF], {"legere": 45, "equilibree": 60, "haute": 75, "maximale": 90}),
+}
+CARTES = [NVIDIA, INTEL, AMD, WINDOWS]   # essayées dans cet ordre ; celle qui manque échoue aussitôt
 
 # page Couper : proportions de l'image assemblée (None : entière, celles de la première vidéo), rotations et traitements du son
 CADRAGES = {"origine": None, "vertical": 9 / 16, "carre": 1}
@@ -91,6 +99,7 @@ from ._echec import _echec  # noqa: E402,F401
 from ._taille_affichee import _taille_affichee  # noqa: E402,F401
 from ._filtre_clip import _filtre_clip  # noqa: E402,F401
 from .codecs_carte import codecs_carte  # noqa: E402,F401
+from .pilote_ancien import pilote_ancien  # noqa: E402,F401
 from .convertir_media import convertir_media  # noqa: E402,F401
 from .couper_media import couper_media  # noqa: E402,F401
 from .assembler_media import assembler_media  # noqa: E402,F401
