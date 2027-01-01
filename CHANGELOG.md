@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## [1.14.1] - 2027-01-01
+
 ### Corrigé
 - Cartes NVIDIA GTX (séries 700, 900 et 1000) annoncées « non compatibles » : leur pilote s'arrête avant la version que notre ffmpeg exige. Fily passe maintenant par l'encodeur de Windows, en H.264 et H.265 (vers un MKV, le processeur s'en charge). Si rien ne marche à cause du pilote, les Paramètres le disent.
 
@@ -417,6 +419,7 @@ Les changements pas encore publiés vont dans « Non publié ».
 ### Ajouté
 - Première version : convertisseur de fichiers 100 % local (images, audio, vidéo, données), interface web sombre, installeur `.msi`.
 
+[1.14.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.14.1
 [1.14.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.14.0
 [1.13.0]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.13.0
 [1.12.1]: https://github.com/gossotjeanbaptiste/Fily/releases/tag/v1.12.1
